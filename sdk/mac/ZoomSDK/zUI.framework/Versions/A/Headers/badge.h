@@ -82,42 +82,5 @@ namespace zui
 		Badge& style(const Bind<Style>& style);
 	};
 
-namespace p
-{
-
-  class ZUI_API badgeStyle : public PipeModifier
-  {
-  public:
-    explicit badgeStyle(const Bind<Badge::Style>& style);
-    ~badgeStyle();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API badgeLabel : public PipeModifier
-  {
-  public:
-    explicit badgeLabel(const Bind<std::string>& label);
-    ~badgeLabel();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace badge {
-        using zui::p::badgeStyle;
-        using zui::p::badgeLabel;
-      }
-    }
-  }
-
-} // namespace p
 
 }

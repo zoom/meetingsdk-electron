@@ -16,14 +16,26 @@
 // forward declaration
 namespace zui
 {
-  namespace p
-  {
-    class IfTrue;
-    class IfFalse;
-    class When;
-    class Otherwise;
-  }
-  
+#define ZUI_DECLARE_FIXED_VIEW_METHOD_OVERLOADS(ClassName, MethodName) \
+    ClassName& MethodName(const View& v1) { return MethodName(std::initializer_list<View>{v1}); } \
+    ClassName& MethodName(const View& v1, const View& v2) { return MethodName(std::initializer_list<View>{v1, v2}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3) { return MethodName(std::initializer_list<View>{v1, v2, v3}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3, const View& v4) { return MethodName(std::initializer_list<View>{v1, v2, v3, v4}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3, const View& v4, const View& v5) { return MethodName(std::initializer_list<View>{v1, v2, v3, v4, v5}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6) { return MethodName(std::initializer_list<View>{v1, v2, v3, v4, v5, v6}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7) { return MethodName(std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7}); } \
+    ClassName& MethodName(const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7, const View& v8) { return MethodName(std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7, v8}); }
+
+#define ZUI_DECLARE_FIXED_WHEN_CTOR_OVERLOADS(ClassName) \
+    explicit ClassName(int val, const View& v1) : ClassName(val, std::initializer_list<View>{v1}) {} \
+    ClassName(int val, const View& v1, const View& v2) : ClassName(val, std::initializer_list<View>{v1, v2}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3) : ClassName(val, std::initializer_list<View>{v1, v2, v3}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3, const View& v4) : ClassName(val, std::initializer_list<View>{v1, v2, v3, v4}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5) : ClassName(val, std::initializer_list<View>{v1, v2, v3, v4, v5}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6) : ClassName(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7) : ClassName(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7}) {} \
+    ClassName(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7, const View& v8) : ClassName(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7, v8}) {}
+  
   /**
    * @class Conditional
    * @brief A view component that conditionally renders its child views based on a boolean condition.
@@ -65,13 +77,13 @@ namespace zui
      * @param views The views to render when condition is true
      * @return Reference to this conditional for method chaining
      */
-    template<typename... Views>
-    Conditional& IfTrue(Views&&... views)
+    Conditional& IfTrue(std::initializer_list<View> views)
     {
-      int dummy[] = { 0, (AddIfTrueView(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy); // Prevent unused variable warning
+      for (auto view : views)
+        AddIfTrueView(view.GetViewNode());
       return *this;
     }
+    ZUI_DECLARE_FIXED_VIEW_METHOD_OVERLOADS(Conditional, IfTrue)
 
     /**
      * @brief Sets the child views to be rendered when the condition is false
@@ -79,17 +91,15 @@ namespace zui
      * @param views The views to render when condition is false
      * @return Reference to this conditional for method chaining
      */
-    template<typename... Views>
-    Conditional& IfFalse(Views&&... views)
+    Conditional& IfFalse(std::initializer_list<View> views)
     {
-      int dummy[] = { 0, (AddIfFalseView(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy); // Prevent unused variable warning
+      for (auto view : views)
+        AddIfFalseView(view.GetViewNode());
       return *this;
     }
+    ZUI_DECLARE_FIXED_VIEW_METHOD_OVERLOADS(Conditional, IfFalse)
 
   protected:
-    friend class p::IfTrue;
-    friend class p::IfFalse;
     /**
      * @brief Adds a view node to the true condition set
      * @param viewNode The view node to add
@@ -120,126 +130,44 @@ namespace zui
     * @param[in] val
     * @param[in] views
     */
-    template<typename... Views>
-    MultiConditional& When(int val, Views&&... views)
+    MultiConditional& When(int val, std::initializer_list<View> views)
     {
-      int dummy[] = { 0, (AddConditionValidView(val, views.GetViewNode()), 0 )... };
-      static_cast<void>(dummy);
+      for (auto view : views)
+        AddConditionValidView(val, view.GetViewNode());
 
       return *this;
     }
+    MultiConditional& When(int val, const View& v1) { return When(val, std::initializer_list<View>{v1}); }
+    MultiConditional& When(int val, const View& v1, const View& v2) { return When(val, std::initializer_list<View>{v1, v2}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3) { return When(val, std::initializer_list<View>{v1, v2, v3}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3, const View& v4) { return When(val, std::initializer_list<View>{v1, v2, v3, v4}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5) { return When(val, std::initializer_list<View>{v1, v2, v3, v4, v5}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6) { return When(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7) { return When(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7}); }
+    MultiConditional& When(int val, const View& v1, const View& v2, const View& v3, const View& v4, const View& v5, const View& v6, const View& v7, const View& v8) { return When(val, std::initializer_list<View>{v1, v2, v3, v4, v5, v6, v7, v8}); }
 
     /**
     * @brief Set default Child views if all conditions are false
     * @param[in] views The views to render when all conditions are false
     */
-    template<typename... Views>
-    MultiConditional& Otherwise(Views&&... views)
+    MultiConditional& Otherwise(std::initializer_list<View> views)
     {
-      int dummy[] = { 0, (AddConditionInvalidView(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
+      for (auto view : views)
+        AddConditionInvalidView(view.GetViewNode());
 
       return *this;
     }
+    ZUI_DECLARE_FIXED_VIEW_METHOD_OVERLOADS(MultiConditional, Otherwise)
 
   protected:
-    friend class p::When;
-    friend class p::Otherwise;
     
     void AddConditionValidView(int val, std::shared_ptr<ViewNode> viewNode);
     void AddConditionInvalidView(std::shared_ptr<ViewNode> viewNode);
   };
 
-namespace p
-{
 
-  // Conditional-specific pipe modifiers
-  class ZUI_API IfTrue : public PipeModifier
-  {
-  public:
-    template<typename... Views>
-    explicit IfTrue(Views&&... views) : _pImpl(nullptr)
-    {
-      int dummy[] = { 0, (addViewNode(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
-    }
-    ~IfTrue();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    mutable Impl* _pImpl;
-    void addViewNode(std::shared_ptr<ViewNode> viewNode);
-  };
-
-  class ZUI_API IfFalse : public PipeModifier
-  {
-  public:
-    template<typename... Views>
-    explicit IfFalse(Views&&... views) : _pImpl(nullptr)
-    {
-      int dummy[] = { 0, (addViewNode(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
-    }
-    ~IfFalse();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    mutable Impl* _pImpl;
-    void addViewNode(std::shared_ptr<ViewNode> viewNode);
-  };
-
-  // MultiConditional-specific pipe modifiers
-  class ZUI_API When : public PipeModifier
-  {
-  public:
-    template<typename... Views>
-    explicit When(int val, Views&&... views) : _val(val), _pImpl(nullptr)
-    {
-      int dummy[] = { 0, (addViewNode(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
-    }
-    ~When();
-  protected:
-    void apply(View& v) const override;
-  private:
-    int _val;
-    class Impl;
-    mutable Impl* _pImpl;
-    void addViewNode(std::shared_ptr<ViewNode> viewNode);
-  };
-
-  class ZUI_API Otherwise : public PipeModifier
-  {
-  public:
-    template<typename... Views>
-    explicit Otherwise(Views&&... views) : _pImpl(nullptr)
-    {
-      int dummy[] = { 0, (addViewNode(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
-    }
-    ~Otherwise();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    mutable Impl* _pImpl;
-    void addViewNode(std::shared_ptr<ViewNode> viewNode);
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace conditional {
-        using zui::p::IfTrue;
-        using zui::p::IfFalse;
-        using zui::p::When;
-        using zui::p::Otherwise;
-      }
-    }
-  }
-
-} // namespace p
+#undef ZUI_DECLARE_FIXED_VIEW_METHOD_OVERLOADS
+#undef ZUI_DECLARE_FIXED_WHEN_CTOR_OVERLOADS
 
 }
 

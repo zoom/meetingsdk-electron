@@ -59,6 +59,8 @@ typedef enum : NSUInteger {
 /// and close itself once those conditions are false.
 /// @note This can't be succinctly summarized, check the code to understand it.
 @property (nonatomic,assign) BOOL autoClosePopover;
+/// Additional veto for pointer-based automatic closing. NO retries later; explicit close is unaffected.
+@property (nullable, nonatomic, copy) BOOL (^shouldClosePopover)(ZMPopoverController *popover);
 
 @property (nonatomic,assign) BOOL isAsChildWindow;
 

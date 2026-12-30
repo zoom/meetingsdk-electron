@@ -16,6 +16,7 @@
 #import <zm_conf_universal_ui/zm_conf_uui_watermark_interface.h>
 #import <zm_conf_universal_ui/zm_conf_uui_aic_interface.h>
 #import <zm_conf_universal_ui/disclaimer/zm_conf_uui_disclaimer_api.h>
+#import <zm_conf_universal_ui/zm_conf_uui_string_interface.h>
 #endif
 
 NS_ASSUME_NONNULL_BEGIN
@@ -43,6 +44,10 @@ extern ZCV const ZCV7_2_10;
 
 + (ZPConfHelper*)sharedConfHelper;
 
+#ifdef __cplusplus
++ (nullable NSString *)localizedStringForConsolidatedDisclaimerId:(NS_ZM_CONF_UNIVERSAL_UI::UuiStringId)stringId;
+#endif
+
 - (int)getUserCount;
 - (int)getPanelistUserCount;
 - (int)getUserCountWithoutOnHold;
@@ -68,6 +73,7 @@ extern ZCV const ZCV7_2_10;
 - (BOOL)startLiveSession;
 - (BOOL)isNewSimuliveEnabled;
 - (NSUInteger)getSimuliveRemainingTime;
+@property (nonatomic, assign) BOOL simuliveCountdownReminderReceived;
 - (BOOL)isViewOnly;
 
 - (BOOL)isShowNoVideoUser;
@@ -290,7 +296,12 @@ extern ZCV const ZCV7_2_10;
 + (BOOL)isFirstTimeUse:(FirstTimeFlag)flag withMin:(ZCV)minVersion max:(ZCV)maxVersion;
 + (BOOL)isFirstTimeUse:(FirstTimeFlag)flag underVersion:(ZCV)version;
 
++ (BOOL)isPopWindowEnable:(CmmPopupWindowType)type;
++ (void)setPopWindowEnable:(BOOL)enable withType:(CmmPopupWindowType)type;
+
++ (MyNotesDisplayMode)getMyNotesDisplayMode;
 #endif
+
 
 - (BOOL)isRaiseHandImprovementsAvaiable;
 
@@ -510,10 +521,6 @@ extern ZCV const ZCV7_2_10;
 - (BOOL)isMyNotesNewHostControlEnabled;
 - (BOOL)isMyNotesAllowAllParticipantTranscribe;
 
-- (BOOL)enableShowMainWindowWhenSendingShare;
-- (BOOL)mainWindowVisibleInSendingShare;
-- (BOOL)mainWindowInvisibleInSendingShare;
-
 - (BOOL)isBOAICFeatureEnabled;
 
 - (BOOL)isSupportMeetingLightMode;
@@ -523,6 +530,50 @@ extern ZCV const ZCV7_2_10;
 #endif
 
 - (BOOL)switchAccountToJoin;
+
+- (BOOL)isEnable49WallView;
+
+@end
+
+//=============================================================================
+// VideoUIEx Callable Category
+//
+// Methods in this category are declared here so that VideoUIEx modules can call
+// them through the zpConfHelper property without importing the VideoUI-internal
+// ZPConfHelper+VideoUI.h category. Their implementations remain in the VideoUI
+// ZPConfHelper+VideoUI.mm category (or in ZPConfHelper.mm where a stub already
+// exists and the real logic lives in the category).
+//
+// For the three methods that already have stubs in ZPConfHelper.mm:
+//   - shouldToolbarAlwaysBeShowing
+//   - isAccessibilityNotAllowAutoHidden
+//   - calcWindowInitialRect:
+// the main-class declaration (above) doubles as this contract; the stubs exist
+// so the class can be instantiated from SDK/other contexts without the category.
+//=============================================================================
+@interface ZPConfHelper (VideoUIEx)
+
+// ---- Conf tip toast (forwarded to PT process via event bus) ----
+- (void)poppingUpConfTipName:(nullable NSString *)name message:(NSString *)message type:(ConfPoppingUpTipType)type FBID:(nullable NSString *)fbID;
+- (void)poppingUpConfTipName:(nullable NSString *)name message:(NSString *)message type:(ConfPoppingUpTipType)type FBID:(nullable NSString *)fbID needSpeak:(BOOL)needSpeak;
+- (void)requestPoppingUpConfTipName:(nullable NSString *)name message:(NSString *)message type:(ConfPoppingUpTipType)type FBID:(nullable NSString *)fbID needSpeak:(BOOL)needSpeak;
+
+// ---- Thumbnail / video list visibility ----
+- (BOOL)canShowThumbnailVideoList;
+- (BOOL)isVideoListCountGreaterZeroWithShowNoVideoUser:(BOOL)inShowNoVideoUser showSelf:(BOOL)inShowSelf;
+- (NSArray<ZMUser *> *)getVideoUserListWithShowNoVideoUser:(BOOL)inShowNoVideoUser showSelf:(BOOL)inShowSelf;
+- (NSUInteger)getAllUserListCount;
+
+// ---- Floating panel ----
+- (BOOL)shouldHideFloating4ProjectorMode;
+- (BOOL)isHostSupportFloatVideoMultiSpotlight;
+- (BOOL)isAttendeeInMultiSpotlightMode;
+
+// ---- Spotlight ----
+- (BOOL)isEnableSpotlightShare;
+
+// ZOOM-276920 (implemented in ZPConfHelper+VideoUI.mm)
+- (BOOL)isAbleViewShareInProctoringMode;
 @end
 
 NS_ASSUME_NONNULL_END

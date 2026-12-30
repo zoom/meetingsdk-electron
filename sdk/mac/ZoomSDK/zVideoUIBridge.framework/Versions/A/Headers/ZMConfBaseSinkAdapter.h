@@ -28,6 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// Other
 - (void)onAvatarDataUpdate:(NSString *)jid;
 - (void)notifyToGetMeetingInviteesInfoBeforeLeaving;
+- (void)requestUserConfirm;
 @end
 
 @interface ZMConfBaseSinkAdapter (User)
@@ -50,8 +51,11 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ZMConfBaseSinkAdapter (ConfStatus)
 - (void)onConfReady:(CmmUInt32)ret;
 
-- (void)onConfStatusChanged:(const CONF_STATUS)eStatus;
+- (void)onConfInstStatusChangedFrom:(NSInteger)oldStatus to:(NSInteger)newStatus;
+- (void)onConfMgrStatusChangedFrom:(NSInteger)oldStatus to:(NSInteger)newStatus;
+- (void)onConfJoinerStatusChangedFrom:(NSInteger)oldStatus to:(NSInteger)newStatus;
 - (void)onConfStatusChanged:(CONF_CMD)cmd params:(CmmUInt32)ret;
+- (void)promotePendingUIBusinessEventsIfNeeded;
 
 #pragma mark -
 - (void)onAudioObjCreated;
@@ -87,13 +91,14 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onMyVideoDeviceRunStarted:(void*)hWnd type:(CMM_MY_VIDEO_RUN_TYPE)eRunType device:(PMediaDevice)pDeviceInfo;
 - (void)onMyCameraCaptureSizeRatioChanged:(const CString&)cameraID fWidth2Height:(float)fWidth2Height;
 - (void)onHandGestureDetected:(const SSB_MC_DATA_BLOCK_HAND_POSE_INFO&)info;
-// disabled == YES means avatars / video filters / studio effects should be disabled,
+// disabled == YES means video filters / studio effects should be disabled,
 // i.e. deepfake gateway is running AND the disclaimer has been agreed.
 - (void)onVideoEffectsDisabledForDeepfakeChanged:(BOOL)disabled;
 
 #pragma mark - Screen Resolution
 - (BOOL)canSupport4KDisplay;
 - (void)onEnhancedMediaFeatureStatusChanged:(BOOL)enable;
+- (void)onHighQualityVideoLayoutStatusChanged:(BOOL)enable;
 @end
 
 @interface ZMConfBaseSinkAdapter (Share)
@@ -119,6 +124,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)onReceiveEnableMultiShareRequestMsg:(const CString&)reqID senderID:(CMM_USERID)senderID;
 - (void)onReceiveEnableMultiShareResponseMsg:(CmmEnableMultiShareResponseStatus)status;
+- (void)onHighFrameRateContentSharingStatusChanged:(BOOL)shareEnable;
 @end
 
 @interface ZMConfBaseSinkAdapter (ClosedCaption)
@@ -266,11 +272,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ZMConfBaseSinkAdapter (LiveSummary)
 - (void)onSmartAgendaDocIdReceived:(const CString&)docId;
-- (void)onLiveSummaryDocUpdated:(const CString&)docId;
-- (void)onSummaryShareLevelChanged:(CmmInt32)newLevel;
-- (void)onLiveSummarySettingChanged:(CmmBool)isLiveSummaryEnabled;
-- (void)onReceiveSwitchAICompanionWithLiveSummaryRequestMsg:(const CString&)reqId senderId:(CMM_USERID)senderId aicOption:(CmmInt64)aicOption switchAction:(NSInteger)switchAction;
-- (void)onReceiveSwitchAICompanionWithLiveSummaryResponseMsg:(CmmInt64)aicOption timeout:(CmmBool)timeout agree:(CmmBool)agree switchAction:(NSInteger)switchAction;
 @end
 
 @interface ZMConfBaseSinkAdapter (Recording)
@@ -317,6 +318,18 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onGetConsolidatedDisclaimerPosParam:(NS_ZM_CONF_UNIVERSAL_UI::UuiDisclaimerPosParam&)param;
 - (void)onConsolidatedDisclaimerLeaveMeeting;
 - (nullable NSString *)localizedStringForConsolidatedDisclaimerId:(NS_ZM_CONF_UNIVERSAL_UI::UuiStringId)stringId;
+@end
+
+@interface ZMConfBaseSinkAdapter (StatusToast)
+- (void)onShowStatusToast:(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId&)disclaimerId
+                     type:(NS_ZM_CONF_UNIVERSAL_UI::StatusToastType)type;
+- (void)onCloseStatusToast:(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId&)disclaimerId
+                      type:(NS_ZM_CONF_UNIVERSAL_UI::StatusToastType)type;
+@end
+
+@interface ZMConfBaseSinkAdapter (UncustomizedDisclaimer)
+- (void)onShowUncustomizedDisclaimer:(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId&)disclaimerId;
+- (void)onCloseUncustomizedDisclaimer:(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId&)disclaimerId;
 @end
 
 NS_ASSUME_NONNULL_END

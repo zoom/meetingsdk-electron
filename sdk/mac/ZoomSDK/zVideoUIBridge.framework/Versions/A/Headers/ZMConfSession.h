@@ -6,6 +6,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <stdint.h>
 #import <zVideoUIBridge/ZMUIConstants.h>
 #import <zVideoUIBridge/ZMMTClipsHelper.h>
 #import <zVideoUIBridge/ZMMTCCHelper.h>
@@ -46,15 +47,18 @@ NS_ASSUME_NONNULL_BEGIN
 @class ZMMTOnlineBusinessHelper;
 @class ZMMTCameraControlHelper;
 @class ZMDocHelper;
+@class ZMDeepfakeHelper;
 
 @interface ZMConfSession : NSObject <NSCopying>
 
 @property(assign) ZMConfInstType sessionType;
 @property(copy) NSString* identifier;
 @property(assign) NSInteger roomID;//eg:new BO roomID
+@property(assign) uint32_t confInstId;//MainConf dispatcher instance id
 
 - (instancetype)initWithID:(NSString*)identifier;
 + (instancetype)sessionWithID:(NSString*)identifier;
++ (instancetype)mainConfSessionWithConfInstId:(uint32_t)confInstId;
 
 @property(nonatomic,readonly, weak) ZMConfHelper* zmConfHelper;
 @property(nonatomic,readonly, weak) ZMRecordHelper* recordHelper;
@@ -91,6 +95,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic,readonly, weak) ZMMTOnlineBusinessHelper* onlineBusinessHelper;
 @property(nonatomic,readonly, weak) ZMMTCameraControlHelper *cameraControlHelper;
 @property(nonatomic,readonly, weak) ZMDocHelper *zmDocHelper;
+@property(nonatomic,readonly, weak) ZMDeepfakeHelper *deepfakeHelper;
 
 - (void)startSession;
 - (void)stopSession;
@@ -98,10 +103,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(assign) BOOL isReady;
 @property(assign) BOOL isLeave;
 @property(nonatomic,readonly, copy) NSString* sessionName;
-/**
- * If you are in the backstage, defaultSession means mainstage session
- * If you are in the breakout room, defaultSession means breakout room and boMasterSession means the mainstage session
- */
+
 + (instancetype)aicSession;
 + (instancetype)defaultSession;
 + (instancetype)backstageSession;

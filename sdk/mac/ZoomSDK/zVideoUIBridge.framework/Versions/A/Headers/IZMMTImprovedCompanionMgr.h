@@ -5,17 +5,17 @@
 //  Created by Molay.Yu on 2024/2/4.
 //
 
-@class ZMMTImprovedCompanionViewController;
+@class ZMMTBaseViewController;
+
+@protocol IZMMTImprovedCompanionViewController <NSObject>
+
+@end
 
 /**
  * @router ZMMTShared
  */
 @protocol IZMMTImprovedCompanionMgr <ZMRoutableObject>
 
-- (BOOL)isSessionInImprovedCompanionMode;
-
-- (ZMMTImprovedCompanionViewController *)newViewControllerWithType:(ZMMTType)type;
-
-- (void)showLeaveImprovedCompanionModeAlert;
+- (ZMMTBaseViewController<IZMMTImprovedCompanionViewController> *)newViewControllerWithType:(ZMMTType)type;
 
 @end

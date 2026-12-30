@@ -43,6 +43,8 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSColor*)getColorWithJID:(nullable NSString*)JID;
 + (nullable NSImage*)generateImageWithIcon:(nullable NSImage*)inIcon bgColor:(NSColor*)bgColor imageSize:(NSSize)inSize;
 + (nullable NSImage*)generateFixedSizeImageWithName:(NSString*)name JID:(nullable NSString*)Jid imageSize:(CGSize)imageSize textColor:(nullable NSColor *)textColor backgroundColor:(nullable NSColor *)backgroundColor;
+// Meeting avatar: uses legacy initials extraction with current fixed-size styling.
++ (nullable NSImage*)generateMeetingAvatarWithName:(NSString*)name seed:(nullable NSString*)seed imageSize:(CGSize)imageSize;
 + (nullable NSImage*)generateRoundImageWithIcon:(NSImage*)inIcon string:(NSString*)inString imageSize:(NSSize)inSize radius:(float)radius; //ZOOM-72661
 + (nullable NSImage*)generateRoundImageWithIcon:(NSImage*)inIcon string:(NSString*)inString imageSize:(NSSize)inSize;//ZOOM-72640 RTT
 + (nullable NSImage*)generateRoundImageWithIcon:(nullable NSImage*)inIcon string:(nullable NSString*)inString imageSize:(NSSize)inSize withRadius:(float)radius;

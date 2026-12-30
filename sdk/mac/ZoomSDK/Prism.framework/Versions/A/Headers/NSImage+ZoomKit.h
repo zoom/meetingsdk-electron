@@ -52,17 +52,13 @@ APPKIT_EXTERN NSImage * NSTemplateImage(NSString * name);//!<Images provided by 
 + (nullable NSImage*)triangleImage:(NSInteger)length width:(int)lineWidth angle:(CGFloat)angle direction:(ZMDirection)dirction tintColor:(NSColor*)tintColor;
 + (nullable NSImage*)triangleImage:(NSSize)size width:(int)lineWidth direction:(ZMDirection)direction tintColor:(NSColor*)tintColor;
 + (NSImage*)crossImage:(NSSize)size width:(int)lineWidth tintColor:(NSColor*)tintColor;
-+ (NSImage*)threeDotImage:(NSSize)size tintColor:(NSColor*)tintColor;
 
 @property (readonly) NSImage * templatedImage;//!< self make template and return
-/// Estimated memory cost in bytes (width × height × 4). Computed once and cached.
+/// Estimated bitmap memory cost in bytes, computed once and cached.
 @property (readonly) NSUInteger zmCacheCost;
 
 + (BOOL)isImagePath:(NSString *)imagePath;
-+ (BOOL)isValidImagePath:(NSString *)imagePath;
 + (NSSize)getImageSizeWithPath:(NSString *)path;
-+ (NSSize)getBestImageSizeWithOriginalSize:(NSSize)imageSize minSize:(NSSize)minSize maxSize:(NSSize)maxSize;
-
 @property (readonly) NSSize pixelSize;
 @property (nullable, readonly) CGImageRef CGImage;
 @property (nullable, readonly) NSBitmapImageRep *bitmapImageRep;
@@ -73,13 +69,10 @@ APPKIT_EXTERN NSImage * NSTemplateImage(NSString * name);//!<Images provided by 
 - (NSImage *)effectiveImage;
 + (nullable NSImage *)thumbnailWithContentsOfURL:(NSURL *)URL maxPixelSize:(CGFloat)maxPixelSize;
 
-+ (nullable NSString *)compressSaveImage:(NSImage*)inImage;
-- (BOOL)saveAsJPGtoPath:(NSString *)path;
 
 + (NSImage *)thumbnailWithWindowId:(NSInteger)windowID withSize:(NSSize)size;
 + (NSImage *)thumbnailWithWindowArray:(NSArray<NSNumber *>*)windowArray withSize:(NSSize)size;
 + (nullable NSImage *)thumbnailWithIcon:(NSImage *)icon withSize:(NSSize)size;
-- (NSImage *)imageByApplyingAlpha:(CGFloat)alpha;
 
 - (NSImage *)imageByRotate:(CGFloat)degrees;
 - (NSImage *)imageByFlipped:(ZMUserInterfaceOrientation)orientation;
@@ -93,7 +86,6 @@ APPKIT_EXTERN NSImage * NSTemplateImage(NSString * name);//!<Images provided by 
 + (nullable NSImage *)compositeImageWithImages:(NSArray<NSImage *> *)images
                                frames:(NSArray<NSValue *> *)frames
                                  size:(NSSize)size;
-- (nullable NSBitmapImageRep *)bitmapImageRepWithSize:(NSSize)size;
 #pragma mark - accessibility
 @property(copy) NSString* announceLabel;
 

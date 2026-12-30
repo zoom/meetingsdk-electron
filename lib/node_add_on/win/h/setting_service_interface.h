@@ -1188,7 +1188,9 @@ public:
 	 * @return true if enabled. Otherwise, false.
 	 */
 	virtual bool IsVideoMirrorEffectEnabled() = 0;
+#endif
 
+#if defined(WIN32) || defined(__linux__)
     /**
 	 * @brief Enables or disables spotlighting the video.
 	 * @param bEnable true to enable, false to disable.
@@ -1201,7 +1203,9 @@ public:
 	 * @return true if enabled. Otherwise, false.
 	 */
 	virtual bool IsSpotlightSelfEnabled() = 0;
+#endif
 
+#if defined(WIN32)
     /**
 	 * @brief Enables or disables hardware acceleration.
 	 * @param bEnable true to enable, false to disable.

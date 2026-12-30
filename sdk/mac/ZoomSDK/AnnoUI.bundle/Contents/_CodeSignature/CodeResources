@@ -24,17 +24,9 @@
 		<data>
 		SJ9f1SJIVNnRM5bdlevMoDtMSFc=
 		</data>
-		<key>Resources/au_context_more.svg</key>
-		<data>
-		6APcAHBchdEXpOpU/hGx5zsGiI4=
-		</data>
 		<key>Resources/au_context_text_color.svg</key>
 		<data>
 		HBnLSBquE2x4LSJ2lJyvUGdpb/I=
-		</data>
-		<key>Resources/au_context_text_underline.svg</key>
-		<data>
-		8hj0J2c1DWkJ9A9CIpJu9wTUs5o=
 		</data>
 		<key>Resources/au_drag_down.svg</key>
 		<data>
@@ -104,14 +96,6 @@
 		<data>
 		en1w575Mru3u7PZCsXOqsUhPaws=
 		</data>
-		<key>Resources/au_drawPanel_rounded_rectangle_frame.svg</key>
-		<data>
-		iDCgP/Ua6Jx+9nR6b/9uYjwEqd4=
-		</data>
-		<key>Resources/au_drawPanel_triangle.svg</key>
-		<data>
-		W2qSAM5mFFnvxudNvCIrK2qCUoI=
-		</data>
 		<key>Resources/au_entry_point.svg</key>
 		<data>
 		S13i9IC90HLrMQPg6AHFkUfcrTg=
@@ -179,10 +163,6 @@
 		<key>Resources/au_subtool_question.svg</key>
 		<data>
 		62KSWXV41VyOlxZiftvbAlRvWPg=
-		</data>
-		<key>Resources/au_subtool_rectangle.svg</key>
-		<data>
-		IezbnXOb7JWvs4zx53B/oLKrFKM=
 		</data>
 		<key>Resources/au_subtool_smart_pen.svg</key>
 		<data>
@@ -268,33 +248,6 @@
 		<data>
 		+15b4pWDCuZeKfdKJgxCs93z+fM=
 		</data>
-		<key>Resources/en.lproj/InfoPlist.strings</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			MiLKDDnrUKr4EmuvhS5VQwxHGK8=
-			</data>
-			<key>optional</key>
-			<true/>
-		</dict>
-		<key>Resources/en.lproj/Localizable.strings</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			PUqYMxcETiNK2mRctBG2Y5nrJYI=
-			</data>
-			<key>optional</key>
-			<true/>
-		</dict>
-		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			0bpNrCdq+htS0XLQ4sVIHEw2IZg=
-			</data>
-			<key>optional</key>
-			<true/>
-		</dict>
 	</dict>
 	<key>files2</key>
 	<dict>
@@ -333,25 +286,11 @@
 			oa9nziWjsizWVdziwvO5G9gj5TrhGk0Xig29m9Nk1K0=
 			</data>
 		</dict>
-		<key>Resources/au_context_more.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wLTcbIR+oPaCgA2bNyJ3m0bJyc9dgIDr9YG6reguP0U=
-			</data>
-		</dict>
 		<key>Resources/au_context_text_color.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			3Jgq0bOuIDCNmrMRXVDK+iRN1nBYvdDXi/YRIsw6Oug=
-			</data>
-		</dict>
-		<key>Resources/au_context_text_underline.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			eWalms/3C/xZDkh4TFMx+1ompREKZHN+uGl6GSYqfus=
 			</data>
 		</dict>
 		<key>Resources/au_drag_down.svg</key>
@@ -473,20 +412,6 @@
 			vTLlqJEyY4BwGbLWDyBNPN/fwKSpcQ4vggdUWB5DQLk=
 			</data>
 		</dict>
-		<key>Resources/au_drawPanel_rounded_rectangle_frame.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			tusI3WS6+0aU4ftpsiLfV05ba3BlJbvV7F5tw77Zdrg=
-			</data>
-		</dict>
-		<key>Resources/au_drawPanel_triangle.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			oly1XNgBNQHmZ0sp9U+3dU6EmMX4O+mezdDHJcC4c6E=
-			</data>
-		</dict>
 		<key>Resources/au_entry_point.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -604,13 +529,6 @@
 			<key>hash2</key>
 			<data>
 			T3ZVsNEAG/aPZQobtjXZaLXMT63U+J2rbdAjY7RRHFE=
-			</data>
-		</dict>
-		<key>Resources/au_subtool_rectangle.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			PP4rIHtb2awFZ1QDuBKUUb5xdRhPNX5RtQ0Wkdtg/pE=
 			</data>
 		</dict>
 		<key>Resources/au_subtool_smart_pen.svg</key>
@@ -759,33 +677,6 @@
 			<data>
 			S85SMmK/VKfKhmrq7wYfmu6ybCleYxFG1YTIbWsgnAQ=
 			</data>
-		</dict>
-		<key>Resources/en.lproj/InfoPlist.strings</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Oc8u4Ht7Mz58F50L9NeYpbcq9qTlhPUeZCcDu/pPyCg=
-			</data>
-			<key>optional</key>
-			<true/>
-		</dict>
-		<key>Resources/en.lproj/Localizable.strings</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			yY2KC/zyDBiIeLCIvWi74aYWO8CD0dNVnsslqqg6RhY=
-			</data>
-			<key>optional</key>
-			<true/>
-		</dict>
-		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			FCM8WmhUXWD81s+m4Q7ATVO554YPgc0MBxFzFXV8/z4=
-			</data>
-			<key>optional</key>
-			<true/>
 		</dict>
 	</dict>
 	<key>rules</key>

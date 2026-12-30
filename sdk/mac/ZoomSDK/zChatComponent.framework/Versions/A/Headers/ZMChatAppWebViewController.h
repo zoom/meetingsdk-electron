@@ -8,14 +8,13 @@
 #import <Cocoa/Cocoa.h>
 #ifdef ENABLE_ZAPP
 #import <ZoomAppUISDK/ZoomAppUISDK.h>
+@protocol ZMUnifyWebViewProtocol;
 #endif
 
 @class ZMChatAppShortcutInfo, ZMZappContext, ZMChatAppWebViewController, ZMAppContextParam;
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol ZMChatAppWebViewDataSource<NSObject>
-
-- (BOOL)isLocalApp:(NSString *)appId;
 
 @optional
 
@@ -26,7 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (NSDictionary *)extraRequestHeader;
 
-- (ZMZAppWebViewConfiguration *)configurationForForceRemoteLoad;
+// Returning nil rejects the resource; the WebView must not fall back to a file map.
+- (nullable NSData *)appWebViewController:(ZMChatAppWebViewController *)vc dataForZmdfURL:(NSString *)url;
 
 @end
 
@@ -51,7 +51,7 @@ NS_ASSUME_NONNULL_BEGIN
 #ifdef ENABLE_ZAPP
 @property (nonatomic, assign) ZMOpenChatAppSrc openSrc;
 @property (nonatomic, assign) ZMAppLocation appLocation;
-@property(nonatomic, strong) NSView<ZMUnifyAppInstance> *zAppWebView;
+@property(nonatomic, strong) id<ZMUnifyWebViewProtocol> zAppWebView;
 #endif
 /// appType: ZMAppType defined in ZoomAppUISDK
 - (instancetype)initWithChatAppId:(NSString *)appId appType:(NSInteger)appType dataSource:(id<ZMChatAppWebViewDataSource>)dataSource delegate:(id<ZMChatAppWebViewDelegate>)delegate;

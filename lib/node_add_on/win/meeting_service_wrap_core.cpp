@@ -25,6 +25,7 @@ void ZMeetingServiceWrap::Init()
 }
 void ZMeetingServiceWrap::Uninit()
 {
+	GetMeetingReminderCtrl().ClearHandlers();
 	ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().SetEvent(NULL);
 	ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().Uninit_Wrap();
 }
@@ -129,6 +130,15 @@ ZNSDKError ZMeetingServiceWrap::Join_WithoutLogin(ZNJoinParam joinParam)
 }
 void ZMeetingServiceWrap::onMeetingStatusChanged(ZNMeetingStatus meetingStatus, int iResult)
 {
+	// Native handlers belong to the current conference instance.
+	if (meetingStatus == ZNMEETING_STATUS_IDLE || meetingStatus == ZNMEETING_STATUS_ENDED ||
+	    meetingStatus == ZNMEETING_STATUS_FAILED || meetingStatus == ZNMEETING_STATUS_DISCONNECTING ||
+	    meetingStatus == ZNMEETING_STATUS_JOIN_BREAKOUT_ROOM || meetingStatus == ZNMEETING_STATUS_LEAVE_BREAKOUT_ROOM ||
+	    meetingStatus == ZNMEETING_STATUS_IN_WAITING_ROOM)
+	{
+	    GetMeetingReminderCtrl().ClearHandlers();
+	}
+
 	if (m_pSink)
 		m_pSink->onMeetingStatusChanged(meetingStatus, iResult);
 }

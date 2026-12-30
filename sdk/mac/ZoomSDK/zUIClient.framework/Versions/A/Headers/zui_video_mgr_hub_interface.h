@@ -15,6 +15,8 @@ class IZUIMeetingLanguageMgr;
 class IArchiveCustomConfirmAlertSink;
 class IZUILowerThirdSettingsMgr;
 class IZUIDocSharePermissionDialogMgr;
+class IZUIDeepfakeDetectionMgr;
+class IZuiDisclaimerMgr;
 
 class IZuiVideoMgrBase
 {
@@ -76,6 +78,12 @@ public:
   virtual IZUIMeetingLanguageMgr* GetMeetingLanguageMgr() = 0;
 
   virtual IZUILowerThirdSettingsMgr* GetLowerThirdSettingsMgr() = 0;
+
+  virtual IZUIDeepfakeDetectionMgr* GetDeepfakeDetectionMgr() { return nullptr; }
+
+  virtual void InitDisclaimer() {}
+  virtual void UninitDisclaimer() {}
+  virtual IZuiDisclaimerMgr* GetDisclaimerMgr() { return nullptr; }
 };
 
 #endif //__ZUI_VIDEO_MGR_HUB_INTERFACE_H__

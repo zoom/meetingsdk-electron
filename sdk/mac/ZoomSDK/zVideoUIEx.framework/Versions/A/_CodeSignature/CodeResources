@@ -4,6 +4,10 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/Dogfood_meeting_icon.svg</key>
+		<data>
+		s2+RYuF7zlO6bakYxu331mdUrmE=
+		</data>
 		<key>Resources/Hover_0_emoji@2x.png</key>
 		<data>
 		lLfp+fc1tgjRJY4exP/jPcWD7Lo=
@@ -14,7 +18,15 @@
 		</data>
 		<key>Resources/Info.plist</key>
 		<data>
-		05MzZ8t1DkIAyoIgBpdWGEH+8Bg=
+		1h58IajWo5Nl9JqpzXPsxoPyiwc=
+		</data>
+		<key>Resources/NewUI_AIC_Alert.svg</key>
+		<data>
+		C4/aIOMBOHKAVkndvOGfTPwQexg=
+		</data>
+		<key>Resources/NewUI_AIC_Alert_Error.svg</key>
+		<data>
+		9RY0nbH0MCbe0urP3jUpV92+ASY=
 		</data>
 		<key>Resources/NewUI_Chats_Participant.svg</key>
 		<data>
@@ -36,6 +48,10 @@
 		<data>
 		MUtjH1df0Ks5rrQxN9kTDUcPH9g=
 		</data>
+		<key>Resources/NewUI_login_back_arrow@2x.png</key>
+		<data>
+		opJ8+xYOqY789054W8CQ+JGD6A0=
+		</data>
 		<key>Resources/Normal_0_emoji@2x.png</key>
 		<data>
 		NPelQDpevdg7W9NwTuiSmzk1Rh8=
@@ -48,6 +64,30 @@
 		<data>
 		rWoreUD3BnrSKLJ4PBTYr1lan6Y=
 		</data>
+		<key>Resources/Transcript_Icon_Stop.svg</key>
+		<data>
+		anmIxloa7+knmiJaJja2nntF87s=
+		</data>
+		<key>Resources/app_signal_access_audio.svg</key>
+		<data>
+		VQ8EISa8RyoKpnY8QfoO5LTXK5g=
+		</data>
+		<key>Resources/app_signal_access_chat.svg</key>
+		<data>
+		xa7+z64lDHWeUpRswuljVdERzJA=
+		</data>
+		<key>Resources/app_signal_access_files.svg</key>
+		<data>
+		DQ4ZL4k3Eg1tIqHWmQSgi73/7Dw=
+		</data>
+		<key>Resources/app_signal_access_video.svg</key>
+		<data>
+		7UiVxywc+LjTBSbAPEAPdwcRibY=
+		</data>
+		<key>Resources/app_signal_flag_normal.svg</key>
+		<data>
+		mkEMLQcYBVvQT9T473OZbJ40Mi4=
+		</data>
 		<key>Resources/billing_alert.svg</key>
 		<data>
 		RLF5THR5LtIB9c+SL3svOccrFPg=
@@ -56,9 +96,37 @@
 		<data>
 		V2Z0VEPy5JM4aHcVkFZe9RfBmLw=
 		</data>
+		<key>Resources/bo_broadcast_audio_disable.svg</key>
+		<data>
+		Gr9JFwUODag9+eAmh3oyuZmoMR4=
+		</data>
+		<key>Resources/bo_broadcast_voice_icon.svg</key>
+		<data>
+		H1fCY1TMim0aZ4I9YK1er71OPmw=
+		</data>
+		<key>Resources/bo_icon_down_arrow.svg</key>
+		<data>
+		ra41/x4PXIlhV+SrrfHjOrkzGLE=
+		</data>
 		<key>Resources/bo_icon_new.svg</key>
 		<data>
 		VnnlwciJKmG3DIMtxUVUKE5dbzE=
+		</data>
+		<key>Resources/bo_move_to_icon.svg</key>
+		<data>
+		iY6HaYVMLKOt+zHSlBc1nGPkQ9k=
+		</data>
+		<key>Resources/bo_rename_tip.svg</key>
+		<data>
+		uCu8jH1yYqb5kPEddvujSzHZDFs=
+		</data>
+		<key>Resources/bo_rooms_saved.svg</key>
+		<data>
+		1o5fU1tW5LeJxMq6/tM9S4eDfxI=
+		</data>
+		<key>Resources/bo_user_icon.svg</key>
+		<data>
+		kfX7lYOu/rQ+cVsFU9D0apf+dCk=
 		</data>
 		<key>Resources/camera_remote_controller_bk.svg</key>
 		<data>
@@ -96,6 +164,10 @@
 		<data>
 		OF8zd3ZakAY4HgjLFms9+jMvakc=
 		</data>
+		<key>Resources/captions_edit_sst.svg</key>
+		<data>
+		/axz5O/Hv4UZU+GgBXB3Harz4KU=
+		</data>
 		<key>Resources/captions_setting.svg</key>
 		<data>
 		96CSx21uHG0wUgNKhZgKGXXLLPg=
@@ -116,6 +188,34 @@
 		<data>
 		Y0CaNYkvOUxWcoqawUu33H3k4Jo=
 		</data>
+		<key>Resources/cc_ai_scene_logo.svg</key>
+		<data>
+		w7cLy4xBdAJoZmzfErbl/g+d0co=
+		</data>
+		<key>Resources/celebrate@2x.png</key>
+		<data>
+		tBi7v9XUBu7bPgadoKwiIYB6OTM=
+		</data>
+		<key>Resources/celebrate_tone1@2x.png</key>
+		<data>
+		1uNzs868oHp5ZTyK6MtMFwcUSqk=
+		</data>
+		<key>Resources/celebrate_tone2@2x.png</key>
+		<data>
+		WX3iR4I0ksQXGhG9M0FjLOm3XIU=
+		</data>
+		<key>Resources/celebrate_tone3@2x.png</key>
+		<data>
+		JCJ9lAv05tD2E/uLBQ7B01fKuss=
+		</data>
+		<key>Resources/celebrate_tone4@2x.png</key>
+		<data>
+		Rchnc+pblwYIVdMv9z1xV4R/BqM=
+		</data>
+		<key>Resources/celebrate_tone5@2x.png</key>
+		<data>
+		1zZtxVhsP8KY9W0FMYbAqXLiz/w=
+		</data>
 		<key>Resources/cl_close.svg</key>
 		<data>
 		lRCCEQ//zuXyCzLBuxAzLZ51hOM=
@@ -127,6 +227,10 @@
 		<key>Resources/cl_info.svg</key>
 		<data>
 		54o1iRg1c8IHZ/B23pgpzHv0DkE=
+		</data>
+		<key>Resources/cl_loading24@2x.png</key>
+		<data>
+		P2y+eIs7saov2MedQM+tXyt202Q=
 		</data>
 		<key>Resources/cl_myvideo@2x.png</key>
 		<data>
@@ -152,6 +256,15 @@
 		<data>
 		Cni5GeyR88/6U0mLrv6lFEladPI=
 		</data>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			0km8ZpkuApZhaXo/ro4f68rh1Mw=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/data_loading_failed.svg</key>
 		<data>
 		2Ti4lHxrwq1JA6CPBvnWgMfcxKc=
@@ -160,7 +273,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			+1jZDekxV26DsyzJX6FTJDngxME=
+			/opW27nyokzvqMmJZaHw95LYK1M=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -169,7 +282,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			ivgxdG4ohdxTcawMMilS1sHd+5s=
+			97m9W3IdZo83uFKhpmxdMLFy/hs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -178,20 +291,100 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			k3c2wc4+uWd053rHCSyCaykUuqY=
+			zalgDbQh1t8uS1MpcRlnk9x+Ce8=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/floating_gallery.svg</key>
+		<data>
+		WoV6oLth8uWxo+IstVwIGLCqOLA=
+		</data>
+		<key>Resources/floating_immersive.svg</key>
+		<data>
+		Okj/Iabh2M7YzqU5uVSBkl2xGR4=
+		</data>
+		<key>Resources/floating_minimal_view.svg</key>
+		<data>
+		oU3S4oR657u58ASMuVe27uRhr7o=
+		</data>
+		<key>Resources/floating_popout.svg</key>
+		<data>
+		yUaGqn6pR6x+OGWHbRmdB8kebBo=
+		</data>
+		<key>Resources/floating_screen_view.svg</key>
+		<data>
+		DHoz4rfhN1+M+UAhaAAa4YVV+Ok=
+		</data>
+		<key>Resources/floating_single_view.svg</key>
+		<data>
+		SH68lADC8uau2oxMg9dZThKdSC0=
+		</data>
+		<key>Resources/floating_switch_share.svg</key>
+		<data>
+		ID6S2Z00tL7sugMYYUTsGARFSLc=
+		</data>
+		<key>Resources/floating_thumbnail.svg</key>
+		<data>
+		F9OZgG3bIi2fnR3RThnzKPhgMdw=
+		</data>
 		<key>Resources/fr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			e9Ui7E8YD2sC2hGxFqDAyOjZDRY=
+			ZY7KmEyYFHYYDMoGXgM+673c4I8=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/greenRoom_next_arrow.svg</key>
+		<data>
+		koJDI5Dnj+uKGeyHe1AXX69/7oA=
+		</data>
+		<key>Resources/greenRoom_pre_arrow.svg</key>
+		<data>
+		zZGcNFB5yPExVL38IFWG/5hszzE=
+		</data>
+		<key>Resources/greenRoom_welcome_1.svg</key>
+		<data>
+		hP3Fd0CmIUOff+q/bIza4agqntE=
+		</data>
+		<key>Resources/greenRoom_welcome_2.svg</key>
+		<data>
+		VY1DWojKN6mOPtpoLAdrIBVxex4=
+		</data>
+		<key>Resources/greenRoom_welcome_3.svg</key>
+		<data>
+		4iNBAZg+YQL+OLxAh+mqbgRrYtY=
+		</data>
+		<key>Resources/greenRoom_welcome_4.svg</key>
+		<data>
+		Fm235hAp8BmUL9GceHerX+36Ti0=
+		</data>
+		<key>Resources/greenRoom_welcome_pause.svg</key>
+		<data>
+		nyaqYNo/3WSyPSQAo4qg2UFpq7A=
+		</data>
+		<key>Resources/greenRoom_welcome_start.svg</key>
+		<data>
+		PlzcIZpJikfS+Yby7mco0cEcsVo=
+		</data>
+		<key>Resources/icon_billing_warning.svg</key>
+		<data>
+		nJfO0Gb3zdDG4wj46bxlYbo2++U=
+		</data>
+		<key>Resources/icon_companion_model_default@2x.png</key>
+		<data>
+		ab31w139wY1uq5Fe+xAuypE6WDI=
+		</data>
+		<key>Resources/icon_mediaStreamApp.svg</key>
+		<data>
+		Bc3vWtjFdBC+3CDC+/NhmZyb6Zk=
+		</data>
+		<key>Resources/icon_meetinginfo_flag@2x.png</key>
+		<data>
+		YG+J/6Cd36j+tMVLTI985qws+ws=
+		</data>
 		<key>Resources/icon_reaction_clap_voice@2x.png</key>
 		<data>
 		UnUJPvERyTBlg/loRJcimz5lWNA=
@@ -220,20 +413,108 @@
 		<data>
 		G/zEzZkZuLfM1A7LjQ1pr2Gj1kM=
 		</data>
+		<key>Resources/icon_studio_transition_cut.svg</key>
+		<data>
+		qIC85v0j8CYwzoAxOkOm8qCIT8U=
+		</data>
+		<key>Resources/icon_studio_transition_fade.svg</key>
+		<data>
+		wuinu5gggdE3qeN1by8eBRZpidc=
+		</data>
+		<key>Resources/icon_studio_transition_push.svg</key>
+		<data>
+		fc4r/ZjNW2DunyOjUB8XoqkZOrI=
+		</data>
+		<key>Resources/icon_studio_transition_scale.svg</key>
+		<data>
+		Lf+yf1xAemb5n+eHKVTsz7qk7yg=
+		</data>
+		<key>Resources/icon_studio_transition_slide.svg</key>
+		<data>
+		Q/+hsHZKNUHxNpcj4FtVbRZXDZc=
+		</data>
+		<key>Resources/icon_studio_transition_wipe.svg</key>
+		<data>
+		muiWZgPYJzC1Usl6REEyZIjr5Jw=
+		</data>
+		<key>Resources/icon_topbar_billing_menu.svg</key>
+		<data>
+		ftMydqn3q3c1rIEIfOx6ome12cU=
+		</data>
+		<key>Resources/icon_topbar_clinical_note.svg</key>
+		<data>
+		MCkMP6Y67/UBPddOMRnzMVHWxbo=
+		</data>
+		<key>Resources/icon_topbar_gateway_placeholder_light.svg</key>
+		<data>
+		y4wJ1KSCg5Xv7lb47DRre3FXGUk=
+		</data>
+		<key>Resources/icon_topbar_liveStream_indicator.svg</key>
+		<data>
+		5qYqVpEGNg08Wbp4Ku2zvixzasY=
+		</data>
+		<key>Resources/icon_topbar_live_performance_audio.svg</key>
+		<data>
+		k6enyvq96ReSBJ/k2vO8bJ/e238=
+		</data>
+		<key>Resources/icon_topbar_media_stream.svg</key>
+		<data>
+		jvB9ABBacBSXoOzU/IWANYQmAMQ=
+		</data>
+		<key>Resources/icon_topbar_my_notes_off.svg</key>
+		<data>
+		wOA0EkiSXeY3/U6QHhE1FM++/ag=
+		</data>
+		<key>Resources/icon_topbar_my_notes_off_light.svg</key>
+		<data>
+		w4PjuGbJK4IMwKiAZvnCP4PduIs=
+		</data>
+		<key>Resources/icon_topbar_my_notes_on.svg</key>
+		<data>
+		w8uhb9MMvJ6MYogVFCMuxnxDrhg=
+		</data>
+		<key>Resources/icon_topbar_original_sound.svg</key>
+		<data>
+		Kcu3Km+eUiacTyjdbaS4hYL0CK4=
+		</data>
+		<key>Resources/icon_topbar_record_stop.svg</key>
+		<data>
+		kP/XT76eFa6gRw/XPjrzVo+2luE=
+		</data>
+		<key>Resources/icon_topbar_stop_watch.svg</key>
+		<data>
+		kNOpJ1vM6OKIwxBOkl9pPkK4Kr0=
+		</data>
+		<key>Resources/icon_topbar_timer_clock.svg</key>
+		<data>
+		C2liDFUOAVDNI7Ei+/gKIC+QVeY=
+		</data>
+		<key>Resources/icon_topbar_timer_remain.svg</key>
+		<data>
+		Eude+MRq1hWfTVR9ZNSlZznRxV8=
+		</data>
 		<key>Resources/id.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			6FVR291Kg1Qrx3UAVCXdZQ/2VBA=
+			KhN05V5lKsaXn0Dap9T6NVImPpY=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/improved_companion_mode_icon.svg</key>
+		<data>
+		u6+rAzzzR/oAeTNZ7D0B8/xBb2E=
+		</data>
+		<key>Resources/interpreter_video_icon.svg</key>
+		<data>
+		2wsL6FRDqH6Lhh7AqGb4o+KtjOg=
+		</data>
 		<key>Resources/it.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			66WAUz7rr59f9YA2nau5RrsnNUo=
+			DQi6eSgmN2xeuWTkBoDIzgkYwo4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -242,7 +523,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			8qeQr8Ox0gBxrHloZU4r9QuA8QM=
+			G5pBuC3IRS0l5wOXQsbGlX9Ju2c=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -255,7 +536,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Er4BftNPb7KZcGEfzE8JqsNfb60=
+			s5iIDH+S5qUgZcDR1DOMHSiWdLg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -327,10 +608,6 @@
 		<key>Resources/meeting_drag_to_replace.svg</key>
 		<data>
 		SJLZ0kahDpMwM3LDfwpgT8YVba8=
-		</data>
-		<key>Resources/meeting_drag_to_replace_onboard.svg</key>
-		<data>
-		YHLg01KCRqgxaz5g4II1t+JS/Tg=
 		</data>
 		<key>Resources/meeting_emojis.json</key>
 		<data>
@@ -436,13 +713,13 @@
 		<data>
 		ZmBUnu83EAA9h6MUhoOxehKvbXs=
 		</data>
-		<key>Resources/meeting_studio_avatar_thumbnail.svg</key>
-		<data>
-		YrV3kkHk7pwES1KNgLpXDvuHozc=
-		</data>
 		<key>Resources/meeting_studio_avatar_user.svg</key>
 		<data>
 		RwP5N6MRT15JmAWTwgbDcriFFBI=
+		</data>
+		<key>Resources/meeting_studio_defaultavatar.svg</key>
+		<data>
+		9dLgR2VyfJwV+WWii4G99Ssx6r4=
 		</data>
 		<key>Resources/meeting_studio_gallery.svg</key>
 		<data>
@@ -484,6 +761,34 @@
 		<data>
 		GzS4Q+//uPgTsreHLgYUAeV7i7M=
 		</data>
+		<key>Resources/mt_notes_done.svg</key>
+		<data>
+		yjaxmS1H+jPbNGwqNN7NONTh4m8=
+		</data>
+		<key>Resources/mt_notes_expand.svg</key>
+		<data>
+		D7PeigukldigjELmiw0tpdKWlIk=
+		</data>
+		<key>Resources/mt_notes_icon.svg</key>
+		<data>
+		JPYE9QeNe1Eck1chFw2pH8U73Xs=
+		</data>
+		<key>Resources/mt_notes_pause.svg</key>
+		<data>
+		83AhcsVCOgwoYl8Pl9IZ79ewVkk=
+		</data>
+		<key>Resources/mt_notes_resume.svg</key>
+		<data>
+		vqEWr2abi38ByEdLzAVDFOwkI34=
+		</data>
+		<key>Resources/mt_notes_warning.svg</key>
+		<data>
+		BJA9Glwr67r/2/CB5akytUfsvik=
+		</data>
+		<key>Resources/mt_statusbar_icon@2x.png</key>
+		<data>
+		kiQwzBCUjLkCXaK1b0wwzvRY0GQ=
+		</data>
 		<key>Resources/mute_video_normal@2x.png</key>
 		<data>
 		B5NsO8oJ2h66Ife/NQzRN0L2i9c=
@@ -492,6 +797,14 @@
 		<data>
 		M3n0Kgb5jWsailAx1nZg87LlFyY=
 		</data>
+		<key>Resources/new_bo_copy_invite_link.svg</key>
+		<data>
+		T933GSjfrcc/sekJus6+U7KvwCg=
+		</data>
+		<key>Resources/new_bo_copy_invite_link_warning.svg</key>
+		<data>
+		8kLMKDVKXWEyKftnJRymW46uR7M=
+		</data>
 		<key>Resources/new_bo_delete.svg</key>
 		<data>
 		fiwj+Si7tRjwjZzIEKE761nwD3I=
@@ -499,6 +812,22 @@
 		<key>Resources/new_bo_edit.svg</key>
 		<data>
 		yGVy2e/jP9a0THFbcEFJ9xG9bQc=
+		</data>
+		<key>Resources/new_simulive_check.svg</key>
+		<data>
+		xAi+FwVYOYG5ykB119AfjQN9IZI=
+		</data>
+		<key>Resources/new_simulive_warning.svg</key>
+		<data>
+		rv3kz6jI8Gq5oaCLrLUeRMnEkM8=
+		</data>
+		<key>Resources/new_toolbar_menu_record_pause.svg</key>
+		<data>
+		+Zu6xFibgotadAqvyuSGhpuPgmU=
+		</data>
+		<key>Resources/new_toolbar_menu_record_resume.svg</key>
+		<data>
+		QT7C1kDcqsh0QBdsxLEODXbdv+Y=
 		</data>
 		<key>Resources/new_toolbar_min_arrow_down.svg</key>
 		<data>
@@ -556,7 +885,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			gFL5qtGK9VvWuXtXI6yxfObu+XU=
+			EUJ9GV1ToN5WAsrbwUMPAdo4Mx0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -585,11 +914,23 @@
 		<data>
 		0EzmHvaoXaCbSf78+aVN4cLIJiA=
 		</data>
+		<key>Resources/notes_side_panel_close.svg</key>
+		<data>
+		LcCNAaU3EysQy8OT4FfJPXxutVg=
+		</data>
+		<key>Resources/notice_checkmark.svg</key>
+		<data>
+		A7oMKic2kldUczghBhlZrF37J0Q=
+		</data>
+		<key>Resources/notice_forbid.svg</key>
+		<data>
+		7GmTq6NdP3H/JiSYzwmAICpHF04=
+		</data>
 		<key>Resources/pl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			276+LvxxS6KMfwigdKQNtlwmjZY=
+			ngje6JR2Ftxcxo++RIK/tOOO6MM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -598,7 +939,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			e+aYlv67uQXvFzi4412tJLCfQgo=
+			XUL9ZMQPCLueckb51MXMOVAFvOs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -643,9 +984,25 @@
 		<data>
 		7YVpXsHO56VioWMjqDGMqyAXHyk=
 		</data>
+		<key>Resources/qa_setting.svg</key>
+		<data>
+		dJUIrtACTNhOplaRsD9xZ6Z0Kjk=
+		</data>
+		<key>Resources/qa_setting@2x.png</key>
+		<data>
+		dcplPQD9LCFpdD4aX7qH2DzmeA0=
+		</data>
+		<key>Resources/questions_request_update@2x.png</key>
+		<data>
+		RNI3BEZMR1qUVdvMtRQrGpVglok=
+		</data>
 		<key>Resources/reaction_balloon_bg.svg</key>
 		<data>
 		p5YQ1l/FZexiuTbb8ux4AcSlLYo=
+		</data>
+		<key>Resources/reaction_effect_video_icon.svg</key>
+		<data>
+		LuqOW9d3a6+M6dLjB9MKvSQFX04=
 		</data>
 		<key>Resources/reaction_heart_bg.svg</key>
 		<data>
@@ -671,11 +1028,15 @@
 		<data>
 		iTkVtWeUzfx00BMRs5qknPmgWWA=
 		</data>
+		<key>Resources/record_AIComponion.svg</key>
+		<data>
+		PHiFgeMvC8F8bQNtYqBZERhTlpw=
+		</data>
 		<key>Resources/ru.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			kkE9YtpW3+QGYDxVb/C99dFA8VM=
+			n+57czwlF9RkEN8w7YoWCbhJVPc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -684,24 +1045,228 @@
 		<data>
 		ZngAoOHQXQXgj5245FRrAAM/2DQ=
 		</data>
+		<key>Resources/share_file_agenda.svg</key>
+		<data>
+		9uLhvX+nfCTqyhPEhztwsjb/DJ4=
+		</data>
+		<key>Resources/share_file_all_types.svg</key>
+		<data>
+		zPorMi5L3ug1EpE+qRO7fIePkgo=
+		</data>
+		<key>Resources/share_file_create.svg</key>
+		<data>
+		wNP9YATg5afql2mgfvDYc6aQ4vA=
+		</data>
+		<key>Resources/share_file_database.svg</key>
+		<data>
+		lxft4aBagxyHULyAsD3uc10Km9w=
+		</data>
+		<key>Resources/share_file_import.svg</key>
+		<data>
+		RWSPDSlIYz7BK/52lW4q6VL4F1k=
+		</data>
+		<key>Resources/share_file_import_drop_zone@2x.png</key>
+		<data>
+		3Fmv2m+6dXiPljyGLw2kp4TCcCw=
+		</data>
+		<key>Resources/share_file_import_drop_zone_highlight@2x.png</key>
+		<data>
+		8OxaDO6Mr2Fs76Rq84Wb8HchwUo=
+		</data>
+		<key>Resources/share_file_import_google@2x.png</key>
+		<data>
+		Xwqh9UMsmK6Fx3C/aa4aPGclyso=
+		</data>
+		<key>Resources/share_file_import_ms@2x.png</key>
+		<data>
+		UC0N5Hdxte0Y82gYaqVCrSmxOOM=
+		</data>
+		<key>Resources/share_file_import_restart.svg</key>
+		<data>
+		zhXCOYVnjKW2yhiVW7CVmtAiaBg=
+		</data>
+		<key>Resources/share_file_import_upload.svg</key>
+		<data>
+		zzn1VfatASTmLH5DvOW2qv+xXFc=
+		</data>
+		<key>Resources/share_file_ms_excel.svg</key>
+		<data>
+		RM6uR7nyZCzx8mmkrs2fcMrSYVc=
+		</data>
+		<key>Resources/share_file_ms_powerpoint.svg</key>
+		<data>
+		aO60YbtfW7j2Jy54SB1r3hA95HQ=
+		</data>
+		<key>Resources/share_file_ms_word.svg</key>
+		<data>
+		z2cGmOoPrKS4obmJ5MjNPbzWcp8=
+		</data>
+		<key>Resources/share_file_paper.svg</key>
+		<data>
+		ZJP4XK3S3HB7G2B/a1JO8pppiZw=
+		</data>
+		<key>Resources/share_file_search_no_result.svg</key>
+		<data>
+		1mBQmB1ICcDlDtclW06PkrEwK/Y=
+		</data>
+		<key>Resources/share_file_sheet.svg</key>
+		<data>
+		Qdr1ixVWQsAEooGGLMkSio1akXE=
+		</data>
+		<key>Resources/share_file_slides.svg</key>
+		<data>
+		mmcsC0QktsIKTMCQv4WvI3ZqLXI=
+		</data>
+		<key>Resources/share_file_summary.svg</key>
+		<data>
+		aCP9e/PcFZu8YB9ZMttq07leOos=
+		</data>
+		<key>Resources/share_file_templates.svg</key>
+		<data>
+		AO10DInIYSrIRmS7VNrHZt0if+s=
+		</data>
+		<key>Resources/share_proctoring_exit_full_screen@2x.png</key>
+		<data>
+		BX2bJm2zr9keIKcZ7b+6J443p/Y=
+		</data>
+		<key>Resources/share_proctoring_full_screen@2x.png</key>
+		<data>
+		fmFQ36nK6d5R0NYEpA0w3bgUWyY=
+		</data>
+		<key>Resources/simulive_loading@2x.png</key>
+		<data>
+		pshTHkg3XxLn//I8Xl5A1gTssL8=
+		</data>
 		<key>Resources/sp_more.svg</key>
 		<data>
 		flUAfaHlMhGhN7RmQGoYchoyZ34=
+		</data>
+		<key>Resources/summary_close.svg</key>
+		<data>
+		Z+V8QDqvOTy6amRbiXkCr5AlzKg=
+		</data>
+		<key>Resources/summary_icon.svg</key>
+		<data>
+		3RtbPosN5VSmXkSRi5gSgyPT2cg=
+		</data>
+		<key>Resources/summary_request@2x.png</key>
+		<data>
+		CqWCZVP+oSYSD4yfP4P9iQh4lH0=
 		</data>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			JcL5cEhtfcbbMwOMW7TYCK4qNxE=
+			/1sP4e9fGu9ERS2wF4eKjOphdwI=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/toolbar_cta_icon.svg</key>
+		<data>
+		HAZLRKktEToeqRgNg2bWUH/r61w=
+		</data>
+		<key>Resources/topbar_archive.svg</key>
+		<data>
+		5/f4W9SOJNG7k/BOM7E3ODcDNlM=
+		</data>
+		<key>Resources/topbar_audio_watermark.svg</key>
+		<data>
+		KJHVHMCDLhAPDh7FIXdQWXxRDmA=
+		</data>
+		<key>Resources/topbar_audio_watermark_light.svg</key>
+		<data>
+		WIr6B/CP405gs7GXjueb0wOjhP4=
+		</data>
+		<key>Resources/topbar_backstage.svg</key>
+		<data>
+		GTAK3mZUCFV/VvkDgiVgdCYVh3Y=
+		</data>
+		<key>Resources/topbar_bandwidth.svg</key>
+		<data>
+		iKzlvNZtkQ/liktbosm+3ta3iFw=
+		</data>
+		<key>Resources/topbar_bandwidth_light.svg</key>
+		<data>
+		U9pUgP8uxv87YoCD4W7A/2WTiOM=
+		</data>
+		<key>Resources/topbar_bill_pause.svg</key>
+		<data>
+		S9AvVN4rtjap2zJ6ErWJEyNIROI=
+		</data>
+		<key>Resources/topbar_bill_play.svg</key>
+		<data>
+		CEpxceBeubF4ilPud40g1r6/LCg=
+		</data>
+		<key>Resources/topbar_billing_icon.svg</key>
+		<data>
+		r9bh8nLP5KUzsm8uLLgvsXUdlZU=
+		</data>
+		<key>Resources/topbar_btn_ai_sales_assist.svg</key>
+		<data>
+		CX2qih3WjjAMHVg5tBD6U8NTwDc=
+		</data>
+		<key>Resources/topbar_btn_workflow.svg</key>
+		<data>
+		gaOebNRH+pQlflwggxRl6aGBOGM=
+		</data>
+		<key>Resources/topbar_colorful_voice_translation.svg</key>
+		<data>
+		d3L+miozqrCMwt15RMMzjxR3i7g=
+		</data>
+		<key>Resources/topbar_dog.svg</key>
+		<data>
+		399PqThVpE3d+LUIR05CjbhMJVY=
+		</data>
+		<key>Resources/topbar_enhanced_multipleshare.svg</key>
+		<data>
+		L8q9/uUDjyie3pDjS8QPTkZEvPU=
+		</data>
+		<key>Resources/topbar_focus_mode.svg</key>
+		<data>
+		ZQI7S1yNcb+AnnOT9ReviwhyhHQ=
+		</data>
+		<key>Resources/topbar_focus_mode_light.svg</key>
+		<data>
+		2cSeksvdefFWcupUbs2W02GWetU=
+		</data>
+		<key>Resources/topbar_host_allow_unmute.svg</key>
+		<data>
+		MziYXWpRwZnqZBAXVHqKVngZPQM=
+		</data>
+		<key>Resources/topbar_host_allow_unmute_light.svg</key>
+		<data>
+		EZiOli9bvgCnN6SWjtptJZMEdqI=
+		</data>
+		<key>Resources/topbar_on_air.svg</key>
+		<data>
+		ZRcbo7v6NcwxdUk86y44KCTxov4=
+		</data>
+		<key>Resources/topbar_on_air_light.svg</key>
+		<data>
+		cQpS61AbWtAK/WUyquGYxcGYUu4=
+		</data>
+		<key>Resources/topbar_siren.svg</key>
+		<data>
+		x0RMX2CR/magICGEnd1zH5UGBCA=
+		</data>
+		<key>Resources/topbar_siren_light.svg</key>
+		<data>
+		wlVZgTZn4FXDclYUisL04UWQ+2o=
+		</data>
+		<key>Resources/topbar_stopwatch_extend.svg</key>
+		<data>
+		VEXCxUV3h7OLXehA7G3BtBEieTE=
+		</data>
+		<key>Resources/topbar_switch_camera.svg</key>
+		<data>
+		OWEu07U+2LJh6u1/kcZUaiiEyB8=
+		</data>
 		<key>Resources/tr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			la2kDIkkBwpOkGWgJuOosKMBzJE=
+			956EvmIpI3IYIXzNBkSTUXlt2aY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -714,24 +1279,180 @@
 		<data>
 		fB5reym1fxlHsUkT3NeZC7T6w9Q=
 		</data>
+		<key>Resources/v2_new_fit_toolbar_annotate.svg</key>
+		<data>
+		ueyH7w9H5tmhabGIoTBIa0VpBgY=
+		</data>
+		<key>Resources/v2_new_fit_toolbar_broadcast.svg</key>
+		<data>
+		ReDOZJACCZ1iqZaY48uSMksUGnw=
+		</data>
+		<key>Resources/v2_new_fit_toolbar_livestream.svg</key>
+		<data>
+		6jy6GeSa2Q6ILrRPVZW2Vl+4Zog=
+		</data>
+		<key>Resources/v2_new_fit_toolbar_mouse.svg</key>
+		<data>
+		OYEGz/fZpa//J8jsVp//emsz99M=
+		</data>
+		<key>Resources/v2_new_fit_toolbar_slide_control.svg</key>
+		<data>
+		hhG0f0P/OuQ4vc+2/AzfG/ijxp0=
+		</data>
+		<key>Resources/v2_new_toolbar_audio_companion_speaker_off.svg</key>
+		<data>
+		edttA/qyxw6C3FxszUp6/S5rjbU=
+		</data>
+		<key>Resources/v2_new_toolbar_audio_companion_speaker_on.svg</key>
+		<data>
+		fgz5HnF8+hz6N21JRCPsqPk5hXI=
+		</data>
+		<key>Resources/v2_new_toolbar_billing.svg</key>
+		<data>
+		plvd9RNknStOa7ajZ7QQezQfdAQ=
+		</data>
+		<key>Resources/v2_new_toolbar_bo_ask.svg</key>
+		<data>
+		mVq4vjKHc+QxdBngkw86UXlutbA=
+		</data>
+		<key>Resources/v2_new_toolbar_bo_join_new.svg</key>
+		<data>
+		fueipogCdRI8v0w2uttIDyANLhA=
+		</data>
+		<key>Resources/v2_new_toolbar_bo_new.svg</key>
+		<data>
+		npGbF1GqXERJPoEkVswx+8FYlGs=
+		</data>
+		<key>Resources/v2_new_toolbar_cc.svg</key>
+		<data>
+		rM/d0bfshWBFI62gfbD1dn+Rs5U=
+		</data>
+		<key>Resources/v2_new_toolbar_clinical_note.svg</key>
+		<data>
+		khlUh4Bc1FtJu4S4PYVHvj3JzWo=
+		</data>
+		<key>Resources/v2_new_toolbar_connect_to_room.svg</key>
+		<data>
+		fYVAVQFoKC1aphm8kBoRSf0kF0U=
+		</data>
+		<key>Resources/v2_new_toolbar_deepfake.svg</key>
+		<data>
+		RjMFPisGY9Lgmjy4FrtyA+bTjjk=
+		</data>
+		<key>Resources/v2_new_toolbar_hand.svg</key>
+		<data>
+		JfE4qTlhwBWbNR1J+b09HnDQbV8=
+		</data>
+		<key>Resources/v2_new_toolbar_hide_meeting.svg</key>
+		<data>
+		+9kMOCxSQyYM637EuaMezm/VzJU=
+		</data>
+		<key>Resources/v2_new_toolbar_incoming_stream.svg</key>
+		<data>
+		L7cdps860V4iQfzsPZ1Ytzbzc4s=
+		</data>
+		<key>Resources/v2_new_toolbar_interpretation.svg</key>
+		<data>
+		Rpcm5Q0HNahKEWpHjzVP5ej4CWY=
+		</data>
+		<key>Resources/v2_new_toolbar_lower_hand.svg</key>
+		<data>
+		nGEGSddE5ic6EDwvjMFWH4cUd1Y=
+		</data>
+		<key>Resources/v2_new_toolbar_meeting_info.svg</key>
+		<data>
+		muhtTx2vQOvzpqeiezPQaGLZPBQ=
+		</data>
+		<key>Resources/v2_new_toolbar_more_features.svg</key>
+		<data>
+		uv7LTvS+ty/VXHlM6eigG3bqpOU=
+		</data>
+		<key>Resources/v2_new_toolbar_notes.svg</key>
+		<data>
+		JL7jELSkBCsKmSrYSVlgqhx6DVo=
+		</data>
+		<key>Resources/v2_new_toolbar_qa.svg</key>
+		<data>
+		Cq3E6aHHwKZNLy2VTQf0HNLiwTQ=
+		</data>
+		<key>Resources/v2_new_toolbar_reactions.svg</key>
+		<data>
+		vCx3Zrd6KBzW/EPyhg6Qt4EQwOk=
+		</data>
+		<key>Resources/v2_new_toolbar_security.svg</key>
+		<data>
+		lO4J3dl8N/GT2qlIhFNwpSPfGhw=
+		</data>
+		<key>Resources/v2_new_toolbar_show_meeting.svg</key>
+		<data>
+		6z4aqne7joLk6+WxuaUj8cZDqjw=
+		</data>
+		<key>Resources/v2_new_toolbar_simple_chat.svg</key>
+		<data>
+		bX3nu3QD8KRUe3IdH9e9NSXwzFY=
+		</data>
+		<key>Resources/v2_new_toolbar_studio_recording.svg</key>
+		<data>
+		xX7HIQ9B2lL7gTv2PIXJfWudRVA=
+		</data>
+		<key>Resources/v2_new_toolbar_support.svg</key>
+		<data>
+		iE/+/nLEHmY10cjtTioRnHpDAVo=
+		</data>
+		<key>Resources/v2_new_toolbar_transcript.svg</key>
+		<data>
+		vx2XdMKYgXrCJ8ileqmobm//h5s=
+		</data>
+		<key>Resources/v2_new_toolbar_transfer_to_my_device.svg</key>
+		<data>
+		4zqpEyoRJyLuINqbZJQgJUT/Q2o=
+		</data>
+		<key>Resources/v2_new_toolbar_transfer_to_room.svg</key>
+		<data>
+		TO8pu2n5+oL+yhKM27U55UCV2X8=
+		</data>
+		<key>Resources/v2_new_toolbar_voice_translation.svg</key>
+		<data>
+		s46LzwSpAPb50sl7R14AmtGW8Ow=
+		</data>
+		<key>Resources/v2_new_toolbar_whiteboard.svg</key>
+		<data>
+		efOahUepnXjMgL5as4/DVP58+PA=
+		</data>
+		<key>Resources/v2_toolbar_roomController.svg</key>
+		<data>
+		D0utVW7lZhB4REV/uVA1KmqvocA=
+		</data>
 		<key>Resources/vi.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			n0OPur2jyLFXqMki9h+amG0JClw=
+			+mw+C7u71Oea8+oep1pVA5NHfCU=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/voice_notes_icon_aicpanel.svg</key>
+		<data>
+		dFFRc9zooRKvswKUd/FXsPDRz3k=
+		</data>
 		<key>Resources/whiteboard_clear.svg</key>
 		<data>
 		vgSxvyJlUqOKQm5C83UejsRj6xw=
+		</data>
+		<key>Resources/whiteboard_refresh.svg</key>
+		<data>
+		HzMTp8Sf2Cgi1qRvyqPAkew8ncQ=
+		</data>
+		<key>Resources/whiteboard_toast_close.svg</key>
+		<data>
+		tVZ6ZHP9Qr/eRJoIPb2n8Kkd1Gs=
 		</data>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			QVXbElkBCSpfKjGpsF88EkNgo/s=
+			D9uWdZBgsTpY7HKa+8H9xhMrkv0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -740,7 +1461,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			rL+bmkAF4+VQlXewD0hndWjhrMM=
+			s1aqwRq1Z5j+oC6BexdASBmQJIw=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -748,11 +1469,25 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Headers/ZMMTWhiteboardMenuHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			C7gCsPplfdd6kMQa0h2RzZgv5GxYordEGAktHB+E9TQ=
+			</data>
+		</dict>
+		<key>Headers/ZMMTWhiteboardViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uPDq3PVj3JofLb19WWSz0LQKKH5GE5bQG+81zlYlm9I=
+			</data>
+		</dict>
 		<key>Headers/zVideoUIEx-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/ert+1zPpiWpUoIl6ZUSRCX05M7afWrFbDPKqrwPHms=
+			W5I+RDngAjL8e/yQCgYiWXjA5hfDKHWrI1Qc/uWttPs=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -780,7 +1515,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			iQHmoitAuW04576cZQbgXYCIwcv2JvL3fkajk1X3Qws=
+			+L6NQAH5zk5su3Ha/1KhsxDHbMRiAKIWMDHl0RwxQbU=
+			</data>
+		</dict>
+		<key>PrivateHeaders/ZMMTWhiteboardDashboardCtrler.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LBKAZzucGlFiszn1d6dUFnPl5YjL+oB+IPZBs8+n0yk=
+			</data>
+		</dict>
+		<key>PrivateHeaders/ZMMTWhiteboardWebBridge.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vg3ndUdUelhibO0t3jlid2FaefC1QitIltlPzA+dleA=
+			</data>
+		</dict>
+		<key>PrivateHeaders/ZMMTWhiteboardWebView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w9zwaL90bcIKJOUB5+lBRQrKomUyfVNFQ4FB6kyDQCs=
+			</data>
+		</dict>
+		<key>Resources/Dogfood_meeting_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KRyUT6Fw7p/M1E3Jp0qbEJz7JK9O3I3ybcw/sr1AFvg=
 			</data>
 		</dict>
 		<key>Resources/Hover_0_emoji@2x.png</key>
@@ -801,7 +1564,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			j+LAtyow6aIemSFZTsUOZiwQL2NiY+Mrc3n1rCwoj0I=
+			2L1pggTWzQmgux+LwklSuRodT1aC6LgA6evrkR+9qz0=
+			</data>
+		</dict>
+		<key>Resources/NewUI_AIC_Alert.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lodJ7Jk5H6ewxH6yDd70UgnL59ZUhy2q5e2za/wvoCY=
+			</data>
+		</dict>
+		<key>Resources/NewUI_AIC_Alert_Error.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nUdiTpcK0dsLyma7OauiGOo7miYjVwts2Cv5it0T82A=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Participant.svg</key>
@@ -839,6 +1616,13 @@
 			Tx661WNrcEJgr3mWn9UOl//fV3oRY5MK7AWCl9MiFVE=
 			</data>
 		</dict>
+		<key>Resources/NewUI_login_back_arrow@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kIegaX3/NfQ+iv+HySb8lUGKzL2R6hBntqoh52RACc8=
+			</data>
+		</dict>
 		<key>Resources/Normal_0_emoji@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -860,6 +1644,48 @@
 			LHcnym5JKFRX70MWlDkjijoEg4xq1wWpJfwzU3wQRxA=
 			</data>
 		</dict>
+		<key>Resources/Transcript_Icon_Stop.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dGxtkN5KbMAuUui8H6dAf9uyoK7k6o3zhUkj3U7Ei3Y=
+			</data>
+		</dict>
+		<key>Resources/app_signal_access_audio.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kU5Zm6dnT664YALvE0zmigmQewoyepK2/kZ0WSsuGCs=
+			</data>
+		</dict>
+		<key>Resources/app_signal_access_chat.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			J+WFHZC8bENd0/1OCDcIHMabF/M8Rof2kuQthCdrgV4=
+			</data>
+		</dict>
+		<key>Resources/app_signal_access_files.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EmqHBEP0V5fmZbpn/zKDQSSL+I+BhPPHAz1BW1rhGbA=
+			</data>
+		</dict>
+		<key>Resources/app_signal_access_video.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HaEuiFlGvLH9lBpOYpv8Aok5JreITT6nCZk4guvZ3Mc=
+			</data>
+		</dict>
+		<key>Resources/app_signal_flag_normal.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/55R0/d2apwXAgKmu+cj6DfhtijarDfP2VFX0D0K4Sk=
+			</data>
+		</dict>
 		<key>Resources/billing_alert.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -874,11 +1700,60 @@
 			Z/6UQ7uibNjYOpkRji/Z5HHx5uHCcrMGJAFG9IScN9Y=
 			</data>
 		</dict>
+		<key>Resources/bo_broadcast_audio_disable.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wgR9t9Ifz11hu3um2Ypkj9C2M5NRgWld4WcUyPqrIN8=
+			</data>
+		</dict>
+		<key>Resources/bo_broadcast_voice_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kAxc8URKutpPquNA1WtxfpyjSAqojW5gg5B5FqTnVhY=
+			</data>
+		</dict>
+		<key>Resources/bo_icon_down_arrow.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			adMcYLL5I5cNCZgD5BBfC/O+2eDs4BufQHNIFDHF2CU=
+			</data>
+		</dict>
 		<key>Resources/bo_icon_new.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			kA3hYqeUxfy7TucSOAvsMuALAVYJcYniBVSgOl++jrk=
+			</data>
+		</dict>
+		<key>Resources/bo_move_to_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xjBBv+uKWKE2vLtCz1yPpmfVX9akdCwnHw64pf30PGI=
+			</data>
+		</dict>
+		<key>Resources/bo_rename_tip.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DEbqIxvSZR87p5E8JmJ3hqgLJR57stfh94UrXhCmVuw=
+			</data>
+		</dict>
+		<key>Resources/bo_rooms_saved.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HKNwxaSZb3SLERqP1akHYhT+e2ndQ2HPqylVX1+iLFs=
+			</data>
+		</dict>
+		<key>Resources/bo_user_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bGUt6n+kU3CDbdx15pS9WD+ICsvftRAgZfctbE2vgoM=
 			</data>
 		</dict>
 		<key>Resources/camera_remote_controller_bk.svg</key>
@@ -944,6 +1819,13 @@
 			nzhj8NEtPIpV4TkNAQKeez6OUM8bLHw/L4n3rY5QaUk=
 			</data>
 		</dict>
+		<key>Resources/captions_edit_sst.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2cMzmG+8ecZ7HxNnK3QlDQuV93yE6rLMbLDEh+O9KWo=
+			</data>
+		</dict>
 		<key>Resources/captions_setting.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -979,6 +1861,55 @@
 			cba8KBMmAK6gBMl5RQN0MVyiXBEGnjVB7Tvu3z2ldD0=
 			</data>
 		</dict>
+		<key>Resources/cc_ai_scene_logo.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ukmYBvfaWNnIkOeJIg02RnzcBMGSu7mH5JrsGZbtr/w=
+			</data>
+		</dict>
+		<key>Resources/celebrate@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ip3hApRjc+pcHz4GQq0wl0UgFYn+B1ibb6bgWLuKg5M=
+			</data>
+		</dict>
+		<key>Resources/celebrate_tone1@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ekp/X/rCd/6Zno/6cR+CK59ahxIZHcQd5qjQDHTZrrQ=
+			</data>
+		</dict>
+		<key>Resources/celebrate_tone2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AUdYI/3QWfk7iCyov+DqeMsPq3jz5IpV+aKEpIrHgEA=
+			</data>
+		</dict>
+		<key>Resources/celebrate_tone3@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XYY2QqgqbAI1FPR5K71/wYhh4Z2DqlO8e5XgfDJ552M=
+			</data>
+		</dict>
+		<key>Resources/celebrate_tone4@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ng223G0jVORLiIPv94/U0ZgcX6L+iedavjyiBjKm9GM=
+			</data>
+		</dict>
+		<key>Resources/celebrate_tone5@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vb22K3dt/fVTXkCSkVgVdP9V8sKqDOVugbfB7ED/Qr8=
+			</data>
+		</dict>
 		<key>Resources/cl_close.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -998,6 +1929,13 @@
 			<key>hash2</key>
 			<data>
 			iWaGhkWgqgf6WvQQ6pRjLrg5/qItoPUOOP2YIl1IEyc=
+			</data>
+		</dict>
+		<key>Resources/cl_loading24@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			crw3q7d5i4gMRozpCrZZWOt+QBpIgb7J4cVsejYtbUI=
 			</data>
 		</dict>
 		<key>Resources/cl_myvideo@2x.png</key>
@@ -1042,6 +1980,15 @@
 			B20MJvvOJxvzDtYrgCkYzmpYC3GSAuhZ/6Oz0kWQjT0=
 			</data>
 		</dict>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dlTZcfiAnMLGeki30XX/+1tsWmYeZz4Mw3e7UAa52Bk=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/data_loading_failed.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1053,7 +2000,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			D6uaO7P1/lsytXhP8fm3/eUWtRexHBSMv4dzrG2bVB4=
+			O9JAASpqKH4vP1RhlFh3/8mm4jiZTGFQCvHLkSxJ6JU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1062,7 +2009,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wHB/T8Lt+Zw6sGb2TQCMFbUwI+MBATf68hl7G1MFHRU=
+			ELVc5kOZFDwFY/gFjFJ8D9Y0p5VFec2vBLFel+8Jwng=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1071,19 +2018,159 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5JfySj5ZdfjkLdY7uKE8EARnbNoy3KoiSEq9tA1Eqn0=
+			GqNkirhxp9cN4N4ZZmm14wTy4lmpQLTs2kC3p0JqQ7c=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/floating_gallery.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NxoicvRoGUFRtDf6j+e4FPMdL4o33CEiwqWojSBsFTU=
+			</data>
+		</dict>
+		<key>Resources/floating_immersive.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NLxqLGnKbOQ2y/rkKznM9MfLB2k5AmJ6kSVGQCu+u0A=
+			</data>
+		</dict>
+		<key>Resources/floating_minimal_view.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EJ9dGhkzV7cGjMEfrW8ZdD37NmGmFiYKTA4dOsnSUF4=
+			</data>
+		</dict>
+		<key>Resources/floating_popout.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pFa18634tq4o9li0MHiIz5SjKOZFKsFChlZjouZJ+5Q=
+			</data>
+		</dict>
+		<key>Resources/floating_screen_view.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2fhJc1y/PgB2ZEJwphvTaQO9aj5vhDfFitdPvD5gePE=
+			</data>
+		</dict>
+		<key>Resources/floating_single_view.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5K1bijTyQypaNk2sAofqJua5Kp/w9DTELDKzu5cjVco=
+			</data>
+		</dict>
+		<key>Resources/floating_switch_share.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			df+f7YRLNc7npnwUd+dRSh2QMiUCT9ATVScR3kRoDOw=
+			</data>
+		</dict>
+		<key>Resources/floating_thumbnail.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0944BrKEVv60aFOpl93Ae4576sz6y6KI5bCtvdEiU+Q=
+			</data>
 		</dict>
 		<key>Resources/fr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TIIYjg1lRKY73KpDiiR/mcg/eNhlTYQAjExfK1H90uM=
+			kYsD/vBXXvB2mX+dX2oEtDyCuDdhKH5QnOmDoFVurY0=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/greenRoom_next_arrow.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e+MKfM5YkGBIn/l9Jy7SEhc+emMUee/RAi+o6hI16eE=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_pre_arrow.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+z0Caq6gR6PpQ/ooXrUgVs6ukagUThO6wy1Mbk/jjro=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_1.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8YGerM00uCCv8+lh4VMhTwuEpdJxTtJq2TYoGzZjxy0=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_2.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			od6/zoJURon4r0i2UltJ2q1+woes5jE/GsKC4IGycrQ=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_3.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e5+KtHhYzPiaGdbXa/VUtfmE84TSyQwvlOjg7ls/fig=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_4.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ebVWhm6bClrE2VrHrWaW55Pbkip1CYkB3vQJZeM2KfM=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_pause.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PBiO87Ibb67Ez5q2H+y9qz6fHFnMzEyz0eVWu/IG+ek=
+			</data>
+		</dict>
+		<key>Resources/greenRoom_welcome_start.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uKHYYs2V2nid8fzhcdAW/QsJj2v6usYLU4tTMAIKIdE=
+			</data>
+		</dict>
+		<key>Resources/icon_billing_warning.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CDRuFSRoGP7cFYghe26QBY6WZE+D8sPsdws+RzO2o5o=
+			</data>
+		</dict>
+		<key>Resources/icon_companion_model_default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PAHHB28OxpRbsdL7Xa19u5AG1i+KxVwJXKxbq1wwJWI=
+			</data>
+		</dict>
+		<key>Resources/icon_mediaStreamApp.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Pdz3ufE1e1UwYwoRzbPShZG/ZSsDDptgwfH9O9Oe6n0=
+			</data>
+		</dict>
+		<key>Resources/icon_meetinginfo_flag@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wzf/Lhp3UKZ2YBvFQBd4pkKcbJ55BfzN7QwJP47Ex7A=
+			</data>
 		</dict>
 		<key>Resources/icon_reaction_clap_voice@2x.png</key>
 		<dict>
@@ -1134,20 +2221,174 @@
 			dmmGoM4xWTT2Cenh8kdPbiS5llSIosL0UywnxBepX/U=
 			</data>
 		</dict>
+		<key>Resources/icon_studio_transition_cut.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9/m+A8DhRouVXN/L3msI0LXfRkPVvm6GrtoaNI/U3Ps=
+			</data>
+		</dict>
+		<key>Resources/icon_studio_transition_fade.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0pLCyXQnSSZuBF2VVRPCZiERncjAV2c5zmFALDKQAdQ=
+			</data>
+		</dict>
+		<key>Resources/icon_studio_transition_push.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YLciRJtTbSUyzqwzyGpA4jDz1gdPhBsplGvBa162oWk=
+			</data>
+		</dict>
+		<key>Resources/icon_studio_transition_scale.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u1lsbS1nYVPExBKLjkSfKDjKiEbOKfDhWnJAsmwcgik=
+			</data>
+		</dict>
+		<key>Resources/icon_studio_transition_slide.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iihPKZiYARmfxJH5pFg593ekSlU+pu/I28t09Rtcf94=
+			</data>
+		</dict>
+		<key>Resources/icon_studio_transition_wipe.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UR6xdarGLDsM8rxlAd4LXs9anz/Rsy1l4Pe5m4BmoS4=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_billing_menu.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0ka3pS/R/wm3EwQrwLkDLWcN6M+XwTQczNK4lXnmoPM=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_clinical_note.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ba0xZlZY2yYWPjsTflg81Mrey+m2ZPNwt4m0/f78jmk=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_gateway_placeholder_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n+OwS/+F9LNRV5YcqhPBAlYqidWmKswcC9sMJiNwKDw=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_liveStream_indicator.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rbkr0R/m3seCP/zTg1oEwuGNHElnKsW24o+XmpwfJco=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_live_performance_audio.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jWAzBncJelKi8nYwBt1yWMLvBhWQvEQXDDsMHM5hudc=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_media_stream.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O8vZs9g8qww5SIm674BlXAunQ3qGk2X3HSC1Cen9fr0=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_my_notes_off.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QAsGZYClTjzMmc9kHtpYxQLh+OJ/PJfC8mVaqlG/rPM=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_my_notes_off_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GSPNgTgZnrM3lCKQHIX2dDjRy4AukQ8jnT/iN6ObSvo=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_my_notes_on.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ubAFVXhHjSAJ0o8CCIc2HVPtynWQmg7TlWNj8p2rIuU=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_original_sound.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+siq2MZePxfJHuLi8b13bktVSLj+dtuPVs+/LcLKNMk=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_record_stop.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			how8QEl7fzAJLwPvrkpwIclQ3VkGdlWUwSUoGwkkRIc=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_stop_watch.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YU1V6ifdzxwoajTzdCeLibDQMLB5Mz0WPkxLHGSY/L0=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_timer_clock.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+OGHK3zJUFc4fe925tGoGtyOfJIUjnZ53MHStpLXm7g=
+			</data>
+		</dict>
+		<key>Resources/icon_topbar_timer_remain.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jACmMgm9RQZJwEnDdkIjBxM0QuGjP+s8XtqXR1mqCSA=
+			</data>
+		</dict>
 		<key>Resources/id.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JAuMorZ5tpngOdZoGOW4nRSRkJOLfEH2tfp0JIYNGso=
+			4k9i2OB2DNbpoqLVgYPvOoAvtOEXgI35ZQvQETBOZkc=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/improved_companion_mode_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Rr4Aed/f84Z2yZo3d0fWdn78JFnYnTKDlGNJxNavphY=
+			</data>
+		</dict>
+		<key>Resources/interpreter_video_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Sld6Txqgc5DnKpBR1WTJrrGuorcNm7f8wa8bFImCozo=
+			</data>
 		</dict>
 		<key>Resources/it.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4Vzd7Jz5gecrUuyCYLVVMpWotXUU1SrPaeI5czMjgRU=
+			MqucQkqOoJNXTBdTYi5crM+VfLEezSfbraM3A3KthUI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1156,7 +2397,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0HHH5dzufQmOUQABdh6QA/fddlyV4J0ra5kcfOQ8Fx0=
+			nYdPjau0wQmOppVaI8J3iM7iRwEW0RdxOYu/a1ARrOY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1172,7 +2413,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			v96jUCMDkhasNXJqNxjUQXgfOtNKBVyJiHJ8gFdzNuo=
+			XUR5gE7FR6tRSKy2VyOUzKHDEjc0kgRXMY6GIiodvYE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1294,13 +2535,6 @@
 			<key>hash2</key>
 			<data>
 			IOl2Twzb5cPin4sX7jdZEl4GbjD2gMU4H5tfdbdsPlc=
-			</data>
-		</dict>
-		<key>Resources/meeting_drag_to_replace_onboard.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			3mCJD9rVPVBdmEVfeLF48Oge35VbVy+e4lHYrgIZYyE=
 			</data>
 		</dict>
 		<key>Resources/meeting_emojis.json</key>
@@ -1485,18 +2719,18 @@
 			OqC2yZx12U8lrQhw52IfhA7d42X2k+9vZGyIWZtwxBk=
 			</data>
 		</dict>
-		<key>Resources/meeting_studio_avatar_thumbnail.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5owy/NrGB7VCmzqJ6QYnqIVMRjRJ8igZd2bxo9u/sxc=
-			</data>
-		</dict>
 		<key>Resources/meeting_studio_avatar_user.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			mnSGaEUjP5gPFMrrh+B9VtZcsCXFtC2P5aEDWGx0eig=
+			</data>
+		</dict>
+		<key>Resources/meeting_studio_defaultavatar.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bFqsliRxBBaPtVaSBPQABLMJtHY63JQW1Odo7QBfEtM=
 			</data>
 		</dict>
 		<key>Resources/meeting_studio_gallery.svg</key>
@@ -1569,6 +2803,55 @@
 			Xx09frK8LrkR3aWv4GAi5Wuj/srAiVJHeGhK2uZftqc=
 			</data>
 		</dict>
+		<key>Resources/mt_notes_done.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ffkiUc7qkJs0/uq8QP4mETa9EQEtwwPD9A/W9vxrDB0=
+			</data>
+		</dict>
+		<key>Resources/mt_notes_expand.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KvyuoUdpK0qDv2mJzX+8X47mxxwuokeAeRqn3qiJqYw=
+			</data>
+		</dict>
+		<key>Resources/mt_notes_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tAJT1KTzpSlo7Dm14NmhXBFRrDErwB6tq4AhJtPd1j0=
+			</data>
+		</dict>
+		<key>Resources/mt_notes_pause.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cysuLmbj7OXlaimQI4aUNMFr44eZzK35X7poXLtzCKg=
+			</data>
+		</dict>
+		<key>Resources/mt_notes_resume.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wb7F71lbHwYATRMzf8GstbUC5PeZ6WEGk+UpGPtfyRM=
+			</data>
+		</dict>
+		<key>Resources/mt_notes_warning.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FP9qgmGLk0DT9xACW00+jPduuGvr61rSDgSYb6Pl7MA=
+			</data>
+		</dict>
+		<key>Resources/mt_statusbar_icon@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KxxjxrmMC8TPy7jji8XtY9pf1gW3aCxPRDRr9iC1dZY=
+			</data>
+		</dict>
 		<key>Resources/mute_video_normal@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -1583,6 +2866,20 @@
 			hSZrF2/qS6FgIiMiePfIUYTO4P+lGzxK/hSPAtT/Mk8=
 			</data>
 		</dict>
+		<key>Resources/new_bo_copy_invite_link.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ISp/z/8YBeJ/AWxujTcv9L9GK2crQHIhGkYpSTr2EWo=
+			</data>
+		</dict>
+		<key>Resources/new_bo_copy_invite_link_warning.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bupmeoviomlpiHY/C8KJBLey+dUFeykNZ/THNCpvqtA=
+			</data>
+		</dict>
 		<key>Resources/new_bo_delete.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1595,6 +2892,34 @@
 			<key>hash2</key>
 			<data>
 			KnuRgXRWRBYzLGCH23d7aS5r+el+5c+B5kRBqpKo1vg=
+			</data>
+		</dict>
+		<key>Resources/new_simulive_check.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WcQNWehGBdBpH8HFpSsM1JxYISjOai1A6M/LjYrnZuc=
+			</data>
+		</dict>
+		<key>Resources/new_simulive_warning.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			424B+POZMcM+Oqz2KfUa5b3E0zLig+CLBJRW5rh1JRQ=
+			</data>
+		</dict>
+		<key>Resources/new_toolbar_menu_record_pause.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mUWMxGQYVlpruIdFYXPr6NgPhb1W627q/5fi2kUI3Mo=
+			</data>
+		</dict>
+		<key>Resources/new_toolbar_menu_record_resume.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TIBVPfk4Hplnu3mAxCa8rcT3QdaVF5izrbEXeqROdwc=
 			</data>
 		</dict>
 		<key>Resources/new_toolbar_min_arrow_down.svg</key>
@@ -1692,7 +3017,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kOD54HGJZ3eY9UjNOXW4mX0hC3pOr0H/dWgKSS25LzE=
+			49G3wnCgRGqQmd+aBEUpCWMcWeV/+ecgOrQGwAILqGc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1739,11 +3064,32 @@
 			TI6CR4Rbbjv3sQDmiU5KCw6h16eQyBO0tqjOcwmT0hU=
 			</data>
 		</dict>
+		<key>Resources/notes_side_panel_close.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NGjzgGkeZD/EmlYe//JUF6Y72OkQbqcrXJZIjPXlaVA=
+			</data>
+		</dict>
+		<key>Resources/notice_checkmark.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3eTNpBxTrEWJB9Nhw/3Pht5ArIcg855FrgL1NNIgyZ8=
+			</data>
+		</dict>
+		<key>Resources/notice_forbid.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yFCL3Di59K5oUB1vV1vmxsKfSjTvJkF+nAfhWeOdWCs=
+			</data>
+		</dict>
 		<key>Resources/pl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UaFlBKeEtkFd1J8BMpq1GZs0BtJzg32+Zh4EWRy6hU8=
+			et2kh8/QMCjkoBDJ+GIvwNudHjC3a0jvAkuXJFFShsc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1752,7 +3098,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			r2q2JyktahX58H7aBGljPWGiVS3/PpSZVSuAuNht98k=
+			avejRcSwXfUBJvwyLWJTRXYAPYMbrfbDkPi5nsGyK1M=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1827,11 +3173,39 @@
 			W63e1nQDoJUUA3yxGTY3N6NlD/CfMj194WLtqvm9kzQ=
 			</data>
 		</dict>
+		<key>Resources/qa_setting.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AUt9+S+KzvFlyjz5r2t4kWAnfhDxYenX5RWo1DGbefQ=
+			</data>
+		</dict>
+		<key>Resources/qa_setting@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5aHRaGLN2F7Tgmnzy5kN51TXlU/dAKl9gA0vBlygMyI=
+			</data>
+		</dict>
+		<key>Resources/questions_request_update@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WZE1Q4TFYym7AnEFGyB1HrirmzuQJQILEmtlQtWM9CM=
+			</data>
+		</dict>
 		<key>Resources/reaction_balloon_bg.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			7cVryyHBBKapPZT8bb25f70giStv2WqedMTOS6c03+E=
+			</data>
+		</dict>
+		<key>Resources/reaction_effect_video_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hf33NygoRTY1Vb3LqS3upXeTkNXlnN9QK/SK5lVIfKI=
 			</data>
 		</dict>
 		<key>Resources/reaction_heart_bg.svg</key>
@@ -1876,11 +3250,18 @@
 			PZHA5XULDOM3VWxCOBQ8w2Xkiju5nmUBAVjewzstoIE=
 			</data>
 		</dict>
+		<key>Resources/record_AIComponion.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tZc3cLYEs15CY26aHqUjCpAeYq300osxVpBaMfzOaZQ=
+			</data>
+		</dict>
 		<key>Resources/ru.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9Ny3tSS60X+LOz5NKGzOTUVV5EBFHJyK9GUfr3OAGc8=
+			DzwIgtqmh1iD4Np7tv34etaHwAi6ugTibcStVrA+8QU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1892,6 +3273,167 @@
 			aEUuX1e+jYLe4IXZlU7INCZ2FaJbTm4oeqOFv9QgBgE=
 			</data>
 		</dict>
+		<key>Resources/share_file_agenda.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bbyrRDiWkwGvZdF0QdMHMAc8jweOzL61sxcnrbVjEUI=
+			</data>
+		</dict>
+		<key>Resources/share_file_all_types.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			d6YJNDsV1YLyXSxE2apu6UW2o1WrsEZkzZ/ojhesDFc=
+			</data>
+		</dict>
+		<key>Resources/share_file_create.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oMQNyJFPNdZlZNxcBx26HSL7lIKZT/4vrFXrlbT8kdQ=
+			</data>
+		</dict>
+		<key>Resources/share_file_database.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fY6MbP4AQitt70bZcQirupnfNDtuvE3T7EdqTpIcZQ0=
+			</data>
+		</dict>
+		<key>Resources/share_file_import.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TEzFSCXYdlConPAomHEgTmQY0LvqAYGILC02XZHbaCQ=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_drop_zone@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hwBTTog5U3/TDckfWD++dq0dlY+x7bzeP+XrJcgChRY=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_drop_zone_highlight@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QozLSOPc2IuFfr/aYoJn1mrPUh5tdFoMz10hTHzh7cw=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_google@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Mh5yR7wp5NfQWOCX9i46DwBidIsNlAhN/wtpZA7mddQ=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_ms@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XB7qlrNgYodo4fzkbjEmnLFR6P6F76Xpx/8CAgdKvWs=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_restart.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EgIkjT5NXogYQlSDj6AxTf5ISwOckCW/cRRmaboDMfs=
+			</data>
+		</dict>
+		<key>Resources/share_file_import_upload.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2i+l6l9xY8QsSHsrC2y3EX6RBuzymgmiEcXrUiUQwtg=
+			</data>
+		</dict>
+		<key>Resources/share_file_ms_excel.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			g+ED/s7gUFgh+fdlHZDWIxvvuyt6FoBKTfJazx1vMnQ=
+			</data>
+		</dict>
+		<key>Resources/share_file_ms_powerpoint.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9/FbeA/2Jz7BPboBdiEQSqb9AVdD21+wqM9BDuO7N2Q=
+			</data>
+		</dict>
+		<key>Resources/share_file_ms_word.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uHnAoYN75fDnh26+FYt5wQtSzyoHQKq/fQwmfpdZ7G0=
+			</data>
+		</dict>
+		<key>Resources/share_file_paper.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			I6e1jBWGTOLtBLn0MGFM9VFNL/Ib2NgYKeXw6mH3oEc=
+			</data>
+		</dict>
+		<key>Resources/share_file_search_no_result.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			k8GlEnK8vURR63dD+vqR/rX1x08rP1pn/O9qQfCmtms=
+			</data>
+		</dict>
+		<key>Resources/share_file_sheet.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e1hvatFfXt+gYlxgEqW7dZG28b+UYDR2Nn4U/M52BtU=
+			</data>
+		</dict>
+		<key>Resources/share_file_slides.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PBebRH1LmFkrH4OTN+Ufv8RGZgRJ+ZSarhp85ZzgVyk=
+			</data>
+		</dict>
+		<key>Resources/share_file_summary.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vtakvVtLn1U7unUxx8qGRXB3cAb4wBkyr3JOq135UFA=
+			</data>
+		</dict>
+		<key>Resources/share_file_templates.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			s1wLibNH72a63rtcVsGcxjd55IwW448Q1gMRjwWhr9U=
+			</data>
+		</dict>
+		<key>Resources/share_proctoring_exit_full_screen@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GtqoOImJTjhIeRJeozVWeB198wTBLWIcgNlLQ1vU5CM=
+			</data>
+		</dict>
+		<key>Resources/share_proctoring_full_screen@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MjEdj6l8VYstDwbju0wOBVKAgfQ2XvwamUSAIZMfWZE=
+			</data>
+		</dict>
+		<key>Resources/simulive_loading@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0qjaGLUZkdsre78x80ovz7kbvPISr/P0WDJF4jNWodk=
+			</data>
+		</dict>
 		<key>Resources/sp_more.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1899,20 +3441,216 @@
 			reWrmgo7D3wLzGIE8UlL0socSRYa0Mzjj6Gfc2lZqGY=
 			</data>
 		</dict>
+		<key>Resources/summary_close.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dN5pndg8r9bnrbMQY1lgo/kJQEXiMm+YoIyC2ymkjxE=
+			</data>
+		</dict>
+		<key>Resources/summary_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			r4EKbQb3rF8BWFx1Vtwp8UFG9fid3p5ZtEF8AHhnhpM=
+			</data>
+		</dict>
+		<key>Resources/summary_request@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WHhnKGQ0w5u5C03nI9fQ7SUqHFi+qcE1O2hvMt3kB14=
+			</data>
+		</dict>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vOjUBxOVtcZSpWU1eMAafaSaa2jE+573mOe+isOITBc=
+			WGUPh8KqpKy5FslKJsXpcaH5hcMuJGQfMS1XfECN1lA=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/toolbar_cta_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			svO3hciUla/6kvtprnfvAC8ljVqx3sZe/fDpkhLyxKU=
+			</data>
+		</dict>
+		<key>Resources/topbar_archive.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cnm8xTkrwiUySEGUo9OCGigtvoNWr/AN7mfyn2VOfB4=
+			</data>
+		</dict>
+		<key>Resources/topbar_audio_watermark.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fdsxyUn2tKVHsPt4zbb6PkaIvdA/kRPfE4wlBnG47gk=
+			</data>
+		</dict>
+		<key>Resources/topbar_audio_watermark_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SOETLD3/hWle4YyP1I3FPpt80HAu4Nl2r3EsatJufNw=
+			</data>
+		</dict>
+		<key>Resources/topbar_backstage.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DO3TVh/XvS6IHhKcdyemXUBPdyv3HIG693YNz8ceq+Q=
+			</data>
+		</dict>
+		<key>Resources/topbar_bandwidth.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			41xcWWPw60+NaCzZmzHbkWGW/QnpRAmKeRP0SutY3v4=
+			</data>
+		</dict>
+		<key>Resources/topbar_bandwidth_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UU59xrtbY+Kh/2rwXr24vEc4peVRejmuX8v/Wxq3p54=
+			</data>
+		</dict>
+		<key>Resources/topbar_bill_pause.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fv2/gPDCSsnExhLD54LAr42LcWOgOn852mn36r1zVuU=
+			</data>
+		</dict>
+		<key>Resources/topbar_bill_play.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GufK9nBIf8aztAS0vNlK8kt8hO6/u7lyjnHt7nHPRI4=
+			</data>
+		</dict>
+		<key>Resources/topbar_billing_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xzsNDKsIj39IEaXG5F1ZxFUFwGXVRHvVQkE0p1UU5jc=
+			</data>
+		</dict>
+		<key>Resources/topbar_btn_ai_sales_assist.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R48fDAj9wbO0y8DZPMTZBdBxPDLF7YNB5jzuVFB+tJY=
+			</data>
+		</dict>
+		<key>Resources/topbar_btn_workflow.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gAGgvXrgz2/2Xt3ZtZwJpLTOb4F2T8fu+hj2EFHV8lI=
+			</data>
+		</dict>
+		<key>Resources/topbar_colorful_voice_translation.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mTxTdQMbnDXgoPUEO9tfYp1r0wvHal+jGMG2oKGZzKY=
+			</data>
+		</dict>
+		<key>Resources/topbar_dog.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3dmgLXByZy/g2uWqRTqnPUh/GzZ7Vzh83dnYZxYax7Q=
+			</data>
+		</dict>
+		<key>Resources/topbar_enhanced_multipleshare.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ajR88/gzMTg/hwHIb9OmmEwkiJHoMqq3TxiPJKJfZCA=
+			</data>
+		</dict>
+		<key>Resources/topbar_focus_mode.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XlPKiJjlUwJ6Uqj1WbPSrxnzsPU7ctcZl3ZuC7pfTAo=
+			</data>
+		</dict>
+		<key>Resources/topbar_focus_mode_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R2OfzKaxE0/HeXZZjNs1488k/Wj6G7swM+pvhWpL7yc=
+			</data>
+		</dict>
+		<key>Resources/topbar_host_allow_unmute.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			inuKLoqq7vw6v7fIjshZtqihRrVyyi0q95JjlzJQazo=
+			</data>
+		</dict>
+		<key>Resources/topbar_host_allow_unmute_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9sSihSsIBI9vSiM/+TNc0cghLs7jGflA/n100Nr42DQ=
+			</data>
+		</dict>
+		<key>Resources/topbar_on_air.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iL3GqlzOFi7/zUuvOAbVsWyVEXuk2vYql+4CcV+8GMA=
+			</data>
+		</dict>
+		<key>Resources/topbar_on_air_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8v7kuWOmCXn7UYsv4PHwDXA12ZPJiSgamlTV4p/bkVY=
+			</data>
+		</dict>
+		<key>Resources/topbar_siren.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t1aFW2/MyspITWTss6qPhaCmNAxdACKgIHb6yN4S2a4=
+			</data>
+		</dict>
+		<key>Resources/topbar_siren_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7sQOjqbvuMmVCVBZ/cGYbXsw2HmGHMBKCuvoH18+zNU=
+			</data>
+		</dict>
+		<key>Resources/topbar_stopwatch_extend.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iGhflt1tF51unzHPNi1vlUZQlqc9YnSxv9hua2W6Dbg=
+			</data>
+		</dict>
+		<key>Resources/topbar_switch_camera.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8+Y8MfHXzszAjOADNtM8XX2tJPTXAEk4pyvSIij2Z1Y=
+			</data>
 		</dict>
 		<key>Resources/tr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Cwd2Kdky4ON2ST0QRjIUJpLy6E1ewGSOjH2grzxwxc8=
+			gRZww1NKjun8Ey77BV3UxW3C+X9VML3UieKVSVClsFE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1931,14 +3669,273 @@
 			9JVJHC3UnH1lbkYSYBQv5PxikT6Nh/aR+439W55PBYg=
 			</data>
 		</dict>
+		<key>Resources/v2_new_fit_toolbar_annotate.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pSQAlvedn728lC8L+QXkaxYZBPtngyl5Zzh0P4Z0yUY=
+			</data>
+		</dict>
+		<key>Resources/v2_new_fit_toolbar_broadcast.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4gFXxgwLRa3uJJfiz8fYTkeSQSUZ5kpZqqp6G4J9Q8k=
+			</data>
+		</dict>
+		<key>Resources/v2_new_fit_toolbar_livestream.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8YvDis5PrkN9IYBuWfxIIzfRHvKEmhEcv6eB0v6Zsv4=
+			</data>
+		</dict>
+		<key>Resources/v2_new_fit_toolbar_mouse.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TFlvFHFO3xUwPed/ynAUlsUS56s4CphspQjLRwJttIA=
+			</data>
+		</dict>
+		<key>Resources/v2_new_fit_toolbar_slide_control.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			o57akAvjW6kHWE67zwZFt6kBwOm3gF2Rr4RtPdsIb9g=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_audio_companion_speaker_off.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5NofLk5bkU40kU0WhQnLI1e49EnQqCSmnfp+KUHq8Hc=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_audio_companion_speaker_on.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QO8CHcS/1mnNqH99h1GHncRz5Npn5Tg35j6T0GAwSqA=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_billing.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Qjq1BOAdv11uzLR8Xyv7my0iWVw/qcF/ZPwKFZavCqc=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_bo_ask.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			v+84d4nEewXX+DUEW0Rm2QiFIlbKk1QWhOPkHK+0xvo=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_bo_join_new.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			m2EuWinEpmlOOHkN2t+d85Ve3RYyn8/GzywtGtagVJU=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_bo_new.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zHILvsP9EmOg9GBK2xZmJ4ZamY2d07YTdxDlLWNwOPY=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_cc.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ca3F5u+b2CbdPYHH7xz8UzacDfPdImxrvxZb3WS7/Lo=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_clinical_note.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Za+YwsxoT//xwBnMw0AwZgRDDTrcskXowBOy4mYEj1Y=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_connect_to_room.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8gHJvwA6I5zuDT0SlOlc5LbrLycIuyIWrqYpoulBz1o=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_deepfake.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1zH2Wf0YHR+LypNqspjYeP6qr8DKNzHMsSeCgx8nHTY=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_hand.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+ezhzApN4tjkYn9Ah1otggE8nx+fsVteP1vQ96I7nF0=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_hide_meeting.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			W91DEqm3Gc+UVld76kvsjsYnGhCoiFlUTeZlv0EjlGA=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_incoming_stream.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WTWBdZ3Tfi0Fy0g+glJYAoENKZpqrwUUEogIK5U7zWU=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_interpretation.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WkRYDkYSeiYxY8R4Mg3HRZ5TA3lV7snMpOoc0aXJALE=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_lower_hand.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XeOpc1k4ijtE7W2RTUueRiHv7hELHdThnRN4/WvTnM4=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_meeting_info.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0DYb8fa29cRdCS9x2LXydraTb6kqruWBPfvVsXCf7sg=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_more_features.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VI6YXC9mNJYlUp+IJTaHLQzQoWkPYAhVgAnCI8qEIDs=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_notes.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pHbK/zZ/5CetjItGB9pQnnyN8c6OAmZ5Ywc/w+WWxnU=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_qa.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wL6jVX3b8jSHcwA+NmH90UVGmqNVQldTuWCqrmabY38=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_reactions.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UAuQf+l4ErbKKHmjC9Vg+42zHgUKzpiBddQHrVl66dM=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_security.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Sot78ALoa1Yk32eHUZfo4875xunjq6Fk9gzXPNtKNjc=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_show_meeting.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nYG/lbrZx86rbuP+/xSgznIp7QUqh8StCmOoej2fOUU=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_simple_chat.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QK1EkRuS4uAlRnEg+1ZtOerum86Z1n1TXv8HCXkFFoA=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_studio_recording.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Oco2ifYPO4RPzVe3b9xUwJPF/DdAlYa4L6FlF/sUqLc=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_support.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OTVLPfC2p0coNstmswB+OwFSSAz0jNuOtIhFL0cQ+eE=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_transcript.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MpYtSesNnXeIl32aIx/3tlZ41BbtHtPFd849a0EFt+4=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_transfer_to_my_device.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7y1T3Fr26XPkFctYXi3yT0cfIZUpvnY5eFJCLHJZddg=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_transfer_to_room.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			POxTGXxIiZdp/NIP2NqrtC4eDJDeMNDrDnhR5JJd/FA=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_voice_translation.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RkQmpdecfrbt0E55tzDe5TZm1QRZruVINT1D4zBaOso=
+			</data>
+		</dict>
+		<key>Resources/v2_new_toolbar_whiteboard.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			To9YwKkP4axfEqi1nVXhfrUXyEnbPx9MCcxPNVuHaTI=
+			</data>
+		</dict>
+		<key>Resources/v2_toolbar_roomController.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VB6m58zAXlWjUrfoA+uvDxWcRkuX6ayHMuaVINS4mO0=
+			</data>
+		</dict>
 		<key>Resources/vi.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sSf4h7ZnWP6cpfQEGH/KGkbLIZdOY/uA2okyeU0tqPM=
+			5nmVTylk3XD0EX5hdazA67PGI2+cv2iKh6VNET8W4Fg=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/voice_notes_icon_aicpanel.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gw4qMxyT5TeOQPZKpedSSJ2Y7X5BLMTmtZtzjuz7pFw=
+			</data>
 		</dict>
 		<key>Resources/whiteboard_clear.svg</key>
 		<dict>
@@ -1947,11 +3944,25 @@
 			XMKXgS1oOQD5vslsVGKvdk7TE59CHZiM56MPkeN5F0M=
 			</data>
 		</dict>
+		<key>Resources/whiteboard_refresh.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uV+4S0adY1MvpW4vYPsQnKCULIwRxvXHUuIhl8VVkvc=
+			</data>
+		</dict>
+		<key>Resources/whiteboard_toast_close.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WK+20TlE3ycfv6ebT4EUjyXc7T58/ZD1h1XNhljn9Ho=
+			</data>
+		</dict>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			p8o75TwLoc1dmqlSlitcj7ZlKuFUmmyQRhJIQiyi5ZE=
+			V0L1OVWNRtIvM29MqilSDRIbjOVNFmETJqzkWk/soCI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1960,7 +3971,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mergfux0EPhLrXg1khKQRENU8wZBBJJS8vZVcfmVRQU=
+			yaxwAbzy0A7VU3mynhK3x8tdcMK3M9cY49hUQ4bDRD4=
 			</data>
 			<key>optional</key>
 			<true/>

@@ -27,6 +27,7 @@ async function main() {
 
   // Build main process once
   execSync('webpack --config webpack.main.config.js', {stdio: 'inherit', env: devEnv})
+  execSync('webpack --config webpack.preload.config.js', {stdio: 'inherit', env: devEnv})
 
   const rendererProcess = spawn('webpack', ['serve', '--config', 'webpack.renderer.config.js'], {
     stdio: 'inherit',

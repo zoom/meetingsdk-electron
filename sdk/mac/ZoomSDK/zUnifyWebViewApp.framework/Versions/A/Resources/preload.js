@@ -9,6 +9,11 @@ try {
         return;
     }
 
+    const stringifyIpcMessage = JSON.stringify;
+    const isArrayBuffer = Function.prototype[Symbol.hasInstance].bind(ArrayBuffer);
+    const isArrayBufferView = ArrayBuffer.isView;
+    const isArray = Array.isArray;
+
     if (!window.__ZM_INTERNALS__) {
         Object.defineProperty(window, '__ZM_INTERNALS__', {
             value: {}
@@ -17,20 +22,141 @@ try {
 
     __ZM_IPC_FUNCTION__
 
+    const PERFORMANCE_ENABLED = "__ZM_PERFORMANCE_ENABLED__" === "true";
+
     const UTILS = (function () {
         function generateUID() {
             return window.crypto.getRandomValues(new Uint32Array(1))[0];
         }
         
+
+        function randomString(length) {
+            var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            var result = '';
+            for (var i = 0; i < length; i++) {
+                var randomIndex = Math.floor(Math.random() * chars.length);
+                result += chars.charAt(randomIndex);
+            }
+            return result;
+        }
+
+        const inIframe = window.self !== window.top;
         function isInIframe() {
-            return window.self !== window.top;
+            return inIframe;
         }
 
         return {
             generateUID,
+            randomString,
             isInIframe
         };
     })();
+
+    const isFromIframe = UTILS.isInIframe();
+
+    const RESERVED_OPTION_KEYS = [
+        'frameId', 'randomFrameId',
+        'internalFrameId', 'subFrameUrl', 'topFrameOrigin'
+    ];
+
+    // Caller objects may be Proxies whose traps return different values on each access.
+    // These helpers read every own property once into fresh null-prototype objects, so
+    // the checks and the data that gets serialized are the same data.
+    // Nesting is capped at SNAPSHOT_MAX_DEPTH. A cyclic reference reaches the cap and
+    // throws RangeError, so no visited-set is needed.
+    const SNAPSHOT_MAX_DEPTH = 16;
+    const dateGetTime = Date.prototype.getTime;
+    const dateToISOString = Date.prototype.toISOString;
+    const arrayBufferByteLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
+    const mapSizeGetter = Object.getOwnPropertyDescriptor(Map.prototype, 'size').get;
+    const mapForEach = Map.prototype.forEach;
+
+    function isBrandOf(getter, value) {
+        try {
+            getter.call(value);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    // Reads one own property without running getters.
+    function readOwnData(obj, key) {
+        if (obj === null || (typeof obj !== 'object' && typeof obj !== 'function')) return undefined;
+        const desc = Object.getOwnPropertyDescriptor(obj, key);
+        return desc && 'value' in desc ? desc.value : undefined;
+    }
+
+    // Returns a plain copy of `value`. Functions and symbols are dropped, as JSON drops them.
+    function snapshotValue(value, depth) {
+        if (value === null) return null;
+        switch (typeof value) {
+            case 'string':
+            case 'boolean':
+                return value;
+            case 'number':
+                return Number.isFinite(value) ? value : null;
+            case 'object':
+                break;
+            case 'bigint':
+                throw new TypeError('BigInt values cannot be sent over IPC');
+            default:
+                return undefined;
+        }
+        if (depth >= SNAPSHOT_MAX_DEPTH) throw new RangeError('IPC payload is nested too deeply');
+        if (isBrandOf(dateGetTime, value)) {
+            return Number.isNaN(dateGetTime.call(value)) ? null : dateToISOString.call(value);
+        }
+        if (ArrayBuffer.isView(value) && value instanceof Uint8Array) {
+            return Array.prototype.slice.call(value);
+        }
+        if (isBrandOf(arrayBufferByteLength, value)) {
+            return Array.prototype.slice.call(new Uint8Array(value));
+        }
+        if (isBrandOf(mapSizeGetter, value)) {
+            const out = Object.create(null);
+            mapForEach.call(value, (v, k) => {
+                if (typeof k === 'string' || typeof k === 'number' || typeof k === 'boolean') {
+                    out[String(k)] = snapshotValue(v, depth + 1);
+                }
+            });
+            return out;
+        }
+        if (Array.isArray(value)) {
+            const out = [];
+            const length = readOwnData(value, 'length');
+            for (let i = 0; i < length; i++) {
+                const item = snapshotValue(readOwnData(value, i), depth + 1);
+                out.push(item === undefined ? null : item);
+            }
+            return out;
+        }
+        const out = Object.create(null);
+        for (const key of Reflect.ownKeys(value)) {
+            if (typeof key !== 'string') continue;
+            const desc = Object.getOwnPropertyDescriptor(value, key);
+            if (!desc || !desc.enumerable || !('value' in desc)) continue;
+            const item = snapshotValue(desc.value, depth + 1);
+            if (item !== undefined) out[key] = item;
+        }
+        return out;
+    }
+
+    // Null-prototype copy of options. Returns null when options has its own toJSON or
+    // __proto__ key; the caller then refuses the request.
+    function snapshotOptions(options) {
+        const out = Object.create(null);
+        if (options === null || typeof options !== 'object') return out;
+        for (const key of Reflect.ownKeys(options)) {
+            if (typeof key !== 'string') continue;
+            if (key === 'toJSON' || key === '__proto__') return null;
+            const desc = Object.getOwnPropertyDescriptor(options, key);
+            if (!desc || !desc.enumerable || !('value' in desc)) continue;
+            const item = snapshotValue(desc.value, 1);
+            if (item !== undefined) out[key] = item;
+        }
+        return out;
+    }
 
     const CALLBACK_MODULE = (function () {
         const callbacks = new Map();
@@ -80,7 +206,6 @@ try {
 
     const IPC_MODULE = (function () {
         const __ZM_INVOKE_KEY__ = "__ZM_INVOKE_KEY__VALUE__";
-        const __ZM_CHECK_IFRAME_DOMAIN__ = __ZM_CHECK_IFRAME_DOMAIN_VALUE__;
         const __ZM_ALLOWED_DOMAINS__ = "^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(zoom\\.us|zoomconnector\\.com|zoom\\.com(\\.cn)?|meetzoom\\.net|zoom\\.cn)(/.*)?$|^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(zoomdev\\.us|zoomdev\\.de)(/.*)?$|^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(zoomgov)\\.(com|mil)(/.*)?$|^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(zipow|zoomgovdev|zoommildev)\\.com(/.*)?$|^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(dog|dg01web|dg01www3)\\.zoom\\.us(/.*)?$|^((https|http|zoomus|zoommtg|zoomroom|zoomrooms)://)?([a-zA-Z0-9._-]+\\.)?(zoomdev|zoom)\\.com\\.cn(/.*)?$|^https://private[a-zA-Z0-9-]*\\.[a-zA-Z0-9-]+\\.(zoomonprem|zoomdevonprem)\\.com(/.*)?$|^(https?://)?([a-zA-Z0-9._-]+\\.)?localhost(/.*)?$";
         let __ZM_ALLOWED_DOMAINS_REGEXP__ = null;
         let  inWebView = true;
@@ -92,9 +217,6 @@ try {
         };
 
         function isZoomDomain(url) {
-            if (!__ZM_CHECK_IFRAME_DOMAIN__) {
-                return true;
-            }
             try {
                 if (!__ZM_ALLOWED_DOMAINS_REGEXP__) {
                     __ZM_ALLOWED_DOMAINS_REGEXP__ = new RegExp(__ZM_ALLOWED_DOMAINS__);
@@ -124,18 +246,8 @@ try {
             }
         }
       
-        function randomString(length) {
-            var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-            var result = '';
-            for (var i = 0; i < length; i++) {
-                var randomIndex = Math.floor(Math.random() * chars.length);
-                result += chars.charAt(randomIndex);
-            }
-            return result;
-        }
-
         let frameIPCMode = FRAME_IPC_MODE.NONE;
-        let frameId      = randomString(16);
+        let randomFrameId = UTILS.randomString(16);
         
         function setFrameIPCMode(mode) {
             if (!UTILS.isInIframe())
@@ -152,21 +264,20 @@ try {
         setFrameIPCMode(FRAME_IPC_MODE.DIRECT);
         
         function processIpcMessage(message) {
-            if (message instanceof ArrayBuffer || ArrayBuffer.isView(message) || Array.isArray(message)) {
+            if (isArrayBuffer(message) || isArrayBufferView(message) || isArray(message)) {
                 return { data: message };
             }
 
-            const data = JSON.stringify(message, (_k, val) => {
-                const SERIALIZE_TO_IPC_FN = '__ZM_TO_IPC_KEY__';
-
+            const data = stringifyIpcMessage(message, (_k, val) => {
+                if (val === message || typeof val !== 'object') {
+                    return val;
+                }
                 if (val instanceof Map) {
                     return Object.fromEntries(val.entries());
                 } else if (val instanceof Uint8Array) {
                     return Array.from(val);
                 } else if (val instanceof ArrayBuffer) {
                     return Array.from(new Uint8Array(val));
-                } else if (typeof val === 'object' && val !== null && SERIALIZE_TO_IPC_FN in val) {
-                    return val[SERIALIZE_TO_IPC_FN]();
                 }
 
                 return val;
@@ -176,27 +287,55 @@ try {
         }
 
         function sendIpcMessage(message) {
-            const { package: packageName, plugin, api, invokeId, callback, error, payload, options } = message;
-            let messagePayload = {
-                __ZM_INVOKE_KEY__,
+            const options = snapshotOptions(readOwnData(message, 'options'));
+            if (options === null) {
+                return false;
+            }
+            if (this !== IPC_MODULE) {
+                const callerOptions = options;
+                if (callerOptions && typeof callerOptions === 'object') {
+                    for (const key of RESERVED_OPTION_KEYS) {
+                        if (Object.prototype.hasOwnProperty.call(callerOptions, key)) {
+                            return false;
+                        }
+                    }
+                }
+                options.isFromIframe = isFromIframe;
+            }
+            const packageName = readOwnData(message, 'package');
+            const plugin = readOwnData(message, 'plugin');
+            const api = readOwnData(message, 'api');
+            const invokeId = readOwnData(message, 'invokeId');
+            const callback = readOwnData(message, 'callback');
+            const error = readOwnData(message, 'error');
+            // invoke() snapshots external payloads itself. Internal calls pass trusted data.
+            const payload = this === IPC_MODULE
+                ? readOwnData(message, 'payload')
+                : snapshotValue(readOwnData(message, 'payload'), 0);
+            const messagePayload = {
+                __proto__: null,
+                __ZM_INVOKE_KEY__: UTILS.isInIframe() ? undefined : __ZM_INVOKE_KEY__,
                 package: packageName,
                 plugin,
                 api,
                 invokeId,
                 callback,
                 error,
-                options: Object.assign({}, options),
+                options: { __proto__: null, ...options },
                 payload
             };
 
+            const frameId = MESSAGE_HANDLER.getFrameId();
             if (frameIPCMode === FRAME_IPC_MODE.DIRECT_OVER_PROXY) {
                 messagePayload.options.frameId = frameId;
-                messagePayload.options.internalFrameId = frameId;
+                messagePayload.options.randomFrameId = randomFrameId;
+                messagePayload.options.internalFrameId = randomFrameId;
                 messagePayload.options.subFrameUrl = window.location.href || document.URL;
             }
             else if (frameIPCMode === FRAME_IPC_MODE.PROXY)
             {
-                messagePayload.options.internalFrameId = frameId;
+                messagePayload.options.frameId = frameId;
+                messagePayload.options.internalFrameId = randomFrameId;
                 messagePayload.options.subFrameUrl = window.location.href || document.URL;
             }
             
@@ -266,7 +405,7 @@ try {
             registerDataRequestListener,
             isInWebView,
             isZoomDomain,
-            getFrameId: () => frameId
+            getRandomFrameId: () => randomFrameId
         };
     })();
 
@@ -428,7 +567,25 @@ try {
 
         const DEFAULT_TIMEOUT = 90 * 1000;
 
-        function invoke(packageName, plugin, api, payload = {}, options = {}) {
+        async function invoke(packageName, plugin, api, payload = {}, options = {}) {
+            if (this !== INVOKE_MODULE) {
+                const snapshot = snapshotOptions(options);
+                if (snapshot === null) {
+                    throw new HybridError('NoPermission', 'options toJSON has been tampered with');
+                }
+                for (const key of RESERVED_OPTION_KEYS) {
+                    if (Object.prototype.hasOwnProperty.call(snapshot, key)) {
+                        throw new HybridError('NoPermission', `option "${key}" is reserved`);
+                    }
+                }
+                options = snapshot;
+                options.isFromIframe = isFromIframe;
+                payload = snapshotValue(payload, 0);
+            }
+            if (UTILS.isInIframe()) {
+                await MESSAGE_HANDLER.requestFrameId();
+            }
+
             return new Promise((resolve, reject) => {
                 const requestSize = JSON.stringify(payload).length;
                 
@@ -516,7 +673,7 @@ try {
                 };
                 scheduleTimeout();
 
-                window.__ZM_INTERNALS__.ipc({
+                IPC_MODULE.sendIpcMessage({
                     package: packageName,
                     plugin,
                     api,
@@ -529,6 +686,8 @@ try {
             });
         }
 
+
+       
         const frontendHandlers = new Map();
 
         function registerFrontendHandler(params) {
@@ -627,6 +786,58 @@ try {
     })();
 
     const MESSAGE_HANDLER = (function () {
+        const DEFAULT_FRAME_ID = 'unregistered-frame';
+        const frameRegistrations = new WeakMap();
+        let frameId = null;
+        let pendingReq = null;
+
+        function setFrameInfo(iframeElement, registeredFrameId) {
+            if (typeof HTMLIFrameElement === 'undefined' || !(iframeElement instanceof HTMLIFrameElement)
+                || iframeElement.ownerDocument !== document || typeof registeredFrameId !== 'string'
+                || !registeredFrameId.trim()) return false;
+
+            frameRegistrations.set(iframeElement, registeredFrameId);
+            return true;
+        }
+
+        function requestFrameId() {
+            frameId = DEFAULT_FRAME_ID;
+            return Promise.resolve(frameId);
+
+            /*
+            if (!UTILS.isInIframe()) return Promise.resolve(null);
+            if (frameId) return Promise.resolve(frameId);
+            if (pendingReq) return pendingReq.promise;
+
+            const request = {};
+            request.promise = new Promise((resolve) => {
+                request.resolve = resolve;
+                request.timer = setTimeout(() => {
+                    if (pendingReq === request) {
+                        resolveFrameIdRequest(DEFAULT_FRAME_ID);
+                    }
+                }, 10000);
+            });
+            pendingReq = request;
+
+            try {
+                window.parent.postMessage({ type: 'ZOOM_FRAME_REQUEST_ID', timestamp: Date.now() }, '*');
+            } catch {
+                resolveFrameIdRequest(DEFAULT_FRAME_ID);
+            }
+            return request.promise;
+            */
+        }
+
+        function resolveFrameIdRequest(value) {
+            if (frameId && frameId !== value) return;
+            frameId = value;
+            if (!pendingReq) return;
+            clearTimeout(pendingReq.timer);
+            pendingReq.resolve(frameId);
+            pendingReq = null;
+        }
+
         function cleanupIframeCallbacks(frameId) {
             if (!frameId) return;
 
@@ -663,11 +874,49 @@ try {
             }
         }
 
+        function handleFrameIdRequest(event) {
+            if (!event.source || !IPC_MODULE.isZoomDomain(event.origin)
+                || event.data?.type !== 'ZOOM_FRAME_REQUEST_ID') return;
+
+            try {
+                if (event.source.parent !== window) return;
+
+                let childFrameId = DEFAULT_FRAME_ID;
+                try {
+                    const iframe = Array.from(document.querySelectorAll('iframe'))
+                        .find(element => element.contentWindow === event.source);
+                    const registeredId = iframe && frameRegistrations.get(iframe);
+                    if (registeredId && iframe.dataset.zoomFrameId === registeredId) {
+                        childFrameId = registeredId;
+                    }
+                } catch {
+                }
+                event.source.postMessage({
+                    type: 'ZOOM_FRAME_RESPONSE',
+                    frameId: childFrameId
+                }, event.origin);
+            } catch {
+            }
+        }
+
         function handlerTopFrameMessage(event) {
             if (event.source !== window.parent && event.source !== window.top) return;
+            if (event.isTrusted !== true) return;
 
             const messageData = event.data;
-            if (messageData && messageData.type === '__zm_run_unifysdk_callback__') {
+            if (messageData && messageData.type === 'ZOOM_FRAME_RESPONSE') {
+                if (event.source !== window.parent || !IPC_MODULE.isZoomDomain(event.origin)) return;
+                if (messageData.error) {
+                    return resolveFrameIdRequest(DEFAULT_FRAME_ID);
+                }
+                if (typeof messageData.frameId !== 'string') return;
+
+                const nextId = messageData.frameId.trim();
+                if (!nextId || (frameId && frameId !== nextId)) return;
+
+                resolveFrameIdRequest(nextId);
+            }
+            else if (messageData && messageData.type === '__zm_run_unifysdk_callback__') {
                 const { callbackId, data } = messageData;
                 CALLBACK_MODULE.runCallback(callbackId, data);
             }
@@ -681,9 +930,26 @@ try {
             }
         }
 
+
+        function isDescendantFrame(source) {
+            try {
+                if (!source || source === window) return false;
+                let current = source;
+                for (let depth = 0; depth < 32; depth++) {
+                    const parent = current.parent;
+                    if (parent === window) return true;
+                    if (!parent || parent === current) return false;
+                    current = parent;
+                }
+            } catch (e) {
+            }
+            return false;
+        }
+
         function handleChildMessage(event) {
             if (!event.data) return;
-
+            if (event.isTrusted !== true) return;
+            
             try {
                 if (event.data.type === '__zm_frame_cleanup__') {
                     if (IPC_MODULE.isZoomDomain(event.origin)) {
@@ -693,7 +959,8 @@ try {
                 }
             } catch (error) {
             }
-
+            
+            if (!isDescendantFrame(event.source)) return;
             if (!event.source) return;
 
             try {
@@ -729,6 +996,7 @@ try {
                     }
                 }
 
+                messageData.options.isFromIframe = true;
                 const internalFrameId = messageData.options.internalFrameId ?? null;
 
                 if (messageData.api === 'registerInvoke')
@@ -752,7 +1020,7 @@ try {
                     messageData.payload.params.handlerId = newHandlerId;
                 }
                 if (messageData && messageData.api && window.__ZM_INTERNALS__) {
-                    window.__ZM_INTERNALS__.invoke(messageData.package, messageData.plugin,
+                    INVOKE_MODULE.invoke(messageData.package, messageData.plugin,
                         messageData.api, messageData.payload, messageData.options, messageData.topFrameOrigin)
                         .then((result) => {
                             if (messageData.callback) {
@@ -811,12 +1079,13 @@ try {
         }
 
         function initializeMessageHandlers() {
+            window.addEventListener('message', handleFrameIdRequest);
             if (UTILS.isInIframe()) {
                 window.addEventListener('pagehide', (event) => {
                     if (event.persisted) return;
                     window.top?.postMessage({
                         type: '__zm_frame_cleanup__',
-                        internalFrameId: IPC_MODULE.getFrameId()
+                        internalFrameId: IPC_MODULE.getRandomFrameId()
                     }, '*');
                 });
                 window.addEventListener('message', handlerTopFrameMessage);
@@ -825,7 +1094,7 @@ try {
             }
         }
 
-        return { initializeMessageHandlers };
+        return { initializeMessageHandlers, setFrameInfo, requestFrameId, getFrameId: () => frameId };
     })();
 
     const DEBUG_MODULE = (function () {
@@ -932,7 +1201,9 @@ try {
 
     const PERFORMANCE_MODULE = (function () {
         const round = (n) => Math.round(n);
+        const MAX_METRIC_DATA_SIZE = 1024;
 
+        let metricsEnabled = true;
         let isInitialReportDone = false;
         let reportTimer = null;
 
@@ -952,40 +1223,77 @@ try {
             }, 60000);
         }
 
-        const metrics = {
-            first_paint: null,             
-            first_contentful_paint: null,           
-            largest_contentful_paint: null,
-            body_is_null:false,
-            web_center_is_null: false,
-            web_center_element_tree: null,
-            long_tasks: [],        
-            total_block_time: 0, 
-            script_load_error: [],
-            resource_error: [],
-            resource_longtime: [],
-            first_input: [],
-            visibility_state: [],
-            routes: [],
-            navigation: null,
-            unhandledrejection: [],
-            js_error: [],
-            memory: null
-        };
+        function createMetrics() {
+            return {
+                first_paint: null,
+                first_contentful_paint: null,
+                largest_contentful_paint: null,
+                body_is_null: false,
+                web_center_is_null: false,
+                web_center_element_tree: null,
+                long_tasks: [],
+                total_block_time: 0,
+                script_load_error: [],
+                resource_error: [],
+                resource_longtime: [],
+                first_input: [],
+                visibility_state: [],
+                routes: [],
+                navigation: null,
+                unhandledrejection: [],
+                js_error: [],
+                memory: null
+            };
+        }
+
+        let metrics = createMetrics();
+
+        function clearMetrics() {
+            if (reportTimer !== null) {
+                clearTimeout(reportTimer);
+                reportTimer = null;
+            }
+            metrics = createMetrics();
+        }
+
+        function setMetricsEnabled(enabled) {
+            if (typeof enabled !== 'boolean') return;
+            metricsEnabled = enabled;
+            if (!enabled) clearMetrics();
+        }
+
+        function limitMetricData(value) {
+            try {
+                if (value === null || typeof value === 'number' || typeof value === 'boolean') return value;
+
+                const data = removeSensitiveInfo(value);
+                const text = typeof data === 'string' ? data : JSON.stringify(data);
+                if (typeof text !== 'string') return null;
+                return text.length > MAX_METRIC_DATA_SIZE ? text.slice(0, MAX_METRIC_DATA_SIZE) : text;
+            } catch (error) {
+                return null;
+            }
+        }
 
         function setMetricField(key, value) {
+            if (!metricsEnabled) return;
+            const data = limitMetricData(value);
+            if (data === null) return;
             const oldValue = metrics[key];
-            metrics[key] = value;
-            if (oldValue !== value) {
+            metrics[key] = data;
+            if (oldValue !== data) {
                 reportMetrics();
             }
         }
 
         function pushMetricField(key, payload) {
+            if (!metricsEnabled) return;
+            const data = limitMetricData(payload);
+            if (data === null) return;
             if (!Array.isArray(metrics[key])) {
                 metrics[key] = [];
             }
-            metrics[key].push(payload);
+            metrics[key].push(data);
             if (metrics[key].length > 50) {
                 metrics[key].shift();
             }
@@ -1153,8 +1461,7 @@ try {
 
             window.addEventListener('unhandledrejection', (event) => {
                 pushMetricField('unhandledrejection', {
-                    reason: event.reason,
-                    promise: event.promise
+                    reason: event.reason
                 });
             });
 
@@ -1282,8 +1589,8 @@ try {
                     return result;
                 }
                 return value;
-            } catch (e) {
-                return value;
+            } catch (error) {
+                return null;
             }
         }
 
@@ -1297,7 +1604,7 @@ try {
                     jsHeapSizeLimit: Math.round(performance.memory.jsHeapSizeLimit / (1024 * 1024))
                 };
             }
-            return removeSensitiveInfo(metrics);
+            return metrics;
         }
 
         function setResourceLoadMetrics(resourceLoadMetrics) {
@@ -1312,7 +1619,9 @@ try {
         return {
             startPerformanceMonitoring,
             getCurrentMetrics,
-            setResourceLoadMetrics
+            setResourceLoadMetrics,
+            clearMetrics,
+            setMetricsEnabled
         };
     })();
 
@@ -1357,6 +1666,10 @@ try {
         value: INVOKE_MODULE.invoke
     });
 
+    Object.defineProperty(window.__ZM_INTERNALS__, 'setFrameInfo', {
+        value: MESSAGE_HANDLER.setFrameInfo
+    });
+
     Object.defineProperty(window, '__zm_listeners_id__', {
         value: EVENT_MODULE.handleIncomingEvent
     });
@@ -1383,7 +1696,9 @@ try {
 
    
     MESSAGE_HANDLER.initializeMessageHandlers();
-    PERFORMANCE_MODULE.startPerformanceMonitoring();
+    if (PERFORMANCE_ENABLED) {
+        PERFORMANCE_MODULE.startPerformanceMonitoring();
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
         if (!UTILS.isInIframe()) {

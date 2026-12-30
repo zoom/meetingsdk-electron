@@ -44,8 +44,3 @@ API_DEPRECATED("Use ZMPanel instead", macos(10.13, 26.0))
 - (void)generateWidgetsIfDontHave;
 
 @end
-
-API_DEPRECATED("Use ZMUnsharablePanel instead", macos(10.13, 26.0))
-@interface ZMInvisiblePlainPanel : ZMPlainPanel
-
-@end

@@ -188,6 +188,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isSupportWaitingRoom;
 
 /**
+ * @brief Gets the web setting for 'Hide meeting title for waiting room participants'
+ * @return YES if enabled. Otherwise, NO.
+ */
+- (BOOL)isHideMeetingTitleForWaitingRoomParticipantsEnabled;
+
+/**
  * @brief Query if \link ZoomSDKWaitingRoomController::enableWaitingRoomOnEntry: \endlink feature locked.
  * @return YES if enabled. Otherwise, NO.
  */

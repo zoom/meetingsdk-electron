@@ -29,6 +29,12 @@ public:
 	 */
 	static void StartMonitorShare(const v8::FunctionCallbackInfo<v8::Value>& args);
 	/**
+	 * @brief Starts sharing only the computer audio.
+	 * @return If the function succeeds, the return value is SDKERR_SUCCESS. Otherwise, this function returns an error.
+	 * @note Valid for both ZOOM style and user custom interface mode.
+	 */
+	static void StartSharePureComputerAudio(const v8::FunctionCallbackInfo<v8::Value>& args);
+	/**
 	 * @brief Stop the current sharing.
 	 * @return If the function succeeds, the return value is SDKERR_SUCCESS. Otherwise, this function returns an error.
 	 * @note Valid for both ZOOM style and user custom interface mode.
@@ -52,6 +58,16 @@ public:
 	 * @param shareInfo Sharing information.
 	 */
 	static void SetOnOptimizingShareForVideoClipStatusChangedCB(const v8::FunctionCallbackInfo<v8::Value>& args);
+	/**
+	 * @brief Callback event when this share source's computer-sound sharing status changed.
+	 * @param shareInfo Sharing information. shareInfo.
+	 */
+	static void SetOnAudioSharingStatusChangedCB(const v8::FunctionCallbackInfo<v8::Value>& args);
+	/**
+	 * @brief Failed to share computer sound because another share already occupies it.
+	 * @param shareInfo The related share source. Fields may be zero if the source is already gone.
+	 */
+	static void SetOnFailedToShareAudioCB(const v8::FunctionCallbackInfo<v8::Value>& args);
 	/**
 	 * @brief Callback when the video sharing quality has changed.
 	 * @param quality The new quality in effect.
@@ -99,10 +115,13 @@ static void InitClassAttribute<ZoomNodeMeetingShareCtrlWrap >(const v8::Local<v8
 	// Prototype
 	NODE_SET_PROTOTYPE_METHOD(tpl, "StartAppShare", ZoomNodeMeetingShareCtrlWrap::StartAppShare);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "StartMonitorShare", ZoomNodeMeetingShareCtrlWrap::StartMonitorShare);
+	NODE_SET_PROTOTYPE_METHOD(tpl, "StartSharePureComputerAudio", ZoomNodeMeetingShareCtrlWrap::StartSharePureComputerAudio);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "StopShare", ZoomNodeMeetingShareCtrlWrap::StopShare);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnSharingStatusCB", ZoomNodeMeetingShareCtrlWrap::SetOnSharingStatusCB);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnFailedToStartShareCB", ZoomNodeMeetingShareCtrlWrap::SetOnFailedToStartShareCB);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnOptimizingShareForVideoClipStatusChangedCB", ZoomNodeMeetingShareCtrlWrap::SetOnOptimizingShareForVideoClipStatusChangedCB);
+	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnAudioSharingStatusChangedCB", ZoomNodeMeetingShareCtrlWrap::SetOnAudioSharingStatusChangedCB);
+	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnFailedToShareAudioCB", ZoomNodeMeetingShareCtrlWrap::SetOnFailedToShareAudioCB);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "SetOnVideoSharingQualityChangedCB", ZoomNodeMeetingShareCtrlWrap::SetOnVideoSharingQualityChangedCB);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "IsWhiteboardLegalNoticeAvailable", ZoomNodeMeetingShareCtrlWrap::IsWhiteboardLegalNoticeAvailable);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "GetWhiteboardLegalNoticesPrompt", ZoomNodeMeetingShareCtrlWrap::GetWhiteboardLegalNoticesPrompt);

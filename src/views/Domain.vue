@@ -41,7 +41,6 @@ import CustomizedResourceLayer from '@/components/CustomizedResourceLayer.vue'
 import TokenLayer from '@/components/TokenLayer.vue'
 import { ZoomSDK_LANGUAGE_ID, ZoomAuthResult, ZoomLoginStatus } from '../../lib/settings.js'
 import { getResultDesc } from '../assets/ts/util'
-const { ipcRenderer } = window.require('electron')
 const remote = window.require('@electron/remote')
 const zoomSdk = remote.app.zoomSdk
 const platform = remote.getGlobal('platform')
@@ -90,10 +89,11 @@ const submitForm = (formEl: InstanceType<typeof ElForm> | undefined) => {
 const authcb = (status: number) => {
   console.log('authcb', status)
   if (status == ZoomAuthResult.AUTHRET_SUCCESS) {
-    ipcRenderer.send('auth-success')
-    store.setZoomAuth(zoomAuth.value)
-    store.setZoomMeeting(zoomSdk.GetMeeting())
-    router.push({ path: '/login' })
+    window.zoomElectronBridge.notifyAuthSuccess().then(() => {
+      store.setZoomAuth(zoomAuth.value)
+      store.setZoomMeeting(zoomSdk.GetMeeting())
+      router.push({ path: '/login' })
+    }).catch(error => console.error('Failed to initialize SDK modules:', error))
   } else {
     tokenRef.value.dialogVisible = true
   }

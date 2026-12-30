@@ -340,6 +340,7 @@ typedef struct tagButtonProperty {
 namespace zui {
   const char* const assistantView = "general.assistantView";
   const char* const versionNumberView = "general.versionNumberView";
+  const char* const versionMoreInfo = "general.versionMoreInfo";
   const char* const dndView = "noti.dndView";
   const char* const autoDetectedVoiceActivityView = "noti.autoDetectedVoiceActivityView";
   const char* const ringtoneView = "phone.ringtoneView";

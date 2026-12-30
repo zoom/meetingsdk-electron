@@ -13,31 +13,27 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class ZMBannerItem;
-@protocol ZMMiniTabsNavigationLayoutDelegate <NSObject>
-- (void)miniTabsDidRequestNavigationWidth:(CGFloat)width;
-@end
-
 extern NSString *kZMUserDefaultSelectedTabType;
 extern NSString *kZMUserDefaultSelectedTabIdentifier;
 extern NSString *kZMUserDefaultTabDisplayModeIconOnly;
 
 @protocol IZMMiniTabsMgr <ZMPTRoutableObject>
 
-@property (nonatomic, readonly) ZMMainTabsType currentType;
 @property (nonatomic, strong) NSMutableArray * _Nonnull currentNavList;
-@property (nonatomic, weak, nullable) id<ZMMiniTabsNavigationLayoutDelegate> navigationLayoutDelegate;
+@property (nonatomic, assign, readonly) BOOL currentTabIconOnly;
 
 //UI Compoent
+- (NSView *)navigationView;
 - (ZMTabWidgets *)currentWidget;
 - (ZMHTabView *)currentTabView;
 
 //Tabs Resource
-- (NSMutableArray<ZMTabItem *> *)getItemsFromRegistedTabsAndselectedItem:(ZMTabItem **)selectedItem;
+- (NSMutableArray<ZMTabItem *> *)getItemsFromRegistedTabsAndselectedItem:(ZMTabItem *_Nullable*_Nullable)selectedItem;
 - (NSString *)getLastSelectedTabIDAfterLogin;
 - (ZMTabItem *)getTabItemWithTabIdentifier:(NSString *)identifier;
 - (void)setupTabItems;
 - (ZMTabItem *)findFirstPinTabItemWithSkipSelected:(BOOL)skipSelected;
+- (void)updateUnreadCount:(NSInteger)count forTabId:(NSString *)tabId;
 
 //Tabs Orders
 - (void)getCurrentNavListFromUserProfile;
@@ -49,7 +45,6 @@ extern NSString *kZMUserDefaultTabDisplayModeIconOnly;
 - (void)resetTabItemsOrderToDefault;
 - (void)resetNavIconList;
 - (void)scheduleTabSync;
-- (void)updateCurrentNavList;
 //Pin / Unpin
 - (nullable NSArray *)getPinList:(BOOL)isPin;
 - (BOOL)isFirstLoadNewTabs;
@@ -80,6 +75,7 @@ extern NSString *kZMUserDefaultTabDisplayModeIconOnly;
 /// Drives pin enforcement and force reset only.
 - (BOOL)isAdminEnforced;
 - (BOOL)handleAdminForceOverrideIfNeeded;
+- (BOOL)isFeatureToggleReady;
 /// Dynamic tabs and feature toggles have been applied — the tab set is complete.
 - (void)navTabsDidBecomeReady;
 - (void)ensureAtLeastOneVisibleTab;

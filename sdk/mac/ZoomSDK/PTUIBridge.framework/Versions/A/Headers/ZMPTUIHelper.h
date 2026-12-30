@@ -19,7 +19,6 @@
 - (void)prepareForZUIDestroy;
 - (void)showCrashPanel;
 
-- (BOOL)canJoinByIDNow;
 - (void)setStartMeetingScenarioLocation;
 - (BOOL)isMultiJoinSubProcess;
 - (BOOL)isLaunchedByWebJoin;
@@ -57,7 +56,6 @@
 - (NSImage * _Nullable)getLightCobrandingDialogLogo;
 - (NSImage * _Nullable)getDarkCobrandingDialogLogo;
 
-- (NSString *)ZoomDomain;
 
 - (BOOL)isQualtricsFeedbackEnabled;
 

@@ -10,6 +10,12 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@protocol ZMMTPollingMgrProtocol <NSObject>
+@optional
+- (void)pollWindowwClose;
+- (void)pollWindowResized:(NSInteger)width;
+@end
+
 typedef NS_ENUM(NSInteger, ZMPollType) {
     ZMPollTypeUnknown = 0,
     ZMPollTypeBasic,

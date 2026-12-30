@@ -64,6 +64,11 @@ namespace zui
     kModeless = kPopup | kBorder | kLayered | kToolWindow | kNoActivate
   };
 
+  enum class WindowShowMode {
+    kDefault,            // Use the platform's default show behavior.
+    kWithoutActivation,  // Show a non-modal window without requesting activation.
+  };
+
   enum class ControlPosition {
     kNone,
     kLeftTop,

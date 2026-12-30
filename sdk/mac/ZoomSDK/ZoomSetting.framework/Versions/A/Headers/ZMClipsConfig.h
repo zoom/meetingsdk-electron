@@ -13,8 +13,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (BOOL)allowClipsInMeeting;
 
-+ (BOOL)isClipsCEFWebKernelEnabled;
-
 @end
 
 NS_ASSUME_NONNULL_END

@@ -10,12 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class ZMMTMainSessionMgrSinkAdapter;
-
 @interface ZMConfMgrSinkAdapter : NSObject
-
-@property (nonatomic, readonly) BOOL isRegistered;
-@property (nonatomic, weak) ZMMTMainSessionMgrSinkAdapter* mainSessionMgrSinkAdapter;
 
 /// Register C++ Sink to Dispatcher
 - (void)ensureRegistered;

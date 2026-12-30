@@ -1,6 +1,3 @@
-import { onMounted } from 'vue'
-import { getSDKResult } from '../util'
-
 export default function (libuvAddon: any, zoomRawData: any) {
   const audioLibuvClientObj = libuvAddon.GetAudioLibuvClientObj()
 
@@ -36,15 +33,16 @@ export default function (libuvAddon: any, zoomRawData: any) {
     zoomRawData.UnSubscribeAudioRawdata()
   }
   
-  onMounted(() => {
+  const initializeAudioClient = () => {
     startAudioClient()
     setRenderAudioRawDataCB()
     initAudioRawDataHelper()
-  })
+  }
 
   return {
     handleSubscribeAudio,
     handleUnsubscribeAudio,
-    stopAudioClient
+    stopAudioClient,
+    initializeAudioClient
   }
 }

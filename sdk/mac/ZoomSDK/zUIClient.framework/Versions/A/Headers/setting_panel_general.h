@@ -38,12 +38,14 @@ public:
   void OnPTLogin();
   void UpdateThemeColor();
   void UpdateThemePanelVisibility();
+  void SyncAppearanceType();
   void SetAppInDarkMode(bool is_dark_mode);
   void UpdateAlwaysUseDarkThemeForMeetings();
   void UpdateTopNavigationUI();
   void UpdateAICompanionBarUI();
   void UpdateZoomPresenceWithOutlook();
   void UpdateZoomAssistant(bool need_update_phone = true);
+  void OnZoomComponentDownloadCompleted(CmmBool success);
   void OnUpdatesPolicyUpdated(const zpref::zPolicyList& policies);
   void OnUpdatesPolicyUpdated(zpref::zPolicyId policeId);
   void ResetIntegrationZoomWithOutlook();
@@ -128,6 +130,7 @@ public:
   zui::State<std::string> _aiCompanionTooltip;
 
   zui::State<bool> _showClearZoomAppsCache = false;
+  // Legacy ABI slot. Auto-call state is owned by CNotifSoundsSettingDataModel.
   SwitchControl  _callThisDeviceForScheduleMeeting;
   SwitchControl _useZoomAssistantForMeetings = { false,false,false };
   SwitchControl _useZoomAssistantForPhone = {false,false,false};
@@ -143,7 +146,7 @@ public:
   zui::State<bool> _runtime_test = false;
   zui::State<bool> _debug_switch = false;
   zui::State<bool> _automation = false;
-#if defined(BUILD_FOR_NORMAL_CLIENT) && defined(WIN32)
+#if (defined(BUILD_FOR_NORMAL_CLIENT) || defined(BUILD_FOR_VDI)) && defined(WIN32)
   zui::State<bool> _open_unified_settings = false;
   zui::State<bool> _enable_async_camera_access = false;
 #endif
@@ -152,6 +155,10 @@ public:
   zui::State<bool> _show_voice_translator_engine_selector = false;
   zui::State<bool> _show_zui_inspector = false;
   zui::State<bool> _meeting_plugin_enabled = false;
+#ifdef WIN32
+  zui::State<bool> _chatui_plugin_enabled = true;
+  zui::State<bool> _enable_new_my_notes = false;
+#endif
   zui::State<bool> _enable_self_pip_auto_hide = false;
 #ifdef __MACOS__
   zui::State<bool> _standalone_meeting_app_enabled = false;
@@ -175,6 +182,7 @@ public:
 
 private:
   bool app_in_dark_mode_ = false;
+  bool is_appearance_state_initialized_ = false;
   static CGeneralSettingDataModel* _instance;
   CmmBool is_init_with_au2_value_ = CmmFalse;
 };
@@ -192,8 +200,6 @@ public:
 private:
   void UpdateAppearanceResource();
   void UpdateAutoUpdateSpeedVisible();
-  void UpdateAutoCallTips();
-  void UpdateAutoCallTipVisible();
 
   void OnClickLearnMoreAboutUpdate();
 
@@ -207,8 +213,6 @@ private:
   zui::View GetZoomWorkPlaceVersionsView();
 
   zui::View GetPresenceStatusView();
-
-  zui::View GetScheduleMeetingView();
 
   zui::View GetZoomAppsView();
 
@@ -231,11 +235,6 @@ private:
   zui::Bind<std::vector<zui::any>> _autoUpdateSpeedData;
   zui::Bind<bool> _updateZoomAutoValue = true;
   
-  zui::Bind<bool> _autoCallValue = false;
-  zui::Bind<bool> _autoCallEnable = true;
-  zui::State<bool> _autoCallTipsVisible = false;
-  zui::State<std::string> _autoCallTips;
-
   zui::State<std::string> _bk_team_chat_siderbar = std::string("");
 };
 

@@ -12,6 +12,7 @@
 @optional
 
 - (void)onPhoneCallGenerate;
+- (void)onPhoneCallDialingEnded;
 - (void)onActiveCallTerminate;
 
 - (void)onPhoneCallStatusChanged;

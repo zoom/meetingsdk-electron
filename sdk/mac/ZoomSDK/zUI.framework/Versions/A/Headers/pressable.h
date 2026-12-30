@@ -29,12 +29,11 @@ namespace zui {
      * @tparam Views Variadic template for child views
      * @param views Child views to wrap
      */
-    template<typename... Views>
-    Pressable(Views&&... views)
+    Pressable(std::initializer_list<View> views = {})
       : InteractiveContainer(
           View::Type::Pressable,
           [this]() { return BuildPressable(); },
-          std::forward<Views>(views)...)
+          views)
     {
     }
 

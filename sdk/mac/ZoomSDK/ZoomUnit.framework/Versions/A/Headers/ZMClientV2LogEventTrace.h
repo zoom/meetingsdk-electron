@@ -17,6 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, assign) e_LogTrace_log_name logName;
 @property(nonatomic, assign) double errorCode;
 @property(nonatomic, copy) NSString * errorReason;
+@property(nonatomic, copy, nullable) NSString * traceId;
 
 @property (nonatomic, assign) ns_zoom_telemetry::ZMonitorLogCategory logCategoryType;
 

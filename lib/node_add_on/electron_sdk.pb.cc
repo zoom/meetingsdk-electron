@@ -80,6 +80,8 @@ PROTOBUF_CONSTEXPR InitSDKParams::InitSDKParams(
   , /*decltype(_impl_.videocapturemethod_)*/ 0
 
   , /*decltype(_impl_.usecustomui_)*/ false
+
+  , /*decltype(_impl_.enablefips_)*/ false
 } {}
 struct InitSDKParamsDefaultTypeInternal {
   PROTOBUF_CONSTEXPR InitSDKParamsDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
@@ -5424,6 +5426,9 @@ class InitSDKParams::_Internal {
   static void set_has_strbrandingname(HasBits* has_bits) {
     (*has_bits)[0] |= 64u;
   }
+  static void set_has_enablefips(HasBits* has_bits) {
+    (*has_bits)[0] |= 4194304u;
+  }
 };
 
 InitSDKParams::InitSDKParams(::PROTOBUF_NAMESPACE_ID::Arena* arena)
@@ -5480,6 +5485,8 @@ InitSDKParams::InitSDKParams(const InitSDKParams& from)
     , decltype(_impl_.videocapturemethod_) {}
 
     , decltype(_impl_.usecustomui_) {}
+
+    , decltype(_impl_.enablefips_) {}
   };
 
   _internal_metadata_.MergeFrom<std::string>(from._internal_metadata_);
@@ -5533,8 +5540,8 @@ InitSDKParams::InitSDKParams(const InitSDKParams& from)
     _this->_impl_.strbrandingname_.Set(from._internal_strbrandingname(), _this->GetArenaForAllocation());
   }
   ::memcpy(&_impl_.customizedlanguagetype_, &from._impl_.customizedlanguagetype_,
-    static_cast<::size_t>(reinterpret_cast<char*>(&_impl_.usecustomui_) -
-    reinterpret_cast<char*>(&_impl_.customizedlanguagetype_)) + sizeof(_impl_.usecustomui_));
+    static_cast<::size_t>(reinterpret_cast<char*>(&_impl_.enablefips_) -
+    reinterpret_cast<char*>(&_impl_.customizedlanguagetype_)) + sizeof(_impl_.enablefips_));
   // @@protoc_insertion_point(copy_constructor:com.electron.sdk.proto.InitSDKParams)
 }
 
@@ -5586,6 +5593,8 @@ inline void InitSDKParams::SharedCtor(::_pb::Arena* arena) {
     , decltype(_impl_.videocapturemethod_) { 0 }
 
     , decltype(_impl_.usecustomui_) { false }
+
+    , decltype(_impl_.enablefips_) { false }
 
   };
   _impl_.path_.InitDefault();
@@ -5678,10 +5687,10 @@ void InitSDKParams::Clear() {
         reinterpret_cast<char*>(&_impl_.videorendermode_) -
         reinterpret_cast<char*>(&_impl_.langid_)) + sizeof(_impl_.videorendermode_));
   }
-  if (cached_has_bits & 0x003f0000u) {
+  if (cached_has_bits & 0x007f0000u) {
     ::memset(&_impl_.videorawdatamemorymode_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.usecustomui_) -
-        reinterpret_cast<char*>(&_impl_.videorawdatamemorymode_)) + sizeof(_impl_.usecustomui_));
+        reinterpret_cast<char*>(&_impl_.enablefips_) -
+        reinterpret_cast<char*>(&_impl_.videorawdatamemorymode_)) + sizeof(_impl_.enablefips_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<std::string>();
@@ -5914,6 +5923,16 @@ const char* InitSDKParams::_InternalParse(const char* ptr, ::_pbi::ParseContext*
           goto handle_unusual;
         }
         continue;
+      // optional bool enableFips = 23;
+      case 23:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::uint8_t>(tag) == 184)) {
+          _Internal::set_has_enablefips(&has_bits);
+          _impl_.enablefips_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else {
+          goto handle_unusual;
+        }
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -6092,6 +6111,13 @@ failure:
     target = stream->WriteStringMaybeAliased(22, _s, target);
   }
 
+  // optional bool enableFips = 23;
+  if (cached_has_bits & 0x00400000u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        23, this->_internal_enablefips(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = stream->WriteRaw(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).data(),
         static_cast<int>(_internal_metadata_.unknown_fields<std::string>(::PROTOBUF_NAMESPACE_ID::internal::GetEmptyString).size()), target);
@@ -6205,7 +6231,7 @@ failure:
     }
 
   }
-  if (cached_has_bits & 0x003f0000u) {
+  if (cached_has_bits & 0x007f0000u) {
     // optional int32 videoRawdataMemoryMode = 14;
     if (cached_has_bits & 0x00010000u) {
       total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
@@ -6238,6 +6264,11 @@ failure:
 
     // optional bool useCustomUI = 21;
     if (cached_has_bits & 0x00200000u) {
+      total_size += 3;
+    }
+
+    // optional bool enableFips = 23;
+    if (cached_has_bits & 0x00400000u) {
       total_size += 3;
     }
 
@@ -6318,7 +6349,7 @@ void InitSDKParams::MergeFrom(const InitSDKParams& from) {
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x003f0000u) {
+  if (cached_has_bits & 0x007f0000u) {
     if (cached_has_bits & 0x00010000u) {
       _this->_impl_.videorawdatamemorymode_ = from._impl_.videorawdatamemorymode_;
     }
@@ -6336,6 +6367,9 @@ void InitSDKParams::MergeFrom(const InitSDKParams& from) {
     }
     if (cached_has_bits & 0x00200000u) {
       _this->_impl_.usecustomui_ = from._impl_.usecustomui_;
+    }
+    if (cached_has_bits & 0x00400000u) {
+      _this->_impl_.enablefips_ = from._impl_.enablefips_;
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
@@ -6374,8 +6408,8 @@ void InitSDKParams::InternalSwap(InitSDKParams* other) {
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.strbrandingname_, lhs_arena,
                                        &other->_impl_.strbrandingname_, rhs_arena);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(InitSDKParams, _impl_.usecustomui_)
-      + sizeof(InitSDKParams::_impl_.usecustomui_)
+      PROTOBUF_FIELD_OFFSET(InitSDKParams, _impl_.enablefips_)
+      + sizeof(InitSDKParams::_impl_.enablefips_)
       - PROTOBUF_FIELD_OFFSET(InitSDKParams, _impl_.customizedlanguagetype_)>(
           reinterpret_cast<char*>(&_impl_.customizedlanguagetype_),
           reinterpret_cast<char*>(&other->_impl_.customizedlanguagetype_));

@@ -41,7 +41,7 @@ public:
   zui::State<bool> _isShowWarning = false;
   zui::State<bool> _isShowChangePathBtn = true;
 
-  zui::State<bool> _selectStoragePathEachMeeting = false;
+  SwitchControl _selectStoragePathEachMeeting;
 
   zui::State<bool> _showCloudStorage = false;
   zui::State<bool> _showCloudStorageUsed = false;

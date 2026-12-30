@@ -288,5 +288,6 @@ typedef NS_ENUM(NSUInteger, ZMMessageButtonType){
 @property (nonatomic,weak,nullable) NSView *messageContentView;
 
 - (ZMChatMsgItemInfo *_Nullable)item;
+- (BOOL)isMeetingSession;
 
 @end

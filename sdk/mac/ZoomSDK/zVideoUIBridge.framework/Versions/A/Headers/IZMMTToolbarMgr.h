@@ -19,93 +19,50 @@
 #define ZMMTFitbarContentMarginTopBottom 2
 #define ZMMTFitbarContentMarginLeftRight 2
 
-typedef NS_ENUM(NSInteger, ZPConfToolBarButtonTag) {
-    ZPConfToolBarButtonTagNone,
-    ZPConfToolBarButtonTagAudio = 1,
-    ZPConfToolBarButtonTagAudioOrAudioSetting,
-    ZPConfToolBarButtonTagAudioMenu,
-    ZPConfToolBarButtonTagAudioCompanionMic,
-    ZPConfToolBarButtonTagAudioCompanionSpeaker,
-    ZPConfToolBarButtonTagVideo,
-    ZPConfToolBarButtonTagParticipant,
-    ZPConfToolBarButtonTagChat,
-    ZPConfToolBarButtonTagBackstage,
-    ZPConfToolBarButtonTagBO,
-    ZPConfToolBarButtonTagNewBO,
-    ZPConfToolBarButtonTagPolling,
-    ZPConfToolBarButtonTagBilling,
-    ZPConfToolBarButtonTagClosedCaption,
-    ZPConfToolBarButtonTagInterpretation,
-    ZPConfToolBarButtonTagReacitons,
-#ifdef ENABLE_ZAPP
-    ZPConfToolBarButtonTagZoomApps,
-#endif
-    ZPConfToolBarButtonTagZoomIQ,
-    ZPConfToolBarButtonTagCertifications,
-    ZPConfToolBarButtonTagRecord,
-    ZPConfToolBarButtonTagQA,
-    ZPConfToolBarButtonTagMore,
-    ZPConfToolBarButtonTagDoc,
-    ZPConfToolBarButtonTagWhiteboard,
-    ZPConfToolBarButtonTagNewNotes,
-    ZPConfToolBarButtonTagMeetingInfo,
-    ZPConfToolBarButtonTagNotes,
-    ZPConfToolBarButtonTagSidecar,
-    ZPConfToolBarButtonTagMoreFeatures,
-    ZPConfToolBarButtonTagHand,
-    ZPConfToolBarButtonTagEnterCompanion,
-    ZPConfToolBarButtonTagLeaveCompanion,
-    ZPConfToolBarButtonTagImprovedCompanion,
-    ZPConfToolBarButtonTagRoomController,
-    ZPConfToolBarButtonTagMediaStream,
-    ZPConfToolBarButtonTagClinicalNote,
-    ZPConfToolBarButtonTagVoiceTranslation,
-    ZPConfToolBarButtonTagTranscript,
-    ZPConfToolBarButtonTagSettings,
-    ZPConfToolBarButtonTagZoomRoom,
-    ZPConfToolBarButtonTagLivestream,
-    ZPConfToolBarButtonTagIncomingStream,
-    ZPConfToolBarButtonTagStudioRecording,
-    ZPConfToolBarButtonTagShare,
-    ZPConfToolBarButtonTagHostTools,
-    ZPConfToolBarButtonTagSupport,
-    ZPConfToolBarButtonTagLeave,
-};
-
 NS_ASSUME_NONNULL_BEGIN
+
+@class ZMToolBarComponent, ZMMTBaseViewController;
 
 /**
  * @router ZMMTShared
  */
 @protocol IZPConfToolbarController <ZMRoutableObject>
-- (nullable __kindof NSView *)buttonWithTag:(ZPConfToolBarButtonTag)tag;
-- (nullable __kindof NSView *)buttonWithTag:(ZPConfToolBarButtonTag)tag needMoreButton:(BOOL)needMoreButton;
-// The return value is kind of class ZMToolbarComponent
-- (nullable id)componentWithTag:(ZPConfToolBarButtonTag)tag;
-- (void)updateButtonWithTag:(ZPConfToolBarButtonTag)tag;
-- (void)updateButtonWithTag:(ZPConfToolBarButtonTag)tag needRelayoutUI:(BOOL)needRelayoutUI;
-- (void)updateButtonWithTag:(ZPConfToolBarButtonTag)tag needRelayoutUI:(BOOL)needRelayoutUI needDelay:(BOOL)needDelay;
+@property (nonatomic, assign) BOOL isLeavingMeeting;
 
-- (void)tryToPinButtonWithTag:(ZPConfToolBarButtonTag)tag;
+- (nullable __kindof NSView *)buttonWithContentId:(NSString *)contentId;
+- (nullable __kindof NSView *)buttonWithContentId:(NSString *)contentId needMoreButton:(BOOL)needMoreButton;
+- (nullable ZMToolBarComponent *)componentWithContentId:(NSString *)contentId;
+- (nullable ZMToolBarComponent *)centerToolbarComponentWithIdentifier:(NSString *)identifier;
+- (void)updateButtonWithContentId:(NSString *)contentId;
+- (void)updateButtonWithContentId:(NSString *)contentId needRelayoutUI:(BOOL)needRelayoutUI;
+- (void)updateButtonWithContentId:(NSString *)contentId needRelayoutUI:(BOOL)needRelayoutUI needDelay:(BOOL)needDelay;
+
+- (BOOL)try2ShowToolbar;
 
 - (void)updateAudio;
-- (void)updateChatBadge;
+- (void)updateAudioCloseMenu;
 
-- (void)showReactionsMenu;
-- (void)closeReactionsMenu;
-- (BOOL)isReactionsMenuShowing;
-- (void)showMoreEmojiMenu;
+- (void)closeVideoOptionMenu;
+- (void)closeBOMenu;
+- (void)closeSupportMenu;
+- (void)closeSecurityControlMenu;
+- (void)closeShareMenu;
 
 - (void)showCCTip:(NSString *)tipString;
 - (void)hideCCTip;
 - (void)onCCFirstMsgReceived;
+- (void)waitListMsgReceived;
+- (void)setBOUnsignedUserCount:(int)inCount;
+- (void)updateBOButton:(BOOL)withTip;
+- (void)updateZAppBadge:(NSUInteger)count;
+- (void)showRecordErrorBadge;
+- (void)startParticipantFlashTimer;
+- (void)stopParticipantFlash;
+- (void)userJoinById:(int)userID;
+- (void)userLeftById:(int)userID;
+- (void)showUSBDeviceTip:(NSString *)deviceName micId:(NSString *)micID spkId:(NSString *)spkID;
+- (void)closeUSBDeviceTip;
 - (void)updateUI;
-
-// Implementated at category.
-@optional
-- (BOOL)isToolbarAvailableInterpretLanguageTipShowing;
-- (BOOL)isToolbarInterpretationMicStateEnabledTipShowing;
-- (BOOL)isToolbarInterpretationMicStateDisabledTipShowing;
 
 @end
 
@@ -116,17 +73,54 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @router ZMMTShared
  */
+@class ZMMTBaseViewController;
 @protocol IZMMTToolbarMgr <ZMRoutableObject>
 @property (nonatomic, retain, readonly, nullable) ZMMTBaseViewController<IZPConfToolbarController> *toolbarController;
 @property (nonatomic, assign, readonly) BOOL needShowUserInfo;
 
+- (void)initUI;
+- (nullable NSView *)getButtonContainer;
 - (BOOL)isToolbarHidden;
+- (void)relayoutUI;
+- (void)onMouseEntered:(NSView *)view;
+- (void)onMouseMoved:(NSView *)view;
+- (void)onMouseExited:(NSView *)view;
 - (void)showToolbar:(int)inTimeInterval;
 - (void)hideToolbar;
+- (void)hideAllTips;
+- (void)closeVideoOptionMenu;
+- (void)updateToolbarShowing:(BOOL)notAllowAutoHidden;
+- (void)switch2Sharing:(BOOL)flag status:(BOOL)isSending;
+- (void)onPTSIPCallStatusChanged;
+- (void)updateHost;
+- (void)becomeHostCoHost;
+- (void)loseHostCoHost;
+- (void)otherUserBecomeOrLoseHostCoHost;
+- (void)onUserUpdated;
+- (void)onSwitchMinimalVideoMode:(BOOL)toMinimal;
+- (void)onSwitchSilentMode:(BOOL)toSilent;
+
+/// Registers a center-toolbar component.  The component identifier is the
+/// contract between a feature module and VideoUI's layout policy.
+- (void)registerToolbarComponent:(ZMToolBarComponent *)component;
+- (void)registerToolbarComponent:(ZMToolBarComponent *)component completion:(nullable dispatch_block_t)completion;
+- (void)unregisterToolbarComponentWithIdentifier:(NSString *)identifier;
+- (void)tryToPinComponentWithContentId:(NSString *)contentId;
+
+/// Registers a left-toolbar component (e.g. Audio Companion Mic/Speaker).
+/// Preferred order is Audio → Mic → Speaker → Video → companion leave/enter.
+- (void)registerLeftToolbarComponent:(ZMToolBarComponent *)component;
+- (void)registerLeftToolbarComponent:(ZMToolBarComponent *)component completion:(nullable dispatch_block_t)completion;
 
 //Telemetry
 - (NSArray<NSString*>*)visibleItems;
 - (NSArray<NSString*>*)moreMenuItems;
+@end
+
+/**
+ * @router ZMMTShared
+ */
+@protocol IZMMTToolbarMgrEx <ZMRoutableObject>
 @end
 
 NS_ASSUME_NONNULL_END

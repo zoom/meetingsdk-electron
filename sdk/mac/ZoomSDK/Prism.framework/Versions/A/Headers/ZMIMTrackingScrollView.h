@@ -112,6 +112,8 @@ typedef NS_ENUM(NSUInteger, ZMScrollLoadingState) {
 
 @property (assign) NSInteger type;
 @property (readonly, assign) NSInteger hoveredRow;
+/// Enables touch-click hover handling. Defaults to NO.
+@property (nonatomic, assign) BOOL touchToHover;
 
 @property (nonatomic,copy) BOOL (^interceptKeyDownBlock)(NSEvent *);
 

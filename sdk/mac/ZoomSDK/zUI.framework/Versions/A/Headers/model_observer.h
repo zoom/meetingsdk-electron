@@ -58,7 +58,7 @@ public:
   virtual void OnViewUpdate(bool needNotifySwift) {}
   virtual void OnInternalViewUpdate() {}
   virtual void Calc(){}
-  virtual int UseCount() { return 1; }
+  virtual long UseCount() { return 1; }
 
   int GetBindId() const { return _bindId; }
   void SetBindId(int bindId) { _bindId = bindId; }

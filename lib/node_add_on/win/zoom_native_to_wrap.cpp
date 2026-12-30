@@ -53,6 +53,15 @@ ZNSDKError Map2WrapDefine(ZOOM_SDK_NAMESPACE::SDKError err)
 	case ZOOM_SDK_NAMESPACE::SDKERR_INTERNAL_ERROR:	
 		zn_err_ = ZNSDKERR_INTERNAL_ERROR;
 		break;
+	case ZOOM_SDK_NAMESPACE::SDKERR_FIPS_INITIALIZATION_FAILED:
+		zn_err_ = ZNSDKERR_FIPS_INITIALIZATION_FAILED;
+		break;
+	case ZOOM_SDK_NAMESPACE::SDKERR_FIPS_RESTART_REQUIRED:
+		zn_err_ = ZNSDKERR_FIPS_RESTART_REQUIRED;
+		break;
+	case ZOOM_SDK_NAMESPACE::SDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN:
+		zn_err_ = ZNSDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN;
+		break;
 	case ZOOM_SDK_NAMESPACE::SDKERR_NO_AUDIODEVICE_ISFOUND:
 		zn_err_ = ZNSDKERR_NO_AUDIODEVICE_ISFOUND;
 		break;
@@ -394,6 +403,9 @@ ZNMeetingFailCode Map2WrapDefine(ZOOM_SDK_NAMESPACE::MeetingFailCode code)
         break;
     case ZOOM_SDK_NAMESPACE::MEETING_FAIL_ON_BEHALF_TOKEN_NOT_MATCH_MEETING:
         zn_code = ZNMEETING_FAIL_ON_BEHALF_TOKEN_NOT_MATCH_MEETING;
+        break;
+    case ZOOM_SDK_NAMESPACE::MEETING_FAIL_APP_ZAK_JOIN_DISABLED:
+        zn_code = ZNMEETING_FAIL_APP_ZAK_JOIN_DISABLED;
         break;
     case ZOOM_SDK_NAMESPACE::MEETING_FAIL_JMAK_USER_EMAIL_NOT_MATCH:
         zn_code = ZNMEETING_FAIL_JMAK_USER_EMAIL_NOT_MATCH;
@@ -906,6 +918,12 @@ ZNMeetingReminderType Map2WrapDefine(ZOOM_SDK_NAMESPACE::MeetingReminderType typ
 		break;
 	case ZOOMSDK::TYPE_AIC_RESTRICT_NOTIFY_DISCLAIMER:
 		zn_reminder_type = ZNTYPE_AIC_RESTRICT_NOTIFY_DISCLAIMER;
+		break;
+	case ZOOMSDK::TYPE_TRANSCRIPT_DISCLAIMER:
+		zn_reminder_type = ZNTYPE_TRANSCRIPT_DISCLAIMER;
+		break;
+	case ZOOMSDK::TYPE_CONSOLIDATED_CUSTOM_DISCLAIMER:
+		zn_reminder_type = ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER;
 		break;
 	default:
 		break;
@@ -1957,6 +1975,7 @@ ZNZoomSDKSharingSourceInfo ConvertSDKSharingSourceInfoToZNSharingSourceInfo(ZOOM
 	zn_shareInfo.isShowingInSecondView = shareInfo.isShowingInSecondView;
 	zn_shareInfo.isCanBeRemoteControl = shareInfo.isCanBeRemoteControl;
 	zn_shareInfo.bEnableOptimizingVideoSharing = shareInfo.bEnableOptimizingVideoSharing;
+	zn_shareInfo.bEnableShareAudio = shareInfo.bEnableShareAudio;
 	zn_shareInfo.contentType = Map2WrapDefine(shareInfo.contentType);
 	zn_shareInfo.windowID = reinterpret_cast<uint64_t>(shareInfo.hwndSharedApp);
 	if (shareInfo.monitorID)

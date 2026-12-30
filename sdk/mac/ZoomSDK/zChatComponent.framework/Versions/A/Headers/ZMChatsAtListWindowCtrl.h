@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import <ZoomUnit/ZMTableViewUtilCellView.h>
+#import <zChatComponent/ZMTableViewUtilCellView.h>
 #import <zChatComponent/ZMChatsAtListEntity.h>
 
 @class ZMBuddyAdapter;

@@ -1,0 +1,7 @@
+[fips_sect]
+activate = 1
+conditional-errors = 0
+security-checks = 1
+tls1-prf-ems-check = 1
+drbg-no-trunc-md = 1
+module-mac = 4D:44:F8:94:42:A1:04:9E:25:D8:C2:1A:B2:DB:CD:46:07:A9:EF:C2:55:5F:51:6E:08:24:12:36:67:C6:6C:4D

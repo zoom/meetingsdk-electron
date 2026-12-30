@@ -97,18 +97,24 @@ namespace zui
 		Dropdown& unselectedTip(const Bind<std::string>& tip);
 
 		/**
-		 * @brief Adds Text options to the dropdown (variadic template)
-		 * @tparam Args Template parameter pack for Text objects
-		 * @param args Variable number of Text objects to add as options
+		 * @brief Adds a non-template list of Text options to the dropdown
+		 * @param args Text objects to add as options
 		 * @return Reference to this dropdown for method chaining
 		 */
-	template<typename... Args,
-		typename = typename std::enable_if<std::conjunction<std::is_same<Args, Text>...>::value>::type>
-		Dropdown& option(Args&&... args)
-	{
-		ProcessArgs(args...);
-		return *this;
-	}
+		Dropdown& option(std::initializer_list<Text> args)
+		{
+			for (const auto& text : args)
+				DoOptionArgs(const_cast<Text&>(text));
+			return *this;
+		}
+		Dropdown& option(const Text& a) { return option({a}); }
+		Dropdown& option(const Text& a, const Text& b) { return option({a, b}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c) { return option({a, b, c}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c, const Text& d) { return option({a, b, c, d}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c, const Text& d, const Text& e) { return option({a, b, c, d, e}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c, const Text& d, const Text& e, const Text& f) { return option({a, b, c, d, e, f}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c, const Text& d, const Text& e, const Text& f, const Text& g) { return option({a, b, c, d, e, f, g}); }
+		Dropdown& option(const Text& a, const Text& b, const Text& c, const Text& d, const Text& e, const Text& f, const Text& g, const Text& h) { return option({a, b, c, d, e, f, g, h}); }
 
 		/**
 		 * @brief Adds options from a list of Text objects
@@ -158,6 +164,9 @@ namespace zui
 		 */
 		Dropdown& size(const Dropdown::Size& size);
 
+    // Use the nearest interactive container hover for disabled visuals where supported.
+    Dropdown& hoverWithParent(bool enabled = true);
+
 		/**
 		 * @brief Selects an option by its text content
 		 * @param option The text of the option to select
@@ -201,169 +210,7 @@ namespace zui
 		/// @brief Internal method to handle Text option arguments
 		void DoOptionArgs(Text& arg);
 
-		/**
-		 * @brief Internal template method to process multiple option arguments
-		 * @tparam Arg First argument type
-		 * @tparam Rest Remaining argument types
-		 * @param arg First argument
-		 * @param rest Remaining arguments
-		 */
-	template<typename Arg, typename... Rest,
-		typename = typename std::enable_if<std::conjunction<std::is_same<Arg, Text>, std::is_same<Rest, Text>...>::value>::type>
-		void ProcessArgs(Arg& arg, Rest&... rest)
-	{
-		DoOptionArgs(arg);
-		ProcessArgs(rest...);
-	}
-
-		/// @brief Base case for ProcessArgs template recursion
-		void ProcessArgs() { }
 	};
 
-namespace p
-{
-
-  // Dropdown-specific pipe modifiers
-  class ZUI_API dropdownUnselectedTip : public PipeModifier
-  {
-  public:
-    explicit dropdownUnselectedTip(const Bind<std::string>& tip);
-    ~dropdownUnselectedTip();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownStyle : public PipeModifier
-  {
-  public:
-    explicit dropdownStyle(const Dropdown::Style& style);
-    ~dropdownStyle();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownSize : public PipeModifier
-  {
-  public:
-    explicit dropdownSize(const Dropdown::Size& size);
-    ~dropdownSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownSelectText : public PipeModifier
-  {
-  public:
-    explicit dropdownSelectText(const Bind<std::string>& option);
-    ~dropdownSelectText();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownSelectIndex : public PipeModifier
-  {
-  public:
-    explicit dropdownSelectIndex(const Bind<int>& index);
-    ~dropdownSelectIndex();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownFullDisplay : public PipeModifier
-  {
-  public:
-    explicit dropdownFullDisplay();
-    ~dropdownFullDisplay();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownDisableFullDisplay : public PipeModifier
-  {
-  public:
-    explicit dropdownDisableFullDisplay();
-    ~dropdownDisableFullDisplay();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownOnOpened : public PipeModifier
-  {
-  public:
-    explicit dropdownOnOpened(const std::function<void()>& cb);
-    ~dropdownOnOpened();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownOnEditTextChanged : public PipeModifier
-  {
-  public:
-    explicit dropdownOnEditTextChanged(const std::function<void(const std::string&)>& cb);
-    ~dropdownOnEditTextChanged();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API dropdownLabel : public PipeModifier
-  {
-  public:
-    explicit dropdownLabel(const Bind<std::string>& label);
-    ~dropdownLabel();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  // Note: option() methods with various overloads are too complex for simple pipe modifiers
-  // due to their template and variadic nature. Users should use dot notation for these.
-
-  namespace discover {
-    namespace by_view {
-      namespace dropdown {
-        using zui::p::dropdownUnselectedTip;
-        using zui::p::dropdownStyle;
-        using zui::p::dropdownSize;
-        using zui::p::dropdownSelectText;
-        using zui::p::dropdownSelectIndex;
-        using zui::p::dropdownFullDisplay;
-        using zui::p::dropdownDisableFullDisplay;
-        using zui::p::dropdownOnOpened;
-        using zui::p::dropdownOnEditTextChanged;
-        using zui::p::dropdownLabel;
-      }
-    }
-  }
-
-} // namespace p
 
 }

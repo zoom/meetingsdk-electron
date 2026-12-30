@@ -4,7 +4,7 @@
       <el-divider>Video</el-divider>
       <div class="in-line">
         <span>User List</span>
-        <el-select v-model="active_user" placeholder="Select" @focus="getParticipantsList">
+        <el-select v-model="active_user" placeholder="Select" @focus="rawDataClients?.user.getParticipantsList()">
           <el-option v-for="(item, index) in userList" :key="item.value" :label="item.label" :value="item.value"></el-option>
         </el-select>
       </div>
@@ -20,14 +20,14 @@
           <el-option v-for="(item, index) in 4" :key="index" :label="`recv_handle_${index}`" :value="index"></el-option>
         </el-select>
       </div>
-      <el-button type="primary" round plain :disabled="userList.length==0" @click="handleSubscribeVideo(video_resolution, subVideo_recever_handle, active_user)">Subscribe Video</el-button>
+      <el-button type="primary" round plain :disabled="!initialized || userList.length == 0" @click="rawDataClients?.video.handleSubscribeVideo(video_resolution, subVideo_recever_handle, active_user)">Subscribe Video</el-button>
       <div class="in-line">
         <span>Recever Handle</span>
         <el-select v-model="unSubVideo_recever_handle" placeholder="Select">
           <el-option v-for="(item, index) in 4" :key="index" :label="`recv_handle_${index}`" :value="index"></el-option>
         </el-select>
       </div>
-      <el-button type="primary" round plain :disabled="userList.length==0" @click="handleUnSubscribeVideo(unSubVideo_recever_handle)">UnSubscribe Video</el-button>
+      <el-button type="primary" round plain :disabled="!initialized || userList.length == 0" @click="rawDataClients?.video.handleUnSubscribeVideo(unSubVideo_recever_handle)">UnSubscribe Video</el-button>
       <el-divider>Share</el-divider>
       <div class="in-line">
         <span>Sharing List</span>
@@ -37,15 +37,15 @@
       </div>
       <div class="in-line">
         <span>Resolution</span>
-        <el-select v-model="share_resolution" placeholder="Select" @change="changeShareRawDataResolution(share_resolution)">
+        <el-select v-model="share_resolution" placeholder="Select" @change="rawDataClients?.share.changeShareRawDataResolution(share_resolution)">
           <el-option v-for="(item, index) in resolution_options" :key="index" :label="item.label" :value="item.value"></el-option>
         </el-select>
       </div>
-      <el-button type="primary" round plain :disabled="shareUserList.length==0" @click="handleSubscribeShare(share_resolution, active_share)">Subscribe Share</el-button>
-      <el-button type="primary" round plain :disabled="shareUserList.length==0" @click="handleUnSubscribeShare">UnSubscribe Share</el-button>
+      <el-button type="primary" round plain :disabled="!initialized || shareUserList.length == 0" @click="rawDataClients?.share.handleSubscribeShare(share_resolution, active_share)">Subscribe Share</el-button>
+      <el-button type="primary" round plain :disabled="!initialized || shareUserList.length == 0" @click="rawDataClients?.share.handleUnSubscribeShare">UnSubscribe Share</el-button>
       <el-divider>Audio</el-divider>
-      <el-button type="primary" round plain @click="handleSubscribeAudio">Subscribe Audio</el-button>
-      <el-button type="primary" round plain @click="handleUnsubscribeAudio">UnSubscribe Audio</el-button>
+      <el-button type="primary" round plain :disabled="!initialized" @click="rawDataClients?.audio.handleSubscribeAudio">Subscribe Audio</el-button>
+      <el-button type="primary" round plain :disabled="!initialized" @click="rawDataClients?.audio.handleUnsubscribeAudio">UnSubscribe Audio</el-button>
     </div>
     <div class="render">
       <el-divider>Share</el-divider>
@@ -62,47 +62,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
+import { ref, shallowRef, onMounted, onBeforeUnmount } from 'vue'
 import { ZoomMeetingStatus, ShareStatus, RawDataStatus } from '../../../lib/settings.js'
 import CanvasRender from '../../assets/ts/CanvasRender.js'
-import pipeClient from '../../assets/ts/rawdata/pipe'
 import rawDataUser from '../../assets/ts/rawdata/user'
 import rawDataAudio from '../../assets/ts/rawdata/audio'
 import rawDataVideo from '../../assets/ts/rawdata/video'
 import rawDataShare from '../../assets/ts/rawdata/share'
-const remote = window.require('@electron/remote')
-const zoomMeeting = remote.app.zoomSdkModule.Meeting
-const zoomRawData = remote.app.zoomSdk.RawData()
-const zoomMeetingVideo = remote.app.zoomSdkModule.Meeting.GetMeetingVideo()
-const zoomMeetingShare = remote.app.zoomSdkModule.Meeting.GetMeetingShare()
-const zoomMeetingParticipants = remote.app.zoomSdkModule.Meeting.GetMeetingParticipantsCtrl()
-const { platform, arch } = remote.app
-let nativeSdkPath, libuvAddon: any
-try {
-  switch (`${platform}:${arch}`) {
-    case 'win32:ia32':
-      nativeSdkPath = 'sdk/win32'
-      break;
-    case 'win32:x64':
-      nativeSdkPath = 'sdk/win64'
-      break;
-    case 'darwin:x64': 
-    case 'darwin:arm64':
-      nativeSdkPath = 'sdk/mac'
-      break;
-  }
-  require(`../../../${nativeSdkPath}/zoomsdk_napi_util.node`)
-  libuvAddon = require(`../../../${nativeSdkPath}/zoomsdk_render.node`).exports()
-} catch (error) {
-  console.log(error)
+const active_user = ref()
+const userList = ref<any[]>([])
+const subscribedVideoList = ref<any[]>([])
+let remote: any, zoomMeeting: any, zoomRawData: any, zoomMeetingVideo: any, zoomMeetingShare: any, zoomMeetingParticipants: any
+type RawDataClients = {
+  user: ReturnType<typeof rawDataUser>
+  video: ReturnType<typeof rawDataVideo>
+  share: ReturnType<typeof rawDataShare>
+  audio: ReturnType<typeof rawDataAudio>
 }
-
-pipeClient(libuvAddon, platform)
-let { active_user, userList, getParticipantsList } = rawDataUser()
-let { videoLibuvClientObj, subscribedVideoList, startPreviewDevice, handleSubscribeVideo, handleUnSubscribeVideo, changeVideoRawDataResolution, stopVideoClient } = rawDataVideo(libuvAddon, zoomRawData)
-let { shareLibuvClientObj, shareRecvHandle, handleSubscribeShare, handleUnSubscribeShare, changeShareRawDataResolution, stopShareClient } = rawDataShare(libuvAddon, zoomRawData)
-let { handleSubscribeAudio, handleUnsubscribeAudio, stopAudioClient } = rawDataAudio(libuvAddon, zoomRawData)
-
+const rawDataClients = shallowRef<RawDataClients>()
 const resolution_options = ref([{label: '90P', value: 0}, {label: '180P', value: 1}, {label: '360P', value: 2}, {label: '720P', value: 3}])
 const video_resolution = ref(0)
 const subVideo_recever_handle = ref(0)
@@ -111,7 +88,13 @@ const active_share = ref()
 const shareUserList = ref<any[]>([])
 const share_resolution = ref(3)
 let rawdataStatusObj: any = {}
-let videoRenderList: any = [null, null, null, null], canvasShare, shareRender: any
+let unsubscribeMeetingStatus: (() => void) | undefined
+let disposed = false
+const initialized = ref(false)
+let renderFrame = 0
+let initializeFrame = 0
+let pendingMeetingStatus: [number, number] | undefined
+let videoRenderList: any = [null, null, null, null], shareRender: any
 let croppingParams = {
   top: '0',
   left: '0',
@@ -120,16 +103,16 @@ let croppingParams = {
   rotation: '0'
 }
 
-const meetingstatuscb = (meetingStatus: string, result: string) => {
+const meetingstatuscb = (meetingStatus: number, result: number) => {
   let statusContent = Object.keys(ZoomMeetingStatus).find(k => ZoomMeetingStatus[k] == meetingStatus)
   console.log('meetingstatuscb', meetingStatus, result, statusContent)
   if (statusContent == 'MEETING_STATUS_INMEETING') {
-    getParticipantsList()
-    handleUnSubscribeVideo(3)
+    rawDataClients.value?.user.getParticipantsList()
+    rawDataClients.value?.video.handleUnSubscribeVideo(3)
   } else if (statusContent == 'MEETING_STATUS_DISCONNECTING') {
-    stopVideoClient()
-    stopShareClient()
-    stopAudioClient()
+    rawDataClients.value?.video.stopVideoClient()
+    rawDataClients.value?.share.stopShareClient()
+    rawDataClients.value?.audio.stopAudioClient()
     remote.getCurrentWindow().close()
   }
 }
@@ -138,7 +121,7 @@ const onRawDataStatusChanged = (status: number, recv_handle: number) => {
   console.log('onRawDataStatusChanged', status, recv_handle)
   rawdataStatusObj[recv_handle] = status
   if (status == RawDataStatus.RawData_Off) {
-    if (recv_handle == shareRecvHandle) {
+    if (recv_handle === rawDataClients.value?.share.shareRecvHandle) {
       shareRender.clear()
     } else {
       videoRenderList[recv_handle].clear()
@@ -151,7 +134,7 @@ const onUserJoin = (userId_list: any) => {
   for (let i = 0; i < userId_list.length; i++) {
     let userObj = zoomMeetingParticipants.GetUserInfoByUserID(userId_list[i].userid)
     console.log('onUserJoin', userObj)
-    if (userObj.userID) {
+    if (userObj?.userID) {
       let obj = {
         value: userObj.userID,
         label: `${userObj.userName} - ${userObj.isVideoOn ? 'video on': 'video off'}`
@@ -173,11 +156,11 @@ const onUserLeft = (userId_list: any) => {
     }
     userList.value = tempList.filter((item: object) => item)
     if (userId_list[index].userid == active_user.value) {
-      active_user.value = userList.value[0]
+      active_user.value = userList.value[0]?.value
     }
     for (let sub_index = 0; sub_index < subscribedVideoList.value.length; sub_index++) {
       if (subscribedVideoList.value[sub_index]&&subscribedVideoList.value[sub_index].userID == userId_list[index].userid) {
-        handleUnSubscribeVideo(sub_index)
+        rawDataClients.value?.video.handleUnSubscribeVideo(sub_index)
         videoRenderList[sub_index].clear()
       }
     }
@@ -228,8 +211,8 @@ const onSharingStatus = (shareInfo: any) => {
     }
     shareUserList.value = tempList.filter((item: object) => item)
     if (shareInfo.shareSourceID == active_share.value) {
-      handleUnSubscribeShare()
-      active_share.value = shareUserList.value.length > 0 ? shareUserList.value[0]: ''
+      rawDataClients.value?.share.handleUnSubscribeShare()
+      active_share.value = shareUserList.value[0]?.value ?? ''
       shareRender.clear()
     }
   }
@@ -246,64 +229,95 @@ const onRenderShareRawDataReceived = (format: string, recv_handle: number, datab
   }
 }
 
-const handleMsg = (event: any) => {
-  if (event.type == 'message') {
-    let { meetingStatus, result } = event.data
-    if (Number.isInteger(meetingStatus) || Number.isInteger(result)) {
-      meetingstatuscb(meetingStatus, result)
-    }
-  }
-}
-
 const beforeUnload = () => {
-  for (let i = 0; i <= 4; i++) {
-    let obj = {
-      recv_handle: i
+  disposed = true
+  cancelAnimationFrame(renderFrame)
+  cancelAnimationFrame(initializeFrame)
+  if (zoomRawData) {
+    for (let i = 0; i <= 4; i++) {
+      let obj = {
+        recv_handle: i
+      }
+      zoomRawData.UnSubscribe(obj)
+      zoomRawData.DestroyRenderer(obj)
     }
-    zoomRawData.UnSubscribe(obj)
-    zoomRawData.DestroyRenderer(obj)
   }
-  zoomMeeting.LeaveMeeting()
+  zoomMeeting?.LeaveMeeting()
 }
 
-onBeforeMount(() => {
-  for (let i = 0; i <= 4; i++) {
-    let obj = {
-      recv_handle: i
+const initializeRawData = () => {
+  if (disposed || initialized.value) return
+  try {
+    remote = window.require('@electron/remote')
+    zoomMeeting = remote.app.zoomSdkModule.Meeting
+    zoomRawData = remote.app.zoomSdk.RawData()
+    zoomMeetingVideo = remote.app.zoomSdkModule.Meeting.GetMeetingVideo()
+    zoomMeetingShare = remote.app.zoomSdkModule.Meeting.GetMeetingShare()
+    zoomMeetingParticipants = remote.app.zoomSdkModule.Meeting.GetMeetingParticipantsCtrl()
+
+    const libuvAddon = window.require('zoom-meeting-sdk/rawdata').exports()
+    console.log('SetPipeClientInitParam', window.zoomElectronBridge.setRawDataPipeInitParam())
+    const userClient = rawDataUser(active_user, userList)
+    userClient.setMeetingHostChangeCB()
+
+    const videoClient = rawDataVideo(libuvAddon, zoomRawData, subscribedVideoList)
+
+    const shareClient = rawDataShare(libuvAddon, zoomRawData)
+
+    const audioClient = rawDataAudio(libuvAddon, zoomRawData)
+    rawDataClients.value = { user: userClient, video: videoClient, share: shareClient, audio: audioClient }
+
+    for (let i = 0; i <= 4; i++) {
+      zoomRawData.CreateRenderer({ recv_handle: i })
     }
-    zoomRawData.CreateRenderer(obj);
+    for (let i = 0; i < 4; i++) {
+      videoRenderList[i] = new CanvasRender(document.querySelector(`#canvasVideo${i}`))
+      videoRenderList[i].clear()
+    }
+    shareRender = new CanvasRender(document.querySelector('#canvasShare'))
+    shareRender.clear()
+
+    zoomMeetingParticipants.SetMeetingUserJoinCB(onUserJoin)
+    zoomMeetingParticipants.SetMeetingUserLeftCB(onUserLeft)
+    let ret = zoomMeetingVideo.MeetingVideo_SetMeetingVideoStatusCB(onUserVideoStatusChange)
+    console.log('MeetingVideo_SetMeetingVideoStatusCB', ret)
+    ret = zoomRawData.SetonRawDataStatusChangedCB(onRawDataStatusChanged)
+    console.log('SetonRawDataStatusChangedCB', ret)
+    ret = videoClient.videoLibuvClientObj.SetRenderVideoRawDataCB(onRenderVideoRawDataReceived)
+    console.log('SetRenderVideoRawDataCB', ret)
+    ret = zoomMeetingShare.MeetingShare_SetOnSharingStatusCB(onSharingStatus)
+    console.log('MeetingShare_SetOnSharingStatusCB', ret)
+    ret = shareClient.shareLibuvClientObj.SetRenderShareRawDataCB(onRenderShareRawDataReceived)
+    console.log('SetRenderShareRawDataCB', ret)
+
+    videoClient.startVideoClient()
+    shareClient.startShareClient()
+    audioClient.initializeAudioClient()
+    videoClient.startPreviewDevice()
+    initialized.value = true
+    if (pendingMeetingStatus) meetingstatuscb(...pendingMeetingStatus)
+    pendingMeetingStatus = undefined
+  } catch (error) {
+    console.error('Failed to initialize RawData:', error)
   }
-  zoomMeetingParticipants.SetMeetingUserJoinCB(onUserJoin)
-  zoomMeetingParticipants.SetMeetingUserLeftCB(onUserLeft)
-  let ret = zoomMeetingVideo.MeetingVideo_SetMeetingVideoStatusCB(onUserVideoStatusChange);
-  console.log('MeetingVideo_SetMeetingVideoStatusCB', ret);
-  ret = zoomRawData.SetonRawDataStatusChangedCB(onRawDataStatusChanged)
-  console.log('SetonRawDataStatusChangedCB', ret)
-  ret = videoLibuvClientObj.SetRenderVideoRawDataCB(onRenderVideoRawDataReceived);
-  console.log('SetRenderVideoRawDataCB', ret)
-  ret = zoomMeetingShare.MeetingShare_SetOnSharingStatusCB(onSharingStatus)
-  console.log('MeetingShare_SetOnSharingStatusCB', ret)
-  ret = shareLibuvClientObj.SetRenderShareRawDataCB(onRenderShareRawDataReceived)
-  console.log('SetRenderShareRawDataCB', ret)
-})
+}
 
 onMounted(() => {
-  for (let i = 0; i < 4; i++) {
-    let canvasVideoItem = document.querySelector(`#canvasVideo${i}`)
-    videoRenderList[i] = new CanvasRender(canvasVideoItem)
-    videoRenderList[i].clear()
-  }
-  console.log(videoRenderList)
-  canvasShare = document.querySelector('#canvasShare')
-  shareRender = new CanvasRender(canvasShare)
-  shareRender.clear()
-  startPreviewDevice()
-  window.addEventListener('message', msg => handleMsg(msg))
+  unsubscribeMeetingStatus = window.zoomElectronBridge.onRawDataMeetingStatus((meetingStatus, result) => {
+    if (initialized.value) meetingstatuscb(meetingStatus, result)
+    else pendingMeetingStatus = [meetingStatus, result]
+  })
   window.addEventListener('beforeunload', beforeUnload)
+  renderFrame = requestAnimationFrame(() => {
+    initializeFrame = requestAnimationFrame(initializeRawData)
+  })
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('message', handleMsg)
+  disposed = true
+  cancelAnimationFrame(renderFrame)
+  cancelAnimationFrame(initializeFrame)
+  unsubscribeMeetingStatus?.()
   window.removeEventListener('beforeunload', beforeUnload)
 })
 </script>

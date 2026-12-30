@@ -61,6 +61,12 @@ void ZoomNodeMeetingShareCtrlWrap::StartMonitorShare(const v8::FunctionCallbackI
 	v8::Local<v8::Integer> bret = v8::Integer::New(isolate, (int32_t)err);
 	args.GetReturnValue().Set(bret);
 }
+void ZoomNodeMeetingShareCtrlWrap::StartSharePureComputerAudio(const v8::FunctionCallbackInfo<v8::Value>& args)
+{
+	v8::Isolate* isolate = args.GetIsolate();
+	ZNSDKError err = _g_native_wrap.GetMeetingServiceWrap().GetMeetingShareCtrl().StartSharePureComputerAudio();
+	args.GetReturnValue().Set(v8::Integer::New(isolate, static_cast<int32_t>(err)));
+}
 void ZoomNodeMeetingShareCtrlWrap::StopShare(const v8::FunctionCallbackInfo<v8::Value>& args)
 {
 	v8::Isolate* isolate = args.GetIsolate();
@@ -152,6 +158,64 @@ void ZoomNodeMeetingShareCtrlWrap::SetOnOptimizingShareForVideoClipStatusChanged
 
 	} while (false);
 	
+	v8::Local<v8::Integer> bret = v8::Integer::New(isolate, (int32_t)err);
+	args.GetReturnValue().Set(bret);
+}
+void ZoomNodeMeetingShareCtrlWrap::SetOnAudioSharingStatusChangedCB(const v8::FunctionCallbackInfo<v8::Value>& args)
+{
+	v8::Isolate* isolate = args.GetIsolate();
+	ZNSDKError err = ZNSDKERR_SUCCESS;
+	do
+	{
+		if (args.Length() < 1) {
+			err = ZNSDKERR_INVALID_PARAMETER;
+			break;
+		}
+		if (args[0]->IsNull())
+		{
+			ZoomNodeSinkHelper::GetInst().onAudioSharingStatusChanged.Clear();
+			break;
+		}
+		if (!args[0]->IsFunction())
+		{
+			err = ZNSDKERR_INVALID_PARAMETER;
+			break;
+		}
+
+		v8::Local<v8::Function> cbfunc = v8::Local<v8::Function>::Cast(args[0]);
+		ZoomNodeSinkHelper::GetInst().onAudioSharingStatusChanged.Reset(isolate, cbfunc);
+
+	} while (false);
+
+	v8::Local<v8::Integer> bret = v8::Integer::New(isolate, (int32_t)err);
+	args.GetReturnValue().Set(bret);
+}
+void ZoomNodeMeetingShareCtrlWrap::SetOnFailedToShareAudioCB(const v8::FunctionCallbackInfo<v8::Value>& args)
+{
+	v8::Isolate* isolate = args.GetIsolate();
+	ZNSDKError err = ZNSDKERR_SUCCESS;
+	do
+	{
+		if (args.Length() < 1) {
+			err = ZNSDKERR_INVALID_PARAMETER;
+			break;
+		}
+		if (args[0]->IsNull())
+		{
+			ZoomNodeSinkHelper::GetInst().onFailedToShareAudio.Clear();
+			break;
+		}
+		if (!args[0]->IsFunction())
+		{
+			err = ZNSDKERR_INVALID_PARAMETER;
+			break;
+		}
+
+		v8::Local<v8::Function> cbfunc = v8::Local<v8::Function>::Cast(args[0]);
+		ZoomNodeSinkHelper::GetInst().onFailedToShareAudio.Reset(isolate, cbfunc);
+
+	} while (false);
+
 	v8::Local<v8::Integer> bret = v8::Integer::New(isolate, (int32_t)err);
 	args.GetReturnValue().Set(bret);
 }

@@ -8,7 +8,7 @@
 #ifndef IZMZUISettingMgr_h
 #define IZMZUISettingMgr_h
 
-#import "ZMSettingConstants.h"
+#import <ZoomSetting/ZMSettingConstants.h>
 
 @class ZMSettingItemController;
 
@@ -27,6 +27,10 @@
 
 - (void)settingWillShow;
 - (void)settingWillClose;
+
+//Businesses in Statistic Tab
+- (void)eventBandWidthLimitChanged;
+- (void)toggleTimer:(BOOL)toggleOn;
 
 @end
 

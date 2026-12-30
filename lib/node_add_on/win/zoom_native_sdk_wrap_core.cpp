@@ -78,6 +78,7 @@ ZNSDKError ZNativeSDKWrap::InitSDK(ZNInitParam& initParam)
 	param.emLanguageID = Map2SDKDefine(initParam.langid);
 	param.strWebDomain = initParam.domain.c_str();
 	param.enableLogByDefault = initParam.enable_log;
+	param.enableFips = initParam.enableFips;
 	param.enableGenerateDump = initParam.enableGeneratDump;
 	param.strSupportUrl = initParam.strSupportUrl.c_str();
 	param.strBrandingName = initParam.strBrandingName.c_str();
@@ -123,6 +124,7 @@ ZNSDKError ZNativeSDKWrap::InitSDK(ZNInitParam& initParam)
 }
 ZNSDKError ZNativeSDKWrap::CleanUPSDK()
 {
+	GetMeetingServiceWrap().GetMeetingReminderCtrl().ClearHandlers();
 	ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().CleanUPSDK();
 	return ZNSDKERR_SUCCESS;
 }

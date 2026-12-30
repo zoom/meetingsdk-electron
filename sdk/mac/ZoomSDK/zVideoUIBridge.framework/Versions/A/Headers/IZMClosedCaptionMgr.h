@@ -15,6 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @class ZMMTBaseViewController;
 @class ZMUser;
 @class ZMMenuItem;
+@class PZMMenu;
 @class PZMMenuItem;
 @class ZMCCLanguage;
 @class ZMCCSelectCaptionsLanguageConfig;
@@ -119,6 +120,7 @@ typedef NS_ENUM(int, ZMCCOperationType) {
     ZMCCOperationTypeZRSpeakerID, //ZOOM-819049
     ZMCCOperationTypeSessionStart, //ZOOM-1125586
     ZMCCOperationTypeSessionStop, //ZOOM-1125586
+    ZMCCOperationTypeZRSpeakerTag,
 };//copy of cmmchatmoduleapi.h
 
 typedef NS_ENUM(NSInteger, ZMCCTranslationPromptEntry) {
@@ -267,8 +269,10 @@ typedef NS_ENUM(NSInteger, ZMCCTranslationPromptEntry) {
 
 //ZOOM-484107
 - (BOOL)canChangeSpeakingLanguageForUser:(ZMUser *)user;
-- (BOOL)setSpeakingLanguageForUser:(ZMUser *)user language:(ZMCCLanguage *)langauge;
-- (nullable ZMCCLanguage *)speakingLanguageForUser:(ZMUser *)user;
+- (void)addSpeakingLanguageItemToMenu:(PZMMenu *)menu forUser:(ZMUser *)user;
+
+- (BOOL)hasTranslationLanguage;
+- (void)showTranslationLanguageSelectorForBackstageWithCompletion:(dispatch_block_t)completion;
 
 //ZOOM-524794
 - (void)onStartLTTRequestReceived:(BOOL)bEnableTranslation;
@@ -282,6 +286,10 @@ typedef NS_ENUM(NSInteger, ZMCCTranslationPromptEntry) {
 @property (nonatomic, assign) BOOL hasReceivedMismatchMsg;
 @property (nonatomic, assign) BOOL hasLIDError;
 @property (nonatomic, assign) BOOL hasShownLIDTipAutomatically;
+- (NSString *)currentMeetingSpeakingLanguageCode;
+- (void)showLIDTipRelativeToView:(NSView *)view;
+- (void)hideLIDTip;
+
 @property (nonatomic, strong) ZMCCLanguage *recommendedSpeakingLanguage;
 - (void)onASRIdentifiedSpeakingLanguage:(ZMCCLanguage *)language;
 - (void)onMeetingSpeakingLanguageUpdatedByRoster;

@@ -57,6 +57,15 @@ typedef NS_ENUM(NSUInteger, ZMMTAudioCompanionErrorType) {
 - (nullable NSArray<ZMMTAudioCompanionModel *> *)getSpeakerList;
 - (void)selectSpeakerDevice:(NSString *)identifier;
 
+- (void)showMicFTETip;
+- (void)showMicErrorTip:(NSString *)title
+            description:(NSString *)description
+       containLearnMore:(BOOL)learnMore;
+- (void)showMicPoorQualityTip;
+- (void)showSpeakerErrorTip:(NSString *)title
+                description:(NSString *)description
+           containLearnMore:(BOOL)learnMore;
+
 @end
 
 /**

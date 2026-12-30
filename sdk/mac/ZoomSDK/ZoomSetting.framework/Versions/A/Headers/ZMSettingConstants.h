@@ -10,9 +10,6 @@
 #ifndef ZMSettingConstants_h
 #define ZMSettingConstants_h
 
-//InterFont
-#define kZMInterFontToastMarkerFileName @"interfont_toast_marker.plist"
-
 //Setting Deeplink IDs
 #define kZMSettingDeeplinkIDAssistant @"assistant"
 #define kZMSettingDeeplinkIDVersionNumbers @"versionNumbers"

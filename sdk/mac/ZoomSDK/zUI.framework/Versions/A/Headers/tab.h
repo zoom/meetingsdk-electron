@@ -68,14 +68,13 @@ namespace zui
 		 * @tparam Views Template parameter pack for View objects
 		 * @param views Variable number of View objects to include in the tab content
 		 */
-		template<typename... Views>
-		Tab(Views&&... views)
+		Tab(std::initializer_list<View> views = {})
 			: View(View::Type::Tab, [this]() {
         return (this)->BuildTab();
       })
 		{
-			int dummy[] = { 0, (AddChildView(views.GetViewNode()), 0)... };
-			static_cast<void>(dummy); // Prevent unused variable warning
+			for (const auto& view : views)
+				AddChildView(view.GetViewNode());
 		}
     
     std::shared_ptr<ViewNode> BuildTab();
@@ -180,40 +179,17 @@ namespace zui
 			kMedium,       ///< Medium size for standard layouts
 		};
 
-		/// @brief Template helper to check if all arguments are Tab objects
-		template<typename...>
-		struct are_all_tabs : std::true_type { };
-
-		/**
-		 * @brief Template specialization to validate Tab types
-		 * @tparam T First type to check
-		 * @tparam Rest Remaining types to check
-		 */
-		template<typename T, typename... Rest>
-		struct are_all_tabs<T, Rest...>
-			: std::integral_constant<
-			bool,
-			std::is_same<typename std::decay<T>::type, Tab>::value&&
-			are_all_tabs<Rest...>::value
-			>
-		{
-		};
-
 		/**
 		 * @brief Constructs a TabView with multiple Tab components
-		 * @tparam Tabs Template parameter pack for Tab objects
-		 * @param tabs Variable number of Tab objects to include in the view
-		 * @note All parameters must be of type Tab
+		 * @param tabs Tab objects to include in the view
 		 */
-		template<typename... Tabs>
-		TabView(Tabs&&... tabs)
+		TabView(std::initializer_list<Tab> tabs = {})
 			: View(View::Type::TabView, [this]() {
         return (this)->BuildTabView();
       })
 		{
-			static_assert(are_all_tabs<Tabs...>::value, "All parameters must be of type Tab"); /// @todo allow conditional & loop
-			int dummy[] = { 0, (AddChildView(tabs.GetViewNode()), 0)... };
-			static_cast<void>(dummy); // Prevent unused variable warning
+			for (const auto& tab : tabs)
+				AddChildView(tab.GetViewNode());
 		}
     
     std::shared_ptr<ViewNode> BuildTabView();
@@ -243,111 +219,6 @@ namespace zui
 		/// @brief Internal method to add child view nodes
 		void AddChildView(std::shared_ptr<ViewNode> viewNode);
 	};
-
-namespace p
-{
-
-  // Tab-specific pipe modifiers
-  class ZUI_API tabIcon : public PipeModifier
-  {
-  public:
-    explicit tabIcon(const Bind<std::string>& icon, Tab::IconPosition iconPosition);
-    ~tabIcon();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API tabShowNotifier : public PipeModifier
-  {
-  public:
-    explicit tabShowNotifier(const Bind<bool> shouldShowNotifier);
-    ~tabShowNotifier();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API tabShowBadge : public PipeModifier
-  {
-  public:
-    explicit tabShowBadge(const Bind<bool> shouldShowBadge, const Badge& badge);
-    ~tabShowBadge();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  // TabView-specific pipe modifiers
-  class ZUI_API tabSelection : public PipeModifier
-  {
-  public:
-    explicit tabSelection(Bind<int> index);
-    ~tabSelection();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API tabViewStyle : public PipeModifier
-  {
-  public:
-    explicit tabViewStyle(TabView::Style style);
-    ~tabViewStyle();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API tabViewSize : public PipeModifier
-  {
-  public:
-    explicit tabViewSize(TabView::Size size);
-    ~tabViewSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API tabLabel : public PipeModifier
-  {
-  public:
-    explicit tabLabel(const Bind<std::string>& label);
-    ~tabLabel();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace tab {
-        using zui::p::tabIcon;
-        using zui::p::tabShowNotifier;
-        using zui::p::tabShowBadge;
-        using zui::p::tabSelection;
-        using zui::p::tabViewStyle;
-        using zui::p::tabViewSize;
-        using zui::p::tabLabel;
-      }
-    }
-  }
-
-}
-
+
 }
 

@@ -52,6 +52,8 @@ public:
   // ── Connected ZApps ──────────────────────────────────────────────────────
   // Returns 0 on non-ZAPP builds / platforms without ZApp support.
   virtual int GetUnhandledConnectedZappQuantity() { return 0; }
+
+  virtual bool ShouldMeetingEndDialogGrabFocus() { return true; }
 };
 
 #endif  // I_IPC_EVENT_HANDLER_PLATFORM_DELEGATE_H

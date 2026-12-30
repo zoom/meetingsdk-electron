@@ -21,6 +21,7 @@ struct PhoneNodeData {
   std::string _vdiHostNetAddr = std::string("--"); // vdi status
   std::string _thinClientNetAddr = std::string("--"); // vdi status
   std::string _networkDelay = std::string("--");
+  std::string _mediaMode = std::string("--"); // default / P2P / WSS proxy / P2P with ICE
 
   std::string _sendPhonePacket = std::string("--");
   std::string _sendPhoneFrequency = std::string("--");
@@ -37,7 +38,7 @@ struct PhoneNodeData {
   std::string _recvPhoneCodec = std::string("--");
 
   bool operator==(const PhoneNodeData& other) const {
-    return _peerNum == other._peerNum && _localNetAddr == other._localNetAddr && _vdiHostNetAddr == other._vdiHostNetAddr &&
+    return _peerNum == other._peerNum && _mediaMode == other._mediaMode && _localNetAddr == other._localNetAddr && _vdiHostNetAddr == other._vdiHostNetAddr &&
       _thinClientNetAddr == other._thinClientNetAddr && _networkDelay == other._networkDelay &&
       _sendPhonePacket == other._sendPhonePacket && _sendPhoneFrequency == other._sendPhoneFrequency && _sendPhonePacketLoss == other._sendPhonePacketLoss &&
       _recvPhonePacket == other._recvPhonePacket && _recvPhoneFrequency == other._recvPhoneFrequency && _recvPhonePacketLoss == other._recvPhonePacketLoss &&
@@ -54,14 +55,21 @@ struct PhonePageData {
   zui::State<bool> _isShowPhoneLocalSurvivability = false;
   zui::State<bool> _isShowPhoneNodeDetail = false;
   zui::State<bool> _isShowPhoneTxStatus = false;
+  zui::State<bool> _isShowLastRegError = false; // true when the last registration attempt failed
 
   // registration info
+  // Registration diagnostics below (_isShowLastRegError, _primaryRegServer, _lastRegError, _lastRegAttempt)
+  // are shown only on the Zoom Phone tab. SIPPhonePageData intentionally does not carry them: the SIP tab
+  // keeps its own registration display.
   zui::State<std::string> _regID = std::string("--");
   zui::State<std::string> _regNetAddr = std::string("--");
   zui::State<std::string> _netSwitch = std::string("--");
   zui::State<std::string> _localNetIt = std::string("--");
   zui::State<std::string> _vdiConnectStatus = std::string("--"); // vdi status
   zui::State<std::string> _mediaMode = std::string("--"); // vdi status
+  zui::State<std::string> _primaryRegServer = std::string("--"); // "Registration server DNS" row
+  zui::State<std::string> _lastRegError = std::string("--");
+  zui::State<std::string> _lastRegAttempt = std::string("--");
 
   // local survivability
   zui::State<std::string> _localSurvivability = std::string("--");
@@ -163,7 +171,6 @@ public:
 #if (defined BUILD_FOR_VDI) && (defined WIN32)
   void UpdateIsShowVDICpuMemory();
   void UpdateIsShowVDIPluginUpdateInfo();
-  void UpdateVDIBandLimitInfo();
 #endif
 
   CStatisticsDataModel();
@@ -281,6 +288,10 @@ public:
   zui::State<bool> _vdiBandWidthInfoVisible = false;
   zui::State<bool> _vdiCpuMemoryVisible = true;
   zui::State<bool> _vdiPluginUpdateInfoVisible = true;
+
+  zui::State<std::string> _sendShareEndpoint = std::string("--");
+  zui::State<std::string> _recvShareEndpoint = std::string("--");
+  zui::State<bool> _shareEndpointVisible = false;
 
 private:
   static CStatisticsDataModel* _instance;

@@ -4,6 +4,10 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/Assets.car</key>
+		<data>
+		16Y0RpQx7MR2Qmm1DNflJEQlQNk=
+		</data>
 		<key>Resources/Banner_Alert.svg</key>
 		<data>
 		2BfFR9sl7mw6CcTuQ4GO5M7Y1Ec=
@@ -27,6 +31,10 @@
 		<key>Resources/CreateBusiness_New_Email.svg</key>
 		<data>
 		QKcv4h1fBh9/y5yPHAH3id3S6KE=
+		</data>
+		<key>Resources/CreateBusiness_New_Notes.svg</key>
+		<data>
+		VrPFJquQO4C6k5eh+R9I9TEdhIA=
 		</data>
 		<key>Resources/CreateBusiness_New_Notes_new.svg</key>
 		<data>
@@ -92,9 +100,21 @@
 		<data>
 		HLzFbhtONsDZ4fnoXL/rWHIO3dk=
 		</data>
+		<key>Resources/IM_Chat_Drafts_Archived.svg</key>
+		<data>
+		tjdFLmvKUy6yDi/TKOIsV7mYFos=
+		</data>
 		<key>Resources/IM_Chat_Drafts_BadRecipient.svg</key>
 		<data>
 		0WuZs1Pme7frFPdFqiHq+pNWAHo=
+		</data>
+		<key>Resources/IM_Chat_Drafts_Encryption.svg</key>
+		<data>
+		CXl8uIm3jLE7U1/UYiLhrlwZJH8=
+		</data>
+		<key>Resources/IM_Chat_Drafts_File.svg</key>
+		<data>
+		8uAv+3TSKrJOIpyZE9JqZFDBgiA=
 		</data>
 		<key>Resources/IM_Chat_Drafts_MUC.svg</key>
 		<data>
@@ -108,9 +128,29 @@
 		<data>
 		8g25N0BDs0xMMS3mswX4ervCEBE=
 		</data>
+		<key>Resources/IM_Chat_Drafts_More.svg</key>
+		<data>
+		76pc1mb0Ei9eSF+pGwzFf2HocUg=
+		</data>
+		<key>Resources/IM_Chat_Drafts_Private.svg</key>
+		<data>
+		nSOKsl9qUFimz+O7lqfH2E49/tY=
+		</data>
 		<key>Resources/IM_Chat_Drafts_Public.svg</key>
 		<data>
 		s8qykq0egRXj4w4gL4/XthZ0qoE=
+		</data>
+		<key>Resources/IM_Chat_Drafts_SyncAlert.svg</key>
+		<data>
+		L0v77AVM+r+k9W22hKD5jMgJJi8=
+		</data>
+		<key>Resources/IM_Chat_Edit_Pencil.svg</key>
+		<data>
+		OROkBMXkVV2OoA34Emx4QtIB3Bs=
+		</data>
+		<key>Resources/IM_Chat_MeetingSummary_Eye_Slash.svg</key>
+		<data>
+		RGoC1zzaleCcEPFo6COjCUpR81E=
 		</data>
 		<key>Resources/IM_Chat_Sent_Page@2x.png</key>
 		<data>
@@ -284,6 +324,10 @@
 		<data>
 		rq640EVLr/AHZquFNsgjFlvutoA=
 		</data>
+		<key>Resources/IM_Chat_Sidebar_Menu_Mark_Read.svg</key>
+		<data>
+		XTdXh8p+RIby4gN39oH9F+/b6GA=
+		</data>
 		<key>Resources/IM_Chat_Sidebar_Menu_Mention.svg</key>
 		<data>
 		vRO4Jd43UPTToFLr/4WEhl5h/9o=
@@ -376,17 +420,13 @@
 		<data>
 		PKipYWqUMNtxHBoiDaUFCOQQeG4=
 		</data>
-		<key>Resources/IM_Chats_Archived_Icon.svg</key>
-		<data>
-		MOlhG4w22rXQMDTk5fFbupwMee4=
-		</data>
-		<key>Resources/IM_Chats_Muted_Icon.svg</key>
-		<data>
-		q8FlDc0ee0VEuuxUknN1GD5LCL8=
-		</data>
 		<key>Resources/IM_Chats_Onboarding@2x.png</key>
 		<data>
 		3ZVU7cVxFUo+gULzwbmAO9DvkLI=
+		</data>
+		<key>Resources/IM_Confrim_Right.svg</key>
+		<data>
+		/mFsCa5HnanZV9b4RIkdYs80Q4E=
 		</data>
 		<key>Resources/IM_CreateChannel_Arrow_Expand.svg</key>
 		<data>
@@ -399,6 +439,42 @@
 		<key>Resources/IM_Folder_Onboarding@2x.png</key>
 		<data>
 		FkWhQOg/7SMWl5uQNFkOTIQC5FE=
+		</data>
+		<key>Resources/IM_History_Activity.svg</key>
+		<data>
+		TakENHmddsCfRupYwgYyPtm/Eq8=
+		</data>
+		<key>Resources/IM_History_Agents.svg</key>
+		<data>
+		M+5dr9PgeYb7cSUBaVAzDr5ebwo=
+		</data>
+		<key>Resources/IM_History_Chats.svg</key>
+		<data>
+		3CoDwe01UgKsY/ZTHb0olYpCoWw=
+		</data>
+		<key>Resources/IM_History_Drafts.svg</key>
+		<data>
+		hQ3cflPY4e4bMYfXuTRvDGn4K9U=
+		</data>
+		<key>Resources/IM_History_Invitations.svg</key>
+		<data>
+		Io/TraxUzppMK5+tHqJJrSffo+M=
+		</data>
+		<key>Resources/IM_History_Later.svg</key>
+		<data>
+		5pJKU02z5ptf4X1B999h21tgfHU=
+		</data>
+		<key>Resources/IM_History_Threads.svg</key>
+		<data>
+		KFJ9mFs1jj53lU5N6DYoPY53rdE=
+		</data>
+		<key>Resources/IM_InputBar_Customized_ScreenshotOption.svg</key>
+		<data>
+		BgG8xISS5T3QxiptK2LycHi5YoE=
+		</data>
+		<key>Resources/IM_Input_AI.svg</key>
+		<data>
+		z6osbgr45zLvzk1vom0qkLOYsjE=
 		</data>
 		<key>Resources/IM_Lock_JoinSession.svg</key>
 		<data>
@@ -420,9 +496,17 @@
 		<data>
 		yTvD3BsBTGN7Rr2RqTbMaUs9PGU=
 		</data>
+		<key>Resources/IM_MissedCall_Chat.svg</key>
+		<data>
+		TjxlaYouaJk7gDl65wJalz7aM7c=
+		</data>
 		<key>Resources/IM_MissedCall_Default_Avatar.svg</key>
 		<data>
 		4Rq0wE6lTezObubqJfnFgRVzb20=
+		</data>
+		<key>Resources/IM_MissedCall_More.svg</key>
+		<data>
+		ArT2lwHhUV2As+LsxdTrfTlLQKE=
 		</data>
 		<key>Resources/IM_MissedCall_Video.svg</key>
 		<data>
@@ -432,6 +516,10 @@
 		<data>
 		Rt8dcCBHJ/GX4D64BFjUmVUodkI=
 		</data>
+		<key>Resources/IM_New_Message_Back.svg</key>
+		<data>
+		RnftWnbRN91MMeBnc26sU8Q4A5s=
+		</data>
 		<key>Resources/IM_Notification_Center_APP_Icon.svg</key>
 		<data>
 		FhAkFPYDzmk3YM/u/1on2bqpug8=
@@ -439,6 +527,10 @@
 		<key>Resources/IM_PowerUser_Back2Meeting.svg</key>
 		<data>
 		bwHEGm2Fue7stD3e1tvr8b0psOw=
+		</data>
+		<key>Resources/IM_PowerUser_Join.svg</key>
+		<data>
+		fxClyvQd+r8SijHOLYfLN+kRvX0=
 		</data>
 		<key>Resources/IM_PowerUser_NewMeeting.svg</key>
 		<data>
@@ -612,6 +704,70 @@
 		<data>
 		ba5hglhGVCmElr8+e6CKHn6/5yI=
 		</data>
+		<key>Resources/IconIncallMic1@2x.png</key>
+		<data>
+		TVUr+o2WxctknNbNjw4ZS2aFTp4=
+		</data>
+		<key>Resources/IconIncallMic1_dark@2x.png</key>
+		<data>
+		qKajtN9XXftv56HgWyZGtedxCUU=
+		</data>
+		<key>Resources/IconIncallMic2@2x.png</key>
+		<data>
+		HERAlQTMdXX00QGUd47E+0fWHgI=
+		</data>
+		<key>Resources/IconIncallMic2_dark@2x.png</key>
+		<data>
+		pYb53I9ARhD5um1Q73xVgAvEU+Q=
+		</data>
+		<key>Resources/IconIncallMic3@2x.png</key>
+		<data>
+		ymTPtmnSLCqiCWKrr9ZmCorAeLs=
+		</data>
+		<key>Resources/IconIncallMic3_dark@2x.png</key>
+		<data>
+		4Ok2k4qWlYaFywkzmv8iB/y0ktk=
+		</data>
+		<key>Resources/IconIncallMic4@2x.png</key>
+		<data>
+		6wgf+6rWiu9tMdBzGkv1jQ6xstE=
+		</data>
+		<key>Resources/IconIncallMic4_dark@2x.png</key>
+		<data>
+		w5R6La2h9oCLeBcOP+125VkEdlI=
+		</data>
+		<key>Resources/IconIncallMic5@2x.png</key>
+		<data>
+		xzmudgEckwZJng5JX+IZCZKVVfg=
+		</data>
+		<key>Resources/IconIncallMic5_dark@2x.png</key>
+		<data>
+		pcroVazsxrL75jIwwJs1z0j8DxM=
+		</data>
+		<key>Resources/IconIncallMic6@2x.png</key>
+		<data>
+		60r2GXnTNsdlmxjohZjPkHyBXhk=
+		</data>
+		<key>Resources/IconIncallMic6_dark@2x.png</key>
+		<data>
+		ygzjq5SnSwvB8CUOdPhb/CckO8g=
+		</data>
+		<key>Resources/IconIncallMic7@2x.png</key>
+		<data>
+		9kvRbbVyQiE43E9w2LVLLM7WOaI=
+		</data>
+		<key>Resources/IconIncallMic7_dark@2x.png</key>
+		<data>
+		8Cq8NcshX+RVc2cnjdelxittV6A=
+		</data>
+		<key>Resources/IconIncallMic@2x.png</key>
+		<data>
+		x9PBAX+0BStH1xoQl94/yRg/wew=
+		</data>
+		<key>Resources/IconIncallMic_dark@2x.png</key>
+		<data>
+		4rnpF6DL47Dd+cxA7x/DtMJZWRA=
+		</data>
 		<key>Resources/IconJoinMeeting.svg</key>
 		<data>
 		bgJafgxg7hcruO/csSAvMMdSfYo=
@@ -700,6 +856,10 @@
 		<data>
 		m9DUyb4kMXjdD3nDEUM/fP6sw80=
 		</data>
+		<key>Resources/NewIM_Chats_Notes.svg</key>
+		<data>
+		uFr/jR0x3u0B73VmIdbjv4fsj9Q=
+		</data>
 		<key>Resources/NewIM_Chats_SharedSpace.svg</key>
 		<data>
 		2qWYCg8zGSItm21b2gLWl1Oguok=
@@ -739,6 +899,10 @@
 		<key>Resources/NewIM_Reminder_Bell.svg</key>
 		<data>
 		AJe9LwN7c95OtwgYwoUpmCX25q4=
+		</data>
+		<key>Resources/NewIM_Reminder_Clock.svg</key>
+		<data>
+		CN6MRsW71wHcn6eu8iaNhahWy9k=
 		</data>
 		<key>Resources/NewIM_SearchDocs_Avatar.svg</key>
 		<data>
@@ -816,6 +980,10 @@
 		<data>
 		Ye3Ndm5zSH3ypRkITPK5TD0GFaM=
 		</data>
+		<key>Resources/NewUI_AIC_Tip.svg</key>
+		<data>
+		viM9zLC0ycJL1Wao4k/Y4lJrzHY=
+		</data>
 		<key>Resources/NewUI_Active_ChannelMeeting.svg</key>
 		<data>
 		pXoWzGQQbJHLfCrc94xp7eHLDoQ=
@@ -836,6 +1004,10 @@
 		<data>
 		g8YlJsyuh7SDU3AR3JQZoti6kkc=
 		</data>
+		<key>Resources/NewUI_AddTab_Globe.svg</key>
+		<data>
+		g7iDydHejLT2mqf2C+Aspk9yOwc=
+		</data>
 		<key>Resources/NewUI_AddTab_Note.svg</key>
 		<data>
 		ALiLLEnQYxWwA28XBEXY6QAiZ6Y=
@@ -843,6 +1015,14 @@
 		<key>Resources/NewUI_AddTab_Whiteboard.svg</key>
 		<data>
 		WRtWpLp5QqA039BW8dl7YuumoSc=
+		</data>
+		<key>Resources/NewUI_AddToGroup@2x.png</key>
+		<data>
+		1f0D+/szRmR7z6V5REZFeWUIJWs=
+		</data>
+		<key>Resources/NewUI_AddToGroup_hover@2x.png</key>
+		<data>
+		fx2ibsIJaWJ5owmzQBKSe1sienI=
 		</data>
 		<key>Resources/NewUI_AddToGroup_press@2x.png</key>
 		<data>
@@ -856,13 +1036,29 @@
 		<data>
 		fWfjvAtwGCqfC/zFeu8/70DbU/0=
 		</data>
+		<key>Resources/NewUI_Apps_icon.svg</key>
+		<data>
+		AzuFYqJWFpyGT5KfvCXG4bL1SwA=
+		</data>
 		<key>Resources/NewUI_Arch_Channel.svg</key>
 		<data>
 		GebHyuQtO5U+n0DyVp3WU6KGj64=
 		</data>
+		<key>Resources/NewUI_Avatar_ZoomRoom@2x.png</key>
+		<data>
+		Gt2wq1WLVG1VEP7AvyWwzlIXs7U=
+		</data>
 		<key>Resources/NewUI_BannerCriticalAlert@2x.png</key>
 		<data>
 		vypk6VA7BpSYzqQSHFJQDJ47GsI=
+		</data>
+		<key>Resources/NewUI_Calendar_Sidebar.svg</key>
+		<data>
+		ZFTwIZ0WXFsR0N6BiB2cFf3uhb0=
+		</data>
+		<key>Resources/NewUI_Calendar_Sidebar_Pressed.svg</key>
+		<data>
+		laXJ9TmFBB7AwmuWL31zgMhPnqY=
 		</data>
 		<key>Resources/NewUI_Channel_Icon.svg</key>
 		<data>
@@ -892,6 +1088,10 @@
 		<data>
 		42CngF2Tomb0uA/DdCSwmnH4jUQ=
 		</data>
+		<key>Resources/NewUI_Chats_Contact@2x.png</key>
+		<data>
+		hv0xlTE5T169pP9SLLzrGKA1d/E=
+		</data>
 		<key>Resources/NewUI_Chats_Files@2x.png</key>
 		<data>
 		jg7UFTuTkDb5lBwgnbh5uPNxMR0=
@@ -912,6 +1112,22 @@
 		<data>
 		JIURigolGPvom5YVo+T8dgNdiOo=
 		</data>
+		<key>Resources/NewUI_Chats_Icon_Expand@2x.png</key>
+		<data>
+		8P9SV5BLWCbXKj9qajZZH8ae9LY=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_Expand_Hover@2x.png</key>
+		<data>
+		p0fcbxb1+Ggj5GswVPcy7FFI9GQ=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_Expand_Hover_dark@2x.png</key>
+		<data>
+		pfdhWMUEYxtwygGVEqZMK5A7jTQ=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_Expand_dark@2x.png</key>
+		<data>
+		A1ttcTxBPb4GOGGuhQGabsDOAHg=
+		</data>
 		<key>Resources/NewUI_Chats_Icon_Fold_Checked.svg</key>
 		<data>
 		ojdgG89qrOd+jAAhBt5Srgjrlmo=
@@ -919,6 +1135,10 @@
 		<key>Resources/NewUI_Chats_Icon_Folder.svg</key>
 		<data>
 		18Og8NrtWUI/jLqkYqBDI2Kikig=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_Foldered.svg</key>
+		<data>
+		130J9v3NcHdSDsLIf3Cr7T6PvBs=
 		</data>
 		<key>Resources/NewUI_Chats_Icon_MUC_Selected@2x.png</key>
 		<data>
@@ -931,6 +1151,10 @@
 		<key>Resources/NewUI_Chats_Icon_Private_Channel_dark@2x.png</key>
 		<data>
 		vYCKqVaNFop+2/eN2g791LPlHXk=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_UnFolder.svg</key>
+		<data>
+		K/mlQHqZoRr4pzeWyhItvUPS2M0=
 		</data>
 		<key>Resources/NewUI_Chats_Info_Add_Bots.png</key>
 		<data>
@@ -1036,6 +1260,14 @@
 		<data>
 		hrltKzxva+/ZnxuLwupAwEE9sSA=
 		</data>
+		<key>Resources/NewUI_Chats_MissCalls@2x.png</key>
+		<data>
+		WEFGZCMOlDiiQUFHOZcRDHR9uH8=
+		</data>
+		<key>Resources/NewUI_Chats_More_Actions.svg</key>
+		<data>
+		FaQjCj++7THy1vwORDO3SWMsqT8=
+		</data>
 		<key>Resources/NewUI_Chats_Muted@2x.png</key>
 		<data>
 		XrA5scD1O1qTgr7dwYn0rjZU1ok=
@@ -1076,6 +1308,22 @@
 		<data>
 		o47oYJgc/CPgvgeA6cOprcZPz9I=
 		</data>
+		<key>Resources/NewUI_Chats_Next_Disable@2x.png</key>
+		<data>
+		4NkIohuJvcwLsDdgJatn4QLBXdo=
+		</data>
+		<key>Resources/NewUI_Chats_Next_Disable_dark@2x.png</key>
+		<data>
+		hW85vbl9CvxgvRXTk7/HJ6eQz1s=
+		</data>
+		<key>Resources/NewUI_Chats_Previous_Disable@2x.png</key>
+		<data>
+		/7olM/zyKQYce0/N6Am+69neOuk=
+		</data>
+		<key>Resources/NewUI_Chats_Previous_Disable_dark@2x.png</key>
+		<data>
+		nAJ4tvfhSvtzwCBqZfAnaPvwbog=
+		</data>
 		<key>Resources/NewUI_Chats_Previous_Press@2x.png</key>
 		<data>
 		jL9hMyJ5s0eK+uTNnIbYVl90kW4=
@@ -1083,6 +1331,18 @@
 		<key>Resources/NewUI_Chats_Remove@2x.png</key>
 		<data>
 		XtO13cGvDq4wb+zzbVmKE3sWJkU=
+		</data>
+		<key>Resources/NewUI_Chats_Remove_Hover@2x.png</key>
+		<data>
+		5d+jUnQFYIKJnw6pHp5f1D2xF5E=
+		</data>
+		<key>Resources/NewUI_Chats_Remove_Hover_dark@2x.png</key>
+		<data>
+		y2DTn0bccH5gv6La2ldA0UMYMbg=
+		</data>
+		<key>Resources/NewUI_Chats_Remove_Press@2x.png</key>
+		<data>
+		tHqQgszkIxfqngTFwOHRqe9tqCI=
 		</data>
 		<key>Resources/NewUI_Chats_Remove_dark@2x.png</key>
 		<data>
@@ -1204,10 +1464,6 @@
 		<data>
 		hrpkhIrmbNIWNk/8s7icjBSaDac=
 		</data>
-		<key>Resources/NewUI_Fax@2x.png</key>
-		<data>
-		HUx55QkXKRWv6LBUCHRMTXtz50I=
-		</data>
 		<key>Resources/NewUI_History_Search.png</key>
 		<data>
 		8G7Zzcib2vFP3Zz4tUbcBSXvW4M=
@@ -1216,9 +1472,21 @@
 		<data>
 		YFDUHezcnaO6YmDkYrFyCxXR0P0=
 		</data>
+		<key>Resources/NewUI_IM_Alert.svg</key>
+		<data>
+		hvwCDBU8QuoOHsGD5vFZ9Iug8kI=
+		</data>
+		<key>Resources/NewUI_IM_Busy.svg</key>
+		<data>
+		PfR0LGo90JFRVRM2mqEJmTxwosQ=
+		</data>
 		<key>Resources/NewUI_IM_Channel_Icon.svg</key>
 		<data>
 		01w7sDzkfyKsMuLeMzWK/h+eQHs=
+		</data>
+		<key>Resources/NewUI_IM_Edit.svg</key>
+		<data>
+		G29le5db1cF+IiU+9+tZnU7DEn4=
 		</data>
 		<key>Resources/NewUI_IM_Navigation.svg</key>
 		<data>
@@ -1227,10 +1495,6 @@
 		<key>Resources/NewUI_IM_Share_Screen.svg</key>
 		<data>
 		48kV/FV66nzRPLOfQa1551jbY/4=
-		</data>
-		<key>Resources/NewUI_Labs@2x.png</key>
-		<data>
-		x8abyTSLNA1PhG9/g/QKkS/jn6A=
 		</data>
 		<key>Resources/NewUI_Link.svg</key>
 		<data>
@@ -1436,6 +1700,10 @@
 		<data>
 		7fc14+Rq9sLsEl/ywSfVpG23e8g=
 		</data>
+		<key>Resources/NewUI_Share_icon.svg</key>
+		<data>
+		B4eL141xJci2a/8Rs9/xY42XWW8=
+		</data>
 		<key>Resources/NewUI_Sidebar_MissedCalls.svg</key>
 		<data>
 		hRIdHS9BbE6+ZMs+UXeiOf554XU=
@@ -1447,6 +1715,14 @@
 		<key>Resources/NewUI_Tab_Workflow.svg</key>
 		<data>
 		zVIv3Nj1EbMsR2XgPQ+bxfz8ujQ=
+		</data>
+		<key>Resources/NewUI_Work_Location.svg</key>
+		<data>
+		ItO3HJnRlIMRomhjCzGYRWD1rSU=
+		</data>
+		<key>Resources/NewUI_avatar_normal@2x.png</key>
+		<data>
+		AOY1UMIIQEtjihnpY5Jd493R+B4=
 		</data>
 		<key>Resources/NewUI_chats_white_collapsed@2x.png</key>
 		<data>
@@ -1491,6 +1767,10 @@
 		<key>Resources/NewUI_dark_Chats_button_Group_Add_Pressed@2x.png</key>
 		<data>
 		ftzr7TjYu10w9tg6noL7Fha1j/g=
+		</data>
+		<key>Resources/NewUI_file_icon.svg</key>
+		<data>
+		VyrPWhe+rXjGg2+EO2+42O1WeLs=
 		</data>
 		<key>Resources/NewUI_login_sso_checked@2x.png</key>
 		<data>
@@ -1548,10 +1828,6 @@
 		<data>
 		ugxFV5npXBiED56yscQAh0Mapok=
 		</data>
-		<key>Resources/NewUI_meetings@2x.png</key>
-		<data>
-		1em6zlJ0XPsgVXkjxPMD0p/sPJM=
-		</data>
 		<key>Resources/NewUI_sendInvitation_Error@2x.png</key>
 		<data>
 		Uf5MqMjN2f+RcGIZC6UDd6LpDSY=
@@ -1604,6 +1880,170 @@
 		<data>
 		4T01whaniCNEOwHg1ti/YqikFzk=
 		</data>
+		<key>Resources/PrismChat_Icon_Fill_Alarm_Default@2x.png</key>
+		<data>
+		xIYK0qz04zzU/GnFPAfXQ7pOPzA=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_At@2x.png</key>
+		<data>
+		stZYrAEc5TEEpAwa8q0K/HmamyE=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Bell_Regular@2x.png</key>
+		<data>
+		pQCiFZYnNU8v5i7KDRYyr2Y4U24=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Bookmark@2x.png</key>
+		<data>
+		umBDF0jHxoxjGj78AD3/RcZHhkA=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Draft@2x.png</key>
+		<data>
+		RNNewE2HcrLfR5JBQ8Inj2zdZGY=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_File_Default@2x.png</key>
+		<data>
+		IhE0OUi7O84/tALfDNG/goadll0=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Filter_Default@2x.png</key>
+		<data>
+		RLq27WKQSLONR728bEqssg3hiig=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Meeting_Cancel@2x.png</key>
+		<data>
+		XToulEh2VMAHK+yYyfHYLhvpJic=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Number_Medium_Italic@2x.png</key>
+		<data>
+		xNhYu8Bdf64ZnJwtMFDbrAjcgaE=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Profile_Medium_Contact@2x.png</key>
+		<data>
+		e03DiW8IeoyLvblxDoQY3Ulvf7k=
+		</data>
+		<key>Resources/PrismChat_Icon_Fill_Send_Default@2x.png</key>
+		<data>
+		TBBAQAIozj3Lw2VoerCISeSUVUc=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Alarm_Default@2x.png</key>
+		<data>
+		G27dSKsImwt/QwynP8MvnRr0INw=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Amplifier@2x.png</key>
+		<data>
+		AWnlGmsXvo/neTju3fUwN2HTqJY=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Archive@2x.png</key>
+		<data>
+		lqSFNIVuNvFelTbKSkfUW/ejULk=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_At@2x.png</key>
+		<data>
+		Gj0kAp9bl8k2S4nuu44gVzhWv8Q=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Bell_Muted@2x.png</key>
+		<data>
+		lL4AqhDirZj4eS+iWmzPzKX+cyU=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Bookmark@2x.png</key>
+		<data>
+		L4ygCrqfN6oTf4KX6wu7aSyjWwY=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Chat_Small_Default@2x.png</key>
+		<data>
+		1gaXUQN17g/v+HV7fjePWl+8aEM=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Checkmark_Small_Circle@2x.png</key>
+		<data>
+		s7iOL5bVS4X/o5Dj6jOktYySqfQ=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Close_Medium_Default@2x.png</key>
+		<data>
+		CSFncpsBUiv/ZFZu9ddcLA3U4u0=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Copy@2x.png</key>
+		<data>
+		PGKPFeFhtq9D/8dMDGb6VCJU4hI=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Draft@2x.png</key>
+		<data>
+		6LWROc/e7whPG3Mzd6aHcU9tBoU=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Ellipsis_Horizontal_Medium_Default@2x.png</key>
+		<data>
+		nq+tp1/kxgqeOCBjdh5A7JUZnTg=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Ellipsis_Horizontal_Small_Default@2x.png</key>
+		<data>
+		jQ1z+K8GUZ4cnODobGg1Q95tmfw=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_File_Default@2x.png</key>
+		<data>
+		eyEzXSYbnk7rPKgAJH68s7rpEAk=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Filter_Default@2x.png</key>
+		<data>
+		tPkl0NTdrK+lLKEeLDwpbC28Ows=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Filter_Small@2x.png</key>
+		<data>
+		gKat6BYMH5rkgLWicrj/b5bZ6V4=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Folder_Default@2x.png</key>
+		<data>
+		s4PEbmv3+cANbplaoH83yySgGd8=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Gear_Medium@2x.png</key>
+		<data>
+		LKiK/aJR9Z3/iMhxTlTZdy1y8Hw=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Meeting_Cancel@2x.png</key>
+		<data>
+		StiLlMED0DDGdAYu07H2ItPJB8s=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Number_Medium_Italic@2x.png</key>
+		<data>
+		/HcfAoWIe3ILQrsIEoaHZBHXjzQ=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Number_Small_Italic@2x.png</key>
+		<data>
+		z21LjkqpLoHz84LGvzntOFB2evI=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Pencil@2x.png</key>
+		<data>
+		1zvcp2ZQhUXMx09m7R6ZYZ3sF0g=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Plus_Medium_Squircle@2x.png</key>
+		<data>
+		fUBkm5QI95c7KjsM9KNqcOHCll8=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Profile_Medium_Add@2x.png</key>
+		<data>
+		29SIfAuuHXIzyyZ6lD1lTNIWCXU=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Profile_Medium_Contact@2x.png</key>
+		<data>
+		O5Xq9MO32cfI4aYu6F+5ME1P0SI=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Send_Default@2x.png</key>
+		<data>
+		svKmLr8JezG9VLyDalZWJvVE7rw=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Shared_space@2x.png</key>
+		<data>
+		2s1ZCnTd6NCugJ5vhspHY4pYah8=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_Team_Default@2x.png</key>
+		<data>
+		yCqRQtJaiiKSa261rFsuLkkOiOg=
+		</data>
+		<key>Resources/PrismChat_Icon_Outline_ZCC@2x.png</key>
+		<data>
+		WlFpsk7LHEKidym1ORHt0sm+mjY=
+		</data>
+		<key>Resources/ReceiveCalls_ManageCallQueue.svg</key>
+		<data>
+		FBUrrZWAYv3/5AsR5PNPhOcN9Yc=
+		</data>
 		<key>Resources/SBA_Connect.svg</key>
 		<data>
 		FyS8ZgL3O/KmIv1oHAM82a7El0o=
@@ -1622,39 +2062,39 @@
 		</data>
 		<key>Resources/ZMChannelMembersViewController.nib</key>
 		<data>
-		j7q71VCkzuUJHP1WiNQj2VZbdrc=
+		WMtMcMdxhXvGtmjbePTV7UQzW1c=
 		</data>
 		<key>Resources/ZMChatsCollectionImageViewItem.nib</key>
 		<data>
-		7w/K+72h5BathayM01qAtM1AHXU=
+		vNu9cwAI1fPcPzBntFwDufCyIcs=
 		</data>
 		<key>Resources/ZMConvertChannelViewController.nib</key>
 		<data>
-		ot74xyiqIGLpBpVzkfSsYpfkVlM=
+		mpQriqC+qMXLtNs9v9ae4TfeOFg=
 		</data>
 		<key>Resources/ZMGroupSettingWindow.nib/keyedobjects-101500.nib</key>
 		<data>
-		9b8ITYgYv+Mc1yYu07d92NhjekA=
+		lAsrvpptilUvZzqdjVSvsWT0iGA=
 		</data>
 		<key>Resources/ZMGroupSettingWindow.nib/keyedobjects-110000.nib</key>
 		<data>
-		N4Y9Zxtm2j+fqpD2JT3zwYN88f4=
+		Ffl/NzG/gG2f11s+vaB+8xqHyH0=
 		</data>
 		<key>Resources/ZMPTFilterMenu.nib</key>
 		<data>
-		abQMKlpC7BQGV44Zba1ukuMnNBE=
+		SgLKECayTBNZXa1iMpaGiAte984=
 		</data>
 		<key>Resources/ZMPTSearchImageCollectionItem.nib</key>
 		<data>
-		9wrcD338pyRd34Pdq2ty8kTAsKg=
+		fy2pgE7UDaNlvtMaTyNefd+/AG4=
 		</data>
 		<key>Resources/ZMSearchView.nib</key>
 		<data>
-		3t/9rWOe+lKMrXd16IxtGqQD1B4=
+		ZIpZC4VD51j7EXR0szFODuUJHEA=
 		</data>
 		<key>Resources/ZMTestMessageViewController.nib</key>
 		<data>
-		u5L6WgIIQaYMLanMND9Pg5uWFmg=
+		hvRNiklWNEwnSMYuOMYrqfR7l0Y=
 		</data>
 		<key>Resources/ZPOnBoardingCalendar@2x.png</key>
 		<data>
@@ -1672,6 +2112,10 @@
 		<data>
 		oVZ9dGrCrzdqzxKxlZL+Ufj+69Y=
 		</data>
+		<key>Resources/aic_tab_icon.svg</key>
+		<data>
+		Z/lp7bVSz9wsDT07Uu05Xtvn26Y=
+		</data>
 		<key>Resources/autocall_messageall.svg</key>
 		<data>
 		+OSLkl4LQIMiII7Axc9mPHzwK0M=
@@ -1688,9 +2132,21 @@
 		<data>
 		pvrsgT1hlEtCVPYYBm4h7lsrHZ4=
 		</data>
+		<key>Resources/btn_add_normal_light.svg</key>
+		<data>
+		sGULwysMvsZ1uY58EWaaReTfV9w=
+		</data>
+		<key>Resources/chatui_prism_alert@2x.png</key>
+		<data>
+		CiPbAxAB75Ihmb/iQjt9kl9dhmg=
+		</data>
 		<key>Resources/clinical_tab_icon.svg</key>
 		<data>
 		agbBS6BOlavjRQ9XXgAeIIbqj3k=
+		</data>
+		<key>Resources/defaultZAppIcon.svg</key>
+		<data>
+		BvxFps2l05w8kc5iB0UdLcse8Qs=
 		</data>
 		<key>Resources/default_link_icon@2x.png</key>
 		<data>
@@ -1717,21 +2173,61 @@
 		<data>
 		D83bhYuQOWTqzeYG+XhPGLFLAsQ=
 		</data>
+		<key>Resources/marketplace_tab_icon.svg</key>
+		<data>
+		CKHOG6ykz7KOHIH3WgedIusfigA=
+		</data>
+		<key>Resources/meeting_information.svg</key>
+		<data>
+		ZZMfRGYremcgyC/8A6PE+nIRHk8=
+		</data>
+		<key>Resources/mynotes_tab_icon.svg</key>
+		<data>
+		oKfssQ4whO6qwlHTpgXmnaxjDbc=
+		</data>
 		<key>Resources/notes_tab_icon.svg</key>
 		<data>
 		ETnJspxFBkf3+MvSQ0qnuCCqzeY=
+		</data>
+		<key>Resources/paper_tab_icon.svg</key>
+		<data>
+		yci/NFB8b2+wfhFCmmHCe3BvJGM=
+		</data>
+		<key>Resources/phone_banner_amplifier.svg</key>
+		<data>
+		a5qwhjP1WfS8lEtuMq2aYPHuuD8=
+		</data>
+		<key>Resources/pin.svg</key>
+		<data>
+		0Un3Iq4RZwtxOo6nvGMET8BX5nY=
 		</data>
 		<key>Resources/presence_away@2x.png</key>
 		<data>
 		nv4dsdgTaDnrBnEOR6xdhhiT1UA=
 		</data>
+		<key>Resources/present_tab_icon.svg</key>
+		<data>
+		GOs+uSmrJnVf91adennKfeMUZrM=
+		</data>
 		<key>Resources/setting_lastUsedAvatar@2x.png</key>
 		<data>
 		2jrzabZpnQuryqTqXDYIPzxab64=
 		</data>
+		<key>Resources/sheet_tab_icon.svg</key>
+		<data>
+		a4UqvxnoPop7TArfb4m8o4fayMk=
+		</data>
 		<key>Resources/singleChatWindow.nib</key>
 		<data>
-		J8RPpeGQl7u9s+Tgc8BxRDXDbj4=
+		9zoJp/SV0RIJx6X5VKdCr8oz/3c=
+		</data>
+		<key>Resources/sip_easy_copy@2x.png</key>
+		<data>
+		SVns9Lp08MiFmoul+YuhqizQ3Y0=
+		</data>
+		<key>Resources/sip_easy_copy_dark@2x.png</key>
+		<data>
+		sfVlEQv/wxhkXPAvL2NkNRo0DqQ=
 		</data>
 		<key>Resources/sip_upgrade_dialog_after_meeting_background@2x.png</key>
 		<data>
@@ -1761,9 +2257,9 @@
 		<data>
 		wtB0nwFOUnLE3K/TzKBDKkZjhBE=
 		</data>
-		<key>Resources/workflow_tab_Icon.svg</key>
+		<key>Resources/wfm_tab_icon.svg</key>
 		<data>
-		ixh9tS7DASyCu1kuAD5swzTD/qw=
+		+fcyxKYZYWWL7uOjnePqTUoVSbM=
 		</data>
 		<key>Resources/zoom_community.svg</key>
 		<data>
@@ -1772,6 +2268,13 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Resources/Assets.car</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			d/6qwZBaXJY1iaWyPHNaV1BXehNvgFqtRYAKXYdbF/E=
+			</data>
+		</dict>
 		<key>Resources/Banner_Alert.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1812,6 +2315,13 @@
 			<key>hash2</key>
 			<data>
 			XbmeikEBq8c5kWRiRPqcMYxc1hFKYFhPbHkYIevv3kg=
+			</data>
+		</dict>
+		<key>Resources/CreateBusiness_New_Notes.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rPaxJJ/1gb3zHXwngDkjxRAxObfcPxs8dknP4qMIzd0=
 			</data>
 		</dict>
 		<key>Resources/CreateBusiness_New_Notes_new.svg</key>
@@ -1926,11 +2436,32 @@
 			jtejCoNoNYco8hyCiC72PdvI5QEN9/COYN9Hid5QYu4=
 			</data>
 		</dict>
+		<key>Resources/IM_Chat_Drafts_Archived.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y1cMb4Qsn1vOBOrskXzu2rydRwYHHQ0jety8S4IdX5A=
+			</data>
+		</dict>
 		<key>Resources/IM_Chat_Drafts_BadRecipient.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			MvPifCdCLB6AIm2u71dKm702eBrFQeDc3iCNrpwcgvY=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_Drafts_Encryption.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			phMBaUvlXz2h3pcDEiXxaxiuQVgzbmCUquzDhfl3Qgg=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_Drafts_File.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			D9ptRB195voy+p1b9ZWxlxm6Tc3kJYxORysYBGo1sFI=
 			</data>
 		</dict>
 		<key>Resources/IM_Chat_Drafts_MUC.svg</key>
@@ -1954,11 +2485,46 @@
 			b3zR4Ao4xdIbim8qzghb4DAl1CGcW1HNm0kIXrmjyT8=
 			</data>
 		</dict>
+		<key>Resources/IM_Chat_Drafts_More.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dpxhiN3r0MsXIpZE3+JR39uUfgOPRypkkBC9GPYn0G8=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_Drafts_Private.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xgCKoO5w38PhYTeLXBO6+Z2NOktXsjsO3maLGeYLjDY=
+			</data>
+		</dict>
 		<key>Resources/IM_Chat_Drafts_Public.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			ESgPNzcqrvI1N82mg1nhJ485dDzDF3h+FPf5l4j9Chs=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_Drafts_SyncAlert.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yFEoXp1rhonyYkvozY7Ntn+dQe+kQh+1Hg1L4x2BCvE=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_Edit_Pencil.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HK67CDZtS7IYEGbRYhCfsPNVmZA1MVMZipxjwB2WLfI=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_MeetingSummary_Eye_Slash.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0jcojklQblR2w12mR1qkoYwxp2EU8iuIuLWqWAYptss=
 			</data>
 		</dict>
 		<key>Resources/IM_Chat_Sent_Page@2x.png</key>
@@ -2262,6 +2828,13 @@
 			Tz4PnsD6aeO+qf+d8mJZhJugzWwPfEztknTLAckWNyU=
 			</data>
 		</dict>
+		<key>Resources/IM_Chat_Sidebar_Menu_Mark_Read.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			c3/PnJ9JlFEYAXewlv6dAHwld2nTS9Jc/7uO+nuUBTM=
+			</data>
+		</dict>
 		<key>Resources/IM_Chat_Sidebar_Menu_Mention.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2423,25 +2996,18 @@
 			M8YT5x7yH7TqrRNGfUc5roLdSIfFGfMsYxa63OR2xqg=
 			</data>
 		</dict>
-		<key>Resources/IM_Chats_Archived_Icon.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			YswK5a3e72UIMJiexWZvRXxvRkxXGcHlPDaBElLblEY=
-			</data>
-		</dict>
-		<key>Resources/IM_Chats_Muted_Icon.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			WyCh35sGWYpJVZDOfSXcxBRz/WM2RyiTfSabaL7eD14=
-			</data>
-		</dict>
 		<key>Resources/IM_Chats_Onboarding@2x.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			ibM4LB1Eu7ExV+937ia9VFrCB7eVufrDgv3vy9JObnY=
+			</data>
+		</dict>
+		<key>Resources/IM_Confrim_Right.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			25riih5ihInh/PLeD3TS3bgI7O6yIYbuUe852VhGQfY=
 			</data>
 		</dict>
 		<key>Resources/IM_CreateChannel_Arrow_Expand.svg</key>
@@ -2463,6 +3029,69 @@
 			<key>hash2</key>
 			<data>
 			yZQ2KydSX0nng7GigK+JZ/YO13/yDosrybyREYM+f1E=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Activity.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Pvb/8ioOpayFTWQElLFQ9c0CIc2S76JFhfx9bGZ4oXQ=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Agents.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3c6aqpazGQ1NNv1e9z3Pqeh7kNMUZXrid+pzt9URroY=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Chats.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NCVu9rU5m1WuDrHBKCGnPU7Qx1AzdcRtu5Qj7ER9JnI=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Drafts.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			elQOhg9uLYo8hQlY7AvTh0i7q/0pqsiEzF2HuYlQJ6g=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Invitations.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7Gbhg2Nc96W9ZYoHTHY9f7cRra6vwy5OoNNY2es1HbA=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Later.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bPlk7EEFdigTYOoWJjswSCkdAdR6XakBV3rj80ZxBqI=
+			</data>
+		</dict>
+		<key>Resources/IM_History_Threads.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			upwy5Apa37yU2xiw2lp4F8rygF+8QscfgFX1qrCmyl4=
+			</data>
+		</dict>
+		<key>Resources/IM_InputBar_Customized_ScreenshotOption.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xVpsYu6iu1lwFND+4FjHm2CuvBq6q75Of4rKoukMQOQ=
+			</data>
+		</dict>
+		<key>Resources/IM_Input_AI.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ht/DApIZ8ocvT60EOsHQbu6JK1Aa8bTeqcLGZyReXoI=
 			</data>
 		</dict>
 		<key>Resources/IM_Lock_JoinSession.svg</key>
@@ -2500,11 +3129,25 @@
 			qjzfe6ToJwMjbdykKzfjl9Ju1rkNb1AWXOWo5+ICbFo=
 			</data>
 		</dict>
+		<key>Resources/IM_MissedCall_Chat.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jqOcjdqXJ09KnytfU6UWFWjEFC2npSbAcgIMmU6e05Y=
+			</data>
+		</dict>
 		<key>Resources/IM_MissedCall_Default_Avatar.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			gWzpqXRFxIjCKqyqeyU44q8JpQBQ7nu0FwqcSegutfs=
+			</data>
+		</dict>
+		<key>Resources/IM_MissedCall_More.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			M/sGma7yWfC1gkTQnLmSfwIhMqwmCPk/iz4FbyzeVlE=
 			</data>
 		</dict>
 		<key>Resources/IM_MissedCall_Video.svg</key>
@@ -2521,6 +3164,13 @@
 			Xgt/+tEfdo+9MvMYOyLIQve4f1CikbTeXVmr59LgtlY=
 			</data>
 		</dict>
+		<key>Resources/IM_New_Message_Back.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6OPQ0WLkfsJFD7XTCSguYzNk9RLxDCLwt7uEodsEv0c=
+			</data>
+		</dict>
 		<key>Resources/IM_Notification_Center_APP_Icon.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2533,6 +3183,13 @@
 			<key>hash2</key>
 			<data>
 			uOBfUfYL8De31yzY1xpgL/SsmeiC61z9J6XhbVe6jPU=
+			</data>
+		</dict>
+		<key>Resources/IM_PowerUser_Join.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8HwejxrZlC9fybjl3KlOUR8FjyUvZfxvbnXY5UIZ4Vw=
 			</data>
 		</dict>
 		<key>Resources/IM_PowerUser_NewMeeting.svg</key>
@@ -2836,6 +3493,118 @@
 			5paEmlKFxFuM8GeWbWIe/OkmM8kSY9GwHDACAqALZg0=
 			</data>
 		</dict>
+		<key>Resources/IconIncallMic1@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			So0S9NX5j+ptkTxdJpSU/9WR8STUdStu1O5vWTuvYJM=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic1_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VG+NXVAYacNNJ9OKjQ0OgSMbd5ZogtQ8RTNs289Ty7Q=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ebvfqqhZe298lSIFy9YG2YsBFEgXjbFVOSBkUZz0b7I=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic2_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0SyPSpgLCbUrEMKSWnfpP6y3YQPXWfM9dzJdpCkZAJI=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic3@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZKjMbJ1Y/uj79xAWusQj+GttYJwXb0j9EdTcHxusOYk=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic3_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RjnI74fl5mPb+e3ASWtjbo9+v8uyWZdGl7DBTfIpnRk=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic4@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8snxsoCCdPn38z+XjwrGFmO/fhrOaphQRAweWVwFjn8=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic4_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hp4ParCO9/KnzD5GCRBtiMnCW0aP8tmMsmGJJge54+g=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic5@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yuYe7kxGoaM10fl+Qmb82nI82croAAv12NdNS7HpWy4=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic5_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WNfbNHk9XWqBCU2bCyV1gMDi7YqJomLUS2KUAjqvIgs=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic6@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Jn+lc399X79uZZz0bAYVNWNA4mphjyzHkYjjTJEur4w=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic6_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/ZDzv3RSbBkAtXTn1iPmVAsaNPn2qbrsGnjaRXJrvXA=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic7@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w5bbxGpunRmv6wh3m5BbQEwGsV8KdT+sHrmBxepJHwc=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic7_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kpAmixSquELUhuvkhwErclebkzSerIo7gVSZh6KW8Hg=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			leZ9AGDD3D5n6dnS8IwO0x5tQGyusSFA6Gfle2Pr+6M=
+			</data>
+		</dict>
+		<key>Resources/IconIncallMic_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/dWXIXpKWfFKPLnxhKBC8NHI9oeHvVewntMnt/BmETg=
+			</data>
+		</dict>
 		<key>Resources/IconJoinMeeting.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2990,6 +3759,13 @@
 			m+HL+z6h0vPzTJGlZf5wp90BJFVE5iwY2PGT+WpDeBk=
 			</data>
 		</dict>
+		<key>Resources/NewIM_Chats_Notes.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			G/8FB1IhLx9iJ3ll/LAuwsWtAYD3GiUFrIIIyyszFlc=
+			</data>
+		</dict>
 		<key>Resources/NewIM_Chats_SharedSpace.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -3058,6 +3834,13 @@
 			<key>hash2</key>
 			<data>
 			13HSPDTO7EOe1jJJklpfowTBIYsyv/KyUSd5OKJpuZE=
+			</data>
+		</dict>
+		<key>Resources/NewIM_Reminder_Clock.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ATbx9UmkxwpXo5tkk6cp5vnBSBUP/XZyMP7YA2XK9Ws=
 			</data>
 		</dict>
 		<key>Resources/NewIM_SearchDocs_Avatar.svg</key>
@@ -3193,6 +3976,13 @@
 			X00rFfCWv4nmJQvshGPaIkFGOD3YUGqIYInDxTEPQ9w=
 			</data>
 		</dict>
+		<key>Resources/NewUI_AIC_Tip.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			adi3TMUyxNok6BJ47PL4tHqvTD2QnvHr4zL3NhmfQ4s=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Active_ChannelMeeting.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -3228,6 +4018,13 @@
 			SJyENLef/0m5gSDJ0uWOTDJv5U7OBTMIVDv4O6NLkHc=
 			</data>
 		</dict>
+		<key>Resources/NewUI_AddTab_Globe.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uCSaVY1KPQICh80unVO7D2I/GijtN8lLDrDX0a6Rk6U=
+			</data>
+		</dict>
 		<key>Resources/NewUI_AddTab_Note.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -3240,6 +4037,20 @@
 			<key>hash2</key>
 			<data>
 			YuMfHSNZsfgyNx2hHAzksac79h6UeQwMi4ZTT1DwnzI=
+			</data>
+		</dict>
+		<key>Resources/NewUI_AddToGroup@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jo8gUhKxrXLlAFIsyBE+SutoLxK6FzJ+zrbvk9W5n2k=
+			</data>
+		</dict>
+		<key>Resources/NewUI_AddToGroup_hover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			p9r0DUHqhux5SEvyECe4dnJ5iKhFvDqVKumB/vpaHs4=
 			</data>
 		</dict>
 		<key>Resources/NewUI_AddToGroup_press@2x.png</key>
@@ -3263,6 +4074,13 @@
 			8FL3Got6PuxFwIpz46p8nPx/F1xdvetGYPClYr2kMGc=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Apps_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X1Xm2ZZs30Y/sphOxNHxbhnHXCrUH3mxfIfmI2fz4+s=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Arch_Channel.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -3270,11 +4088,32 @@
 			lnEqpy5WR8Oaxa+QnROFLgJj1vEVeB5neDWzR7+6zb8=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Avatar_ZoomRoom@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WwgWnM96TMKTcDxfneeiVdl17NAqCaJ56vIg5ILIxvA=
+			</data>
+		</dict>
 		<key>Resources/NewUI_BannerCriticalAlert@2x.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			iJ5d1XV5mTzzQZeEfmz/Wmrm+16e6GxyWktoWXVU/jQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Calendar_Sidebar.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t6YvOrJUf9j417bSbvs3pO16L8CTwAf9Dsp/hevv2vE=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Calendar_Sidebar_Pressed.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DX6joFZQSWuM/d+ZX2+fgzi75PQ/ySjfJIqWlaTnvag=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Channel_Icon.svg</key>
@@ -3326,6 +4165,13 @@
 			ph6GwpuRjTIpG9BnY6OSSAVlOvMbCIXEGZiv4jiBV64=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Chats_Contact@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qOQxpKZ/zzoI66GgQl2UJvc/0Xa9VKWUsJ82sUmKhOg=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Chats_Files@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -3361,6 +4207,34 @@
 			vGYrpBzDnR52kO7+rKNleOoNvIuHSwhI1W5s8Uln77o=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Chats_Icon_Expand@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			71QU6XAa71qlycAZrxybHkjra11eH+ENyEY5Q7ERm20=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_Expand_Hover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DwBi8KXa6avFcpJ8dQ65moNT6fQEpD3xX89hUCY4P3o=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_Expand_Hover_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LzimmEtuFN8OvP+I3s8Q/LQuc19LjDN28dxL9dlf0Uk=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_Expand_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3OAmquQkXd9JLyYMZLtiLhg45ADVi6dnS8C/NhOS47s=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Chats_Icon_Fold_Checked.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -3373,6 +4247,13 @@
 			<key>hash2</key>
 			<data>
 			UxvI5Mlknh4GBDZAtgtmEkaEWOgF21txqi+KsPdwyx4=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_Foldered.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kJF+SvHle0S63G2VZFNCZpBAPDcsHTImMYSBwlhxi/o=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Icon_MUC_Selected@2x.png</key>
@@ -3394,6 +4275,13 @@
 			<key>hash2</key>
 			<data>
 			17I5t7tXvWzDNJxuPWz9TO6a5vfguHTsHOm6GAoBjo4=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_UnFolder.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fMfXQNFURxg42FbfAM5Ob0+5y/drAV7x5CanYDDWo5U=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Info_Add_Bots.png</key>
@@ -3578,6 +4466,20 @@
 			9snHsC/n/VyfDdBKyh+3+ZmLZ+FvnZhsg5/u22G9FkM=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Chats_MissCalls@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SOO+82EMiAqTdgWMlAlzPv2x4Z6cuZcjuoc/jhpVUdQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_More_Actions.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8ZO3TeXRcrayIBCsiv7+Je2B1VyDJlqBLnfLedTmtbc=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Chats_Muted@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -3648,6 +4550,34 @@
 			7IWxu2t4pQGJvbK8iZRptoSwpAJXO50QDts4Ba2gGD0=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Chats_Next_Disable@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yerOXRHy6AqxOBEoWnLBNMmEryozhYKtl2YGrdgtrVM=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Next_Disable_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			s2LUjxO3uo3vzUDvgSpJLEs+7hj6cALPV+p70VhRXcQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Previous_Disable@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2UImqLRuLFsn1gTNnm3sAAZnQo1Ni5ZcuVj8W24MpcQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Previous_Disable_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y0udB3vceCn11Sc0YPr3/qhFHoB+mFviS1+tstpSw8k=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Chats_Previous_Press@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -3660,6 +4590,27 @@
 			<key>hash2</key>
 			<data>
 			3gYaXkSIVjzWrIoWbyACbuiLD/JMIBLnRdRfAk84plw=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Remove_Hover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xiF5by/DRAj4D04JyW7mE4mv/wht2wSxYyu39HN0FWo=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Remove_Hover_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QP6PY6zapAja0W6/SwuzYK912V9pEp2GcbhSS5yKVxM=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Remove_Press@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4j7eWkeIBBVsvqDb0wjh0MPwvXWPIAsFCu1slSZO2Nk=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Remove_dark@2x.png</key>
@@ -3872,13 +4823,6 @@
 			kyyVs194QQYDRumbIL9U9oUYkQReKeW6IXmmOCYUAg8=
 			</data>
 		</dict>
-		<key>Resources/NewUI_Fax@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			e4Eh0DCHjEygqT5nK3vViQsDwuK6tDyaGtPO4UbFkj4=
-			</data>
-		</dict>
 		<key>Resources/NewUI_History_Search.png</key>
 		<dict>
 			<key>hash2</key>
@@ -3893,11 +4837,32 @@
 			+yHzvbxPPX+FJluwk6raOlkPjYLFjvSoONXQUTcRZA0=
 			</data>
 		</dict>
+		<key>Resources/NewUI_IM_Alert.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pg4/vLBboXJNgmWG2+vT9gMfHZmoAfdXVcjMGGsjEGE=
+			</data>
+		</dict>
+		<key>Resources/NewUI_IM_Busy.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0D6b/lzCSC+HLTnESz7n2qZIv32Pf+fGRJ3sLxL2mCk=
+			</data>
+		</dict>
 		<key>Resources/NewUI_IM_Channel_Icon.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			5NyZwsMNl8VTLMPnUGdrKNQ2orl9FuS+T7Pifj/AuR0=
+			</data>
+		</dict>
+		<key>Resources/NewUI_IM_Edit.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YIa+ydaMO+fXtjgYm5eInW0LZlclPhPCkNyOfMUIJlI=
 			</data>
 		</dict>
 		<key>Resources/NewUI_IM_Navigation.svg</key>
@@ -3912,13 +4877,6 @@
 			<key>hash2</key>
 			<data>
 			2vtxKu1n+IcflhsJD3BpDNYJp8QmaU6M7qUdgwvjBI4=
-			</data>
-		</dict>
-		<key>Resources/NewUI_Labs@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			PNSo0hAhK68AzLFiQifZbe14/FmA4nfILziHBECrftM=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Link.svg</key>
@@ -4278,6 +5236,13 @@
 			r+M87cyCNiUi/GP4X5jjGbnJgpw5w/70bLBLdkHm/uw=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Share_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cF8B4ZOK0+iOvMHd5Bu3GtOj4Jc0m3hOLhbEwccIEos=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Sidebar_MissedCalls.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -4297,6 +5262,20 @@
 			<key>hash2</key>
 			<data>
 			8UZJIsUjmelXgOfIfH74JYMeFN04nn/rL8Lai4cGFjg=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Work_Location.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3B/ecY6X6+H1f/8/3So6m5B8XJHxAsGz3freHUnFWOA=
+			</data>
+		</dict>
+		<key>Resources/NewUI_avatar_normal@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			H2l6K6vxmc+eAJymdD1qg4uxiKDw2E8FRHyHkNfmWBw=
 			</data>
 		</dict>
 		<key>Resources/NewUI_chats_white_collapsed@2x.png</key>
@@ -4374,6 +5353,13 @@
 			<key>hash2</key>
 			<data>
 			RlNfYprdfyiMlRJOsH1ykHBUt26tGjZFpQWzN4pkpwI=
+			</data>
+		</dict>
+		<key>Resources/NewUI_file_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SHsGBIO+GnKEg0vnFN0EJMLdP8Pjtz58+Uc5w5jWFQM=
 			</data>
 		</dict>
 		<key>Resources/NewUI_login_sso_checked@2x.png</key>
@@ -4474,13 +5460,6 @@
 			VuI/R1RQMT9GvhCLzqOV6t5U8PCj3s2S+vO0ZpzBqFM=
 			</data>
 		</dict>
-		<key>Resources/NewUI_meetings@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			U6dUhoPUTrpXqVp+ClKfwu7MI2v0qIoMXWqtdmYNlco=
-			</data>
-		</dict>
 		<key>Resources/NewUI_sendInvitation_Error@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -4572,6 +5551,293 @@
 			P0wFVDUNlJO8M4FNxYxu1D0vJoo62q05A6hj8DHdWCo=
 			</data>
 		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Alarm_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			g6kZnX9VFGPn24ZSfhSMVFScdcjRKJUr8AtUM804r4Y=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_At@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SJ5ZU/lHyRP9rlCt1Rmgh3zzYpSoWnL4UAAL94aQKv4=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Bell_Regular@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			W1WIjzD2jObTh+YZ50+5rDy7+S28tSDPrfZEymlgbXM=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Bookmark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			K5awg/ax//W4k2i+GMBK1lTSTb+3To7eb7Y7dIL1A9o=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Draft@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bbiloQeNc+WXdPWtjFBKE0qR9ME8UzWl2YirPJ+uTUQ=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_File_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sck71ms9sq5KqIN0JHB6ZJ95KZOQmMa6WGUwpbKW764=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Filter_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			i7cuUv3fHS1KUo8wTDq8/HXwCP1kjHeUT7UlJQtFSOw=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Meeting_Cancel@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y8icYXfopM2ng3CfuJv+CkhdNzti/8H9vm6uQGPIjsA=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Number_Medium_Italic@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wVeJ6TI/VUSG3R7aasw0P6k0xYREQHAPI3pBglHQ9ls=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Profile_Medium_Contact@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JSUrUnVlInTJFiq6VuY85J4fxo5Yc5Ggf/LTFnrQN60=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Fill_Send_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zOUvmUMtreA19HPKdhYu3Nn9jYP7/7kW/ce8d3htbzc=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Alarm_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IAS50h+Zy+FXZB17zugvLhiS+cCtB4MrVQUxnCIcVdk=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Amplifier@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lbS0Z4Htug2k8PD0jezxaPZhw4CZE9r67PIIOD7qk2E=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Archive@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gi+OpDXjwQ5LX6CZFMN2VKCXq6xfiWJAbNyhKh+AE9w=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_At@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qPgpBaQQsvp7QpzKBYIujrv5OP/ld7YrbqdK58tynUY=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Bell_Muted@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Lhm3dRiCoS3X22Xa1++xOtE6TStdj0VAX9hpPdUOT9g=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Bookmark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FcXJrafaoyWY39Nn/1Yji822IzPZuHrAJZ3oedTllbA=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Chat_Small_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zUlNa3b9ExN5DkB7sD7yZlul4oJiynWGPZdTREKQa0I=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Checkmark_Small_Circle@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qaj9SM/ijvSU2MezW/3fC+IGDTzYfhH08qKxSJJnWDs=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Close_Medium_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AUAPta6B9FuQ9WXg+KNvpKt905Ryb06ts79YJxK+1Ro=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Copy@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RNwnhk1CCZFjXsvr4mPRWoWs8FxfeQax9nyqThjjxm8=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Draft@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PUYTDyR63B6BvT2876ftroOIJbXwpns1BZiYQKvIyrs=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Ellipsis_Horizontal_Medium_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			43DZCPF+YovGQNA7tishKs3HVQzXP+ySKKJwJ9HZiP4=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Ellipsis_Horizontal_Small_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GrTSRJZacvZ8oXbOd0NSVfXMpYivbHKaQLxU4HkdvUw=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_File_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CLjhRwwNKbTiann5So+vVWlqB8u4bbXDsMPdjRftpao=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Filter_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UaYiwUm042R404k67wJGeVYc3BpNMrPPgpbJ5EYcce4=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Filter_Small@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7m9F2q7JLMo4qFU1a9yuxRN7OaiDj+1s7lZomLgX4Wc=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Folder_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			S8Fc8Ez7hv/4dFJ6rB/+1srHwCIcjGn8r6O2B+UrN8A=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Gear_Medium@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			b6nM0YJkczaz+tSJIKnaAUHQtKz05l0AN2eQktS1/j4=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Meeting_Cancel@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/8nXRLo/uJfEg3Xf0QPWJQ5EtSBGw0UzqQZcvJFV12M=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Number_Medium_Italic@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7wNmcI0MjCkxTHl4TxOFsorF6R/WY0L+8EUBWbkAO9s=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Number_Small_Italic@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NpB23+W3XUqP4RPAWlUelxnQeOxkPPYRUstxMKVw1sQ=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Pencil@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bowOitOLhmECA0Q7ZXLtPMs6Qn65J1LnEYsGmtKNVlc=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Plus_Medium_Squircle@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			B5cQnCVUpRJgpMpaHfOgu2oIOPV5/eU97K9uifOGyME=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Profile_Medium_Add@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CBp3mPTyIBpIlu3+ynezXF3QYjBa2PpRPqEZHigaO+o=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Profile_Medium_Contact@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FH76s8Es03AbdsGPsDX31SBNa0FacT7n3iGByN/wcO4=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Send_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cKzxOIjwn6wnzscKk840vYJnW1y/nZQjaxQEKbS5VZQ=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Shared_space@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XuUMHf/FcMvMq2Ddk0Wnn1Eq+8/yDtvoc0Si2SRyZJQ=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_Team_Default@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FsMw6iUpvXvTVi+syZ88r3dcx4ozUdFvE9hp1D8lYgQ=
+			</data>
+		</dict>
+		<key>Resources/PrismChat_Icon_Outline_ZCC@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ax5oCORiz1tMH+u2m8hSe1LfGXg/PiDTVsvSvlTSlyU=
+			</data>
+		</dict>
+		<key>Resources/ReceiveCalls_ManageCallQueue.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GeLcA9hlUT5Q+xgEZ/V2HhzCFj/NLbcP5R/C2W/4u1E=
+			</data>
+		</dict>
 		<key>Resources/SBA_Connect.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -4604,63 +5870,63 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			TPc42I26aDPmJPpno0adK1g+zpNpM6fbXnoCdtjgjxU=
+			A3tJDMyA5Gm6gSgZj3gq9BXNSQ0upMijm9mpuXDbTOA=
 			</data>
 		</dict>
 		<key>Resources/ZMChatsCollectionImageViewItem.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			s/5eaOfWVh/hhG0pYYnL1D6FjWPoiu+XCn3vplTkByo=
+			D+bVy1ZyyU5rddCrdKGwD7XyPgUc9qRgiPsWlknCt+Q=
 			</data>
 		</dict>
 		<key>Resources/ZMConvertChannelViewController.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QUMVDgLKUXo4RlTEZEM/8VsnR2An7Esjffz+57L/UyY=
+			ZiqQyaHH3jM6MWWtsVVFr/P711h7xIXoCzHkwryAYQ0=
 			</data>
 		</dict>
 		<key>Resources/ZMGroupSettingWindow.nib/keyedobjects-101500.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sMjKV5MacSaM1qM4+DA2VOWuEMWyLd7bGnxvth1w7lM=
+			AowxC6WVKP+p7zit7phXRIadSiceTNKJx4yioZFnMIk=
 			</data>
 		</dict>
 		<key>Resources/ZMGroupSettingWindow.nib/keyedobjects-110000.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HkVvbpnsnkPcOoSxUoSOTbgFXYXXXFoZjGSFb+1KSqo=
+			9aI0wShsMmDUkEeqleaT9QtX8VCyTDSD56M+luUoQVo=
 			</data>
 		</dict>
 		<key>Resources/ZMPTFilterMenu.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			GDMUt3DJVe2bC151pxxksir3JHeTC26TMPiUscRZpvM=
+			XNtQvygPWUDVum+SlKe0mg2w0GqBpfyh9UN4m0Rp7eQ=
 			</data>
 		</dict>
 		<key>Resources/ZMPTSearchImageCollectionItem.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8zVpSGcJ/7nEXA9PzyYA/dWSTcC9c41ljNlLupmMrqM=
+			nDgYugVAyjnLGRFs/q/p7pAmlJEM8qu6zbATqOKfxbs=
 			</data>
 		</dict>
 		<key>Resources/ZMSearchView.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cPzcbqCBMoVwd3Z1a5D/offKAd82r5wUdZGMZsrCRUU=
+			wJv4XvjQiJG/6Z/6O1rfjWbQ2zozUOrLqMPExyJA0W4=
 			</data>
 		</dict>
 		<key>Resources/ZMTestMessageViewController.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0B6wecKbOW3WcLNuG1rTxLyvvG5vThCZRuDLw9s30zA=
+			9Rub3t1/xYAumF6CCq8lb6KOh77CNgx931ILQJRZiJU=
 			</data>
 		</dict>
 		<key>Resources/ZPOnBoardingCalendar@2x.png</key>
@@ -4691,6 +5957,13 @@
 			A55wlB4JqL+c48QSkBqUxcR8DkhyGk1dolnFHmLmfGY=
 			</data>
 		</dict>
+		<key>Resources/aic_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JwRQ4Iazod0nVEEYRnRoQB5+/XzjWkqLsZJPgE3nVtU=
+			</data>
+		</dict>
 		<key>Resources/autocall_messageall.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -4719,11 +5992,32 @@
 			VkcducEdYYuVwcEVe+33TfDJShv+wV6rE0f6Mu0d+pw=
 			</data>
 		</dict>
+		<key>Resources/btn_add_normal_light.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PNbaUxAhyfH3k9/fRlu5EA6DJw83+RXJPPVcD0tYH6A=
+			</data>
+		</dict>
+		<key>Resources/chatui_prism_alert@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JVMVN2au8mBOqOsngNDs/VMtQ/3DIYDGnAn4hRyXE+k=
+			</data>
+		</dict>
 		<key>Resources/clinical_tab_icon.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			D30EhPYe8XmOGvvdLezQJ9vjILerEPEKVtXi3vPY1Vo=
+			</data>
+		</dict>
+		<key>Resources/defaultZAppIcon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cMylTgKB9VFuctR4mIy6Uguxy1rzLkduvo7q7kKh2Zk=
 			</data>
 		</dict>
 		<key>Resources/default_link_icon@2x.png</key>
@@ -4763,11 +6057,53 @@
 			IJ3A17omyrDEu1VGTTWBYyYjmOkD1EF4knnuia6Ovng=
 			</data>
 		</dict>
+		<key>Resources/marketplace_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R2yL60GNZeOPUu/aTw+QiL/KH0ubyUPFmgD7d3XSmcE=
+			</data>
+		</dict>
+		<key>Resources/meeting_information.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TvtNCpU5Af6pZO2/zsHTr0MRx9wJKPzkrb5OEdBR7RQ=
+			</data>
+		</dict>
+		<key>Resources/mynotes_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DU/RhKeSqFY+Op4OUkoI3sdspxitzXKyL54KzlqZGdU=
+			</data>
+		</dict>
 		<key>Resources/notes_tab_icon.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			jMTYhlY1eRllI4IAaI3besca9OKxpQIvc29aGJumisE=
+			</data>
+		</dict>
+		<key>Resources/paper_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eKmhSyB7PTr4mLRkkGngc874KmACnvdz1KTfJfnzD6s=
+			</data>
+		</dict>
+		<key>Resources/phone_banner_amplifier.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vZWWBHn6IbkixRi67p12kfQdRrGa2/J5pI/1wpERvFQ=
+			</data>
+		</dict>
+		<key>Resources/pin.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LbSolL6zLhnBZ6KUCR2Vyb7kPx6i9pd7cL2vTcXckOU=
 			</data>
 		</dict>
 		<key>Resources/presence_away@2x.png</key>
@@ -4777,6 +6113,13 @@
 			FxNIuaeQZ2B0C+VgTd+rZCpO2UmiLQTOz2rfMQsAdxk=
 			</data>
 		</dict>
+		<key>Resources/present_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			psZP8n8AHO/PXtDqhOfJuJk3qyoouQzc0YTczo8WUdU=
+			</data>
+		</dict>
 		<key>Resources/setting_lastUsedAvatar@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -4784,11 +6127,32 @@
 			y4CjvV2lt+PDx9q74G1zZz+a166hIHF+idSwYEqLENQ=
 			</data>
 		</dict>
+		<key>Resources/sheet_tab_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZxV99TpJom2eocTqv6N93PMva5xI/kRr/R9yq7dbwqI=
+			</data>
+		</dict>
 		<key>Resources/singleChatWindow.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7gGOxPaqqP0195D73bJ/Gw38I+jy7+6U3ttWxrdl6KU=
+			wIlzM7py35MjuKd+v2s6+eXFfz4imfXKRV2vKPevbug=
+			</data>
+		</dict>
+		<key>Resources/sip_easy_copy@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3AqIa45JLRYoq6GaPJKgBWqaVQwqKpbqv40L72skDUM=
+			</data>
+		</dict>
+		<key>Resources/sip_easy_copy_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bGqc+AIdjK3Pg7n5nQdsAfrkYAh4W/R2CVwJkMP0miE=
 			</data>
 		</dict>
 		<key>Resources/sip_upgrade_dialog_after_meeting_background@2x.png</key>
@@ -4840,11 +6204,11 @@
 			qoc+/ZT4MAwfQVanhbzLfA06Wl1WC5ogtPzC9U2lf8c=
 			</data>
 		</dict>
-		<key>Resources/workflow_tab_Icon.svg</key>
+		<key>Resources/wfm_tab_icon.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZRBEexgtSnuv9l8VEtZVlRJthRQ0E4UCQy+2UibGTQ8=
+			Sow+GU981hqDlVawPagb3HqvNePsnzB/dkx1XqihEF4=
 			</data>
 		</dict>
 		<key>Resources/zoom_community.svg</key>

@@ -133,32 +133,6 @@ namespace zui
 		ListLoop(const Bind<std::vector<zui::any>>& range);
 	};
 
-namespace p
-{
-
-  // Loop-specific pipe modifiers
-  class ZUI_API loopBody : public PipeModifier
-  {
-  public:
-    explicit loopBody(const std::function<std::shared_ptr<View>(zui::any& val)>& func);
-    explicit loopBody(const std::function<View(zui::any& val)>& func);
-    ~loopBody();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace loop {
-        using zui::p::loopBody;
-      }
-    }
-  }
-
-} // namespace p
 
 }
 

@@ -4,18 +4,67 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/Dogfood_home.svg</key>
+		<data>
+		an1KocMtFR3YgZN3PyAuz50Wh1E=
+		</data>
+		<key>Resources/Dogfood_home_selected.svg</key>
+		<data>
+		nKft10LNm5K5V5mRzO78zrJPYTk=
+		</data>
 		<key>Resources/ExtendMeeting.png</key>
 		<data>
 		TMA+yG9PRxr5sRKC1U1+Dg1a9cI=
 		</data>
+		<key>Resources/Home_AIC_Toggle_hover.svg</key>
+		<data>
+		m1/n13SHKUZM2RFJLCslEqbECEg=
+		</data>
+		<key>Resources/Home_AIC_Toggle_press.svg</key>
+		<data>
+		1gxQaib2xlC6xwjYhzM9nCFVLGg=
+		</data>
+		<key>Resources/IconChatSmallMeeting.svg</key>
+		<data>
+		7SLZLGhLeVUzWI0FS7ATG3juocY=
+		</data>
 		<key>Resources/Info.plist</key>
 		<data>
-		XEfNVYPjCXI47NxewbdieHY21o4=
+		k/XTM6TM/6Psbb+SXNZ9gfbtJMk=
+		</data>
+		<key>Resources/NewUI_Background@2x.png</key>
+		<data>
+		SSs9yTXs4Lk3aNn794dKdt7EzUE=
+		</data>
+		<key>Resources/NewUI_Fax@2x.png</key>
+		<data>
+		HUx55QkXKRWv6LBUCHRMTXtz50I=
+		</data>
+		<key>Resources/NewUI_IM_Delete.svg</key>
+		<data>
+		HSl1dw5YLCQUE1Y2kR4eb2/x62g=
+		</data>
+		<key>Resources/NewUI_Labs@2x.png</key>
+		<data>
+		x8abyTSLNA1PhG9/g/QKkS/jn6A=
 		</data>
 		<key>Resources/NewUI_Megaphone.svg</key>
 		<data>
 		4aDpP9bUMQiebRU5IJmOzKJ2SCQ=
 		</data>
+		<key>Resources/NewUI_meetings@2x.png</key>
+		<data>
+		1em6zlJ0XPsgVXkjxPMD0p/sPJM=
+		</data>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			nfedZToLPFqV4j2SLP6Y1qYYhIE=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/de.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
@@ -25,6 +74,18 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/defaultEmail@2x.png</key>
+		<data>
+		CiNhQ9X9Lb9eUm2DN1SeJLB3lpQ=
+		</data>
+		<key>Resources/defaultEmailHover@2x.png</key>
+		<data>
+		eE/wnaKoQ5qN1uPCr5lympbU/fI=
+		</data>
+		<key>Resources/defaultEmailPress@2x.png</key>
+		<data>
+		INXpo7OWlfOkCQD0A7EoTHFLk/U=
+		</data>
 		<key>Resources/dialog@2x.png</key>
 		<data>
 		n4wec9QzthTKd+mXOn6NEuirFM8=
@@ -33,7 +94,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			b872O1H8RJVNBjNlv7YtObpm6yk=
+			Kvp/N0A2jXGUArBqICDtziZLM2c=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -69,6 +130,30 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/inviteMailGmail@2x.png</key>
+		<data>
+		nT9R65EZAzC7vZN/+ZB35Q3dyEg=
+		</data>
+		<key>Resources/inviteMailGmailHover@2x.png</key>
+		<data>
+		Iw0/xcwE1RTVI3cbAWbEhGvarRA=
+		</data>
+		<key>Resources/inviteMailGmailPress@2x.png</key>
+		<data>
+		E1PZUZx2MM0vQ/ZgPYSOnAVDK5I=
+		</data>
+		<key>Resources/inviteMailYahooMail@2x.png</key>
+		<data>
+		rqcRuw1uCmQ5BvYan0de9Q66tQw=
+		</data>
+		<key>Resources/inviteMailYahooMailHover@2x.png</key>
+		<data>
+		Amoj902HUumKAPS0bhB95ieI2tM=
+		</data>
+		<key>Resources/inviteMailYahooMailPress@2x.png</key>
+		<data>
+		sPpbyPjeddChIkhOne/s/guAfqs=
+		</data>
 		<key>Resources/invite_close.svg</key>
 		<data>
 		WkbsBHJTOjw3ukle3JLVAzRYVfg=
@@ -144,6 +229,10 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/statusbar_icon@2x.png</key>
+		<data>
+		9Cmx1ZfVtIO7VQcsfjpgsgoqDLg=
+		</data>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
@@ -171,6 +260,14 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/voice_notes_close_notify.svg</key>
+		<data>
+		hb5yNZOH7rJSNCY+2sx8wwKPgQQ=
+		</data>
+		<key>Resources/voice_notes_done.svg</key>
+		<data>
+		yjaxmS1H+jPbNGwqNN7NONTh4m8=
+		</data>
 		<key>Resources/voice_notes_expand.svg</key>
 		<data>
 		D7PeigukldigjELmiw0tpdKWlIk=
@@ -191,6 +288,10 @@
 		<data>
 		BJA9Glwr67r/2/CB5akytUfsvik=
 		</data>
+		<key>Resources/workflow_tab_Icon.svg</key>
+		<data>
+		ixh9tS7DASyCu1kuAD5swzTD/qw=
+		</data>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
@@ -209,9 +310,105 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/zm_im_report_dat.svg</key>
+		<data>
+		xFGiNV/DFhQGWstAzJVNRjYLS4I=
+		</data>
+		<key>Resources/zm_im_report_eml.svg</key>
+		<data>
+		4rV/ovxuWkiRDy3GQps5BFBrzIA=
+		</data>
+		<key>Resources/zm_im_report_gz.svg</key>
+		<data>
+		vGmhuj6WbdnKn4WTuxxqZm+h7Nc=
+		</data>
+		<key>Resources/zm_im_report_p7s.svg</key>
+		<data>
+		kkBCH2iWFyDu5kYlQpiGdFX/+Hw=
+		</data>
+		<key>Resources/zm_im_report_patch.svg</key>
+		<data>
+		AYkHRALEcnAGBTHLQPRQGLkef3s=
+		</data>
+		<key>Resources/zm_im_report_pdf.svg</key>
+		<data>
+		5hCT+xwEZNCqWEdWNKT3Gk7fiFI=
+		</data>
+		<key>Resources/zm_im_report_pgp.svg</key>
+		<data>
+		0TZAc/Oxn2iFeNQKqv2QNYN09nc=
+		</data>
+		<key>Resources/zm_im_report_placehoder_file.svg</key>
+		<data>
+		djWyPCJseSyldBWGZdkDtW3VNaI=
+		</data>
+		<key>Resources/zm_im_report_rb.svg</key>
+		<data>
+		PmMHjJKm6vBxYtWtHgtTKHEbRS4=
+		</data>
+		<key>Resources/zoom_app_logo.svg</key>
+		<data>
+		+VdFbqxGGSZ2T5y2cnY6tDfSn2Y=
+		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Headers/CCITabMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Uv4dF1qO5tkyKKuyQMfeUQ71BIYyXVnO9vdrScWbVgA=
+			</data>
+		</dict>
+		<key>Headers/ZMBandWidthInfo.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iRSEukH9qlgHD22LvU0qAPyr1EaKqx+HlCVMZkmTbXg=
+			</data>
+		</dict>
+		<key>Headers/ZMCEventDetailOverlayBaseView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KBKb6B90aGH9fvsa1Js1HqApSE+c74oiiHOOyWJenSo=
+			</data>
+		</dict>
+		<key>Headers/ZMCalendarTabMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nU/b9tQK/HvpojlnmBBHSERtzkvkvPRz43M0OLOQjV8=
+			</data>
+		</dict>
+		<key>Headers/ZMDeepLinkAdapter.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CSEmqptqccrCM6AYjuXai0x+g6nmPq8FpIq5ApgIhvc=
+			</data>
+		</dict>
+		<key>Headers/ZMDynamicTabData.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6EgJwxieZ/bNmYk1PacppzAKAiwbog9AkyQnnXd9x58=
+			</data>
+		</dict>
+		<key>Headers/ZMDynamicTabItemMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gd/MtFhj1Z6Gb/kln7PwSRcS1Nw13H2QwYNGmIoaWWU=
+			</data>
+		</dict>
+		<key>Headers/ZMEmbeddedTabItemMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KXkvaP2LCnp+i3byUorUH1dYtqiXtOO4SGRfmVdyGsk=
+			</data>
+		</dict>
 		<key>Headers/ZMHistoryMenuAdapter.h</key>
 		<dict>
 			<key>hash2</key>
@@ -219,32 +416,207 @@
 			HxQidPRWvp+DP4hQ985y5/aeBoqCVuDqHbjR5XifGRA=
 			</data>
 		</dict>
+		<key>Headers/ZMHubMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xRbUGmSi6WPOuNJkM2E0B5zr1orLbUjV1nXIqpkRh24=
+			</data>
+		</dict>
+		<key>Headers/ZMJarvisPTSupport.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ot0AicKEbOGA9ByIgfv2ddQgH8JBCiaQLXEZ4nhJBs0=
+			</data>
+		</dict>
+		<key>Headers/ZMLabsMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xOhZdI1XnBtB9U7CA2/abYS6dHy4fYEJmQWFeaOkel0=
+			</data>
+		</dict>
+		<key>Headers/ZMLegacyPTNotes.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vopsb2Ywh2RLqsLpfjes1yblIt7kbz5WiVVep2cYuyA=
+			</data>
+		</dict>
+		<key>Headers/ZMMainTabsAdapter.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			H6V1ukpMsYVM9r+NgkA+iWXebZT1Ch3Uc7xtPVToTvM=
+			</data>
+		</dict>
+		<key>Headers/ZMMainTabsDynamicTabsSink.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dn5RIFUT9TgSuh4mBETsYm12DL80/pCIXre4Bhx0sBM=
+			</data>
+		</dict>
 		<key>Headers/ZMNavigateHistoryType.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PpmellFDKQ9uIXQ9+tqvUnsUsFo+ePvSrhWu+Dsq9As=
+			f59qRlH1G+0n1BHQ6H154h3nDcUa4qR0o3mzAMXZjh0=
+			</data>
+		</dict>
+		<key>Headers/ZMNavigationUpdateCoordinator.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			c39ozgdGJgmch0GXXthLRPSGIape83VQkuOIr04IrNs=
+			</data>
+		</dict>
+		<key>Headers/ZMNetworkDiagnosticAdapter.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cGbe8jyHm2jMJrBBuli7HXa9kLZSQUBi9WTzUG/8PV0=
+			</data>
+		</dict>
+		<key>Headers/ZMNetworkDiagnosticViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hPYZDPp/bYUhJ32cZLnoaUHIhWmQq6bHn8gN/3pzpVY=
+			</data>
+		</dict>
+		<key>Headers/ZMReportWindowAdapter+ReportUI.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oC30tJoBBaASiGrJ0UtmNy1JD34cCvJzsXSHWUj0eNU=
+			</data>
+		</dict>
+		<key>Headers/ZMReportWindowDisplayMode.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			++yaph5RFd9eZBmc2YrTyS/JY8P3XRPRkiDGwDcjgTs=
+			</data>
+		</dict>
+		<key>Headers/ZMSchedulerTabMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iyZ2TmO9kx1Xyw21cPpBdFeNs8ihsPo7Tl6fh9PYPbw=
 			</data>
 		</dict>
 		<key>Headers/ZMSinkDeepLinkAdapter.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wp2kUEFWxJV5MH1lGDRPRnpEXcK0txxc9IzGj5WCqGY=
+			jXMv+83HGKP0eFiMQ6G6RdDgeNInrbP1SuR5v8U3VUE=
+			</data>
+		</dict>
+		<key>Headers/ZMSipEntityCallerID.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bBb01AedsBX//mS7GmPwg/WHKE7zVQWq3N7LYO95ObE=
+			</data>
+		</dict>
+		<key>Headers/ZMSipFaxMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Znnfp+Q0Ap+cUCFokZZMsMz4tSq8zTH43hRpV9xLnXQ=
+			</data>
+		</dict>
+		<key>Headers/ZMSipRingtoneCallerIDSettings.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XTMQPND/op+dYRNkmsESrdgDzJPZDXR5ZsdZHPqTVBk=
+			</data>
+		</dict>
+		<key>Headers/ZMSpacesHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zNzXlysecvVpyqkG7XbZVM5goukd5O6LFVpbPbBs0rM=
+			</data>
+		</dict>
+		<key>Headers/ZMSurveysMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X/rNWTPRK2Y/kOWBKNr01KspTdryGS26jtMHzys2G98=
+			</data>
+		</dict>
+		<key>Headers/ZMTasksMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			55u0UFV2Kj2DCXbKLBHwmAyMZUqVqn3gFwmITWKcVTw=
+			</data>
+		</dict>
+		<key>Headers/ZMUpgradeIntroViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GOuYS1vxic7/q2YyNEAOdl+12SVv9WYdPKx6Fpwmd24=
+			</data>
+		</dict>
+		<key>Headers/ZMVodMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Wmh4tIqESge/zLvaaGN0i5UbuTkCbir0k/G+v9Az1sA=
+			</data>
+		</dict>
+		<key>Headers/ZMWBErrorView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Gn+qUyJ2twEMFF0RqSkqUnmQW8JW54vNBvNaGy7DebI=
+			</data>
+		</dict>
+		<key>Headers/ZMWorkFlowMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			W/YHLAAH5POOq5HAmUNIZz461Pq2uMAHVVXoqUESBjI=
+			</data>
+		</dict>
+		<key>Headers/ZMZappAppTabsMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wIlhg6dA4WeVwizLL5NNp4t7dBMGgVZfk2+wdJqHJFk=
+			</data>
+		</dict>
+		<key>Headers/ZMZappMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u1TnWpo1Vl5hZ+S58WO7xrIeOwv0VUo3jWCGTctViao=
+			</data>
+		</dict>
+		<key>Headers/ZMZoomIQMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LcdyXlFhanJfl9y8ehQTBzW9FVXnzNBde0eV3lAhCQU=
 			</data>
 		</dict>
 		<key>Headers/zPTUIEx-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LV8i3bBsL69bH0uyjtNHEvvf37EdSIYUP6FbI5HG9TQ=
+			DjHGnfYqJ3jE1KWhm826JmLQfOQ3bqkS1N1tEomqJjE=
 			</data>
 		</dict>
 		<key>Headers/zPTUIEx.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3K5iY7ZFH5hzKVJetJ+tpDkZyI56uqslAxCXmrkmwZA=
+			CX/+tDlD3yvrRdjMzf0LJEz8/RE57Ex6XA1JLjImZAA=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -258,7 +630,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ihimVGNSVoR8QXGZi36/l/G1s1bLTP92FUflVQOfcJY=
+			5M6VWPsBXTj9GEeT7gTjirlQKaKoSqwTNlzlM5hpUns=
 			</data>
 		</dict>
 		<key>Modules/zPTUIEx.swiftmodule/x86_64-apple-macos.abi.json</key>
@@ -272,14 +644,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GMN5zsLSRD5cAnVY4iyLogD7S0NRlwGqK+VCvRvvR8w=
+			mWGHj8GF8NEA1Aq1gWqtQ1h0cOdTQrjTcXW1a6Brq1Y=
 			</data>
 		</dict>
 		<key>Modules/zPTUIEx.swiftmodule/x86_64-apple-macos.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bWsjE00kM1YjLlXQmaFWwc8A/as8yDVEmXRjEpAjjAQ=
+			hP9HRThIMDjzT8cT5u1jFQLAkAv3oNslbPVvuMqHiUA=
+			</data>
+		</dict>
+		<key>Resources/Dogfood_home.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rXYKTVQWgV74ErNU/R6Yzlhvhc9O3bukI1d27Z9Nnls=
+			</data>
+		</dict>
+		<key>Resources/Dogfood_home_selected.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PReEEhV0eiIoybVa4qdlPPbu3BjfDcDRYv8iYruIcD0=
 			</data>
 		</dict>
 		<key>Resources/ExtendMeeting.png</key>
@@ -289,11 +675,60 @@
 			bItQbwhdZXWWCxIPKhsZrB8bnmIUYBHUKKAeJLD3VFc=
 			</data>
 		</dict>
+		<key>Resources/Home_AIC_Toggle_hover.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tzNkeXEO8pyk9DxPd5qWkLCBd0QUMcb/lAp3VleSup0=
+			</data>
+		</dict>
+		<key>Resources/Home_AIC_Toggle_press.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7gBWubnQLjMYXJ/b713SofAiIbqzWTeJCbueeMEsjqU=
+			</data>
+		</dict>
+		<key>Resources/IconChatSmallMeeting.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3IZi+Bart4bZeuR1pn+gXJW5AueZnT8nYQXeP5aD05Y=
+			</data>
+		</dict>
 		<key>Resources/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XbozQ8bFNBs8JMHjNfb1Q9jmdEAiPVE4zlVUdJUpC3w=
+			AY/vk8JSU1+rRWNOY/gE+QRygTr6IJ4Yo6rbrsCXg0E=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Background@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8dTVhdsiwjychBc5GU90hPLnx7gh04EW2huBqbd+9Ng=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Fax@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e4Eh0DCHjEygqT5nK3vViQsDwuK6tDyaGtPO4UbFkj4=
+			</data>
+		</dict>
+		<key>Resources/NewUI_IM_Delete.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y83MYGha1V9qxrO9t+itG/T6k7qaSQBZQkbKJhpnjB8=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Labs@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PNSo0hAhK68AzLFiQifZbe14/FmA4nfILziHBECrftM=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Megaphone.svg</key>
@@ -303,6 +738,22 @@
 			BJQWpPTXqHaTE6rJGGqiUGLujFoXMEhSkADQ0zQ4gXU=
 			</data>
 		</dict>
+		<key>Resources/NewUI_meetings@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			U6dUhoPUTrpXqVp+ClKfwu7MI2v0qIoMXWqtdmYNlco=
+			</data>
+		</dict>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Atw4PfrE3PkkRzhaAaHR99tbL8oyL3mBQTd2DmzE5I4=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/de.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
@@ -311,6 +762,27 @@
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/defaultEmail@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			a471QH86+HSjemj3psscDZO/stS99sdeDJtM4acY53Q=
+			</data>
+		</dict>
+		<key>Resources/defaultEmailHover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UDwHakILAp01H39u4w4pAKOrwfqtd/pMKgSttiRklbU=
+			</data>
+		</dict>
+		<key>Resources/defaultEmailPress@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			peiwTibDgcSjTtRS9msumXiI665ChrzwPdn1RrUqKy0=
+			</data>
 		</dict>
 		<key>Resources/dialog@2x.png</key>
 		<dict>
@@ -323,7 +795,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nsHRMVn/BYxB36hRRD3XNpaIJ/H+b4vj1/fr4+PUU40=
+			Whd5l1+0VvwTAPxwP5x+ds38AgAlcHhwuHVTEsnRn0U=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -361,6 +833,48 @@
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/inviteMailGmail@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nbypKQry2vNJhQPT2hcQtAv8ozLj1kMIpND5+JtfWpQ=
+			</data>
+		</dict>
+		<key>Resources/inviteMailGmailHover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QEZemnfcFIsZHBbFvCgm+2usm9lAaURkbfqJ7uaDPB0=
+			</data>
+		</dict>
+		<key>Resources/inviteMailGmailPress@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gUoAENb71GeqbYfUKw5WPK+w28e2W3SsBl9GQvT2Yys=
+			</data>
+		</dict>
+		<key>Resources/inviteMailYahooMail@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZNORUv4eWtaeKGSCHNSccy8xYTJ08LSHgJ0fnHfsJq4=
+			</data>
+		</dict>
+		<key>Resources/inviteMailYahooMailHover@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XVz6OyrkVBtAhN6iy01yKgq2rnRlxduSOA4gORO9ozg=
+			</data>
+		</dict>
+		<key>Resources/inviteMailYahooMailPress@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			clR7bcmCRGOQXvjxBGhhJtNM/yU1VNyk9rOxn0tQH5I=
+			</data>
 		</dict>
 		<key>Resources/invite_close.svg</key>
 		<dict>
@@ -446,6 +960,13 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/statusbar_icon@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			T/aiPueU3ld5kC8arwcpZTVYzjPOy88E7ssHcRVvglM=
+			</data>
+		</dict>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
@@ -472,6 +993,20 @@
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/voice_notes_close_notify.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u7fjv6ysdWNn8Unih+9I0UzYR5cZAB4F0Dn34TUN59M=
+			</data>
+		</dict>
+		<key>Resources/voice_notes_done.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ffkiUc7qkJs0/uq8QP4mETa9EQEtwwPD9A/W9vxrDB0=
+			</data>
 		</dict>
 		<key>Resources/voice_notes_expand.svg</key>
 		<dict>
@@ -508,6 +1043,13 @@
 			FP9qgmGLk0DT9xACW00+jPduuGvr61rSDgSYb6Pl7MA=
 			</data>
 		</dict>
+		<key>Resources/workflow_tab_Icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZRBEexgtSnuv9l8VEtZVlRJthRQ0E4UCQy+2UibGTQ8=
+			</data>
+		</dict>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
@@ -525,6 +1067,76 @@
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/zm_im_report_dat.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yjxkMV99NvP0bAE51ypKSwityel/+R3dHY2i1W84dVQ=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_eml.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OyhGlybv3nFBL0q8pX440YFIaRg5fdbH1GhVeC5c1i4=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_gz.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HomyWAHSJavQrQVg9UPCOAWLUBDJBuGoHyORTo+46w8=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_p7s.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			50hFBxaXVeOQugBZRD6pq3aIBx7FdDmam73HJONcqpg=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_patch.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1qNZOKtLSUMwmuXaAMDHx9cTyndR1icpsyKyU8CViCU=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_pdf.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5GUM8ae6Pk1VLuHc9BR7j/g6Brw+yuO0MzwgiZFxzgU=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_pgp.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3sFNrLbJ8T/4uxmmQIqVBSPJkJCbp+ehV6rL9Czfh8g=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_placehoder_file.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uLMGloU7pgtO2eidQewjgOkbtNKWfZjCvHX82pbrTTI=
+			</data>
+		</dict>
+		<key>Resources/zm_im_report_rb.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qEqtjB2gal97CvTdGu9kxURX9+cGuXVTVxswRdUDk9M=
+			</data>
+		</dict>
+		<key>Resources/zoom_app_logo.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FqJPIzNz4SzvNlGR3nE0m7M7rCvTzqMsVMZ+YsVzyj4=
+			</data>
 		</dict>
 	</dict>
 	<key>rules</key>

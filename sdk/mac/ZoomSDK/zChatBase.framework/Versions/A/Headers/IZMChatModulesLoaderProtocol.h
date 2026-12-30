@@ -22,7 +22,7 @@ FOUNDATION_EXPORT NSString * const kNoti_ChatUIEx_Installed;
 /// Compatibility name: indicates whether the chat module group has been loaded.
 @property (nonatomic, readonly) BOOL bundleLoaded;
 
-/// Compatibility name: bundle used for ChatUIEx web resources.
+/// Compatibility name: bundle containing the chat UI web resources (now zChatUI).
 @property (nonatomic, readonly, nullable) NSBundle *chatUIExtBundle;
 
 /// Load the chat module group ("chat") using auto-discovered components path.

@@ -284,7 +284,15 @@ typedef enum{
     /** Breakout room list is empty; create at least one room before setting BO option. */
     ZoomSDKError_Breakout_Room_Not_Created,
     /** Too much data sent in a single call. */
-    ZoomSDKError_SendTooMuchDataInSingleTime
+    ZoomSDKError_SendTooMuchDataInSingleTime,
+    /** The local user is muted. */
+    ZoomSDKError_YouAreOnMute,
+    /** FIPS provider initialization failed. */
+    ZoomSDKError_FipsInitializationFailed,
+    /** Changing FIPS mode requires restarting the process. */
+    ZoomSDKError_FipsRestartRequired,
+    /** Gov domains require enableFips to be YES. */
+    ZoomSDKError_NeedEnableFipsForGovDomain
 }ZoomSDKError;
 
 /**
@@ -428,6 +436,8 @@ typedef enum {
     ZoomSDKMeetingError_OnBehalfTokenInvalid                = 505,
     /** On-behalf token meeting number not match. */
     ZoomSDKMeetingError_OnBehalfTokenNotMatchMeeting         = 506,
+    /** The SDK app is prohibited from joining the meeting with a ZAK. */
+    ZoomSDKMeetingError_AppZakJoinDisabled                   = 507,
     /** Jmak user email not match. */
     ZoomSDKMeetingError_JmakUserEmailNotMatch           = 1143
 }ZoomSDKMeetingError;
@@ -2152,6 +2162,10 @@ typedef enum
     ZoomSDKReminderType_CustomAICompanionDisclamier,
     /** Reminder type of AI Companion restrict notify disclaimer. */
     ZoomSDKReminderType_AICRestrictNotifyDisclamier,
+    /** Meeting transcript disclaimer. Accept acknowledges it; decline leaves the meeting. */
+    ZoomSDKReminderType_TranscriptDisclaimer,
+    /** Reminder type of the consolidated custom disclaimer. */
+    ZoomSDKReminderType_ConsolidatedCustomDisclaimer,
 }ZoomSDKReminderType;
 
 /**

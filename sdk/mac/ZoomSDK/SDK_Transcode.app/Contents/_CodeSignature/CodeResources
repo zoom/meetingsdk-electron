@@ -6,15 +6,15 @@
 	<dict>
 		<key>Resources/SDK_Transcode-Info.plist</key>
 		<data>
-		Q4hkDLcjDAUSd4zxSS4xztABdPU=
+		niktcDvNljvfT7uFNTaYndR7SVA=
 		</data>
 		<key>Resources/TranscodeFolderController.nib</key>
 		<data>
-		gqoY+bp2PMIiF2P60ZvVOUHsu5U=
+		W3WSmB7cA9VIUZtOajHgcc4t5cw=
 		</data>
 		<key>Resources/TranscodeWindowController.nib</key>
 		<data>
-		hGF5ul+oS22GRXgDUfpvUytvoIU=
+		gc7TON8njvRppjzDer1/6F08HkM=
 		</data>
 		<key>Resources/de.lproj/InfoPlist.strings</key>
 		<dict>
@@ -211,21 +211,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jzf/bBKBv2448Jbw8HUUxiA28NkkfOrYQLDDPiwOMR4=
+			3BLj8j5TBAivzU2y1lskvOu+t5vfhSQ8mV9JnbXPFXk=
 			</data>
 		</dict>
 		<key>Resources/TranscodeFolderController.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			x/Tu2XttMyObY6v+9PaYcomS7iI6skkWT46Q9nSOPoQ=
+			QgTKWPDqNubgY0ehtCGWpe8babLqF+4aQ3KUoQcVRVE=
 			</data>
 		</dict>
 		<key>Resources/TranscodeWindowController.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tZBSVpaHF5w94k7r5b7HsjTKmJO+FQSiTPTPgfIzx3s=
+			MS034LyzsgU7fMcuh+q39mbP4gYZGhB2jHHO0HrnGWI=
 			</data>
 		</dict>
 		<key>Resources/de.lproj/InfoPlist.strings</key>

@@ -8,12 +8,17 @@
 #import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
+
+static NSString * const kZMMNLaunchFromParameterKey = @"launch_from";
+static NSString * const kZMMNLaunchFromZoomMateValue = @"zoom_mate";
+static NSString * const kZMMNZoomMateLinkKey = @"zoom_mate_link";
+static NSString * const kZMMNSessionIDKey = @"session_id";
+
 typedef NS_ENUM(NSInteger, ZMVNTrafficSource) {
     ZMVNTrafficSourceUnknown = 0,
     ZMVNTrafficSourceHomeTabMain = 1,
     ZMVNTrafficSourceHomeTabPlus = 2,
     ZMVNTrafficSourceDeepLink = 3,
-    ZMVNTrafficSourceMeetingToolbar  = 4,
     ZMVNTrafficSourceAICPanel = 5,
     ZMVNTrafficSourceAICWorkspace = 6,
     ZMVNTrafficSourceDocsPage = 7,
@@ -26,9 +31,11 @@ typedef NS_ENUM(NSInteger, ZMVNTrafficSource) {
     ZMVNTrafficSourceMynotesPage = 14,
     ZMVNTrafficSourceOpenNotesInMeeting = 15,
     ZMVNTrafficSourceOpenNotesInPhone = 16,
+    ZMVNTrafficSourceZoomMateWeb = 17,
+    ZMVNTrafficSourceZoomMateTab = 18
 };
 
-@class ZMMyNotesModel;
+@class ZMMyNotesModel, ZMMyNotesFromMateModel;
 /**
  * @router ZMShared
  */
@@ -36,7 +43,6 @@ typedef NS_ENUM(NSInteger, ZMVNTrafficSource) {
 @optional
 - (void)restartWithModel:(ZMMyNotesModel*)model;
 
-- (void)startVoiceNotes:(ZMVNTrafficSource)trafficSource;
 - (void)startWithModel:(ZMMyNotesModel*)model;
 - (void)reservationVoiceNotesWithModel:(ZMMyNotesModel*)model;
 
@@ -47,15 +53,16 @@ typedef NS_ENUM(NSInteger, ZMVNTrafficSource) {
 // event receive
 - (void)onCalendarAppReady;
 
+- (ZMMyNotesModel*)runningModel;
 - (BOOL)isVNConfCConnecting; //conf c
 - (BOOL)isVNProcessStaring; //process is starting up
 - (BOOL)isVNConfRunning; //on call
-- (BOOL)isVNConfRunningWithID:(NSString *)meetingID;
 - (void)stopVoiceNotes;
 
 - (nullable NSString*)mynotesAnonymousUrl;
 
-- (void)bringWindowToFrontFromPT;
+- (void)notifySpeakerNameChanged:(NSString *)line;
+- (void)bringWindowToFrontFromPT:(BOOL)makeKey;
 @end
 
 @class ZMMicrophoneUsageInfo;

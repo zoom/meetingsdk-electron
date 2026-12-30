@@ -30,6 +30,8 @@ typedef NS_ENUM(NSUInteger, ZMPSMCDeviceSpecialInfoType) {
 - (void)psPlayFileSeriallyStopped:(ZMPSScene)scene filePath:(NSString *)filePath;
 - (void)psPlayFileSeriallyStopped:(ZMPSScene)scene soundType:(NSInteger)soundType;
 - (void)psPlayRingToneSeriallyStopped:(ZMPSScene)scene filePath:(NSString *)filePath;
+// Preserves IPS stop reason without changing the legacy callback.
+- (void)psPlayRingToneSeriallyStopped:(ZMPSScene)scene filePath:(NSString *)filePath naturally:(BOOL)naturally;
 - (void)psPlayMp3SeriallyStopped:(ZMPSScene)scene filePath:(NSString *)filePath;
 - (void)psMicDeviceChanged;
 - (void)psSpeakerDeviceChanged;

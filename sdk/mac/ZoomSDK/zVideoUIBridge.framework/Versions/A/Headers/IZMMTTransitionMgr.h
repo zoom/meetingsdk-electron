@@ -17,6 +17,7 @@ typedef NS_OPTIONS(NSUInteger, ZMMTTranstionActioSource){
     ZMMTTranstionActioSource_PBRMgr     = 1ll<<4,
     ZMMTTranstionActioSource_HBRMgr     = 1ll<<5,
     ZMMTTranstionActioSource_LifeMgr    = 1ll<<6,
+    ZMMTTranstionActioSource_MainConfMgr = 1ll<<7,
 };
 
 @protocol IZMMTTransitionMgr <ZMRoutableObject>

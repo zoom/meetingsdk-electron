@@ -10,8 +10,7 @@
 
 
 @protocol ZMTerminateProtocol <NSObject>
-
-//- (BOOL)allowsAppTermination;
+@optional
 - (BOOL)preventsAppTermination;
 - (BOOL)willPreventsAppTermination;
 @end

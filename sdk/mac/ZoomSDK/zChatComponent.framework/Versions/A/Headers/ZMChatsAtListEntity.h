@@ -6,7 +6,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <ZoomUnit/ZMTableViewUtilCellView.h>
+#import <zChatComponent/ZMTableViewUtilCellView.h>
 #import <zChatComponent/ZMEmojiModel.h>
 
 NS_ASSUME_NONNULL_BEGIN

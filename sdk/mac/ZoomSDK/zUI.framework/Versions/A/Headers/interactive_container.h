@@ -46,13 +46,8 @@ namespace zui {
   class ZUI_API InteractiveContainer : public View
   {
   public:
-    template<typename... Views>
-    InteractiveContainer(View::Type viewType, std::function<std::shared_ptr<ViewNode>()> builder, Views&&... views)
-      : View(viewType, builder)
-    {
-      int dummy[] = { 0, (AddChildView(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy);
-    }
+    InteractiveContainer(View::Type viewType, std::function<std::shared_ptr<ViewNode>()> builder,
+                         std::initializer_list<View> views = {});
 
     ~InteractiveContainer() = default;
 

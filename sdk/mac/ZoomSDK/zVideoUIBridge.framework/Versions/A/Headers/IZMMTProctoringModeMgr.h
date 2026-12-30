@@ -8,7 +8,12 @@
 #import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
-@class ZMMTProctoringModeViewController;
+@class ZMMTVideoViewController;
+@class ZMConfSharingViewControllerBase;
+@class ZMConfSession;
+@class ZMUser;
+@class ZMShareSource;
+@protocol IZMMTProctoringSideBySideSharingViewController;
 
 typedef NS_ENUM(NSInteger, ZMMTProctoringType) {
     ZMMTProctoringTypeNone,
@@ -21,7 +26,9 @@ typedef NS_ENUM(NSInteger, ZMMTProctoringType) {
  */
 @protocol IZMMTProctoringModeMgr <ZMRoutableObject>
 
-- (ZMMTProctoringModeViewController *)newViewControllerWithType:(ZMMTType)type;
+- (nullable ZMMTVideoViewController *)newViewControllerWithType:(ZMMTType)type;
+- (nullable Class)proctoringSharingMainViewClass;
+- (nullable ZMConfSharingViewControllerBase<IZMMTProctoringSideBySideSharingViewController> *)newSideBySideSharingViewController;
 
 - (void)tryScroll2PrevPage;
 

@@ -23,6 +23,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSString*)activeMeetingID;
 - (int)getCallStatus;
 - (BOOL)isInMeeting;
+- (BOOL)canStartMeeting;
+- (BOOL)canJoinByIDNow;
 - (void)fetchCanShowKeypadForUser:(int)userId completion:(void(^)(BOOL canShow))completion;
 - (BOOL)isInWebinarMeeting;
 @end

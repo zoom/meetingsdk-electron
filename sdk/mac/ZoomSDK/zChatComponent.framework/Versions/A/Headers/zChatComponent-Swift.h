@@ -286,7 +286,6 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 @import Foundation;
 @import ObjectiveC;
 @import Prism;
-@import ZoomKit;
 @import ZoomUnit;
 #endif
 
@@ -598,6 +597,21 @@ SWIFT_CLASS_NAMED("AvatarPresenceViewHelper")
 @interface ZMCAvatarPresenceViewHelper : NSObject
 + (void)setPresence:(ZMIMBuddyPresenceType)presenceType forAvatarPresenceView:(PZMAvatarPresenceView * _Nonnull)view;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class PZMTextBadge;
+SWIFT_RESILIENT_CLASS("_TtC14zChatComponent11BadgedLabel")
+@interface BadgedLabel : PZMView
+@property (nonatomic, strong) PZMTextBadge * _Nullable textBadge;
+@property (nonatomic, readonly, strong) ZMLabel * _Nonnull label;
+@property (nonatomic, copy) NSString * _Nonnull stringValue;
+@property (nonatomic, readonly) CGFloat internalSpacing;
+- (nonnull instancetype)initWithStringValue:(NSString * _Nullable)stringValue textBadge:(PZMTextBadge * _Nullable)textBadge OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder OBJC_DESIGNATED_INITIALIZER;
+@property (nonatomic, readonly) NSSize intrinsicContentSize;
+- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
+- (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
 typedef SWIFT_ENUM(NSInteger, CenterVerticalAlignment, closed) {
@@ -928,6 +942,14 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMEmojiStora
 - (ZMEmojiModel * _Nullable)fuzzySearchModelFor:(NSString * _Nonnull)unicode SWIFT_WARN_UNUSED_RESULT;
 @end
 
+SWIFT_CLASS_NAMED("ErrorView")
+@interface ZMErrorView : ZMBaseView
+- (nonnull instancetype)initWithTarget:(id _Nonnull)target andAction:(SEL _Nonnull)refreshAction;
+- (nonnull instancetype)initWithFrame:(NSRect)frame OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+- (void)configImage:(NSImage * _Nullable)image infoText:(NSString * _Nullable)infoText actionTitle:(NSString * _Nullable)actionTitle;
+@end
+
 @class NSSearchField;
 @class ZMChatAlwaysOverlayScrollView;
 @class ZMCollectionView;
@@ -1030,6 +1052,11 @@ SWIFT_PROTOCOL_NAMED("InputViewMemberCountBannerProtocol")
 @protocol ZMInputViewMemberCountBannerProtocol <ZMInputViewBannerProtocol>
 @end
 
+typedef SWIFT_ENUM_NAMED(NSInteger, PZSegmentLayoutMode, "LayoutMode", closed) {
+  PZSegmentLayoutModeAutoFit = 0,
+  PZSegmentLayoutModeFixedWidth = 1,
+};
+
 SWIFT_CLASS_NAMED("LoadingWaitVC")
 @interface ZMLoadingWaitVC : ZMBaseViewController
 @property (nonatomic, copy) NSString * _Nonnull infoText;
@@ -1093,6 +1120,119 @@ SWIFT_CLASS_NAMED("RTFCodeblockLanguageItemCell")
 - (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
 - (NSString * _Nullable)accessibilityRoleDescription SWIFT_WARN_UNUSED_RESULT;
 - (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@protocol PZMSegmentedControlDelegate;
+@class PZMSegmentedControlItem;
+@class NSEvent;
+/// Prism’s segmented control component; acts as a filter and allows the user to choose one out of a handful of options.
+/// <code>SegmentedControl</code> instances draw a list of items horizontally on screen, and allow the user to select
+/// one of those options. They are useful as filters, such as for when we want to allow the user to choose between
+/// a number of different filters for the data, or when we want to allow for the user to choose between 2 or more
+/// display modes (e.g., list vs. grid).
+/// <h2>Reference</h2>
+/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=40970-109354"><em>Figma</em>: Segmented Control Design Specification</a>
+SWIFT_RESILIENT_CLASS_NAMED("SegmentedControl")
+@interface PZMSegmentedControl : PZMInteractableView
+/// The segmented control’s delegate.
+/// The delegate is notified whenever the segmented control selection changes.
+@property (nonatomic, strong) id <PZMSegmentedControlDelegate> _Nullable delegate;
+/// The currently selected item.
+@property (nonatomic, readonly, strong) PZMSegmentedControlItem * _Nonnull currentSelection;
+/// The index for the currently selected item.
+@property (nonatomic, readonly) NSInteger currentSelectionIndex;
+@property (nonatomic, readonly) NSInteger currentSelectionTag;
+@property (nonatomic, readonly, copy) NSString * _Nullable currentSelectionIdentifier;
+@property (nonatomic) BOOL boldSelectedStyle;
+- (void)forbidInteractionInSubtree;
+- (void)enableInteractionInSubtree;
+@property (nonatomic) CGFloat cornerRadius;
+/// Creates a segmented control with a given list of items.
+/// \param items The array of items to be shown.
+///
+///
+/// returns:
+/// A new instance of <code>SegmentedControl</code>.
+- (nullable instancetype)initWithItems:(NSArray<PZMSegmentedControlItem *> * _Nonnull)items selectIndex:(NSInteger)selectIndex layoutMode:(enum PZSegmentLayoutMode)layoutMode OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+/// The size that fits this view’s contents, including spacing and all items.
+/// complexity:
+/// This implementation runs in <code>O(n)</code>, where <code>n</code> is the number of subviews.
+@property (nonatomic, readonly) NSSize intrinsicContentSize;
+- (void)updateLayer;
+- (void)layout;
+- (BOOL)selectWithTag:(NSInteger)tag error:(NSError * _Nullable * _Nullable)error;
+- (BOOL)selectWithItemIdentifier:(NSString * _Nonnull)itemIdentifier error:(NSError * _Nullable * _Nullable)error;
+/// Selects the item at an index.
+/// \param index The index for the view to be selected.
+///
+/// \param force Forces an update regardless of whether <code>index</code> is currently selected.
+///
+- (BOOL)selectWithIndex:(NSInteger)index force:(BOOL)force error:(NSError * _Nullable * _Nullable)error;
+- (void)keyDown:(NSEvent * _Nonnull)event;
+- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
+- (void)setBadgeCountWithCount:(NSUInteger)count index:(NSInteger)index;
+- (void)setBadgeCountWithCount:(NSUInteger)count itemIdentifier:(NSString * _Nonnull)itemIdentifier;
+- (void)setBadgeCountWithCount:(NSUInteger)count tag:(NSInteger)tag;
+- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge index:(NSInteger)index;
+- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge itemIdentifier:(NSString * _Nonnull)itemIdentifier;
+- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge tag:(NSInteger)tag;
+- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip index:(NSInteger)index;
+- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip itemIdentifier:(NSString * _Nonnull)itemIdentifier;
+- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip tag:(NSInteger)tag;
+- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value index:(NSInteger)index;
+- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value itemIdentifier:(NSString * _Nonnull)itemIdentifier;
+- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value tag:(NSInteger)tag;
+- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription index:(NSInteger)index;
+- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription itemIdentifier:(NSString * _Nonnull)itemIdentifier;
+- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription tag:(NSInteger)tag;
+- (void)updateSegmentWithItems:(NSArray<PZMSegmentedControlItem *> * _Nonnull)items;
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
+@end
+
+/// Prism’s object for a segmented control item.
+/// These items are merely a model for an item to be displayed in <code>SegmentedControl</code> instances. Each
+/// item is displayed by a separate instance of <code>SegmentedControlItemView</code>.
+SWIFT_CLASS_NAMED("Item")
+@interface PZMSegmentedControlItem : NSObject
+/// The item’s label.
+@property (nonatomic, copy) NSString * _Nullable label;
+/// The item’s trailing icon.
+@property (nonatomic, strong) NSImage * _Nullable icon;
+@property (nonatomic, copy) NSString * _Nullable itemIdentifier;
+@property (nonatomic) NSUInteger count;
+@property (nonatomic) NSInteger tag;
+@property (nonatomic) BOOL showBadge;
+@property (nonatomic, copy) void (^ _Nullable action)(PZMSegmentedControl * _Nonnull);
++ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label tag:(NSInteger)tag count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
++ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label tag:(NSInteger)tag icon:(NSImage * _Nullable)icon count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
++ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label itemIdentifier:(NSString * _Nullable)itemIdentifier icon:(NSImage * _Nullable)icon count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
++ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label itemIdentifier:(NSString * _Nullable)itemIdentifier tag:(NSInteger)tag icon:(NSImage * _Nullable)icon count:(NSUInteger)count showBadge:(BOOL)showBadge action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+SWIFT_PROTOCOL_NAMED("SegmentedControlDelegate")
+@protocol PZMSegmentedControlDelegate
+@optional
+/// Invoked <em>after</em> the segmented control is done updating its UI to reflect a new selection.
+/// \param control The control that received the click event.
+///
+/// \param item The newly selected item.
+///
+- (void)segmentedControl:(PZMSegmentedControl * _Nonnull)control didSelect:(PZMSegmentedControlItem * _Nonnull)item;
+/// Invoked <em>before</em> the segmented control updates its UI, immediately after it receives an event to select
+/// a different item.
+/// important:
+/// This function is invoked <em>before</em> <code>SegmentedControl/currentSelection</code> and
+/// <code>SegmentedControl/currentSelectionIndex</code> are updated. To get the new selection index or item,
+/// use the arguments passed into the delegate function call.
+/// \param control The control that received the event.
+///
+/// \param item The item that will be selected after this delegate method returns.
+///
+/// \param newIndex The index of <code>item</code>.
+///
+- (void)segmentedControl:(PZMSegmentedControl * _Nonnull)control willSelect:(PZMSegmentedControlItem * _Nonnull)item newIndex:(NSInteger)newIndex;
 @end
 
 SWIFT_CLASS_NAMED("StickerView")
@@ -1199,6 +1339,33 @@ typedef SWIFT_ENUM_NAMED(NSInteger, ZMUserSignatureDataDurationType, "DurationTy
   ZMUserSignatureDataDurationTypeThisWeek = 4,
 };
 
+@class NSTextCheckingResult;
+/// The Objective-C representation of <code>WebLinkDetector</code>.
+SWIFT_CLASS_NAMED("WebLinkDetectorReference")
+@interface ZMKWebLinkDetector : NSObject
+/// Returns an array containing all the matches of the possible links
+/// in the string.
+/// \param string The string to match.
+///
+///
+/// returns:
+/// An array of NSTextCheckingResult objects. Each result
+/// gives the overall matched range via its <code>range</code> property,
+/// and the URL from that range via <code>url</code> property.
+- (NSArray<NSTextCheckingResult *> * _Nonnull)matchesInString:(NSString * _Nonnull)string SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class NSMutableAttributedString;
+@interface ZMKWebLinkDetector (SWIFT_EXTENSION(zChatComponent))
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSArray<NSAttributedStringKey> * _Nonnull commonAppTagKeys;)
++ (NSArray<NSAttributedStringKey> * _Nonnull)commonAppTagKeys SWIFT_WARN_UNUSED_RESULT;
++ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg forCommonApp:(BOOL)isCommonApp urlOnly:(BOOL)urlOnly SWIFT_WARN_UNUSED_RESULT;
++ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg forCommonApp:(BOOL)isCommonApp SWIFT_WARN_UNUSED_RESULT;
++ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg urlOnly:(BOOL)urlOnly SWIFT_WARN_UNUSED_RESULT;
++ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg SWIFT_WARN_UNUSED_RESULT;
+@end
+
 SWIFT_CLASS_NAMED("ZCCQueueGroup")
 @interface ZCCQueueGroup : NSObject
 @property (nonatomic, copy) NSString * _Nonnull name;
@@ -1208,11 +1375,52 @@ SWIFT_CLASS_NAMED("ZCCQueueGroup")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+SWIFT_CLASS("_TtC14zChatComponent29ZMCallUpgradeDialogButtonInfo")
+@interface ZMCallUpgradeDialogButtonInfo : NSObject
+@property (nonatomic, copy) NSString * _Nonnull text;
+@property (nonatomic, copy) NSString * _Nonnull link;
+@property (nonatomic, readonly) BOOL isValid;
+- (nonnull instancetype)initWithDialogButtonText:(NSString * _Nonnull)text link:(NSString * _Nonnull)link OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
 typedef SWIFT_ENUM(NSInteger, ZMFooterStatus, closed) {
   ZMFooterStatusNormal = 0,
   ZMFooterStatusLoading = 1,
   ZMFooterStatusError = 2,
 };
+
+SWIFT_CLASS("_TtC14zChatComponent13ZMGiftV2Model")
+@interface ZMGiftV2Model : NSObject
+@property (nonatomic, copy) NSString * _Nullable videoPath;
+@property (nonatomic, strong) NSImage * _Nullable videoThumbnail;
+@property (nonatomic, strong) NSImage * _Nullable giftImage;
+@property (nonatomic) NSInteger giftImageIndex;
+@property (nonatomic, copy) NSString * _Nullable title;
+@property (nonatomic, copy) NSString * _Nullable content;
+@property (nonatomic, copy) NSString * _Nullable primaryTitle;
+@property (nonatomic, copy) NSString * _Nullable primaryUrl;
+@property (nonatomic, copy) NSString * _Nullable secondaryTitle;
+@property (nonatomic, copy) NSString * _Nullable secondaryUrl;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+SWIFT_CLASS("_TtC14zChatComponent13ZMGiftV2Panel")
+@interface ZMGiftV2Panel : ZMInvisiblePlainWindow
+- (nonnull instancetype)initWithModel:(ZMGiftV2Model * _Nonnull)model OBJC_DESIGNATED_INITIALIZER;
+- (void)cleanUp;
+- (void)cancelOperation:(id _Nullable)sender;
+- (nonnull instancetype)initWithContentRect:(NSRect)contentRect closable:(BOOL)closable miniaturizable:(BOOL)miniaturizable resizable:(BOOL)resizable generateWidgets:(BOOL)generate SWIFT_UNAVAILABLE;
+- (nonnull instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag SWIFT_UNAVAILABLE;
+@end
+
+SWIFT_PROTOCOL("_TtP14zChatComponent21ZMGiftV2PanelDelegate_")
+@protocol ZMGiftV2PanelDelegate <NSWindowDelegate>
+@optional
+- (void)windowDidClickPrimaryButton:(ZMGiftV2Panel * _Nonnull)panel;
+- (void)windowDidClickSecondaryButton:(ZMGiftV2Panel * _Nonnull)panel;
+@end
 
 SWIFT_CLASS("_TtC14zChatComponent31ZMGroupInviteConsentRequestInfo")
 @interface ZMGroupInviteConsentRequestInfo : NSObject
@@ -1259,6 +1467,51 @@ SWIFT_CLASS("_TtC14zChatComponent21ZMNoCustomEmojiFooter")
 @property (nonatomic) ZMCustomEmojiSource source;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+@end
+
+@class CALayer;
+SWIFT_CLASS("_TtC14zChatComponent12ZMPlayerView")
+@interface ZMPlayerView : NSView
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
+- (CALayer * _Nonnull)makeBackingLayer SWIFT_WARN_UNUSED_RESULT;
+@property (nonatomic, readonly) BOOL mouseDownCanMoveWindow;
+- (void)observeValueForKeyPath:(NSString * _Nullable)keyPath ofObject:(id _Nullable)object change:(NSDictionary<NSKeyValueChangeKey, id> * _Nullable)change context:(void * _Nullable)context;
+- (void)updateTrackingAreas;
+- (void)mouseMoved:(NSEvent * _Nonnull)event;
+- (void)mouseExited:(NSEvent * _Nonnull)event;
+- (void)keyDown:(NSEvent * _Nonnull)event;
+@end
+
+@protocol ZMUniversalTipViewDelegate;
+SWIFT_CLASS("_TtC14zChatComponent18ZMUniversalTipView")
+@interface ZMUniversalTipView : ZMBaseView
+@property (nonatomic, weak) id <ZMUniversalTipViewDelegate> _Nullable delegate;
+@property (nonatomic, strong) NSImage * _Nullable decorativeImage;
+@property (nonatomic, strong) ZMLabel * _Nonnull titleField;
+@property (nonatomic, strong) ZMLabel * _Nonnull informationField;
+@property (nonatomic) BOOL showClose;
+@property (nonatomic) CGFloat maxWidth;
+@property (nonatomic) CGFloat minWidth;
+@property (nonatomic) BOOL showNew;
+@property (nonatomic) BOOL showBeta;
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+@end
+
+@interface ZMUniversalTipView (SWIFT_EXTENSION(zChatComponent))
+- (nonnull instancetype)initWithTitle:(NSString * _Nullable)title information:(NSString * _Nullable)information;
+- (void)setTitleMuiltipleLineModeWithMaxWidth:(CGFloat)titleMaxWidth;
+- (void)updteTipViewWithTitle:(NSString * _Nonnull)title information:(NSString * _Nonnull)information;
+- (void)updateTitle:(NSString * _Nonnull)title;
+- (void)updateInformation:(NSString * _Nonnull)information;
+- (void)configActionButtonsWithPrimaryButtonTitle:(NSString * _Nullable)primaryButtonTitle primaryButtonAction:(void (^ _Nullable)(void))primaryButtonAction secondaryButtonTitle:(NSString * _Nullable)secondaryButtonTitle secondaryButtonAction:(void (^ _Nullable)(void))secondaryButtonAction;
+@end
+
+SWIFT_PROTOCOL("_TtP14zChatComponent26ZMUniversalTipViewDelegate_")
+@protocol ZMUniversalTipViewDelegate
+@optional
+- (void)chatTabTipViewClose:(ZMUniversalTipView * _Nonnull)tipView;
 @end
 
 SWIFT_CLASS("_TtC14zChatComponent16ZMViewMoreFooter")

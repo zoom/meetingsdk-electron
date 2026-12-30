@@ -17,8 +17,23 @@ enum class AutoOpenSettingType : int;
 }
 #endif
 
+typedef NS_ENUM(NSInteger, ZMMeetingHybridAppUIAction) {
+    ZMMeetingHybridAppUIActionPopout,
+    ZMMeetingHybridAppUIActionDock,
+    ZMMeetingHybridAppUIActionClose,
+};
+
 @protocol ZMZappInstanceEventsProtocol <NSObject>
 @optional
+
+// Dedicated meeting panels may own a hybrid app outside the Zoom Apps browser.
+// Only the owner of BOTH identifiers may set handled and success.
+- (void)onMeetingHybridAppUIAction:(ZMMeetingHybridAppUIAction)action
+                            appId:(NSString *)appId
+                        webviewId:(NSString *)webviewId
+                             size:(NSSize)size
+                          handled:(BOOL *)handled
+                          success:(BOOL *)success;
 
 - (void)onCloseButtonClicked:(ZMAppType)appType;
 - (void)onExpandButtonClicked:(ZMAppType)appType isExpand:(BOOL)expand;

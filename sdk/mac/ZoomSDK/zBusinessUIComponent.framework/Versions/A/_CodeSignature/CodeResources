@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/Info.plist</key>
 		<data>
-		RhlBE8le+/HTCYZrjYBFPd5SMFo=
+		655bzFliZsWVsN3iKgzq4UTz5fM=
 		</data>
 		<key>Resources/cci_audio_noise_suppression.svg</key>
 		<data>
@@ -80,6 +80,14 @@
 		<data>
 		cTDT9pPd1jkHtgGdCnZdW/D2mFw=
 		</data>
+		<key>Resources/fit_toolbar_slide_control_Info@2x.png</key>
+		<data>
+		9dCw2M7HBqEedSP3i59yBOtFMrc=
+		</data>
+		<key>Resources/mutedmic@2x.png</key>
+		<data>
+		JXzteZwLrh/2K3aJZbuLwnYcvOQ=
+		</data>
 		<key>Resources/toolbar_cc.svg</key>
 		<data>
 		mApR8Ewc+yHYKQ7QceB2ukQpcso=
@@ -99,6 +107,86 @@
 		<key>Resources/toolbar_invite.svg</key>
 		<data>
 		9kY20Iq2f0ZezixEzVb+FmyHdXU=
+		</data>
+		<key>Resources/toolbar_mic_active0@2x.png</key>
+		<data>
+		YmSptZ9n7qfD2aCPUJaTBNTHEyg=
+		</data>
+		<key>Resources/toolbar_mic_active1@2x.png</key>
+		<data>
+		ivFNdBB/xGRyLtchgAf/ZnV9FPk=
+		</data>
+		<key>Resources/toolbar_mic_active2@2x.png</key>
+		<data>
+		4sngWFEAXZC+gXN7uiZJU9n78qI=
+		</data>
+		<key>Resources/toolbar_mic_active3@2x.png</key>
+		<data>
+		gWbMlBMH4qBd1Y41xIEoo4EKXFg=
+		</data>
+		<key>Resources/toolbar_mic_active4@2x.png</key>
+		<data>
+		0Y9DI/0lF30hiKMjlpfQTd5zZvo=
+		</data>
+		<key>Resources/toolbar_mic_active5@2x.png</key>
+		<data>
+		WKWsSqDHqIK6lGVtfghVYJW1I+s=
+		</data>
+		<key>Resources/toolbar_mic_active6@2x.png</key>
+		<data>
+		lJdpz+akc5KGRST4ELKSnVUN938=
+		</data>
+		<key>Resources/toolbar_mic_active7@2x.png</key>
+		<data>
+		6IRLX7iJBI/qbqA+V/hhnXdGZG4=
+		</data>
+		<key>Resources/toolbar_mic_active8@2x.png</key>
+		<data>
+		Qiq2N+Fp6zYEQGdqKPsM+SeS0JQ=
+		</data>
+		<key>Resources/toolbar_mic_active9@2x.png</key>
+		<data>
+		ALhsgDaMxQpGQv0iYyu7tMnJp80=
+		</data>
+		<key>Resources/toolbar_mic_active_press0@2x.png</key>
+		<data>
+		/dlXrvCWjxIgtzU39/Dqv2dghjk=
+		</data>
+		<key>Resources/toolbar_mic_active_press1@2x.png</key>
+		<data>
+		/Xge72XuHc5PkbYXOfBllS7qH6s=
+		</data>
+		<key>Resources/toolbar_mic_active_press2@2x.png</key>
+		<data>
+		DVdu+0T2eK+JrdCHvNRCIcyUB7w=
+		</data>
+		<key>Resources/toolbar_mic_active_press3@2x.png</key>
+		<data>
+		52InKwlvdSW1AXZigkCCfBptYQo=
+		</data>
+		<key>Resources/toolbar_mic_active_press4@2x.png</key>
+		<data>
+		jKl/7IVdPL6A1I3K8XUpDnsbuaY=
+		</data>
+		<key>Resources/toolbar_mic_active_press5@2x.png</key>
+		<data>
+		THJvrPI44cUPN50dJFYXAEGXX2E=
+		</data>
+		<key>Resources/toolbar_mic_active_press6@2x.png</key>
+		<data>
+		b7XiT72L60B4mTVpWdEU8iF1AhQ=
+		</data>
+		<key>Resources/toolbar_mic_active_press7@2x.png</key>
+		<data>
+		wsOi/UqmGAb7SMruvdCOkmP0OxA=
+		</data>
+		<key>Resources/toolbar_mic_active_press8@2x.png</key>
+		<data>
+		0x1RhoayWh/yCN20JPjFz+VYlYA=
+		</data>
+		<key>Resources/toolbar_mic_active_press9@2x.png</key>
+		<data>
+		QsqmXjMgBhPil+OU/woeK9ldZxk=
 		</data>
 		<key>Resources/toolbar_more.svg</key>
 		<data>
@@ -143,6 +231,10 @@
 		<key>Resources/toolbar_share.svg</key>
 		<data>
 		Wp+GR951C650NFYNl6ZlAoZwElM=
+		</data>
+		<key>Resources/toolbar_start_video.svg</key>
+		<data>
+		trE32ePKYyqs50OpMelPuOJ3CDk=
 		</data>
 		<key>Resources/toolbar_start_video_normal@2x.png</key>
 		<data>
@@ -207,6 +299,10 @@
 		<key>Resources/topview_record_top_normal@2x.png</key>
 		<data>
 		0KhaVTe1rCN4WQUKoVmBJyT8aXE=
+		</data>
+		<key>Resources/whiteboard_refresh.svg</key>
+		<data>
+		HzMTp8Sf2Cgi1qRvyqPAkew8ncQ=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -334,7 +430,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			72XjmQNIzfqmKPQt6LiMq+6Hk4jIOA2vz/EnuFAPQpY=
+			n6qwN9VkHPS6GKITOUUmWrncgtGVfG/awy4PmH2TsEU=
 			</data>
 		</dict>
 		<key>Headers/zBusinessUIComponent.h</key>
@@ -355,7 +451,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oGCKRoRzYcC0YBFq9n6nzR5YXtDTOnQKeNrSPfXaFs4=
+			97ugfMP87nAUosRiuTm+IugXr5/cuV++rYLv8icEbxs=
 			</data>
 		</dict>
 		<key>Resources/cci_audio_noise_suppression.svg</key>
@@ -484,6 +580,20 @@
 			PksrSdJxiF/8bldIFKE2n4/UXRxHK1eaAvzGhyG7WU4=
 			</data>
 		</dict>
+		<key>Resources/fit_toolbar_slide_control_Info@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/MGleuLBtSfHisEkWcgFPQF1Ty84R3esJhA/TNLnJT0=
+			</data>
+		</dict>
+		<key>Resources/mutedmic@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZsIzPd24fwJ3egHYSIGfhG3fG4sXZNA2LTvo1yxGt/U=
+			</data>
+		</dict>
 		<key>Resources/toolbar_cc.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -517,6 +627,146 @@
 			<key>hash2</key>
 			<data>
 			xia8/9YEyly2V+3Mp6mk7vpNygEGXelXlQO71QyaZN0=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active0@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			IcyGVQ9OEKY5DD6ss4fnjqdMguDwnniba8RfiEzGnjY=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active1@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oYFzI8XelnOUTIi9NNSOtwQW1aKn8nQJXTzK1Zn2t3M=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nYTnTyt8DvAHyfAiN0HrapwmwyDxIZ9Q9lDTkpuUPWw=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active3@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			J2hF76pEoZ6JtK24Pz6gZk/qYCKY7JGoQBIBVdOWmho=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active4@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WhwXEX+hZI/jMn+gj3ySxV2D3y07kscJ8qx4zTD+x+I=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active5@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hNi27YLOIRFIfNotu5zLicfbcROA+vCPlavXy4iWTSM=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active6@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wvDtVWf11ibb1f+Y5ifWxP249uQOP6EwCfF6RrcgHpQ=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active7@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wImC+BBzyAgUdUDzBoLWFSHupQhe3iKIuIY24KWIgKQ=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active8@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w3tDMTeFxnPuZiWh7Ynzf0ZR3KKZNaV7tA2l2Au29ks=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active9@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AXor2k0ZlMzfE8iPzzRxnUsRceAu+9XI7HjCvhCMDV0=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press0@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			I3eJnhLAVNbUU/r84GQVFQBKZPpHy5pY5vR317WajAE=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press1@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kT2vQ1RuQVCTcjtzVVFKK9XnU9hR0SIpIOtOkjsyhVw=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vgdvcwb8YZC+b7BOsA51u3atZwKbiK0DFYc8LNJXHnY=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press3@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MJUFmgu+nEkTcTP+KPSTSuaa9RUlqScR1+bbmmWwb1o=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press4@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PGXD83TlBg68glUcwCPpMsdCbzWfokPskaCfPx8WmQU=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press5@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TFx+cekmZLfR7cV2o9sheY+5VVjKVS0r9lXQ+z4WRvY=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press6@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4F3lV6W3Qn3A8uuH87fvfgj0EVoYm3Z4ur1E5en5bUc=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press7@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PxJG5pXry7DBfB1bnGFAOSN55fGDZ8zaKWyhfQKTIEc=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press8@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			L8zMh/2xknOL7GG9z6aXJyTxrtX8K4ieLmLNS8Ms3/U=
+			</data>
+		</dict>
+		<key>Resources/toolbar_mic_active_press9@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9iAOqKJT9jlxKO1tOuXHKk8b9bV4uXw/P0jZ/vHARDQ=
 			</data>
 		</dict>
 		<key>Resources/toolbar_more.svg</key>
@@ -594,6 +844,13 @@
 			<key>hash2</key>
 			<data>
 			Biwwc2bhXPVNcpuSNq88vieUtsQpYeQPFulCTsuC4J4=
+			</data>
+		</dict>
+		<key>Resources/toolbar_start_video.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sSy5ajH0UicJ/sqzlhnJxO30ps5N+ImEc8q7L1B+r00=
 			</data>
 		</dict>
 		<key>Resources/toolbar_start_video_normal@2x.png</key>
@@ -706,6 +963,13 @@
 			<key>hash2</key>
 			<data>
 			Mv3dN+GAz9/t6i8CHCl7vBJRfKscOnzWVTijhdFRMHI=
+			</data>
+		</dict>
+		<key>Resources/whiteboard_refresh.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			uV+4S0adY1MvpW4vYPsQnKCULIwRxvXHUuIhl8VVkvc=
 			</data>
 		</dict>
 	</dict>

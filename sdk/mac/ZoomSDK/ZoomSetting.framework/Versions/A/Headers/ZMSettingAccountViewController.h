@@ -8,7 +8,8 @@
 
 #import <ZoomSetting/ZMSettingItemViewController.h>
 
-@class ZMPTRoundImageView, ZMButton, ZMMyPresenceInfo, PZMButton, ZMSAccountWhereSignListView, ZMTableScrollView, ZMEncryptDetailWindowCtrl, ZMEditAvatarPanel, ZMPopoverController, PZMIconButton, PZMLine, ZMVideoRecognitionWebView, ZMAlertPanel, ZMVoicePrintViewController, ZMSettingMgr, ZMSettingAccountTab;
+@class ZMPTRoundImageView, ZMButton, ZMMyPresenceInfo, PZMButton, ZKButton, ZMSAccountWhereSignListView, ZMTableScrollView, ZMEncryptDetailWindowCtrl, ZMEditAvatarPanel, ZMPopoverController, PZMIconButton, PZMLine, ZMAlertPanel, ZMVoicePrintViewController, ZMSettingMgr, ZMSettingAccountTab;
+@protocol IZMVideoRecognitionWebView;
 @interface ZMSettingAccountViewController : ZMSettingItemViewController
 
 @property (nonatomic, assign, readonly, class, getter = isVisible) BOOL visible;
@@ -18,9 +19,9 @@
 @property (nonatomic, strong) ZMPTRoundImageView *avatarImageView;
 @property (nonatomic, strong) NSTextField *nameTextField;
 @property (nonatomic, strong) NSTextField *emailTextField;
-@property (nonatomic, strong) PZMButton *updateAccountButton;
-@property (nonatomic, strong) PZMButton *viewMyProfileButton;
-@property (nonatomic, strong) PZMButton *accountAdvanceFeatureButton;
+@property (nonatomic, strong) ZKButton *updateAccountButton;
+@property (nonatomic, strong) ZKButton *viewMyProfileButton;
+@property (nonatomic, strong) ZKButton *accountAdvanceFeatureButton;
 @property (strong, nonatomic) ZMButton *btnUserInfoType;
 @property (strong, nonatomic) NSImageView *dlpIcon;
 @property (nonatomic, strong) NSImageView *presenceImageView;
@@ -66,7 +67,7 @@
 @property (nonatomic, strong) ZMButton *uploadVoiceButton;
 @property (nonatomic, strong) ZMButton *deleteVoiceButton;
 @property (nonatomic, strong) ZMHLine *smartRecognitionEndLine;
-@property (nonatomic, strong) ZMVideoRecognitionWebView *videoRecognitionWebview;
+@property (nonatomic, strong) ZMBaseViewController<IZMVideoRecognitionWebView> *videoRecognitionWebview;
 @property (nonatomic, strong) ZMAlertPanel *personalizedVoicePrivicy;
 @property (nonatomic, strong) ZMVoicePrintViewController *voicePrintVewCtrl;
 @property (nonatomic, assign) BOOL isVoicePrint;

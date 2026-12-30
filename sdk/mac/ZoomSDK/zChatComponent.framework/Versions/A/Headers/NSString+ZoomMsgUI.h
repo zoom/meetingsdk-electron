@@ -11,6 +11,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface NSString (ZoomMsgUI)
 
+- (BOOL)hasPrefixCaseInsensitive:(NSString *)str;
+- (nullable NSImage *)asImageWithAttributes:(NSDictionary<NSAttributedStringKey, id> *_Nullable)attributes;
+- (NSString *)stringByReplaceNewlineAndParagraphWithString:(NSString *)string;
+
 - (NSString *)replaceTWFlagEmojiIfNeed;
 
 // ZOOM-197508

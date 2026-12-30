@@ -22,10 +22,6 @@ typedef NS_ENUM(NSUInteger, ZMUserNotificationActivationType)
 
 NS_ASSUME_NONNULL_BEGIN
 
-FOUNDATION_EXPORT NSString * const ZMUserNotificationThreadIdentifierChat;
-FOUNDATION_EXPORT NSString * const ZMUserNotificationThreadIdentifierMail;
-FOUNDATION_EXPORT NSString * const ZMUserNotificationThreadIdentifierUpcomingMeetingReminder;
-
 extern NSString *kZMUserNotificationClickContentNoticiation;
 
 typedef void(^ZMNotfCallbackBlock)(ZMUserNotification *notification, BOOL *remove);

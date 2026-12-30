@@ -281,8 +281,11 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 #if __has_warning("-Watimport-in-framework-header")
 #pragma clang diagnostic ignored "-Watimport-in-framework-header"
 #endif
+@import AppKit;
 @import Foundation;
 @import ObjectiveC;
+@import Prism;
+@import ZoomUnit;
 #endif
 
 #import <zPTUIEx/zPTUIEx.h>
@@ -307,17 +310,58 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 
 #if defined(__OBJC__)
 
+@class NSDictionary;
+@class NSView;
+@class NSString;
+@class NSNumber;
+SWIFT_CLASS_NAMED("ClipsWebViewProvider")
+@interface ZMClipsWebViewProvider : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMClipsWebViewProvider * _Nonnull sharedInstance;)
++ (ZMClipsWebViewProvider * _Nonnull)sharedInstance SWIFT_WARN_UNUSED_RESULT;
+- (NSView * _Nullable)createWithPayload:(NSDictionary * _Nonnull)payload SWIFT_WARN_UNUSED_RESULT;
+- (void)loadFromPayload:(NSDictionary * _Nonnull)payload;
+- (NSString * _Nullable)currentURLFromPayload:(NSDictionary * _Nonnull)payload SWIFT_WARN_UNUSED_RESULT;
+- (NSString * _Nullable)webViewIDFromPayload:(NSDictionary * _Nonnull)payload SWIFT_WARN_UNUSED_RESULT;
+- (void)resetURLFromPayload:(NSDictionary * _Nonnull)payload;
+- (void)resetAllFromPayload:(NSDictionary * _Nonnull)payload;
+- (void)destroyFromPayload:(NSDictionary * _Nonnull)payload;
+- (void)setFocusFromPayload:(NSDictionary * _Nonnull)payload;
+- (void)evaluateFromPayload:(NSDictionary * _Nonnull)payload;
+- (NSNumber * _Nonnull)isCEFWebKernelEnabled SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class NSCoder;
+@class NSEvent;
+SWIFT_CLASS_NAMED("EventDetailOverlayView")
+@interface ZMCEventDetailOverlayView : ZMCEventDetailOverlayBaseView
+@property (nonatomic, readonly, strong) NSView * _Nonnull contentView;
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+- (void)layout;
+- (void)mouseDown:(NSEvent * _Nonnull)event;
+- (void)mouseDragged:(NSEvent * _Nonnull)event;
+@end
+
 SWIFT_CLASS("_TtC7zPTUIEx21ZMDeepLinkFilterModel")
 @interface ZMDeepLinkFilterModel : NSObject
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@class NSString;
 SWIFT_CLASS("_TtC7zPTUIEx14ZMDeepLinkInfo")
 @interface ZMDeepLinkInfo : NSObject
 @property (nonatomic, copy) NSString * _Nonnull deepLink;
 @property (nonatomic, copy) NSString * _Nullable showName;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+SWIFT_CLASS("_TtC7zPTUIEx16ZMDeepLinkRouter")
+@interface ZMDeepLinkRouter : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMDeepLinkRouter * _Nonnull shared;)
++ (ZMDeepLinkRouter * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+- (void)openDeeplink:(NSString * _Nullable)link;
 @end
 
 SWIFT_CLASS("_TtC7zPTUIEx14ZMDeepLinkTool")
@@ -336,16 +380,71 @@ SWIFT_CLASS("_TtC7zPTUIEx14ZMDeepLinkTool")
 @end
 
 @interface ZMDeepLinkTool (SWIFT_EXTENSION(zPTUIEx))
-+ (BOOL)isIMlink:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
-@end
-
-@interface ZMDeepLinkTool (SWIFT_EXTENSION(zPTUIEx))
 + (BOOL)isMailItemLink:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
 @end
 
 @interface ZMDeepLinkTool (SWIFT_EXTENSION(zPTUIEx))
 + (BOOL)isDocItemLink:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
 + (BOOL)containsDocItemWithArray:(NSArray<ZMDeepLinkInfo *> * _Nonnull)array SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@interface ZMDeepLinkTool (SWIFT_EXTENSION(zPTUIEx))
++ (BOOL)isTeamChatHistoryV2:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
++ (BOOL)isValidTeamChatHistoryV2:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
++ (BOOL)isIMlink:(NSString * _Nonnull)link SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@class NSAttributedString;
+SWIFT_PROTOCOL("_TtP7zPTUIEx21ZMJarvisHostProviding_")
+@protocol ZMJarvisHostProviding <NSObject>
+- (NSString * _Nullable)jarvisLoginEmail SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)jarvisIsInMeeting SWIFT_WARN_UNUSED_RESULT;
+- (void)setJarvisMemoryGraphGenerating:(BOOL)generating;
+- (void)presentJarvisMemoryWarning:(NSAttributedString * _Nonnull)information target:(id _Nonnull)target action:(SEL _Nonnull)action actionName:(NSString * _Nonnull)actionName remindLaterAction:(SEL _Nonnull)remindLaterAction;
+@end
+
+SWIFT_CLASS("_TtC7zPTUIEx19ZMJarvisHostAdapter")
+@interface ZMJarvisHostAdapter : NSObject <ZMJarvisHostProviding>
++ (void)install;
+- (NSString * _Nullable)jarvisLoginEmail SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)jarvisIsInMeeting SWIFT_WARN_UNUSED_RESULT;
+- (void)setJarvisMemoryGraphGenerating:(BOOL)generating;
+- (void)presentJarvisMemoryWarning:(NSAttributedString * _Nonnull)information target:(id _Nonnull)target action:(SEL _Nonnull)action actionName:(NSString * _Nonnull)actionName remindLaterAction:(SEL _Nonnull)remindLaterAction;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+SWIFT_CLASS("_TtC7zPTUIEx15ZMJarvisManager")
+@interface ZMJarvisManager : NSObject <NSWindowDelegate>
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMJarvisManager * _Nonnull shared;)
++ (ZMJarvisManager * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
+@property (nonatomic) float memoryWarningLimit;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
++ (void)enableOSXDebug;
++ (void)configureWithHostProvider:(id <ZMJarvisHostProviding> _Nonnull)hostProvider;
+@end
+
+@interface ZMJarvisManager (SWIFT_EXTENSION(zPTUIEx))
+- (void)cleanExpiredLog;
+@end
+
+@interface ZMJarvisManager (SWIFT_EXTENSION(zPTUIEx))
++ (void)captureViewHierarchy;
++ (void)exportClientLog;
++ (void)exportClientLogIn1Hour;
++ (void)exportClientLogIn2Hours;
++ (void)exportClientLogIn6Hours;
++ (void)exportFreezeLog;
++ (void)exportInstallLog;
++ (void)openCrashFolder;
++ (void)exportCrashLog;
++ (void)zipLogWithRootPath:(NSString * _Nonnull)rootPath files:(NSArray<NSString *> * _Nonnull)files destPath:(NSString * _Nonnull)destPath with:(void (^ _Nonnull)(NSString * _Nonnull))completion;
+@end
+
+@interface ZMJarvisManager (SWIFT_EXTENSION(zPTUIEx))
+- (void)startMonitor;
+- (void)remindMemoryWarningLater;
+- (void)generateMemoryGraph;
+- (void)enableWebviewInspectElement;
 @end
 
 SWIFT_PROTOCOL("_TtP7zPTUIEx25ZMNavigateHistoryDelegate_")
@@ -362,12 +461,192 @@ SWIFT_CLASS("_TtC7zPTUIEx21ZMNavigateHistoryItem")
 @property (nonatomic, copy) NSString * _Nonnull context;
 @property (nonatomic, copy) NSString * _Nonnull rawURL;
 @property (nonatomic, copy) NSString * _Nonnull customTitle;
+@property (nonatomic, readonly) BOOL isTeamChatV2;
+@property (nonatomic, readonly, copy) NSString * _Nonnull chatPageID;
+@property (nonatomic, readonly, copy) NSString * _Nonnull chatPageTabID;
+@property (nonatomic, readonly, copy) NSString * _Nonnull msgId;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable msgServerTimestamp;
 - (nonnull instancetype)initWithType:(ZMNavigateHistoryType)type value:(NSString * _Nonnull)value modifier:(NSString * _Nullable)modifier context:(NSString * _Nullable)context rawURL:(NSString * _Nullable)rawURL customTitle:(NSString * _Nullable)customTitle OBJC_DESIGNATED_INITIALIZER;
 - (nonnull instancetype)initWithType:(ZMNavigateHistoryType)type value:(NSString * _Nonnull)value OBJC_DESIGNATED_INITIALIZER;
 @property (nonatomic, readonly, copy) NSString * _Nonnull description;
 - (BOOL)isEqualToItem:(ZMNavigateHistoryItem * _Nullable)item SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+@class ZMNetworkDiagnosticViewController;
+@class NSNotification;
+SWIFT_CLASS("_TtC7zPTUIEx26ZMNetworkDiagnosticManager")
+@interface ZMNetworkDiagnosticManager : NSObject <NSWindowDelegate>
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMNetworkDiagnosticManager * _Nonnull sharedInstance;)
++ (ZMNetworkDiagnosticManager * _Nonnull)sharedInstance SWIFT_WARN_UNUSED_RESULT;
+@property (nonatomic) BOOL isShowCertViewerHandle;
+@property (nonatomic) BOOL trustAnyway;
+@property (nonatomic) BOOL startDiagnoseMeeting;
+@property (nonatomic) BOOL needRunTestMeeting;
+@property (nonatomic) BOOL webviewDidLoad;
+@property (nonatomic) BOOL dataViewerTabOpened;
+@property (nonatomic) BOOL installed;
+@property (nonatomic, strong) ZMNetworkDiagnosticViewController * _Nonnull vc;
+@property (nonatomic) BOOL show;
+@property (nonatomic) BOOL alreadyCertTestAction;
+@property (nonatomic, copy) NSString * _Nullable requestUrl;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+- (void)windowWillClose:(NSNotification * _Nonnull)notification;
+@end
+
+@interface ZMNetworkDiagnosticManager (SWIFT_EXTENSION(zPTUIEx)) <ZMOndemandStatusProtocol>
+- (void)setUp;
+- (void)downloadFinishedWithType:(ZMDownloadType)type result:(ZMDownloadResult)result reason:(ZMDownloadResultReason)reason error:(NSError * _Nullable)error;
+- (void)judgeFunctionHandles:(NSString * _Nullable)messageStr;
+- (void)hiddenDiagnosticVC;
+- (void)showDiagnosticVC:(BOOL)refresh isFromHotKey:(BOOL)isFromHotKey;
+- (void)runTestMeeting;
+- (void)handleMeetingTest:(NSString * _Nonnull)functionName;
+- (void)openDataViewerTab;
+- (void)handleWhetherCertTest;
+- (void)handleRunTestMeeting;
+- (void)handleOpenDataViewerTab;
+- (void)macNotifyTestCert:(NSString * _Nullable)requestUrl;
+- (NSString * _Nonnull)titleSelectStr SWIFT_WARN_UNUSED_RESULT;
+@end
+
+SWIFT_CLASS("_TtC7zPTUIEx26ZMReportAttachmentBaseView")
+@interface ZMReportAttachmentBaseView : ZMBaseView
+@property (nonatomic, readonly) BOOL canBecomeKeyView;
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
+@end
+
+SWIFT_CLASS("_TtC7zPTUIEx22ZMReportTitleTextField")
+@interface ZMReportTitleTextField : NSTextField
+- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+@end
+
+@class NSWindow;
+SWIFT_CLASS("_TtC7zPTUIEx24ZMReportWindowController")
+@interface ZMReportWindowController : NSWindowController
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMReportWindowController * _Nonnull sharedController;)
++ (ZMReportWindowController * _Nonnull)sharedController SWIFT_WARN_UNUSED_RESULT;
+@property (nonatomic, copy) NSString * _Nonnull audioLogDir;
+- (nonnull instancetype)initWithWindow:(NSWindow * _Nullable)window OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+/// The preferred display mode for the report window (default: .independent)
+@property (nonatomic) ZMReportWindowDisplayMode preferredDisplayMode;
+/// The parent window for sheet mode (required if preferredDisplayMode is .sheet)
+@property (nonatomic, weak) NSWindow * _Nullable preferredParentWindow;
+/// The preferred product type tag (set to NSNotFound to not pre-select)
+@property (nonatomic) NSInteger preferredProductType;
+/// The preferred issue type tag (set to NSNotFound to not pre-select)
+@property (nonatomic) NSInteger preferredIssueType;
+@end
+
+@interface ZMReportWindowController (SWIFT_EXTENSION(zPTUIEx)) <NSTextFieldDelegate>
+- (void)controlTextDidChange:(NSNotification * _Nonnull)obj;
+@end
+
+@class ZMScreenShotItem;
+@interface ZMReportWindowController (SWIFT_EXTENSION(zPTUIEx)) <ZMScreenshotCallback>
+- (void)didCaptureScreenshot:(ZMScreenShotItem * _Null_unspecified)item;
+- (NSView * _Null_unspecified)captureScreenSender SWIFT_WARN_UNUSED_RESULT;
+- (void)captureFailed;
+@end
+
+@class NSCollectionView;
+@class NSIndexPath;
+@class NSCollectionViewItem;
+@interface ZMReportWindowController (SWIFT_EXTENSION(zPTUIEx)) <NSCollectionViewDataSource, ZMContentCollectionViewDelegate>
+- (NSInteger)numberOfSectionsInCollectionView:(NSCollectionView * _Nonnull)collectionView SWIFT_WARN_UNUSED_RESULT;
+- (NSInteger)collectionView:(NSCollectionView * _Nonnull)collectionView numberOfItemsInSection:(NSInteger)section SWIFT_WARN_UNUSED_RESULT;
+- (NSCollectionViewItem * _Nonnull)collectionView:(NSCollectionView * _Nonnull)collectionView itemForRepresentedObjectAtIndexPath:(NSIndexPath * _Nonnull)indexPath SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@interface ZMReportWindowController (SWIFT_EXTENSION(zPTUIEx))
+- (void)keyDown:(NSEvent * _Nonnull)event;
+@end
+
+@interface ZMReportWindowController (SWIFT_EXTENSION(zPTUIEx))
+/// Attach the report window to a host window as an alert/sheet when applicable.
+/// important:
+/// When <code>preferredDisplayMode</code> is <code>.modal</code>, the window is already presented via <code>runModal</code>,
+/// so attaching it again will cause it to reappear after the modal session ends.
+- (void)attachToHostWindowIfNeeded:(NSWindow * _Nullable)hostWindow;
+/// Close the report window if it is visible.
+/// Handles both sheet and modal display modes appropriately.
+- (void)closeReportWindow;
+- (void)resetAndRelayout;
+- (void)resetAndRelayoutWithPrefill:(NSString * _Nullable)description includeLog:(NSNumber * _Nullable)includeLog;
+- (void)resetAndRelayoutWithWindow:(NSWindow * _Nonnull)window;
+- (void)resetAndRelayoutWithSelectedModel:(NSInteger)selectedModel;
+- (void)resetAndRelayoutWithSelectedModel:(NSInteger)selectedModel type:(NSInteger)type;
+- (void)resetToJMF;
+- (void)reportDocsErrorWithIsFromOutMeeting:(BOOL)isFromOutMeeting;
+- (void)reportNotesError:(BOOL)isFromOutMeeting;
+- (void)reportWhiteboardError:(BOOL)isFromOutMeeting;
+/// Show the report window using the configured preferredDisplayMode and preferredParentWindow
+- (void)show;
+/// Show the report window with specified display mode
+/// \param displayMode The display mode (independent, sheet, or modal)
+///
+/// \param parentWindow The parent window (required for sheet mode)
+///
+- (void)showWith:(ZMReportWindowDisplayMode)displayMode parentWindow:(NSWindow * _Nullable)parentWindow;
+/// Show the report window as a sheet attached to parent window
+/// \param parentWindow The parent window to attach to
+///
+- (void)showAsSheetOn:(NSWindow * _Nonnull)parentWindow;
+/// Show the report window as a fully modal window (blocking)
+///
+/// returns:
+/// The modal response code (.OK for submit, .cancel for cancel)
+- (NSModalResponse)showAsModal;
+/// Set the product type by tag
+/// \param productTag The product type tag
+///
+/// \param updateUI Whether to update UI immediately (default: true)
+///
+- (void)setProductType:(NSInteger)productTag updateUI:(BOOL)updateUI;
+/// Set the product type and issue type
+/// \param productTag The product type tag
+///
+/// \param issueType The issue type tag
+///
+/// \param updateUI Whether to update UI immediately (default: true)
+///
+- (void)setProductType:(NSInteger)productTag issueType:(NSInteger)issueType updateUI:(BOOL)updateUI;
+/// Get the currently selected product type tag
+///
+/// returns:
+/// The product type tag, or NSNotFound if none selected
+- (NSInteger)currentSelectedProductType SWIFT_WARN_UNUSED_RESULT;
+/// Get the currently selected issue type tag
+///
+/// returns:
+/// The issue type tag, or NSNotFound if none selected
+- (NSInteger)currentSelectedIssueType SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@interface ZMUpgradeIntroViewController (SWIFT_EXTENSION(zPTUIEx))
+- (void)deallocTimer;
+- (NSString * _Nonnull)queryStringFrom:(NSDictionary<NSString *, NSString *> * _Nonnull)dictionary SWIFT_WARN_UNUSED_RESULT;
+@end
+
+@class NSMutableURLRequest;
+@class NSURLRequest;
+@interface ZMUpgradeIntroViewController (SWIFT_EXTENSION(zPTUIEx))
+- (NSMutableURLRequest * _Nonnull)targetRequest SWIFT_WARN_UNUSED_RESULT;
+- (NSMutableURLRequest * _Nonnull)targetRequest:(NSDictionary<NSString *, NSString *> * _Nullable)kvsExtra SWIFT_WARN_UNUSED_RESULT;
+- (void)loadRequest:(NSURLRequest * _Nullable)urlRequest;
+- (void)internalLoadRequest:(NSURLRequest * _Nullable)urlRequest;
+@end
+
+@interface ZMUpgradeIntroViewController (SWIFT_EXTENSION(zPTUIEx))
+- (void)onSizeNotifyWithParams:(NSDictionary<NSString *, id> * _Nullable)params;
+- (void)openLinkInBrowserWithParams:(NSDictionary<NSString *, id> * _Nullable)params;
+- (void)onViewAllPlanWithParams:(NSDictionary<NSString *, id> * _Nullable)params;
+- (void)onClickUpgradeWithParams:(NSDictionary<NSString *, id> * _Nullable)params;
+- (void)closeDialog;
 @end
 
 #endif

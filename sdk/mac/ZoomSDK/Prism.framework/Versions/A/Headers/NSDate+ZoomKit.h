@@ -28,8 +28,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic) NSString *zmFormattedFullWeekDateAndTimeString;
 @property (readonly, nonatomic) NSString *zmFormattedFullDateString;
 @property (readonly, nonatomic) NSString *zmFormattedMMddString;
-@property (readonly, nonatomic) NSString *zmFormattedModifyTimeString;
-
 - (NSInteger)year;
 - (NSInteger)month;
 - (NSInteger)day;
@@ -38,7 +36,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSInteger)second;
 - (NSInteger)weekday;
 - (BOOL)isSameDayWithDate:(NSDate*)theDate;
-- (NSDate *)getSameDayZeroHour:(NSDate *)theDate;
 - (NSInteger)howManyDaysFromToday;
 - (NSString *)formattedDateStringWith:(NSString *)format;
 

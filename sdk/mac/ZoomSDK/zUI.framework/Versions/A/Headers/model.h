@@ -13,6 +13,7 @@
 #include <functional>
 #include <map>
 #include <set>
+#include "zUI/callback.h"
 #ifdef __MACOS__
 #import <zUI/zui_data_define.h>
 #import <zUI/expression.h>
@@ -82,6 +83,13 @@ class TypedListModel;
 template <typename T>
 class Bind;
 
+template <typename T>
+#if defined(ZUI_SIZE_TEST_STD_FUNCTION_BASELINE)
+using StateChangeCallback = std::function<void(const T&)>;
+#else
+using StateChangeCallback = Callback<void(const T&)>;
+#endif
+
 template <typename T> class State : public IStateObserver {
 public:
   using ValueType = T;
@@ -110,11 +118,11 @@ public:
   template <typename F>
   void MutateWithoutNotify(F&& func);
 
-  void SetUpdate(const std::function<void(const T &)> &func);
-  void SetViewUpdate(const std::function<void(const T &)> &func);
+  void SetUpdate(StateChangeCallback<T> func);
+  void SetViewUpdate(StateChangeCallback<T> func);
 
   void Calc() override;
-  int UseCount() override;
+  long UseCount() override;
   void SetFromSwift(const zui::any& val) override;
 
 protected:
@@ -126,8 +134,8 @@ protected:
   friend class Bind<T>;
 
   std::shared_ptr<T> _val;
-  std::function<void(const T &)> _update;
-  std::function<void(const T &)> _viewUpdate;
+  StateChangeCallback<T> _update;
+  StateChangeCallback<T> _viewUpdate;
   std::function<T()> _calc;
 };
 
@@ -170,13 +178,13 @@ public:
   template <typename F>
   void MutateWithoutNotify(F&& func);
 
-  void SetUpdate(const std::function<void(const T &)> &func);
-  void SetViewUpdate(const std::function<void(const T &)> &func);
+  void SetUpdate(StateChangeCallback<T> func);
+  void SetViewUpdate(StateChangeCallback<T> func);
   void SetFromSwift(const zui::any& val) override;
 
 private:
   void SetImpl(const T& val, bool notify);
-  void SetInternalViewUpdate(const std::function<void(const T&)>& func);
+  void SetInternalViewUpdate(StateChangeCallback<T> func);
 
   template<typename U> friend class TypedListModel;
 
@@ -187,9 +195,9 @@ private:
 private:
   friend class ViewNodeModelHelper;
 
-  std::function<void(const T &)> _update;
-  std::function<void(const T &)> _viewUpdate;
-  std::function<void(const T &)> _internalViewUpdate;
+  StateChangeCallback<T> _update;
+  StateChangeCallback<T> _viewUpdate;
+  StateChangeCallback<T> _internalViewUpdate;
 
   T _default;
   std::weak_ptr<T> _val;
@@ -324,27 +332,31 @@ template <typename T> State<T> &State<T>::operator=(const T &val) {
 }
 
 template <typename T>
-void State<T>::SetUpdate(const std::function<void(const T &)> &func) {
-  if (_update && func != nullptr) {
-    // Chain call
-    _update = [prev_f = _update, func](const T &val) {
+void State<T>::SetUpdate(StateChangeCallback<T> func) {
+  if (_update && func) {
+    // Move the existing chain into the new callback. Copying the entire chain
+    // on each registration caused recursive target copies and unnecessary
+    // allocations for the type-erased Callback implementation.
+    auto previous = std::move(_update);
+    _update = [prev_f = std::move(previous), func = std::move(func)](const T &val) {
       prev_f(val);
       func(val);
     };
   } else {
-    _update = func;
+    _update = std::move(func);
   }
 }
 
 template <typename T>
-void State<T>::SetViewUpdate(const std::function<void(const T &)> &func) {
-  if (_viewUpdate && func != nullptr) {
-    _viewUpdate = [prev_f = _viewUpdate, func](const T& val) {
+void State<T>::SetViewUpdate(StateChangeCallback<T> func) {
+  if (_viewUpdate && func) {
+    auto previous = std::move(_viewUpdate);
+    _viewUpdate = [prev_f = std::move(previous), func = std::move(func)](const T& val) {
       prev_f(val);
       func(val);
     };
   } else {
-    _viewUpdate = func;
+    _viewUpdate = std::move(func);
   }
 }
 
@@ -398,7 +410,7 @@ void State<T>::Calc() {
 }
 
 template <typename T>
-int State<T>::UseCount()
+long State<T>::UseCount()
 {
   return _val.use_count();
 }
@@ -508,16 +520,17 @@ template <typename T> void Bind<T>::SetImpl(const T& value, bool notify)
 }
 
 template <typename T>
-void Bind<T>::SetInternalViewUpdate(const std::function<void(const T&)>& func)
+void Bind<T>::SetInternalViewUpdate(StateChangeCallback<T> func)
 {
   if (_internalViewUpdate) {
-    _internalViewUpdate = [prev_f = _internalViewUpdate, func](const T& val) {
+    auto previous = std::move(_internalViewUpdate);
+    _internalViewUpdate = [prev_f = std::move(previous), func = std::move(func)](const T& val) {
       prev_f(val);
       func(val);
     };
   }
   else {
-    _internalViewUpdate = func;
+    _internalViewUpdate = std::move(func);
   }
 }
 
@@ -562,15 +575,15 @@ Bind<T>::operator=(const char* val) {
 }
 
 template <typename T>
-void Bind<T>::SetUpdate(const std::function<void(const T &)> &func) {
-  if (_update && func != nullptr) {
-    // Chain call
-    _update = [prev_f = _update, func](const T &val) {
+void Bind<T>::SetUpdate(StateChangeCallback<T> func) {
+  if (_update && func) {
+    auto previous = std::move(_update);
+    _update = [prev_f = std::move(previous), func = std::move(func)](const T &val) {
       prev_f(val);
       func(val);
     };
   } else {
-    _update = func;
+    _update = std::move(func);
   }
 }
 
@@ -593,14 +606,15 @@ void Bind<T>::OnUpdate(bool needNotifySwift) {
 }
 
 template <typename T>
-void Bind<T>::SetViewUpdate(const std::function<void(const T &)> &func) {
-  if (_viewUpdate && func != nullptr) {
-    _viewUpdate = [prev_f = _viewUpdate, func](const T& val) {
+void Bind<T>::SetViewUpdate(StateChangeCallback<T> func) {
+  if (_viewUpdate && func) {
+    auto previous = std::move(_viewUpdate);
+    _viewUpdate = [prev_f = std::move(previous), func = std::move(func)](const T& val) {
       prev_f(val);
       func(val);
     };
   } else {
-    _viewUpdate = func;
+    _viewUpdate = std::move(func);
   }
 }
 

@@ -49,8 +49,6 @@
 #include "themeModeSelector.h"
 #include "file_uploader.h"
 #include "window.h"
-#include "modifier_bundle.h"
-#include "view_modifiers.h"
 #include "tag.h"
 #include "split_button.h"
 #include "video_player.h"

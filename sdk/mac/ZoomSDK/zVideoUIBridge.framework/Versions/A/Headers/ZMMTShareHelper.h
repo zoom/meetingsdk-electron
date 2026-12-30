@@ -188,4 +188,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+@interface ZMMTShareHelper (VideoUI)
+
+- (BOOL)isReceivingSharing2MainWnd;
+- (BOOL)isReceivingSharing2AuxWnd;
+
+#pragma mark - stop normal share & audio share
+- (void)requestStopShareWithUser:(ZMUser *)inUser;
+- (void)requestStopShareWithSource:(ZMShareSource *)inSource;
+
+@end
+
 NS_ASSUME_NONNULL_END

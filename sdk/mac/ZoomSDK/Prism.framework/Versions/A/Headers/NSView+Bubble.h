@@ -36,16 +36,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// Used for tab items in "more" menu scenarios.
 @property (nonatomic, weak, nullable) NSView *zmRelatedControlView;
 
-/// Add a block to be executed when a view with the specified control ID becomes available.
-/// If the view already exists, the block is executed immediately.
-/// @param alertBlock The block to execute when the view is ready.
-/// @param zmControlID The control ID of the target view.
-+ (void)addAlertBlock:(void (^)(NSView *view))alertBlock toZMControl:(NSString *)zmControlID;
-
-/// Remove pending alert blocks for the specified control ID.
-/// @param zmControlID The control ID to remove blocks for.
-+ (void)removeAlertBlockForZMControl:(NSString *)zmControlID;
-
 /// Block called when the view becomes ready for showing an alert/bubble.
 /// Setting this block triggers creation of the dynamic subclass (ZM_Bubble_XXX)
 /// which enables frame/visibility observation. Setting to nil does NOT restore

@@ -28,12 +28,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)showFitBarCanNotJoinAudioTip;
 - (void)hideFitBarCanNotJoinAudioTip;
 
-- (void)showToolbarChatTip;
-- (void)hideToolbarChatTip;
-- (void)showToolbarEnableChatTip;
-- (void)hideToolbarEnableChatTip;
-- (void)onChatTipsStateChange:(BOOL)preview;
-
 // source: 0 toolBar, 1 fitBar
 - (void)showCCTipWithTipString:(NSString *)tipString source:(int)source;
 - (void)hideCCTipWithSource:(int)source;
@@ -50,12 +44,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)showResetOrderTipIfNeed;
 - (void)hideResetOrderTip;
 
-- (void)showToolbarAvailableInterpretLanguageTipWithTipString:(NSString *)tipString;
-- (void)hideToolbarAvailableInterpretLanguageTip;
-//ZOOM-330475
-- (void)showToolbarInterpretationMicStateTipWithTipString:(NSString *)tipString enabled:(BOOL)enabled;
-- (void)hideToolbarInterpretationMicStateTip;
-
 - (void)toolbarCopyInviteLinkAndNotice;
 
 - (void)showSidecarTip:(NSString*)tip;
@@ -65,12 +53,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)hideToolbarAICRemindTip;
 
 - (void)showToolbarAICRecapTip;
-- (void)hideToolbarAICRecapTip;
 
 - (void)onAICButtonClicked;
-
-- (void)showToolbarSummaryAccessTip;
-- (void)hideToolbarSummaryAccessTip;
 
 - (void)hideRaiseHandTip;
 
@@ -79,13 +63,13 @@ NS_ASSUME_NONNULL_BEGIN
                         mouseEventAction:(nullable BOOL(^)(ZMBubbleObject *bubbleObj, NSEvent *event))mouseEventAction;
 - (void)hideToolbarNewBOTip;
 
+- (void)showNewBOTipWithTipString:(NSString *)tipString
+              mouseEventAction:(nullable BOOL(^)(ZMBubbleObject *bubbleObj, NSEvent *event))mouseEventAction;
+- (void)hideNewBOTip;
+
 - (void)showToolbarCompanionModeTipWithTipString:(NSString *)tipString
                                 mouseEventAction:(nullable BOOL(^)(ZMBubbleObject *bubbleObj, NSEvent *event))mouseEventAction;
 - (void)hideToolbarCompanionModeTip;
-
-// Clips Share
-- (void)showClipsShareTip;
-- (void)hideClipsShareTip;
 
 - (void)showAudioCompanionMicFTETip;
 - (void)showAudioCompanionMicErrorTip:(NSString *)title
@@ -95,9 +79,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)showAudioCompanionSpeakerErrorTip:(NSString *)title
                               description:(NSString *)description
                          containLearnMore:(BOOL)learnMore;
-
-- (void)showLiveSummaryNewTip;
-- (void)hideLiveSummaryNewTip;
 
 - (void)showUpSellTip;
 - (void)hideUpSellTip;

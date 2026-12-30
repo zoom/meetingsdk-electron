@@ -33,20 +33,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)registerAICJoinMeetingRecapCoachMark;
 
-- (void)registerAICRecordingCoachMark;
-
-- (void)registerChatWithAICCoachMark;
-
-- (void)registerLiveSummaryCoachMark;
-
-- (void)registerIntroduceNotesAICCoachMark;
-
-// Clips Share
-- (void)registerClipsShareCoachMark;
-
-#pragma mark - SignIn
-- (void)registerTopBarSignInCoachMark;
-
 @end
 
 /**
@@ -54,9 +40,6 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @protocol ZMMTCoachMarkProtocol<NSObject>
 @optional
-- (void)registerCoachMarkIfNeeded;//Trigger in defaultSession did start
-- (void)showCoachMarkIfNeeded;//Trigger in after defaultSession did start
-
 - (void)didReceiveCoachMarkTimerWithIdentifier:(NSString *)identifier;
 
 @end

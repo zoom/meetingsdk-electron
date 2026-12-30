@@ -110,6 +110,23 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)onIframeNavigateStart:(id<ZMUnifyWebViewProtocol>)instance url:(nullable NSString*)url decisionHandler:(nullable void (^)(enum UnifyWebViewOperateState decision))decisionHandler;
 
 /**
+ *  Called when a policy that uses a dynamic allowlist needs a decision for a URL.
+ *  The delegate must invoke decisionHandler synchronously and return YES only when
+ *  it supplied a decision. Returning NO leaves the URL unhandled so another
+ *  registered policy provider may decide it.
+ *
+ *  - Parameters:
+ *    - instance: The WebView instance requesting the policy decision
+ *    - url: The URL to evaluate
+ *    - type: The policy context in which the URL is being evaluated
+ *    - decisionHandler: Receives YES when the URL is dynamically allowlisted
+ */
+- (BOOL)onIsUrlInDynamicAllowlist:(id<ZMUnifyWebViewProtocol>)instance
+                               url:(nullable NSString*)url
+                              type:(ZMUnifyWebViewPolicyUrlType)type
+                   decisionHandler:(nullable void (^)(BOOL isAllowed))decisionHandler;
+
+/**
  *  Called when navigation has completed in the WebView
  *  This callback is triggered after navigation finishes, whether successfully or with an error.
  *  It provides detailed information about the navigation result including any error codes and HTTP status
@@ -414,6 +431,17 @@ NS_ASSUME_NONNULL_BEGIN
 - (nullable ZMUnifyWebViewNewWindowOpenResult*)onWindowOpenRequested:(id<ZMUnifyWebViewProtocol>)instance windowOpenParam:(nullable ZMUnifyWebViewWindowOpenParam*)windowOpenParam;
 
 /**
+ *  Called before a new window is created, allowing the delegate to supply customized window params
+ *  - Parameters:
+ *    - instance: The WebView instance requesting the new window
+ *    - url: The WebView url
+ *    - customizeParam: Output. Filled by the delegate when it returns YES
+ *  - Possible Values: Returns YES (delegate filled customizeParam) or NO (use default behavior)
+ *  - Supported WebView Types: UnifyWebViewType_WKWebView, UnifyWebViewType_CEF
+ */
+- (BOOL)onGetNewWindowCustomizeParam:(id<ZMUnifyWebViewProtocol>)instance url:(NSString*)url customizeParam:(ZMUnifyWebViewNewWindowCustomizeParam*)customizeParam;
+
+/**
  *  Called when the WebView receives an interactive event from the user
  *  This callback is triggered when user interaction events (such as mouse or keyboard events)
  *  occur within the WebView, allowing the delegate to intercept and handle these events
@@ -509,6 +537,20 @@ NS_ASSUME_NONNULL_BEGIN
  *  - Supported WebView Types: UnifyWebViewType_WKWebView, UnifyWebViewType_CEF
  */
 - (void)onFullscreenStateChanged:(id<ZMUnifyWebViewProtocol>)instance state:(enum UnifyWebViewFullscreenState)state;
+
+//MARK: - Native Top View Callbacks
+
+/**
+ *  Called when the native top view (the top-level window that hosts the WebView content) has changed
+ *  This callback is triggered when the WebView's hosting window changes, e.g. after the WebView is moved
+ *  to another window or fullscreen transition switches the top-level window. Duplicate notifications for the
+ *  same window are filtered out by the framework before reaching the delegate.
+ *  - Parameters:
+ *    - instance: The WebView instance whose native top view changed
+ *    - windowID: The CGWindowID of the new native top window; 0 (kCGNullWindowID) if there is no top window
+ *  - Supported WebView Types: UnifyWebViewType_WKWebView, UnifyWebViewType_CEF
+ */
+- (void)onNativeTopViewChanged:(id<ZMUnifyWebViewProtocol>)instance windowID:(CGWindowID)windowID;
 
 //MARK: - Share
 - (BOOL)onUIActionEvent:(id<ZMUnifyWebViewProtocol>)instance message:(NSString *)message;
@@ -1346,6 +1388,11 @@ __attribute__((deprecated("ZMUnifyWebViewInstance is deprecated. Please use ZMUn
 /// - Parameter enabled: Whether horizontal swipe gestures trigger backward and forward page navigation
 /// @deprecated Use ZMUnifyWebViewProtocol instead
 - (void)enableBackForwardNavigationGestures:(BOOL)enabled DEPRECATED_MSG_ATTRIBUTE("Use ZMUnifyWebViewProtocol instead");
+
+/// Sets or removes first responder focus on the WebView
+/// - Parameter focus: YES to make the WebView the first responder, NO to resign first responder status
+/// @deprecated Use ZMUnifyWebViewProtocol's setFocus: instead
+- (void)setFocus:(BOOL)focus DEPRECATED_MSG_ATTRIBUTE("Use ZMUnifyWebViewProtocol's setFocus: instead");
 
 /// reload the WebView
 /// @deprecated Use ZMUnifyWebViewProtocol's refresh instead

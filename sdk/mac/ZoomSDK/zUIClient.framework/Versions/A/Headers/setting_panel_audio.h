@@ -86,6 +86,8 @@ public:
   void OnManulRecordedWndClose();
   void UpdateWindowsSystemAudioEnhancement();
   void SetIsInMeeting(CmmBool is_in_meeting);
+  // Optional recording UI hosts report availability independently of stored voiceprints.
+  void SetVoicePrintActionsAvailable(bool available);
   void SetManualRecordWndIsShowing(CmmBool is_show = CmmTrue);
   void BindManualRecordWndVisible(zui::Bind<CmmBool>& is_visible);
   void OnTestMicEnd();
@@ -185,6 +187,7 @@ public:
   CheckBoxBoolProperty _stereoAudio = false;
 
   // personalized audio isolation
+  zui::State<bool> _voicePrintActionsAvailable = true;
   zui::State<bool> _isPAISmartRecogEnabled = false;
   PAIStatusProperty _PAIAutomaticRecording = false;
   PAIStatusProperty _PAIManualRecording = false;

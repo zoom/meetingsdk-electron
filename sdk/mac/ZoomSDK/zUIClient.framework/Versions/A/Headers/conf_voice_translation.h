@@ -28,6 +28,10 @@ public:
   
   virtual void OnAIInterpretationStart() override;
   virtual void OnAIInterpretationStop() override;
+  virtual void OnAIInterpretationVoiceTranslationButtonStateChanged(
+      NS_ZM_CONF_UNIVERSAL_UI::UuiVoiceTranslationButtonState state) override;
+  virtual void OnAIInterpretationVoiceStyleChanged(
+      CmmAIInterpretationVoiceStyle style) override;
   virtual void OnAIInterpretationSpeakerModeStart() override;
   // Only override the WithReason variant; the no-arg variant is intentionally
   // not overridden so the same stop event isn't handled twice.
@@ -63,6 +67,7 @@ public:
   ~CVoiceTranslationDataModel();
   
   void StopTranslation();
+  void StartTranslation();
   void RefreshSpeakingLanguage();
   bool IsJoinByTelephone();
 
@@ -76,6 +81,9 @@ public:
   zui::State<int> _selectedVoiceIndex;
   zui::State<int> _selectedVoiceEngineIndex = 0;
   zui::State<bool> _showVoiceEngineSelector = false;
+  zui::State<bool> _isVoiceSimulationSupported = false;
+  zui::State<int> _selectedVoiceStyle =
+      static_cast<int>(CmmAIInterpretationVoiceStyle_Default);
   zui::State<int> _selectedSpeakermodeLanguageIndex;
   zui::State<bool> _isSpeakerModeEnabled = false;
   zui::State<float> _balanceVolume;
@@ -90,6 +98,7 @@ public:
   zui::State<bool> _isDownloadingVoice = false;
   zui::State<float> _testVoiceProgress = 0.0f;
   zui::State<std::string> _stopButtonLabel = std::string("");
+  zui::State<bool> _isVoiceTranslationStartButton = false;
   zui::State<zui::BasicButton::Style> _stopButtonStyle = zui::BasicButton::Style::kPrimary;
   zui::State<std::string> _testVoiceTime = std::string("00:00 / 00:00");
   zui::State<std::string> _testVoiceAxDescription = std::string("");
@@ -117,6 +126,8 @@ public:
   zui::State<std::string> _popupDescription = std::string("");
   zui::State<bool> _showPopupDescription = false;
   zui::State<bool> _showPopupSpeakingLangSection = false;
+  // Case 2 hides the two labels in the shared speaking-language card.
+  zui::State<bool> _showPopupSpeakingLangLabels = true;
   zui::State<bool> _showPopupStopButton = false;
   zui::State<bool> _showFeedbackUi = false;
   zui::State<NS_ZM_CONF_UNIVERSAL_UI::UuiVoiceTranslationFeedbackStatus> _feedbackStatus =
@@ -144,12 +155,14 @@ public:
 private:
   void EnsureUuiSinkRegistered();
   CmmInt32 GetCurrentVoiceIndex();
+  void ScheduleBalanceVolumeTelemetry();
   void UpdateVolumePercentLabels();
-  void InitializeVoiceEngineSelector(NS_ZM_CONF_UNIVERSAL_UI::IAiInterpretationUi* uui,
+  void InitializeVoiceEngineSelector(NS_ZM_CONF_UNIVERSAL_UI::IUuiVoiceTranslationApi* uui,
                                      const NS_ZM_CONF_UNIVERSAL_UI::ConfInstParam& param);
   
+  std::shared_ptr<ITask> balance_volume_telemetry_task_ = nullptr;
   std::shared_ptr<ZuiAIInterpretationUniversalUiSink> uui_sink_ = nullptr;
-  NS_ZM_CONF_UNIVERSAL_UI::IAiInterpretationUi* last_uui_instance_ = nullptr; 
+  NS_ZM_CONF_UNIVERSAL_UI::IUuiVoiceTranslationApi* last_uui_instance_ = nullptr;
 };
 
 class ZUIClient_API CTrialBannerView : public zui::CustomView<CTrialBannerView>

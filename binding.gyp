@@ -179,7 +179,7 @@
               "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
               "BUILD_DIR":"<(module_mac)",
               "OTHER_CPLUSPLUSFLAGS" : [ '-ObjC++', "-std=c++20", "-stdlib=libc++",  '-fvisibility=hidden','-frtti'],
-              "OTHER_LDFLAGS": [ "-stdlib=libc++", "-Wl,-rpath,@loader_path/ZoomSDK"],
+              "OTHER_LDFLAGS": [ "-stdlib=libc++", "-Wl,-rpath,@loader_path/ZoomSDK", "-Wl,-needed_framework,zVideoUIEx"],
               "DEPLOYMENT_POSTPROCESSING": "YES",
               "VALID_ARCHS": "x86_64 arm64 arm64e",
 

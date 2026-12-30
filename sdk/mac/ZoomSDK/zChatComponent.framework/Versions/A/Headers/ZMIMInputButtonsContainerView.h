@@ -9,6 +9,7 @@
 #import <zChatBase/ZMIMCommonDefine.h>
 #import <zChatComponent/ZMIMInputCustomButtonItem.h>
 #import <zChatComponent/ZMMessageAdapter.h>
+#import <zChatComponent/ZMGroupedElementOnlyImageButton.h>
 
 @class ZMChatsInputContainerViewCtrlModel;
 @class ZMChatAppContext;

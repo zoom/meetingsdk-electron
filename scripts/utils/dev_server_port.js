@@ -1,7 +1,7 @@
 const http = require('http')
 const net = require('net')
 
-const DEFAULT_PORT = 5173
+const DEFAULT_PORT = 5273
 const PORT_SCAN_LIMIT = 100
 
 function isPortAvailable(port) {

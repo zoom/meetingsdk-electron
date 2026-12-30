@@ -4,12 +4,12 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const { VueLoaderPlugin } = require('vue-loader')
 const TerserPlugin = require('terser-webpack-plugin')
 const webpack = require('webpack')
-const { resolve, isProduction, enableProductionSourceMap, nodeEnv, makeNativeNodeLoaderOptions } = require('./webpack.shared')
+const { resolve, isProduction, enableProductionSourceMap, nodeEnv } = require('./webpack.shared')
 
 module.exports = {
   mode: isProduction ? 'production' : 'development',
   entry: './src/main.ts',
-  target: 'electron-renderer',
+  target: 'web',
   output: {
     path: path.resolve(__dirname, 'dist_electron/renderer'),
     filename: isProduction ? 'js/[name].[contenthash].js' : 'js/[name].js',
@@ -85,11 +85,6 @@ module.exports = {
         generator: {
           filename: 'fonts/[name].[hash:8][ext]'
         }
-      },
-      {
-        test: /\.node$/,
-        loader: 'native-ext-loader',
-        options: makeNativeNodeLoaderOptions('../../app/')
       }
     ]
   },
@@ -101,6 +96,7 @@ module.exports = {
       title: 'zoom-meeting-sdk'
     }),
     new webpack.DefinePlugin({
+      global: "globalThis",
       'process.env.NODE_ENV': JSON.stringify(nodeEnv),
       __VUE_OPTIONS_API__: 'true',
       __VUE_PROD_DEVTOOLS__: 'false'
@@ -157,7 +153,7 @@ module.exports = {
   devServer: {
     compress: false,
     host: '0.0.0.0',
-    port: process.env.PORT || 5173,
+    port: process.env.PORT || 5273,
     open: false,
     hot: true,
     historyApiFallback: true,

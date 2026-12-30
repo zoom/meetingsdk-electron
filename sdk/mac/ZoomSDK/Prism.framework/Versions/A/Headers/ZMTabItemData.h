@@ -12,6 +12,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @class ZMTabItemData;
+@class PrismImage;
 
 #pragma mark - Drag Source Protocol
 
@@ -31,13 +32,6 @@ typedef NS_ENUM(NSInteger, ZMTabDragOrigin) {
 };
 
 
-@interface ZMTabItemColorfuls : NSObject
-
-@property (nonatomic, strong, nullable) NSImage *lightColorfulImage;
-@property (nonatomic, strong, nullable) NSImage *darkColorfulImage;
-
-@end
-
 /**
  * Base data model for tab items
  * Contains common properties shared between ZMTabItem and other tab-related data
@@ -46,14 +40,14 @@ typedef NS_ENUM(NSInteger, ZMTabDragOrigin) {
 
 @property (nonatomic, copy) NSString *text;
 @property (nonatomic, copy) NSString *identifier;
-@property (nonatomic, strong, nullable) ZMTabItemColorfuls *colorfulImageSet;
-@property (nonatomic, strong, nullable) NSImage *greyImage;
-- (BOOL)forceUpdateImage;
-/// Returns the colorful image for the current appearance.
-/// If `colorfulImageSet` exists, returns `darkColorfulImage` in dark mode or
-/// `lightColorfulImage` in light mode. Otherwise returns `nil`; callers that need a
-/// fallback are responsible for using `greyImage`.
-@property (nonatomic, strong, readonly, nullable) NSImage *colorfulImage;
+@property (nonatomic, strong, nullable) NSImage *tabIcon;
+@property (nonatomic, strong, nullable) NSImage *selectedIcon;
+/// Optional original-color override for MorePanel and History.
+@property (nonatomic, strong, nullable) PrismImage *menuIcon;
+/// Renders an explicit icon source, falling back to tabIcon when nil.
+- (nullable NSImage *)renderedIconWithSize:(NSSize)size
+                                titleColor:(nullable NSColor *)titleColor
+                               sourceImage:(nullable NSImage *)sourceImage;
 @property (nonatomic, assign) BOOL enable;
 @property (nonatomic, assign) CGFloat disabledAlphaValue;
 @property (nonatomic, copy, nullable) NSString *disabledToolTip;
@@ -69,7 +63,7 @@ typedef NS_ENUM(NSInteger, ZMTabDragOrigin) {
 /// YES until a More-panel drag reaches the bar; keeps that item's tab-bar slot visible.
 @property (nonatomic, assign) BOOL draggingFromMorePanel;
 @property (nonatomic, strong) ZMPigment<ZMButtonPigmentProtocol> *pigment;
-@property (nonatomic, assign) BOOL matchImageColorWithTitle; //default NO
+@property (nonatomic, assign) BOOL matchImageColorWithTitle; // Applies to tabIcon; default NO.
 
 /// Pre-assembled accessibility label text (e.g., "Docs, 1 of 5, not pinned, tab")
 @property (nonatomic, copy) NSString *accessibilityText;
@@ -80,5 +74,3 @@ typedef NS_ENUM(NSInteger, ZMTabDragOrigin) {
 @end
 
 NS_ASSUME_NONNULL_END
-
-

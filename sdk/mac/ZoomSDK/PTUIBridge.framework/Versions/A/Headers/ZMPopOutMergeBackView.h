@@ -7,13 +7,13 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import "ZMPopOutWindowMgrDefine.h"
 #import <PTUIBridge/ZMTabItem.h>
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ZMPopOutMergeBackView : ZMBaseView<ZMPopOutMergeBackViewProtocol>
+@interface ZMPopOutMergeBackView : ZMBaseView
 
 @property (nonatomic, weak) ZMTabItem* currentItem;
+@property (nonatomic, copy, nullable) void (^mergeBackBlock)(void);
 
 @end
 

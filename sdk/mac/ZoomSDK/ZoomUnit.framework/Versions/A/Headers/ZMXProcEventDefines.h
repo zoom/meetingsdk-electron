@@ -82,6 +82,7 @@ typedef NS_ENUM(NSInteger, ZMXProcEventID) {
     // raw CONF_CMD / CmmUInt32 pair under kZMXProcEventKeyConfStatusCmd /
     // kZMXProcEventKeyConfStatusParams.
     ZMXProcEventIDMeeting_ConfStatusChanged                   = 1082,
+    ZMXProcEventIDMeeting_CanStartMeetingStatusChange         = 1083,
     ZMXProcEventIDMeeting_BringWindowToFrontByDockIfInMeeting = 1085,
 
     // ZMMeetingStatusProtocol relay. UI subprocess -> PT (publish via

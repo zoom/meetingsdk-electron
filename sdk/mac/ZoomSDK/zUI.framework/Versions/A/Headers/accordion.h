@@ -37,11 +37,10 @@ namespace zui
 		 * @tparam View
 		 * @param views
 		 */
-		template<typename... Views>
-		Accordion(Views&&... views)
+		Accordion(std::initializer_list<View> views = {})
 			: Container(View::Type::Accordion,  [this]() {
         return (this)->BuildAccordion();
-    }, views...)
+    }, views)
 		{
 		}
 
@@ -77,56 +76,6 @@ namespace zui
 		Accordion& icon(const Bind<std::string>& icon, const Bind<std::string>& disableIcon);
 	};
 
-namespace p
-{
-  // Accordion-specific pipe modifiers
-  class ZUI_API accordionChevron : public PipeModifier
-  {
-  public:
-    explicit accordionChevron(const Bind<Accordion::ChevronPosition>& status);
-    ~accordionChevron();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API accordionIcon : public PipeModifier
-  {
-  public:
-    explicit accordionIcon(const Bind<std::string>& iconPath, const Bind<std::string>& disableIcon);
-    ~accordionIcon();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API accordionLabel : public PipeModifier
-  {
-  public:
-    explicit accordionLabel(const Bind<std::string>& label);
-    ~accordionLabel();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace accordion {
-        using zui::p::accordionChevron;
-        using zui::p::accordionIcon;
-        using zui::p::accordionLabel;
-      }
-    }
-  }
-
-} // namespace p
 
 }
 

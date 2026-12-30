@@ -25,6 +25,7 @@ public:
   virtual bool ShouldHideOnDeactivate() { return true; }
   virtual bool IsHostToolPanelVisible() { return false; }
   virtual void OnMeetingInfoMouseHoverChanged(bool hovered) {}
+  virtual bool IsHostToolAvailable() { return false; }
 };
 
 
@@ -39,8 +40,10 @@ public:
   virtual void SetSink(IZUIMeetingInfoSink* sink) = 0;
   virtual void SetViewMeetingInfoBtnVisible(bool visible) = 0;
   virtual bool IsMeetingInfoVisible() = 0;
+  virtual bool IsTopicEditing() { return false; }
   virtual void* GetHandle() = 0;
   virtual Layout::Rect GetGeometry() = 0;
+  virtual void RefreshHostToolAvailability() {}
 
 protected:
 };

@@ -68,56 +68,5 @@ namespace zui
 	private:
 		void AddChildView(std::shared_ptr<ViewNode> viewNode);
 	};
-
-namespace p
-{
-
-  class ZUI_API scrollViewHorizontal : public PipeModifier
-  {
-  public:
-    explicit scrollViewHorizontal(bool enabled);
-    ~scrollViewHorizontal();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API scrollViewVertical : public PipeModifier
-  {
-  public:
-    explicit scrollViewVertical(bool enabled);
-    ~scrollViewVertical();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API scrollViewOnScrollGeometryChange : public PipeModifier
-  {
-  public:
-    explicit scrollViewOnScrollGeometryChange(std::function<void(const ScrollGeometry&)> callback);
-    ~scrollViewOnScrollGeometryChange();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace scrollview {
-        using zui::p::scrollViewHorizontal;
-        using zui::p::scrollViewVertical;
-        using zui::p::scrollViewOnScrollGeometryChange;
-      }
-    }
-  }
-
-}
-
+
 }

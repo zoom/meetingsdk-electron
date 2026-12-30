@@ -7,6 +7,7 @@
 
 #import <zVideoUIBridge/ZMBaseHelper.h>
 #import <zVideoUIBridge/ZMMTDocSharePickerRecentFileItem.h>
+#import <zVideoUIBridge/ZMDocImportTaskInfo.h>
 
 @class ZMShareSource;
 @class ZMMTDocSharePickerEmptyStateStrings;
@@ -26,6 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// docId of the first doc I am currently sharing in this meeting; nil when I
 /// am not the presenter of any doc. Read-through to GetMyCollaborationSources.
 - (nullable NSString *)getMyInProgressShareDocId;
+- (BOOL)stopAllShareDocs;
 
 #ifdef __cplusplus
 - (zm::docs::DocsPermission)getDocPermission;
@@ -59,10 +61,15 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updateRecentFileListForce:(BOOL)force;
 /// Sets the number of recent items returned by the common recent-file interface.
 - (void)setRecentFileListMaxCount:(NSInteger)maxCount;
-/// Returns @[] when unavailable; never nil.
-- (NSArray<ZMMTDocSharePickerRecentFileItem *> *)allRecentFileItems;
+/// Recent list for the given hub filter; returns @[] when unavailable.
+- (NSArray<ZMMTDocSharePickerRecentFileItem *> *)allRecentFileItemsWithFilter:(ZMMTDocHubFileFilter)filter;
 /// Returns [ZMMTDocSharePickerEmptyStateStrings empty] when unavailable; never nil.
 - (ZMMTDocSharePickerEmptyStateStrings *)recentFileListEmptyStateStrings;
+
+#pragma mark - ZoomDocs hub file filter (Files Picker type filter)
+
+/// Session-scoped hub filter shared by recent + search; defaults to AllTypes.
+@property (nonatomic, assign) ZMMTDocHubFileFilter hubFileFilter;
 
 #pragma mark - ZoomDocs Search file list (Files Picker V2)
 
@@ -90,16 +97,31 @@ NS_ASSUME_NONNULL_BEGIN
 /// Use to skip duplicate updatePermissionSettingForce: calls.
 - (BOOL)isPermissionSettingInRequest;
 - (void)updatePermissionSettingForce:(BOOL)force;
-/// NO when the API is unavailable, the setting is not ready, or the user lacks create rights.
-- (BOOL)hasCreatePermissionForFileType:(ZMMTDocFileType)fileType;
-/// NO when the API is unavailable, the setting is not ready, or the user lacks share rights.
-- (BOOL)hasSharePermissionForFileType:(ZMMTDocFileType)fileType;
+/// NO when unavailable / not ready / no create rights. Permission is per DocFileType.
+- (BOOL)hasCreatePermissionForFileType:(ZMMTDocFileType)fileType
+                               subType:(ZMMTDocSubFileType)subType;
+/// NO when unavailable / not ready / no share rights. Permission is per DocFileType.
+- (BOOL)hasSharePermissionForFileType:(ZMMTDocFileType)fileType
+                              subType:(ZMMTDocSubFileType)subType;
 
 /// Server-side admin flag gating the refreshed Files-tab section.
 - (BOOL)isClientFilesPickerEnabled;
 
 /// Files Picker V2 flag: merges whiteboard into the docs file list and enables search.
 - (BOOL)isClientFilesPickerV2Enabled;
+
+/// Client Hub in-meeting import gate; shows the Files-toolbar Import entry.
+- (BOOL)isClientHubImportEnabled;
+
+/// Starts a Client Hub import for a local file; operationId is populated when started.
+- (ZMDocImportStartResult)startImportFileAtPath:(NSString *)path
+                                    operationId:(NSString *_Nullable *_Nonnull)operationId;
+
+/// NO when the docs API is unavailable or the operation is unknown.
+- (BOOL)cancelImportWithOperationId:(NSString *)operationId;
+
+/// nil when the docs API is unavailable.
+- (nullable ZMDocImportTaskInfo *)importTaskInfoForOperationId:(NSString *)operationId;
 
 #pragma mark - ZoomDocs Share entry-points (Share Picker Refresh)
 
@@ -109,12 +131,14 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - presentMode   : only honoured for presentation docs
 - (BOOL)startShareFromRecentDocId:(NSString *)docId
                           fileType:(ZMMTDocFileType)fileType
+                           subType:(ZMMTDocSubFileType)subType
                             access:(ZMMTDocParticipantAccess)access
                      makePermanent:(BOOL)makePermanent
                        presentMode:(BOOL)presentMode;
 
-/// Create a new doc of the given type and start sharing; NO when API unavailable / backend rejects.
-- (BOOL)createAndStartShareWithFileType:(ZMMTDocFileType)fileType;
+/// Create + share; DefaultDoc+Database → data table, otherwise CreateAndStartDocsShare.
+- (BOOL)createAndStartShareWithFileType:(ZMMTDocFileType)fileType
+                                subType:(ZMMTDocSubFileType)subType;
 
 @end
 

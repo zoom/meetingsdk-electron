@@ -1,3 +1,4 @@
+#include <climits>
 
 #import "preMeetingServiceDelegate.h"
 #include "zoom_node_addon.h"
@@ -77,6 +78,11 @@ extern  ZNativeSDKWrap _g_native_wrap;
 
 #pragma remind
 @implementation ZoomSDKRemindDelegate
+{
+    NSMutableDictionary<NSNumber *, NSDictionary *> *_reminderHandlers;
+    unsigned int _nextReminderHandlerId;
+    unsigned int _latestReminderHandlerId;
+}
 
 +(ZoomSDKRemindDelegate *)share
 {
@@ -92,7 +98,9 @@ extern  ZNativeSDKWrap _g_native_wrap;
 {
     self = [super init];
     if (self) {
-        _reminderHandler = nil;
+        _reminderHandlers = [[NSMutableDictionary alloc] init];
+        _nextReminderHandlerId = 0;
+        _latestReminderHandlerId = 0;
         _enableReminderHandler = nil;
         return self;
     }
@@ -101,11 +109,8 @@ extern  ZNativeSDKWrap _g_native_wrap;
 
 -(void)dealloc
 {
-    if(_reminderHandler)
-    {
-        [_reminderHandler release];
-        _reminderHandler = nil;
-    }
+    [_reminderHandlers release];
+    _reminderHandlers = nil;
     if(_enableReminderHandler)
     {
         [_enableReminderHandler release];
@@ -113,19 +118,65 @@ extern  ZNativeSDKWrap _g_native_wrap;
     }
     [super dealloc];
 }
+- (unsigned int)storeReminderHandler:(ZoomSDKReminderHandler *)handler type:(ZNMeetingReminderType)type
+{
+    for (NSNumber *key in [_reminderHandlers allKeys]) {
+        if ([_reminderHandlers[key][@"type"] unsignedIntValue] == type) {
+            [_reminderHandlers removeObjectForKey:key];
+        }
+    }
+    _latestReminderHandlerId = 0;
+    if (!handler || _nextReminderHandlerId == UINT_MAX) {
+        return 0;
+    }
+    unsigned int handlerId = ++_nextReminderHandlerId;
+    _reminderHandlers[@(handlerId)] = @{@"handler": handler, @"type": @(type)};
+    _latestReminderHandlerId = handlerId;
+    return handlerId;
+}
+
+- (ZoomSDKReminderHandler *)reminderHandlerForId:(unsigned int)handlerId consume:(BOOL)consume
+{
+    unsigned int targetId = handlerId ? handlerId : _latestReminderHandlerId;
+    ZoomSDKReminderHandler *handler = _reminderHandlers[@(targetId)][@"handler"];
+    // Keep the handler alive when consuming it and during synchronous callbacks.
+    [[handler retain] autorelease];
+    if (consume) {
+        [_reminderHandlers removeObjectForKey:@(targetId)];
+        if (_latestReminderHandlerId == targetId) {
+            _latestReminderHandlerId = 0;
+        }
+    }
+    return handler;
+}
+
+- (void)clearReminderHandlers
+{
+    [_reminderHandlers removeAllObjects];
+    _latestReminderHandlerId = 0;
+    // Keep the counter monotonic so IDs from a previous meeting stay invalid.
+}
+
 #pragma reminder delegate
 -(void)onReminderNotify:(ZoomSDKReminderHandler*)handle reminderContent:(ZoomSDKReminderContent*)content
 {
-    self.reminderHandler = handle;
-    ZNMeetingReminderContent remindContent;
+    ZNMeetingReminderContent remindContent{};
     if (content) {
         nativeErrorTypeHelp help;
         ZoomSDKReminderType sdkRemindType = content.type;
         remindContent.type = help.ZNReminderTypeMap(sdkRemindType);
+        remindContent.handlerId = [self storeReminderHandler:handle type:remindContent.type];
         remindContent.title = (content.title ? [content.title UTF8String]: "");
         remindContent.content = (content.title ? [content.content UTF8String]: "");
         remindContent.is_blocking = content.isBlocking;
         remindContent.actionType = help.ZNActionTypeMap(content.actionType);
+        if (remindContent.type == ZNTYPE_MULTI_DISCLAIMER ||
+            remindContent.type == ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER) {
+            for (NSNumber *type in content.multiReminderTypes) {
+                ZoomSDKReminderType nativeType = (ZoomSDKReminderType)[type unsignedIntValue];
+                remindContent.multiReminderTypes.push_back(help.ZNReminderTypeMap(nativeType));
+            }
+        }
     }
     _g_native_wrap.GetMeetingServiceWrap().GetMeetingReminderCtrl().onReminderNotify(remindContent);
 }

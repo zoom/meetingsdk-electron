@@ -1673,6 +1673,7 @@ class InitSDKParams final :
     kRenderPostProcessingFieldNumber = 18,
     kVideoCaptureMethodFieldNumber = 19,
     kUseCustomUIFieldNumber = 21,
+    kEnableFipsFieldNumber = 23,
   };
   // optional string path = 1;
   bool has_path() const;
@@ -1986,6 +1987,17 @@ class InitSDKParams final :
   void _internal_set_usecustomui(bool value);
 
   public:
+  // optional bool enableFips = 23;
+  bool has_enablefips() const;
+  void clear_enablefips() ;
+  bool enablefips() const;
+  void set_enablefips(bool value);
+
+  private:
+  bool _internal_enablefips() const;
+  void _internal_set_enablefips(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:com.electron.sdk.proto.InitSDKParams)
  private:
   class _Internal;
@@ -2018,6 +2030,7 @@ class InitSDKParams final :
     ::int32_t renderpostprocessing_;
     ::int32_t videocapturemethod_;
     bool usecustomui_;
+    bool enablefips_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_electron_5fsdk_2eproto;
@@ -46599,6 +46612,31 @@ inline void InitSDKParams::set_allocated_strbrandingname(std::string* value) {
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   // @@protoc_insertion_point(field_set_allocated:com.electron.sdk.proto.InitSDKParams.strBrandingName)
+}
+
+// optional bool enableFips = 23;
+inline bool InitSDKParams::has_enablefips() const {
+  bool value = (_impl_._has_bits_[0] & 0x00400000u) != 0;
+  return value;
+}
+inline void InitSDKParams::clear_enablefips() {
+  _impl_.enablefips_ = false;
+  _impl_._has_bits_[0] &= ~0x00400000u;
+}
+inline bool InitSDKParams::enablefips() const {
+  // @@protoc_insertion_point(field_get:com.electron.sdk.proto.InitSDKParams.enableFips)
+  return _internal_enablefips();
+}
+inline void InitSDKParams::set_enablefips(bool value) {
+  _internal_set_enablefips(value);
+  // @@protoc_insertion_point(field_set:com.electron.sdk.proto.InitSDKParams.enableFips)
+}
+inline bool InitSDKParams::_internal_enablefips() const {
+  return _impl_.enablefips_;
+}
+inline void InitSDKParams::_internal_set_enablefips(bool value) {
+  _impl_._has_bits_[0] |= 0x00400000u;
+  _impl_.enablefips_ = value;
 }
 
 // -------------------------------------------------------------------

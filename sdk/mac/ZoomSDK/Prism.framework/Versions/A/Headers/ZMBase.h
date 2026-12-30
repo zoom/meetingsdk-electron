@@ -110,8 +110,4 @@ APPKIT_EXTERN size_t ZM_Strlen( const char *str);
 
 @end
 
-//ZOOM-71195
-@protocol ZMForceUpdateUIProtocol <NSObject>
-- (void)forceUpdateUIImage;
-@end
 NS_ASSUME_NONNULL_END

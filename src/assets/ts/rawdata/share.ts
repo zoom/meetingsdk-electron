@@ -1,6 +1,4 @@
-import { onMounted } from 'vue'
 import { ZoomSDKRawDataType } from '../../../../lib/settings.js'
-import { getSDKResult } from '../util'
 
 export default function (libuvAddon: any, zoomRawData: any) {
   const shareLibuvClientObj = libuvAddon.GetShareLibuvClientObj()
@@ -42,14 +40,11 @@ export default function (libuvAddon: any, zoomRawData: any) {
     }
     zoomRawData.SetRawDataResolution(obj)
   }
-  
-  onMounted(() => {
-    startShareClient()
-  })
 
   return {
     shareLibuvClientObj,
     shareRecvHandle, 
+    startShareClient,
     handleSubscribeShare,
     handleUnSubscribeShare,
     changeShareRawDataResolution,

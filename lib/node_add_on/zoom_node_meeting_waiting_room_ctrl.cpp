@@ -17,6 +17,12 @@ void ZoomNodeMeetingWaitingRoomCtrlWrap::IsSupportWaitingRoom(const v8::Function
 	v8::Local<v8::Boolean> bret = v8::Boolean::New(isolate, zn_bIs);
 	args.GetReturnValue().Set(bret);
 }
+void ZoomNodeMeetingWaitingRoomCtrlWrap::IsHideMeetingTitleForWaitingRoomParticipantsEnabled(const v8::FunctionCallbackInfo<v8::Value>& args)
+{
+	v8::Isolate* isolate = args.GetIsolate();
+	bool enabled = _g_native_wrap.GetMeetingServiceWrap().GetMeetingWaitingRoomCtrl().IsHideMeetingTitleForWaitingRoomParticipantsEnabled();
+	args.GetReturnValue().Set(v8::Boolean::New(isolate, enabled));
+}
 void ZoomNodeMeetingWaitingRoomCtrlWrap::IsWaitingRoomOnEntryFlagOn(const v8::FunctionCallbackInfo<v8::Value>& args)
 {
 	v8::Isolate* isolate = args.GetIsolate();

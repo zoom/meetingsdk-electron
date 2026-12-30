@@ -23,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(BOOL)needShowQueriesPanel;
 - (BOOL)isQueryEnabledButNotOnForAttendee;
 -(BOOL)isMeetingQueryFeatureOn;
+-(BOOL)isMeetingQueryFeatureOnExcludeWebFollowPolicy;
 -(BOOL)isStartAICWithCloudRecordingEnabled;
 -(BOOL)isStartAICWithCloudRecordingLocked;
 //-(BOOL)isZoomAIFeatureOn;
@@ -57,9 +58,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)canStartQuery;
 - (void)startAICFeature:(ZMMTAICFeatureType)featureType;
 - (void)startAICFeatureWithTranscript:(ZMMTAICFeatureType)featureType;
-- (void)startAICFeatureInMeetingInfo:(ZMMTAICFeatureType)featureType;
 - (void)requestStartAicFeature:(ZMMTAICFeatureType)featureType;
-- (void)requestStartAicFeatureWithLiveSummary:(ZMMTAICFeatureType)featureType;
 -(BOOL)rspStartQueryReq:(NSString *)reqId senderId:(ZMUserID)senderId decline:(BOOL)decline;
 - (BOOL)respondToChangeQueryPrivilegeSetting:(NSString *)reqId senderId:(ZMUserID)senderId decline:(BOOL)decline;
 -(BOOL)recordReqChangeQuerySettingUser:(ZMUserID)reqUserId;

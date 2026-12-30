@@ -9,6 +9,7 @@
     <el-button type="primary" round plain @click="setOnWaitingRoomEntranceEnabledCB">SetOnWaitingRoomEntranceEnabledCB</el-button>
     <div class="in-line">
       <el-button type="primary" round plain @click="isSupportWaitingRoom">IsSupportWaitingRoom</el-button>
+      <el-button type="primary" round plain @click="isHideMeetingTitleForWaitingRoomParticipantsEnabled">IsHideMeetingTitleForWaitingRoomParticipantsEnabled</el-button>
       <el-button type="primary" round plain @click="isWaitingRoomOnEntryFlagOn">IsWaitingRoomOnEntryFlagOn</el-button>
       <el-button type="primary" round plain @click="admitAllToMeeting">AdmitAllToMeeting</el-button>
     </div>
@@ -201,6 +202,11 @@ const getParticipantsList = () => {
 const isSupportWaitingRoom = () => {
   let ret = zoomMeetingWaitingRoom.IsSupportWaitingRoom()
   result.value = getSDKResult('IsSupportWaitingRoom', ret)
+}
+
+const isHideMeetingTitleForWaitingRoomParticipantsEnabled = () => {
+  const enabled = zoomMeetingWaitingRoom.IsHideMeetingTitleForWaitingRoomParticipantsEnabled()
+  result.value = getSDKResult('IsHideMeetingTitleForWaitingRoomParticipantsEnabled', enabled)
 }
 
 const isWaitingRoomOnEntryFlagOn = () => {

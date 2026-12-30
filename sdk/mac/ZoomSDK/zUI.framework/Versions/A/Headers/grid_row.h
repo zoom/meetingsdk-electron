@@ -21,11 +21,10 @@ namespace zui
   class ZUI_API GridRow : public Container
   {
   public:
-    template <typename... Views>
-    GridRow(Views &&...views)
+    GridRow(std::initializer_list<View> views = {})
       : Container(View::Type::GridRow, [this]() {
         return (this)->BuildGridRow();
-    }, std::forward<Views>(views)...)
+    }, views)
     {
     }
   public:

@@ -8,12 +8,12 @@
 
 #import <zChatComponent/ZMBaseMessageCellView.h>
 #import <zChatComponent/ZMMessageBubbleView.h>
+#import <zChatComponent/ZMReactionContainarView.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @class ZMAvatarView;
 @class ZMMessageBubbleView;
-@class ZMReactionContainarView;
 @class ZMStackView;
 @class ZMButton;
 @class ZMIMImageButton;

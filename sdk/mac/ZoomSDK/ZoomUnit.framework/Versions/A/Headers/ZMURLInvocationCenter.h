@@ -89,6 +89,12 @@ typedef void(^ZMURLRequestCallback)(NSString * _Nullable callId,
                            callId:(nullable NSString *)callId
                          callback:(nullable ZMURLRequestCallback)callback;
 
+/// Invoke an in-process path on the calling thread and return its result.
+- (BOOL)invokePathSynchronously:(NSString *)path
+                         payload:(nullable NSDictionary<NSString *, id> *)payload
+                          result:(id _Nullable * _Nullable)result
+                           error:(NSError * _Nullable * _Nullable)error;
+
 /// Complete a pending callback by `response.callId`.
 - (BOOL)handleResponse:(NSDictionary *)response
                  error:(out NSError * _Nullable * _Nullable)error;

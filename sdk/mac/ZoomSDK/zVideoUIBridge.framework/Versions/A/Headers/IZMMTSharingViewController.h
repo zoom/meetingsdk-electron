@@ -25,9 +25,10 @@ typedef NS_ENUM(NSInteger, ZMConfSharingLayoutItemType) {
     ZMConfSharingLayoutItemType_Video,
 };
 
-@class ZMShareSource;
+@class ZMShareSource, ZMConfSharingRecordingInfo;
 @class ZMMTBaseView;
 @class ZMConfSession;
+@class ZMMenu;
 
 /// Protocol for sharing view controller to decouple VideoUI dependency
 @protocol IZMMTSharingViewController <NSObject>
@@ -54,6 +55,19 @@ typedef NS_ENUM(NSInteger, ZMConfSharingLayoutItemType) {
 /// Stop the current sharing view
 - (void)stopSharingView;
 
+/// Share source currently shown by this controller.
+@property (nonatomic, readonly) ZMShareSource *zmShareSource;
+@property (nonatomic, readonly, nullable) NSArray<ZMConfSharingRecordingInfo *> *recordingInfos;
+
+/// Whether a share is on screen.
+- (BOOL)isShareShowing;
+
+/// Whether this view has remote-control privilege over the current share.
+- (BOOL)amIHasRemoteControlPrivilege;
+
+/// Menu for a received share tab. Nil when this controller has no share menu.
+- (nullable ZMMenu *)receiveShareMenu;
+
 /// Lock video rendering (call before view hierarchy changes)
 - (void)lockVideo;
 
@@ -62,6 +76,9 @@ typedef NS_ENUM(NSInteger, ZMConfSharingLayoutItemType) {
 
 /// Relayout the sharing view UI
 - (void)relayoutUI;
+
+/// Update the share view frame rate for the current receive state.
+- (void)updateShareViewFrameRate;
 
 @optional
 

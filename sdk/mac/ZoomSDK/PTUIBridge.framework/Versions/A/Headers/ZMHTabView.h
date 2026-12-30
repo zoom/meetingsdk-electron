@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)moveTabViewItemAtIndex:(NSUInteger)indexA toIndex:(NSUInteger)indexB maker:(id)maker toLast:(BOOL)toLast slim:(BOOL)slim;
 - (void)moveTabViewItem:(ZMTabItem *)itemA toItem:(ZMTabItem *)itemB inFront:(BOOL)inFront;
 - (BOOL)isAvailabeTabItemAtIndex:(NSInteger)index;
-- (void)relayoutWith:(ZMTabItem *)tabItem customizedView:(NSView *)customizedView;
+- (void)relayoutWith:(ZMTabItem *)tabItem;
 - (void)showUpgradeDialogForTabItemAtIndex:(NSInteger)index;
 
 @property (nullable, weak) IBOutlet id<ZMHTabViewDelegate> delegate;

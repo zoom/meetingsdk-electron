@@ -46,4 +46,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+/**
+ * @poster ZMMTEventPoster
+ */
+@protocol ZMMTHostToolAvailabilityProtocol <NSObject>
+@optional
+- (void)onHostToolAvailabilityChanged;
+@end
+
 NS_ASSUME_NONNULL_END

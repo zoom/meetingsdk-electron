@@ -60,6 +60,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @return Whether PhotorealisticAvatar setting is enabled
  */
 - (BOOL)isPhotorealisticAvatarEnabled;
+- (BOOL)isRealisticAIAvatarEnabled;
+- (BOOL)isStylizedAIAvatarEnabled;
 
 /**
  * Check if device supports PhotorealisticAvatar
@@ -107,13 +109,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)removeAvatarWithId:(const NS_ZOOM_DATA::PhotorealisticAvatarId&)avatarId;
 
 /**
- * Get Avatar by index
- * @param index Avatar index in array
- * @return Avatar info pointer, NULL if not found
- */
-- (const NS_ZOOM_DATA::PhotorealisticAvatar* _Nullable)getAvatarByIndex:(NSInteger)index;
-
-/**
  * Get Avatar by ID
  * @param avatarId Avatar identifier
  * @return Avatar info pointer, NULL if not found
@@ -143,16 +138,28 @@ NS_ASSUME_NONNULL_BEGIN
 #endif
 
 /**
- * Get Avatar count
- * @return Total number of Avatars
+ * Get the number of realistic avatars
+ * @return Number of realistic avatars
  */
-- (NSInteger)getAvatarsCount;
+- (NSInteger)getRealisticAvatarsCount;
+
+/**
+ * Get the number of stylized avatars
+ * @return Number of stylized avatars
+ */
+- (NSInteger)getStylizedAvatarsCount;
 
 /**
  * Check if realistic avatar count has reached the maximum limit
  * @return Whether the limit is reached
  */
 - (BOOL)isRealisticAvatarReachedLimit;
+
+/**
+ * Check if stylized avatar count has reached the maximum limit
+ * @return Whether the limit is reached
+ */
+- (BOOL)isStylizedAvatarReachedLimit;
 
 #pragma mark - Avatar Creation Mode
 

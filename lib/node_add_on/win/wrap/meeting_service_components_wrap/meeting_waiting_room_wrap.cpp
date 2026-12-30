@@ -26,6 +26,7 @@ void UninitIMeetingWaitingRoomControllerFunc(IMeetingWaitingRoomController* obj)
 
 //virtual bool IsSupportWaitingRoom() = 0;
 IMPL_FUNC_0(IMeetingWaitingRoomController, IsSupportWaitingRoom, bool, false)
+IMPL_FUNC_0(IMeetingWaitingRoomController, IsHideMeetingTitleForWaitingRoomParticipantsEnabled, bool, false)
 //virtual bool IsWaitingRoomOnEntryFlagOn() = 0;
 IMPL_FUNC_0(IMeetingWaitingRoomController, IsWaitingRoomOnEntryFlagOn, bool, false)
 //virtual SDKError EnableWaitingRoomOnEntry(bool bEnable) = 0;

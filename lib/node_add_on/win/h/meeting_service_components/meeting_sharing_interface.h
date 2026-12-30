@@ -55,7 +55,9 @@ typedef struct tagZoomSDKSharingSourceInfo
 	/** Enable or disable the remote control. */
 	bool isCanBeRemoteControl;		
 	/** Enable or disable the optimizing video. */
-	bool bEnableOptimizingVideoSharing;    
+	bool bEnableOptimizingVideoSharing;
+	/** Indicates whether this share source is currently sharing computer audio.*/
+	bool bEnableShareAudio;
 
 	/** Type of sharing. */
 	/** @note In early share status callbacks, for example, Sharing_Self_Send_Begin or Sharing_Other_Share_Begin,
@@ -78,6 +80,7 @@ typedef struct tagZoomSDKSharingSourceInfo
 		isShowingInSecondView = false;
 		isCanBeRemoteControl = false;
 		bEnableOptimizingVideoSharing = false;
+		bEnableShareAudio = false;
 		hwndSharedApp = nullptr;
 		monitorID = nullptr;
 	}
@@ -124,7 +127,6 @@ enum ZoomSDKVideoFileSharePlayError
 	ZoomSDKVideoFileSharePlayError_Seek_Fail
 };
 
-#if defined(WIN32)
 /**
  * @brief Enumeration of video sharing quality options.
  * Used to control resolution and frame rate when "Optimize for video sharing" is enabled.
@@ -149,7 +151,6 @@ enum ZoomSDKVideoSharingQuality
 	/** 1080p at 60fps quality option. Requires Full HD and device 1080p60 capability. */
 	ZoomSDKVideoSharingQuality_1080p_60fps,
 };
-#endif
 
 /**
  * @class IShareSwitchMultiToSingleConfirmHandler
@@ -286,14 +287,24 @@ public:
 	 */
 	virtual void onOptimizingShareForVideoClipStatusChanged(ZoomSDKSharingSourceInfo shareInfo) = 0;
 
-#if defined(WIN32)
+	/**
+	 * @brief Callback event when this share source's computer-sound sharing status changed.
+	 * @param shareInfo The sharing source information.
+	 */
+    virtual void onAudioSharingStatusChanged(ZoomSDKSharingSourceInfo shareInfo) = 0;
+
+	/**
+	 * @brief Failed to share computer sound because another share already occupies it.
+	 * @param shareInfo The related share source. Fields may be zero if the source is already gone.
+	 */
+    virtual void onFailedToShareAudio(ZoomSDKSharingSourceInfo shareInfo) = 0;
+
 	/**
 	 * @brief Callback when the video sharing quality has changed.
 	 * @param quality The new quality in effect.
 	 * @note Triggered only when the effective quality actually changes.
 	 */
 	virtual void onVideoSharingQualityChanged(ZoomSDKVideoSharingQuality quality) = 0;
-#endif
 
 	/**
 	 * @brief Callback event when annotation arrow information changes.
@@ -645,7 +656,6 @@ public:
 	 */
 	virtual SDKError GetMultiShareSettingOptions(MultiShareOption& shareOption) = 0;
 
-#if defined(WIN32)
 	/**
 	 * @brief Checks if the specified quality can be set for the given share type.
 	 * @param quality The video sharing quality to check. Cannot be ZoomSDKVideoSharingQuality_None.
@@ -681,7 +691,6 @@ public:
 	 * @note Valid for both ZOOM style and user custom interface mode.
 	 */
 	virtual ZoomSDKVideoSharingQuality GetVideoSharingQuality() = 0;
-#endif
 
 	/**
 	 * @brief Determines whether can switch to next camera, when share camera.

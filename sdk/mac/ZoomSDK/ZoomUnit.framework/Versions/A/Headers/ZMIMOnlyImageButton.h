@@ -25,6 +25,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, assign) BOOL delaySendHoverAction;
 
+/// Enables direct-touch hover handling. Defaults to NO.
+@property (nonatomic, assign) BOOL touchToHover;
+/// Seconds before resetting hover after a touch click. Defaults to 5; <= 0 disables reset.
+@property (nonatomic, assign) NSTimeInterval touchHoverResetDelay;
+
 @end
 
 @interface ZMIMOnlyImageButton : ZMIMBaseButton

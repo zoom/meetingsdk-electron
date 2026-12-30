@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 //@end
 
 typedef NSInteger ZMEventPriority;
-static ZMEventPriority ZMEventPriorityDefault = NSIntegerMax;
+static ZMEventPriority ZMEventPriorityDefault = NSIntegerMax / 2;
 
 @protocol ZMEventTarget <NSObject>
 @property (assign, readonly) Protocol *p;
@@ -138,6 +138,7 @@ extern NSNotificationName const ZMRouterReady;
 
 - (void)registerSingleton:(id)Object forProtocol:(Protocol *)protocol;
 - (void)removeSingletonForProtocol:(Protocol *)protocol;
+- (void)removeAllSingleton;
 - (nullable id)singletonForProtocol:(Protocol *)protocol;
 - (void)enumerateSingletonsUsingBlock:(void (NS_NOESCAPE ^)(id obj, NSUInteger idx, BOOL *stop))block;
 

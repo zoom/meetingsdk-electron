@@ -70,9 +70,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) __kindof NSView *informativeView;
 
 @property (nonatomic, assign) BOOL selected;
+@property (nonatomic, copy, nullable) BOOL (^iconOnlyProvider)(void);
 
 @property (nonatomic, assign) BOOL isDefaultItem;
 @property (nonatomic, assign) BOOL isMoreItem;
+@property (nonatomic, assign) BOOL isSettingItem;
 
 @property (nonatomic, strong, nullable) NSImage *capture;
 @property (nonatomic, assign) CGFloat popoutStartOffSetX;

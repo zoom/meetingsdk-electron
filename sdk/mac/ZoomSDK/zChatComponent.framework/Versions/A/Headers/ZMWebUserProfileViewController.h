@@ -17,6 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, assign) ZMUserProfileTrackType trackType;
 @property (nonatomic, retain) ZMProfileConfig *floatConfig;
 @property (nonatomic, copy) void (^updateComplete)(void);
+@property (nonatomic, assign) BOOL keepContentSizeForSameUser;
 
 - (void)updateCurrentProfileJid:(NSString *)jid dataUpdateComplete:(nullable void (^)(void))complete;
 - (void)updateCurrentProfileJid:(NSString *)jid dataUpdateComplete:(nullable void (^)(void))complete tabSwithchComplete:(nullable void(^)(void))tabSwitchComplete;

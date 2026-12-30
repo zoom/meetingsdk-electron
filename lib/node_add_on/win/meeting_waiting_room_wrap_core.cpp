@@ -35,6 +35,10 @@ bool ZMeetingWaitingRoomWrap::IsSupportWaitingRoom()
 {
 	return ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingWaitingRoomController().IsSupportWaitingRoom();
 }
+bool ZMeetingWaitingRoomWrap::IsHideMeetingTitleForWaitingRoomParticipantsEnabled()
+{
+	return ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingWaitingRoomController().IsHideMeetingTitleForWaitingRoomParticipantsEnabled();
+}
 bool ZMeetingWaitingRoomWrap::IsWaitingRoomOnEntryFlagOn()
 {
 	return ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingWaitingRoomController().IsWaitingRoomOnEntryFlagOn();

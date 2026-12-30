@@ -35,6 +35,15 @@ NS_ASSUME_NONNULL_BEGIN
 @class ZMMTWhiteboardViewController;
 @class ZMMTWBCanvasWebView;
 @class ZMMenuItem;
+@class ZMMenu;
+
+@protocol IZMMTWhiteboardViewController <ZMRoutableObject>
+@property (weak) ZMConfSession *confSession;
+@property (nonatomic, readonly) BOOL canRecord;
+- (void)startVideo;
+- (void)stopVideo;
+- (nullable ZMMenu *)whiteboardMoreMenu;
+@end
 
 /**
  * @router ZMMTShared
@@ -48,7 +57,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)createCanvasWebView;
 
-- (ZMMTWhiteboardViewController*)newViewControllerWithType:(ZMMTType)type;
+- (ZMMTBaseViewController<IZMMTWhiteboardViewController> *)newViewControllerWithType:(ZMMTType)type;
+- (nullable ZMMTBaseViewController<IZMMTWhiteboardViewController> *)getViewControllerWithType:(ZMMTType)type;
 
 - (BOOL)isPresentingWhiteboard;
 - (BOOL)isViewingWhiteboard;
@@ -67,7 +77,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isAllowShareWhiteboard;
 - (void)setAllowShareWhiteboard:(BOOL)allowed;
 
-- (void)showWhiteboardSetting;
 - (void)showDashboard;
 - (void)closeDashboard;
 
@@ -102,6 +111,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isClassicWBFeatureOpen;
 
 - (nullable ZMShareSource *)universalShareSource;
+- (BOOL)canShareBeSpotlightedWithConfSession:(ZMConfSession*)confSession;
 - (BOOL)canShareBeSpotlighted;
 - (BOOL)spotlightThisShare;
 - (BOOL)stopSpotlightThisShare;
@@ -123,5 +133,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onPermissionChanged;
 
 @end
+
+#define ZMMTSharedWhiteboardMgr ZMMTSharedFor(IZMMTWhiteboardMgr)
 
 NS_ASSUME_NONNULL_END

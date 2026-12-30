@@ -21,6 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)startSipCallBySipnumber:(nonnull NSString *)sipNumber;
 
 + (void)startSipCallByBuddy:(nonnull ZMBuddyAdapter *)buddy;
++ (void)startSipCallByBuddy:(nonnull ZMBuddyAdapter *)buddy keepInTab:(BOOL)keepInTab;
 
 + (BOOL)isSipEnable;
 

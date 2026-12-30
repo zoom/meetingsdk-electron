@@ -6,8 +6,8 @@
 //  Copyright (c) 2013 Zipow. All rights reserved.
 //
 
-#import "ZMMenuItem.h"
-#import "ZMMenuWindow.h"
+#import <zVideoUIBridge/ZMMenuItem.h>
+#import <zVideoUIBridge/ZMMenuWindow.h>
 
 @class ZMMenu, ZMMTMenuItemGroupBuilder;
 typedef void(^ZMMenuAction)(ZMMenu *menu);

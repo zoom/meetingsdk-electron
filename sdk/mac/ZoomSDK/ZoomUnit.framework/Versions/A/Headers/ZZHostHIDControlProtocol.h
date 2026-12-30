@@ -25,17 +25,30 @@ typedef enum {
     ZZHostVideoStateBlock  = 2,
 } ZZHostVideoState;
 
+typedef NS_ENUM(NSInteger, ZZHostOwner) {
+    ZZHostOwnerMeeting = 0,
+    ZZHostOwnerMeetingInvite,
+    ZZHostOwnerSIP,
+    ZZHostOwnerCCI,
+    ZZHostOwnerClips,
+};
+
+@protocol ZZHostOwnerSource;
+
 @protocol ZZHostHIDControlProtocol <ZMRoutableObject>
 
-- (void)setDeviceMicMuted:(BOOL)isMute;
-- (void)setDeviceVideoState:(ZZHostVideoState)state;
-- (BOOL)isDeviceMicMuted;
-- (BOOL)updateDefaultMicName:(nullable NSString*)micName;
-- (BOOL)updateDefaultMicName:(NSString*)micName isBluetooth:(BOOL)bluetooth;
-- (BOOL)isUsingExternalDevice;
-- (void)syncMeetingAudioStatus2Device;
-- (void)setDeviceCallState:(ZZHostCallState)stateData;
+/// One source per owner; registering a new source for the same owner replaces the old one.
+- (void)registerOwnerSource:(id<ZZHostOwnerSource>)source;
+- (void)unregisterOwnerSource:(id<ZZHostOwnerSource>)source;
+/// Call after any fact of a registered source changed (device, activity, call state, mute).
+- (void)ownerSourceDidChange:(id<ZZHostOwnerSource>)source;
+- (BOOL)isUsingExternalDeviceForOwner:(ZZHostOwner)owner;
+/// Current mute reported by the device bound to owner; NO when no valid device is bound.
+- (BOOL)isDeviceMicMutedForOwner:(ZZHostOwner)owner;
 - (void)syncDeviceState;
+
+- (void)setDeviceVideoState:(ZZHostVideoState)state;
+- (BOOL)updateDefaultMicName:(nullable NSString*)micName;
 - (void)registerSDKDevice:(NSString *)deviceName;
 - (BOOL)isEnableHIDControl:(nullable BOOL*)isMandatory;
 - (void)setEnableHIDControl:(BOOL)enable;

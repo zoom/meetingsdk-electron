@@ -21,6 +21,14 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)startDebrief;
 - (void)leaveMeetingWindowDidEndButtonAction:(ZMLeaveMeetingWindow *)window;
 
+- (void)PTAskConfToLeaveBeforeTerm:(BOOL)needConfirm;
+
+@property (nonatomic, readonly, assign) BOOL canCloseMeetingWindow;
+- (void)showLeaveWindowInCenter;
+- (void)showLeaveWindowInCloseButton:(NSWindow *)window;
+- (void)showLeaveWindowInScreen:(nullable NSScreen *)screen;
+- (BOOL)isConfirming;
+- (void)leaveMeetingByHardware;
 @end
 
 NS_ASSUME_NONNULL_END

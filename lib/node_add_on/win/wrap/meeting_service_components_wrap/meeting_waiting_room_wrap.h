@@ -14,6 +14,7 @@ virtual SDKError SetEvent(IMeetingWaitingRoomEvent* pEvent)
 }
 //virtual bool IsSupportWaitingRoom() = 0;
 DEFINE_FUNC_0(IsSupportWaitingRoom, bool)
+DEFINE_FUNC_0(IsHideMeetingTitleForWaitingRoomParticipantsEnabled, bool)
 //virtual bool IsWaitingRoomOnEntryFlagOn() = 0;
 DEFINE_FUNC_0(IsWaitingRoomOnEntryFlagOn, bool)
 //virtual SDKError EnableWaitingRoomOnEntry(bool bEnable) = 0;

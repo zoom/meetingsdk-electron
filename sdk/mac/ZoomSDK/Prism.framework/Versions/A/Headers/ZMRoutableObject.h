@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @optional
 + (nullable id)shared;//for singleton
+- (id<ZMRoutableObject>)forwardingTargetProxy;
 
 @end
 

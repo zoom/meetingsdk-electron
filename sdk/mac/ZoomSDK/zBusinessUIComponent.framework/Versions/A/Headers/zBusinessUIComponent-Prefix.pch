@@ -13,6 +13,9 @@
 #ifdef __OBJC__
 #import <Cocoa/Cocoa.h>
 #import <Prism/Prism.h>
+#ifndef BUILD_FOR_LITE_SDK
+#import <zChatComponent/ZMUtil+ChatComponent.h>
+#endif
 #import <ZoomUnit/ZoomUnit.h>
 #define SUPPORT_LAYER ([ZMMetalHelper isMeetingSupportLayer])
 

@@ -228,6 +228,10 @@ void ZoomNodeWrap::InitSDK(const v8::FunctionCallbackInfo<v8::Value>& args){
 		{
 			convertBool(proto_params.enablelog(), zn_initParams.enable_log);
 		}
+		if (proto_params.has_enablefips())
+		{
+			convertBool(proto_params.enablefips(), zn_initParams.enableFips);
+		}
 		if (proto_params.has_applocale())
 		{
 			zn_initParams.locale = (ZNSDK_APP_Locale)proto_params.applocale();

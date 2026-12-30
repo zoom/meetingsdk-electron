@@ -12,8 +12,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class ZMTabItem;
 @class ZMDynamicTabItemMgr;
-@class ZMUnifyWebViewDownloadParam;
-@class ZMUnifyWebViewDownloadDecision;
 
 #pragma mark - ═══════════════════════════════════════════════════════════════
 #pragma mark - Instance Lifecycle Protocol (for Tab implementations)
@@ -194,9 +192,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Called before a dynamic tab webview starts a file download.
 /// Observers can modify `decision` in place to customize download behavior.
+/// Observers receive the download decision and its parameters as opaque objects (UnifyWebView types stay out of PTUIBridge).
 - (void)onDynamicTab:(ZMDynamicTabItemMgr *)tab
-willPrepareDownloadDecision:(ZMUnifyWebViewDownloadDecision *)decision
-       downloadParam:(ZMUnifyWebViewDownloadParam *)downloadParam;
+willPrepareDownloadDecision:(id)decision
+       downloadParam:(id)downloadParam;
 
 #pragma mark - WebView Release Events
 

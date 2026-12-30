@@ -8,6 +8,7 @@
 
 #ifdef ENABLE_ZAPP
 #import <ZoomAppUISDK/ZoomAppUISDK.h>
+@protocol ZMUnifyWebViewProtocol;
 #endif
 
 @class ZMChatAppContext, ZMChatAppViewController, ZMChatAppComposeMessageInfo, ZMChatAppWebSetting, ZMChatAppViewModel;
@@ -40,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) ZMChatAppViewModel *appViewModel;
 
 #ifdef ENABLE_ZAPP
-@property(nonatomic, readonly) NSView<ZMAppWebViewInstance> *zAppWebView;
+@property(nonatomic, readonly) id<ZMUnifyWebViewProtocol> zAppWebView;
 #endif
 
 - (instancetype)initWithChatAppContext:(ZMChatAppContext *)context;

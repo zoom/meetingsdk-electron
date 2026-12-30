@@ -7,6 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
+#import <zChatComponent/ZMTableViewUtilCellView.h>
 #import <zChatComponent/ZMMemberInformationProtocol.h>
 #import <zChatComponent/ZMChannelModule.h>
 #import <ZoomUnit/ZMProfileConfig.h>

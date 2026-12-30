@@ -7,6 +7,7 @@
 //
 
 
+#import <zChatComponent/ZMGridAccessibilityView.h>
 #import <zChatComponent/ZMFileView.h>
 #import <ZoomUnit/ZMFileConstants.h>
 #import <zChatComponent/ZMHybridImageView.h>

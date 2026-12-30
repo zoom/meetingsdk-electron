@@ -883,6 +883,23 @@ extern ZNativeSDKWrap _g_native_wrap;
     _g_native_wrap.GetMeetingServiceWrap().GetMeetingShareCtrl().onOptimizingShareForVideoClipStatusChanged(zn_shareInfo);
 }
 
+-(void)onAudioSharingStatusChanged:(ZoomSDKSharingSourceInfo*)shareInfo
+{
+    if (!shareInfo)
+        return;
+
+    nativeErrorTypeHelp Help_type;
+    ZNZoomSDKSharingSourceInfo zn_shareInfo = Help_type.ConvertSDKSharingSourceInfoToZNSharingSourceInfo(shareInfo);
+    _g_native_wrap.GetMeetingServiceWrap().GetMeetingShareCtrl().onAudioSharingStatusChanged(zn_shareInfo);
+}
+
+-(void)onFailedToShareAudio:(ZoomSDKSharingSourceInfo*)shareInfo
+{
+    nativeErrorTypeHelp Help_type;
+    ZNZoomSDKSharingSourceInfo zn_shareInfo = Help_type.ConvertSDKSharingSourceInfoToZNSharingSourceInfo(shareInfo);
+    _g_native_wrap.GetMeetingServiceWrap().GetMeetingShareCtrl().onFailedToShareAudio(zn_shareInfo);
+}
+
 -(void)onVideoSharingQualityChanged:(ZoomSDKVideoSharingQuality)quality
 {
     nativeErrorTypeHelp Help_type;

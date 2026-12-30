@@ -28,6 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isPreferDynamicViewMode;
 - (BOOL)isPreferSpeakerViewMode;
 - (BOOL)isPreferBestFitViewMode;
+- (BOOL)cycleLayoutByShortcut;
 @end
 
 NS_ASSUME_NONNULL_END

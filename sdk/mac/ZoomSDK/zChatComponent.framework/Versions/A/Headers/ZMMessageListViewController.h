@@ -239,7 +239,7 @@ ZMChatMessageLoadDelegate,ZMListViewDataSource,ZMListViewDelegate,ZMMessageCellV
 - (void)showToast:(ZMToast*)toast;
 - (void)removeToast:(ZMToast*)toast;
 
-- (void)openImagePreviewByItem:(ZMChatMsgItemInfo *)item fileItem:(ZMChatFileItem *)fileItem;
+- (void)openImagePreviewByItem:(ZMChatMsgItemInfo *)item fileItem:(nullable ZMChatFileItem *)fileItem;
 
 #pragma mark - loading & failed
 

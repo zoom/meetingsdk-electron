@@ -378,13 +378,20 @@ SWIFT_CLASS_NAMED("MediaInfoModel")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@class NSEvent;
+@class ZMPigment;
+SWIFT_CLASS("_TtC14zVideoUIBridge15ZMMTPopoutTheme")
+@interface ZMMTPopoutTheme : NSObject
+@property (nonatomic, strong) ZMPigment * _Nullable title;
+@property (nonatomic, strong) ZMPigment * _Nullable banner;
+- (void)setTheme:(ZMMTPopoutTheme * _Nonnull)theme;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class NSView;
 @class NSCoder;
 SWIFT_RESILIENT_CLASS("_TtC14zVideoUIBridge20ZMMTPrismTooltipView")
 @interface ZMMTPrismTooltipView : PZMView
-@property (nonatomic, readonly) BOOL propagatesKeyEvents;
-@property (nonatomic) BOOL acceptsFirstMouse;
-- (BOOL)acceptsFirstMouse:(NSEvent * _Nullable)event SWIFT_WARN_UNUSED_RESULT;
+- (NSView * _Nullable)hitTest:(NSPoint)point SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end

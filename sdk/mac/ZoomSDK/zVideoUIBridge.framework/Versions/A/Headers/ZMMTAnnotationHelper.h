@@ -25,6 +25,8 @@ typedef NS_ENUM(NSInteger, ZMAnnotationSavedType) {
 
 /// whether the annotation feature is globally enabled (feature toggle)
 - (BOOL)isAnnotationFeatureEnabled;
+- (BOOL)isAnnoModuleLoaded;
+- (void)notifyAnnoModuleDownloadedIfNeeded;
 /// Whether attendees are allowed to annotate, as controlled by web configuration
 - (BOOL)isAnnotationAllowedForAttendee;
 /// Whether annotation is available to attendees in the current share state

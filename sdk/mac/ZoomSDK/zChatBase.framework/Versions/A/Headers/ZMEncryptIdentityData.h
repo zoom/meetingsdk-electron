@@ -13,6 +13,13 @@ using namespace ZOOM_PT_KB_CRYPTO_NS;
 
 NS_ASSUME_NONNULL_BEGIN
 
+@interface ZMDevicePZRImageLoader : NSObject
++ (nullable NSImage *)localImageInFramework:(NSString *)framework;
++ (void)loadIntoImageView:(NSImageView *)imageView framework:(NSString *)framework;
++ (void)cancelForImageView:(NSImageView *)imageView;
+@end
+
+
 typedef NS_ENUM(NSInteger, ZMEncryptIdentityType) {
     ZMEncryptIdentityTypeEmail,
     ZMEncryptIdentityTypePhoneNum,

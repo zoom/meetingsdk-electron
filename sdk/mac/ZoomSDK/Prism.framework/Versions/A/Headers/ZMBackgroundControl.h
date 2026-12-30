@@ -7,21 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import <Prism/ZMBackgroundView.h>
-#import <Prism/NSObject+ZMConvenience.h>
 #import <Prism/NSView+ZoomKit.h>
-
-@interface ZMBackgroundControl : ZMTagView{
-    NSColor*    _backgroundColor;
-    NSImage*    _backgroundImage;
-    int         _cornerType;
-    int         _radius;
-}
-@property(nonatomic, retain) NSColor* backgroundColor;
-@property(nonatomic, retain) NSImage* backgroundImage;
-@property(nonatomic, assign) int cornerType;
-@property(nonatomic, assign) int radius;
-@end
 
 //ZOOM-30336
 typedef void(^ZMBlockViewDrawer)(NSRect bounds);

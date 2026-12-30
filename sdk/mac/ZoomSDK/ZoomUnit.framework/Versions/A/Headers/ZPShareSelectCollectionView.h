@@ -18,6 +18,8 @@
 - (void)collectionView:(nonnull ZPShareSelectCollectionView *)collection didScrollToItemAtIndexPath:(nonnull NSIndexPath *)indexPath;
 - (void)collectionViewMoreMenuClicked:(ZPShareSelectCollectionView*_Nonnull)collection collectionItem:(NSCollectionViewItem *_Nonnull)item menuTag:(NSInteger)menuTag;
 - (NSNumber *_Nullable)moreMenuSelectedStatus:(ZPShareSelectCollectionView*_Nonnull)collection collectionItem:(NSCollectionViewItem *_Nonnull)item;
+- (NSInteger)collectionView:(nonnull ZPShareSelectCollectionView *)collection displayedItemCountInSection:(NSInteger)section;
+- (BOOL)collectionView:(nonnull ZPShareSelectCollectionView *)collection isViewMoreItemAtIndexPath:(nonnull NSIndexPath *)indexPath;
 @end
 
 @class ZPShareSelectWindowController;
@@ -35,6 +37,7 @@
 @property (assign) BOOL supportMultiSelectDesktop;
 @property (assign, readonly) NSUInteger itemCountPerRow;
 - (void)focusFirstKeyViewInSection:(NSInteger)section;
+- (void)focusKeyViewAtIndexPath:(nonnull NSIndexPath *)indexPath;
 - (void)cleanUp;
 - (void)collectViewItemDidDoubleClicked:(NSCollectionViewItem * _Nonnull)item;
 - (void)collectViewItemReturnKeyPressed:(NSCollectionViewItem * _Nonnull)item;
@@ -52,4 +55,5 @@
 - (void)setSelectionIndexPaths:(NSSet<NSIndexPath *> *_Nonnull)indexPaths
               shouldAutoScroll:(BOOL)shouldAutoScroll;
 - (void)setSelectionIndexPathsSilently:(NSSet<NSIndexPath *> *_Nonnull)indexPaths;
+- (NSInteger)displayedItemCountInSection:(NSInteger)section;
 @end

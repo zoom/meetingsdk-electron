@@ -59,6 +59,20 @@ typedef NS_ENUM(NSUInteger, ZMMTReactionMenuKind) {
 
 - (void)resetWebinarEmoji;
 
+- (void)showMoreEmojiMenuInToolbar;
+- (void)showMoreEmojiMenuInFitBar;
+- (BOOL)isReactionsMenuShowingInToolbar;
+- (BOOL)isReactionsMenuShowingInFitBar;
+- (void)showReactionsMenuInToolbar;
+- (void)closeReactionsMenuInToolbar;
+- (void)closeReactionsMenuInFitBar;
+/// Closes reaction menus in both the main toolbar and the Fit toolbar.
+- (void)closeReactionsMenu;
+
+- (BOOL)showRaiseHandConfirmationInToolbar;
+- (BOOL)isRaiseHandConfirmationShowingInToolbar;
+- (void)closeRaiseHandConfirmationInToolbar;
+
 /** user emoji reaction changed callback */
 #ifdef __cplusplus
 - (void)onEmojiReactionReceived:(ZMUser *)user emoji:(NSString *)emoji emojiCategory:(CmmReactionCategory)emojiCategory;

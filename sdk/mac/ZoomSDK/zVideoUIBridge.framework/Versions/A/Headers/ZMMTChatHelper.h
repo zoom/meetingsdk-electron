@@ -67,7 +67,6 @@ typedef NS_OPTIONS(NSUInteger, ZMMTChatFilter) {
 - (BOOL)isPrivateOff;
 - (BOOL)isChatDisabledByInfoBarrier;
 - (BOOL)isChatOff;
-- (BOOL)isChatDisabledByArchive;
 - (BOOL)isChatDisabledByDLP;
 - (BOOL)isChatDisabledByRegulatedUserJoinE2EEMeeting;
 

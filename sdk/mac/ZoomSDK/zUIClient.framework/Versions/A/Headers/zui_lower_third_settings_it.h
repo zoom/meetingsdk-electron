@@ -41,6 +41,11 @@ public:
 
   // Native host window the template-list popup should parent to (macOS:NSWindow*).
   virtual void* GetSelectorWindowParent() { return nullptr; }
+
+  // Whether closing the template list should explicitly return focus to its
+  // swap button. Hosts without an accessibility-mode check keep the existing
+  // behavior.
+  virtual bool ShouldRestoreSelectorFocus() { return false; }
 };
 
 // Mgr: OC -> ZUI. Owns cached catalog / settingJs / locale and exposes

@@ -52,13 +52,13 @@ IMPL_FUNC_0(IMeetingShareController, IsWhiteboardLegalNoticeAvailable, bool, fal
 IMPL_FUNC_0(IMeetingShareController, getWhiteboardLegalNoticesPrompt, const zchar_t*, NULL)
 //virtual const zchar_t* getWhiteboardLegalNoticesExplained() = 0;
 IMPL_FUNC_0(IMeetingShareController, getWhiteboardLegalNoticesExplained, const zchar_t*, NULL)
+#endif
 //virtual bool CanSetVideoSharingQuality(ZoomSDKVideoSharingQuality quality, ShareType shareType) = 0;
 IMPL_FUNC_2(IMeetingShareController, CanSetVideoSharingQuality, bool, ZoomSDKVideoSharingQuality, quality, ShareType, shareType, false)
 //virtual SDKError SetVideoSharingQuality(ZoomSDKVideoSharingQuality quality) = 0;
 IMPL_FUNC_1(IMeetingShareController, SetVideoSharingQuality, SDKError, ZoomSDKVideoSharingQuality, quality, SDKERR_UNINITIALIZE)
 //virtual ZoomSDKVideoSharingQuality GetVideoSharingQuality() = 0;
 IMPL_FUNC_0(IMeetingShareController, GetVideoSharingQuality, ZoomSDKVideoSharingQuality, ZoomSDKVideoSharingQuality_None)
-#endif
 //virtual SDKError IsSupportAdvanceShareOption(AdvanceShareOption option_) = 0;
 IMPL_FUNC_1(IMeetingShareController, IsSupportAdvanceShareOption, SDKError, AdvanceShareOption, option_, SDKERR_UNINITIALIZE)
 //virtual SDKError StopShare() = 0;

@@ -51,6 +51,13 @@ typedef NS_ENUM(NSUInteger, EnforceLoginErrorType) {
 
 - (void)switchToLoginMethodsTab;
 - (void)switchToSignUpTabWithSource:(nullable NSString *)source;
+- (void)switchToPreLogTab;
+- (void)onLoginSSO;
+- (void)onLognFB;
+- (void)onLoginApple;
+- (void)onLoginGoogle;
+- (void)onLoginMicrosoft;
+- (void)loginAfterActivated:(NSString *)email password:(NSString *)password;
 - (void)switchToLoginTabForZapp;
 - (void)switchToBirthdayTab;
 

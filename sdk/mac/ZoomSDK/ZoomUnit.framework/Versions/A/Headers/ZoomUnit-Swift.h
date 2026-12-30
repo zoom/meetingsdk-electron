@@ -313,39 +313,6 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 
 #if defined(__OBJC__)
 
-@class PZMTextBadge;
-@class ZMLabel;
-@class NSString;
-@class NSCoder;
-SWIFT_RESILIENT_CLASS_NAMED("BadgedLabel")
-@interface ZMBadgedLabel : PZMView
-@property (nonatomic, strong) PZMTextBadge * _Nullable textBadge;
-@property (nonatomic, readonly, strong) ZMLabel * _Nonnull label;
-@property (nonatomic, copy) NSString * _Nonnull stringValue;
-@property (nonatomic, readonly) CGFloat internalSpacing;
-- (nonnull instancetype)initWithStringValue:(NSString * _Nullable)stringValue textBadge:(PZMTextBadge * _Nullable)textBadge OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder OBJC_DESIGNATED_INITIALIZER;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-SWIFT_RESILIENT_CLASS_NAMED("ErrorIconView")
-@interface ZMErrorIconView : PZMView <PZMInvertible>
-@property (nonatomic) BOOL inverted;
-- (void)invert;
-@property (nonatomic) CGFloat cornerRadius;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (void)updateLayer;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)isAccessibilityEnabled SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
 @class NSEvent;
 @class NSWindow;
 @interface PZPTrackingButton (SWIFT_EXTENSION(ZoomUnit))
@@ -369,190 +336,14 @@ SWIFT_RESILIENT_CLASS_NAMED("ErrorIconView")
 
 @class NSNumber;
 @class NSImage;
+@class NSValue;
 SWIFT_CLASS_NAMED("ShareCaptureEngine")
 @interface ZMShareCaptureEngine : NSObject
-/// Async desktop capture with optional window exclusion.
-/// Routing:
-/// <ul>
-///   <li>
-///     No filter (nil / empty) → <code>CGDisplayCreateImage</code> on <code>fallbackQueue</code>. Preserves
-///     the legacy <code>+[NSImage getScreenShot:]</code> routine — SCK’s full-screen capture has
-///     subtle behavioral differences (stream setup latency, color/scale) that we
-///     avoid by keeping the old CG API for this common path even though it’s
-///     deprecated on macOS 14+.
-///   </li>
-///   <li>
-///     With filter → <code>ScreenCaptureKit</code> on macOS 14+ (wallpaper preserved,
-///     native exclusion). Falls back to <code>CGWindowListCreateImageFromArray</code> on
-///     macOS 13- or if SCK errors. On macOS 15+ that CG API is obsolete and
-///     still cannot read <code>kCGWindowSharingNone</code> windows (often the wallpaper).
-///   </li>
-/// </ul>
-/// Completion may arrive on any thread; callers must not touch AppKit state directly.
 + (void)captureDesktop:(NSInteger)desktopID size:(CGSize)size filterOutWinIDs:(NSArray<NSNumber *> * _Nullable)filterOutWinIDs filterOutPIDs:(NSArray<NSNumber *> * _Nullable)filterOutPIDs completion:(void (^ _Nonnull)(NSImage * _Nullable))completion;
++ (void)captureWindowArray:(NSArray<NSNumber *> * _Nonnull)windowIDs size:(CGSize)size completion:(void (^ _Nonnull)(NSImage * _Nullable))completion;
++ (void)captureWindow:(NSInteger)windowID size:(CGSize)size completion:(void (^ _Nonnull)(NSImage * _Nullable))completion;
++ (void)compositeImages:(NSArray<NSImage *> * _Nonnull)images frames:(NSArray<NSValue *> * _Nonnull)frames size:(CGSize)size completion:(void (^ _Nonnull)(NSImage * _Nullable))completion;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class NSTextCheckingResult;
-/// The Objective-C representation of <code>WebLinkDetector</code>.
-SWIFT_CLASS_NAMED("WebLinkDetectorReference")
-@interface ZMKWebLinkDetector : NSObject
-/// Returns an array containing all the matches of the possible links
-/// in the string.
-/// \param string The string to match.
-///
-///
-/// returns:
-/// An array of NSTextCheckingResult objects. Each result
-/// gives the overall matched range via its <code>range</code> property,
-/// and the URL from that range via <code>url</code> property.
-- (NSArray<NSTextCheckingResult *> * _Nonnull)matchesInString:(NSString * _Nonnull)string SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class NSMutableAttributedString;
-@interface ZMKWebLinkDetector (SWIFT_EXTENSION(ZoomUnit))
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSArray<NSAttributedStringKey> * _Nonnull commonAppTagKeys;)
-+ (NSArray<NSAttributedStringKey> * _Nonnull)commonAppTagKeys SWIFT_WARN_UNUSED_RESULT;
-+ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg forCommonApp:(BOOL)isCommonApp urlOnly:(BOOL)urlOnly SWIFT_WARN_UNUSED_RESULT;
-+ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg forCommonApp:(BOOL)isCommonApp SWIFT_WARN_UNUSED_RESULT;
-+ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg urlOnly:(BOOL)urlOnly SWIFT_WARN_UNUSED_RESULT;
-+ (NSArray<NSString *> * _Nonnull)parseURLs:(NSMutableAttributedString * _Nullable)msg SWIFT_WARN_UNUSED_RESULT;
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit29ZMCallUpgradeDialogButtonInfo")
-@interface ZMCallUpgradeDialogButtonInfo : NSObject
-@property (nonatomic, copy) NSString * _Nonnull text;
-@property (nonatomic, copy) NSString * _Nonnull link;
-@property (nonatomic, readonly) BOOL isValid;
-- (nonnull instancetype)initWithDialogButtonText:(NSString * _Nonnull)text link:(NSString * _Nonnull)link OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit23ZMCallUpgradeDialogInfo")
-@interface ZMCallUpgradeDialogInfo : NSObject
-@property (nonatomic, copy) NSString * _Nullable noticeID;
-@property (nonatomic, copy) NSString * _Nullable title;
-@property (nonatomic, copy) NSString * _Nullable subTitle;
-@property (nonatomic, strong) ZMCallUpgradeDialogButtonInfo * _Nullable primaryButtonInfo;
-@property (nonatomic, strong) ZMCallUpgradeDialogButtonInfo * _Nullable secondaryButtonInfo;
-@property (nonatomic) BOOL isValid;
-@property (nonatomic) int32_t numOfMeetings;
-@property (nonatomic, strong) NSImage * _Nullable lightImage;
-@property (nonatomic, strong) NSImage * _Nullable darkImage;
-@property (nonatomic, copy) NSString * _Nullable videoUrl;
-@property (nonatomic, copy) NSString * _Nullable imageUrl;
-- (nonnull instancetype)initWithNoticeID:(NSString * _Nullable)noticeID title:(NSString * _Nullable)title subTitle:(NSString * _Nullable)subTitle primaryButtonInfo:(ZMCallUpgradeDialogButtonInfo * _Nullable)primaryButtonInfo secondaryButtonInfo:(ZMCallUpgradeDialogButtonInfo * _Nullable)secondaryButtonInfo isValid:(BOOL)isValid numOfMeetings:(int32_t)numOfMeetings lightImage:(NSImage * _Nullable)lightImage darkImage:(NSImage * _Nullable)darkImage OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)initWithPhoneSetupLink:(NSString * _Nonnull)link OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit16ZMDeepLinkRouter")
-@interface ZMDeepLinkRouter : NSObject
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMDeepLinkRouter * _Nonnull shared;)
-+ (ZMDeepLinkRouter * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-- (void)openDeeplink:(NSString * _Nullable)link;
-@end
-
-@class ZMDialogViewController;
-SWIFT_PROTOCOL("_TtP8ZoomUnit30ZMDialogViewControllerDelegate_")
-@protocol ZMDialogViewControllerDelegate
-- (void)dialogViewControllerDidDismiss:(ZMDialogViewController * _Nonnull)sender;
-@end
-
-@class ZMDialogOptions;
-SWIFT_CLASS("_TtC8ZoomUnit14ZMDialogHelper")
-@interface ZMDialogHelper : NSObject <ZMDialogViewControllerDelegate>
-+ (ZMDialogHelper * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-- (void)showAlertWithOptions:(ZMDialogOptions * _Nonnull)options inWindow:(NSWindow * _Nullable)window;
-- (void)dialogViewControllerDidDismiss:(ZMDialogViewController * _Nonnull)sender;
-@end
-
-enum ZMDialogViewControllerStyle : NSInteger;
-SWIFT_CLASS("_TtC8ZoomUnit15ZMDialogOptions")
-@interface ZMDialogOptions : NSObject
-@property (nonatomic) enum ZMDialogViewControllerStyle style;
-@property (nonatomic, copy) NSString * _Nonnull body;
-@property (nonatomic, copy) NSString * _Nullable title;
-@property (nonatomic, strong) NSImage * _Nullable titleIcon;
-@property (nonatomic, copy) void (^ _Nullable primaryAction)(ZMDialogViewController * _Nonnull);
-@property (nonatomic, copy) NSString * _Nullable primaryActionText;
-@property (nonatomic, copy) void (^ _Nullable secondaryAction)(ZMDialogViewController * _Nonnull);
-@property (nonatomic, copy) NSString * _Nullable secondaryActionText;
-@property (nonatomic, copy) NSString * _Nullable linkURL;
-@property (nonatomic, copy) NSString * _Nullable linkText;
-@property (nonatomic, copy) NSString * _Nullable footnote;
-@property (nonatomic, copy) NSString * _Nullable checkboxText;
-@property (nonatomic) BOOL showCloseButton;
-@property (nonatomic, copy) void (^ _Nullable closeButtonHandler)(void);
-- (nonnull instancetype)initWithStyle:(enum ZMDialogViewControllerStyle)style body:(NSString * _Nonnull)body OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class NSBundle;
-SWIFT_CLASS("_TtC8ZoomUnit22ZMDialogViewController")
-@interface ZMDialogViewController : NSViewController
-@property (nonatomic, weak) id <ZMDialogViewControllerDelegate> _Nullable delegate;
-@property (nonatomic) enum ZMDialogViewControllerStyle style;
-@property (nonatomic, copy) NSString * _Nonnull body;
-@property (nonatomic, copy) NSString * _Nullable dialogTitle;
-@property (nonatomic, strong) NSImage * _Nullable titleIcon;
-@property (nonatomic, copy) NSString * _Nullable footnote;
-@property (nonatomic, copy) NSString * _Nullable checkboxLabel;
-@property (nonatomic) BOOL showCloseButton;
-@property (nonatomic, readonly, copy) NSNibName _Nullable nibName;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)init;
-- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil OBJC_DESIGNATED_INITIALIZER;
-- (void)loadView;
-- (void)viewDidLoad;
-- (void)viewWillAppear;
-- (void)close;
-- (void)showIn:(NSWindow * _Nullable)_window;
-- (void)setPrimaryAction:(void (^ _Nullable)(ZMDialogViewController * _Nonnull))action text:(NSString * _Nullable)text;
-- (void)setSecondaryAction:(void (^ _Nullable)(ZMDialogViewController * _Nonnull))action text:(NSString * _Nullable)text;
-- (void)setLinkWithUrl:(NSString * _Nullable)url label:(NSString * _Nullable)label;
-@end
-
-typedef SWIFT_ENUM(NSInteger, ZMDialogViewControllerStyle, closed) {
-  ZMDialogViewControllerStyleNarrow = 0,
-  ZMDialogViewControllerStyleWide = 1,
-};
-
-SWIFT_CLASS("_TtC8ZoomUnit13ZMGiftV2Model")
-@interface ZMGiftV2Model : NSObject
-@property (nonatomic, copy) NSString * _Nullable videoPath;
-@property (nonatomic, strong) NSImage * _Nullable videoThumbnail;
-@property (nonatomic, strong) NSImage * _Nullable giftImage;
-@property (nonatomic) NSInteger giftImageIndex;
-@property (nonatomic, copy) NSString * _Nullable title;
-@property (nonatomic, copy) NSString * _Nullable content;
-@property (nonatomic, copy) NSString * _Nullable primaryTitle;
-@property (nonatomic, copy) NSString * _Nullable primaryUrl;
-@property (nonatomic, copy) NSString * _Nullable secondaryTitle;
-@property (nonatomic, copy) NSString * _Nullable secondaryUrl;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit13ZMGiftV2Panel")
-@interface ZMGiftV2Panel : ZMInvisiblePlainWindow
-- (nonnull instancetype)initWithModel:(ZMGiftV2Model * _Nonnull)model OBJC_DESIGNATED_INITIALIZER;
-- (void)cleanUp;
-- (void)cancelOperation:(id _Nullable)sender;
-- (nonnull instancetype)initWithContentRect:(NSRect)contentRect closable:(BOOL)closable miniaturizable:(BOOL)miniaturizable resizable:(BOOL)resizable generateWidgets:(BOOL)generate SWIFT_UNAVAILABLE;
-- (nonnull instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag SWIFT_UNAVAILABLE;
-@end
-
-SWIFT_PROTOCOL("_TtP8ZoomUnit21ZMGiftV2PanelDelegate_")
-@protocol ZMGiftV2PanelDelegate <NSWindowDelegate>
-@optional
-- (void)windowDidClickPrimaryButton:(ZMGiftV2Panel * _Nonnull)panel;
-- (void)windowDidClickSecondaryButton:(ZMGiftV2Panel * _Nonnull)panel;
 @end
 
 @class ZPHUDWindowManager;
@@ -569,6 +360,7 @@ SWIFT_PROTOCOL("_TtP8ZoomUnit19ZMHUDWindowDelegate_")
 - (void)hudWindowManager:(ZPHUDWindowManager * _Nonnull)manager didRemoveHUDModel:(ZPHUDWindowModel * _Nonnull)model autoDisappear:(BOOL)autoDisappear;
 @end
 
+@class NSCoder;
 SWIFT_CLASS("_TtC8ZoomUnit12ZMHomeButton")
 @interface ZMHomeButton : PZPTrackingButton
 @property (nonatomic, strong) NSImage * _Nullable image;
@@ -601,47 +393,6 @@ SWIFT_CLASS("_TtC8ZoomUnit16ZMImageFrameInfo")
 @property (nonatomic) CGSize imagePixSize;
 @property (nonatomic) CGImagePropertyOrientation orientation;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class NSAttributedString;
-SWIFT_PROTOCOL("_TtP8ZoomUnit21ZMJarvisHostProviding_")
-@protocol ZMJarvisHostProviding <NSObject>
-- (NSString * _Nullable)jarvisLoginEmail SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)jarvisIsInMeeting SWIFT_WARN_UNUSED_RESULT;
-- (void)presentJarvisMemoryWarning:(NSAttributedString * _Nonnull)information target:(id _Nonnull)target action:(SEL _Nonnull)action actionName:(NSString * _Nonnull)actionName;
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit15ZMJarvisManager")
-@interface ZMJarvisManager : NSObject <NSWindowDelegate>
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMJarvisManager * _Nonnull shared;)
-+ (ZMJarvisManager * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic) float memoryWarningLimit;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-+ (void)enableOSXDebug;
-+ (void)configureWithHostProvider:(id <ZMJarvisHostProviding> _Nonnull)hostProvider;
-@end
-
-@interface ZMJarvisManager (SWIFT_EXTENSION(ZoomUnit))
-- (void)cleanExpiredLog;
-@end
-
-@interface ZMJarvisManager (SWIFT_EXTENSION(ZoomUnit))
-- (void)startMonitor;
-- (void)generateMemoryGraph;
-- (void)enableWebviewInspectElement;
-@end
-
-@interface ZMJarvisManager (SWIFT_EXTENSION(ZoomUnit))
-+ (void)captureViewHierarchy;
-+ (void)exportClientLog;
-+ (void)exportClientLogIn1Hour;
-+ (void)exportClientLogIn2Hours;
-+ (void)exportClientLogIn6Hours;
-+ (void)exportFreezeLog;
-+ (void)exportInstallLog;
-+ (void)openCrashFolder;
-+ (void)exportCrashLog;
-+ (void)zipLogWithRootPath:(NSString * _Nonnull)rootPath files:(NSArray<NSString *> * _Nonnull)files destPath:(NSString * _Nonnull)destPath with:(void (^ _Nonnull)(NSString * _Nonnull))completion;
 @end
 
 @class NSColor;
@@ -732,6 +483,7 @@ typedef SWIFT_ENUM(NSInteger, ZMMemLogLevel, closed) {
   ZMMemLogLevelWarning = 2,
 };
 
+@class NSString;
 SWIFT_CLASS("_TtC8ZoomUnit19ZMMenuTableCellView")
 @interface ZMMenuTableCellView : NSTableCellView
 @property (nonatomic) CGFloat leftPadding;
@@ -745,210 +497,6 @@ SWIFT_CLASS("_TtC8ZoomUnit23ZMNoFocusRingScrollView")
 @interface ZMNoFocusRingScrollView : NSScrollView
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@end
-
-@class CALayer;
-SWIFT_CLASS("_TtC8ZoomUnit12ZMPlayerView")
-@interface ZMPlayerView : NSView
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-- (CALayer * _Nonnull)makeBackingLayer SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) BOOL mouseDownCanMoveWindow;
-- (void)observeValueForKeyPath:(NSString * _Nullable)keyPath ofObject:(id _Nullable)object change:(NSDictionary<NSKeyValueChangeKey, id> * _Nullable)change context:(void * _Nullable)context;
-- (void)updateTrackingAreas;
-- (void)mouseMoved:(NSEvent * _Nonnull)event;
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit26ZMReportAttachmentBaseView")
-@interface ZMReportAttachmentBaseView : ZMBaseView
-@property (nonatomic, readonly) BOOL canBecomeKeyView;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-SWIFT_CLASS("_TtC8ZoomUnit22ZMReportTitleTextField")
-@interface ZMReportTitleTextField : NSTextField
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@end
-
-enum ZMReportWindowDisplayMode : NSInteger;
-SWIFT_CLASS("_TtC8ZoomUnit24ZMReportWindowController")
-@interface ZMReportWindowController : NSWindowController
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMReportWindowController * _Nonnull sharedController;)
-+ (ZMReportWindowController * _Nonnull)sharedController SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, copy) NSString * _Nonnull audioLogDir;
-- (nonnull instancetype)initWithWindow:(NSWindow * _Nullable)window OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-/// The preferred display mode for the report window (default: .independent)
-@property (nonatomic) enum ZMReportWindowDisplayMode preferredDisplayMode;
-/// The parent window for sheet mode (required if preferredDisplayMode is .sheet)
-@property (nonatomic, weak) NSWindow * _Nullable preferredParentWindow;
-/// The preferred product type tag (set to NSNotFound to not pre-select)
-@property (nonatomic) NSInteger preferredProductType;
-/// The preferred issue type tag (set to NSNotFound to not pre-select)
-@property (nonatomic) NSInteger preferredIssueType;
-@end
-
-@class NSNotification;
-@interface ZMReportWindowController (SWIFT_EXTENSION(ZoomUnit)) <NSTextFieldDelegate>
-- (void)controlTextDidChange:(NSNotification * _Nonnull)obj;
-@end
-
-@class ZMScreenShotItem;
-@interface ZMReportWindowController (SWIFT_EXTENSION(ZoomUnit)) <ZMScreenshotCallback>
-- (void)didCaptureScreenshot:(ZMScreenShotItem * _Null_unspecified)item;
-- (NSView * _Null_unspecified)captureScreenSender SWIFT_WARN_UNUSED_RESULT;
-- (void)captureFailed;
-@end
-
-@class NSCollectionView;
-@class NSIndexPath;
-@class NSCollectionViewItem;
-@interface ZMReportWindowController (SWIFT_EXTENSION(ZoomUnit)) <NSCollectionViewDataSource, ZMContentCollectionViewDelegate>
-- (NSInteger)numberOfSectionsInCollectionView:(NSCollectionView * _Nonnull)collectionView SWIFT_WARN_UNUSED_RESULT;
-- (NSInteger)collectionView:(NSCollectionView * _Nonnull)collectionView numberOfItemsInSection:(NSInteger)section SWIFT_WARN_UNUSED_RESULT;
-- (NSCollectionViewItem * _Nonnull)collectionView:(NSCollectionView * _Nonnull)collectionView itemForRepresentedObjectAtIndexPath:(NSIndexPath * _Nonnull)indexPath SWIFT_WARN_UNUSED_RESULT;
-@end
-
-@interface ZMReportWindowController (SWIFT_EXTENSION(ZoomUnit))
-- (void)keyDown:(NSEvent * _Nonnull)event;
-@end
-
-@interface ZMReportWindowController (SWIFT_EXTENSION(ZoomUnit))
-/// Attach the report window to a host window as an alert/sheet when applicable.
-/// important:
-/// When <code>preferredDisplayMode</code> is <code>.modal</code>, the window is already presented via <code>runModal</code>,
-/// so attaching it again will cause it to reappear after the modal session ends.
-- (void)attachToHostWindowIfNeeded:(NSWindow * _Nullable)hostWindow;
-/// Close the report window if it is visible.
-/// Handles both sheet and modal display modes appropriately.
-- (void)closeReportWindow;
-- (void)resetAndRelayout;
-- (void)resetAndRelayoutWithWindow:(NSWindow * _Nonnull)window;
-- (void)resetAndRelayoutWithSelectedModel:(NSInteger)selectedModel;
-- (void)resetAndRelayoutWithSelectedModel:(NSInteger)selectedModel type:(NSInteger)type;
-- (void)resetToJMF;
-- (void)reportDocsErrorWithIsFromOutMeeting:(BOOL)isFromOutMeeting;
-- (void)reportNotesError:(BOOL)isFromOutMeeting;
-- (void)reportWhiteboardError:(BOOL)isFromOutMeeting;
-/// Show the report window using the configured preferredDisplayMode and preferredParentWindow
-- (void)show;
-/// Show the report window with specified display mode
-/// \param displayMode The display mode (independent, sheet, or modal)
-///
-/// \param parentWindow The parent window (required for sheet mode)
-///
-- (void)showWith:(enum ZMReportWindowDisplayMode)displayMode parentWindow:(NSWindow * _Nullable)parentWindow;
-/// Show the report window as a sheet attached to parent window
-/// \param parentWindow The parent window to attach to
-///
-- (void)showAsSheetOn:(NSWindow * _Nonnull)parentWindow;
-/// Show the report window as a fully modal window (blocking)
-///
-/// returns:
-/// The modal response code (.OK for submit, .cancel for cancel)
-- (NSModalResponse)showAsModal;
-/// Set the product type by tag
-/// \param productTag The product type tag
-///
-/// \param updateUI Whether to update UI immediately (default: true)
-///
-- (void)setProductType:(NSInteger)productTag updateUI:(BOOL)updateUI;
-/// Set the product type and issue type
-/// \param productTag The product type tag
-///
-/// \param issueType The issue type tag
-///
-/// \param updateUI Whether to update UI immediately (default: true)
-///
-- (void)setProductType:(NSInteger)productTag issueType:(NSInteger)issueType updateUI:(BOOL)updateUI;
-/// Get the currently selected product type tag
-///
-/// returns:
-/// The product type tag, or NSNotFound if none selected
-- (NSInteger)currentSelectedProductType SWIFT_WARN_UNUSED_RESULT;
-/// Get the currently selected issue type tag
-///
-/// returns:
-/// The issue type tag, or NSNotFound if none selected
-- (NSInteger)currentSelectedIssueType SWIFT_WARN_UNUSED_RESULT;
-@end
-
-typedef SWIFT_ENUM(NSInteger, ZMReportWindowDisplayMode, closed) {
-  ZMReportWindowDisplayModeSheet = 0,
-  ZMReportWindowDisplayModeModal = 1,
-};
-
-@class PZMMenuItem;
-SWIFT_RESILIENT_CLASS("_TtC8ZoomUnit22ZMSplitButtonToastView")
-@interface ZMSplitButtonToastView : PZMView
-@property (nonatomic, readonly, strong) CALayer * _Nonnull backgroundLayer;
-/// Container width - setting this will automatically update the layout
-@property (nonatomic) CGFloat containerWidth;
-/// Whether the title can be displayed on multiple lines. Defaults to true.
-@property (nonatomic) BOOL titleAllowsMultipleLines;
-/// Whether the information text can be displayed on multiple lines. Defaults to true.
-@property (nonatomic) BOOL informationAllowsMultipleLines;
-/// Maximum number of title lines. Zero means no limit. Defaults to zero.
-@property (nonatomic) NSInteger titleMaximumNumberOfLines;
-/// Maximum number of information lines. Zero means no limit. Defaults to zero.
-@property (nonatomic) NSInteger informationMaximumNumberOfLines;
-/// Title line break mode. When unset, single-line titles use <code>.byTruncatingTail</code>
-/// and multi-line titles use <code>.byWordWrapping</code>.
-/// Set to <code>.byTruncatingMiddle</code> for AB…C. With a line limit greater than 1,
-/// text wraps first and the last visible line uses this truncation mode.
-@property (nonatomic) NSLineBreakMode titleLineBreakMode;
-/// Information line break mode. When unset, single-line information uses <code>.byTruncatingTail</code>
-/// and multi-line information uses <code>.byWordWrapping</code>.
-/// Set to <code>.byTruncatingMiddle</code> for AB…C. With a line limit greater than 1,
-/// text wraps first and the last visible line uses this truncation mode.
-@property (nonatomic) NSLineBreakMode informationLineBreakMode;
-/// Toggle the split button between primary (filled) and secondary (outlined) style.
-/// Safe to set after initialization; the button appearance updates immediately.
-@property (nonatomic) BOOL buttonStyleIsPrimary;
-/// Initialize the split button toast view
-/// \param title Title text to display
-///
-/// \param information Description text to display
-///
-/// \param leadingIcon Optional icon to display on the left side (32x32)
-///
-/// \param buttonIcon Optional icon for the primary button
-///
-/// \param splitButtonTitle Title for the split button
-///
-/// \param menuItems Menu items for the dropdown menu
-///
-/// \param showProgressBar Whether to show and animate progress bar
-///
-/// \param animationDuration Duration in seconds for progress bar animation (default 5.0)
-///
-/// \param containerWidth Width of the toast container (default 452)
-///
-/// \param primaryAction Callback when primary button is clicked
-///
-/// \param closeAction Callback when close button is clicked
-///
-/// \param progressCompletedAction Callback when progress bar animation completes
-///
-- (nonnull instancetype)initWithTitle:(NSString * _Nullable)title information:(NSString * _Nullable)information leadingIcon:(NSImage * _Nullable)leadingIcon buttonIcon:(NSImage * _Nullable)buttonIcon splitButtonTitle:(NSString * _Nullable)splitButtonTitle menuItems:(NSArray<PZMMenuItem *> * _Nullable)menuItems showProgressBar:(BOOL)showProgressBar animationDuration:(NSTimeInterval)animationDuration containerWidth:(CGFloat)containerWidth primaryAction:(void (^ _Nullable)(void))primaryAction closeAction:(void (^ _Nullable)(void))closeAction progressCompletedAction:(void (^ _Nullable)(void))progressCompletedAction;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (void)viewDidMoveToWindow;
-@property (nonatomic, readonly) BOOL acceptsFirstResponder;
-- (BOOL)becomeFirstResponder SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)resignFirstResponder SWIFT_WARN_UNUSED_RESULT;
-/// Start progress bar animation from 0% to 100%
-/// Animation follows custom easing: 20% of duration accelerates to 50%, remaining 80% decelerates to 100%
-/// \param duration Duration in seconds for the animation to complete
-///
-- (void)startProgressAnimationWithDuration:(NSTimeInterval)duration;
-/// Stop progress bar animation and reset to initial state
-- (void)stopProgressAnimation;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
 SWIFT_CLASS("_TtC8ZoomUnit9ZMTabView")
@@ -969,37 +517,6 @@ SWIFT_CLASS("_TtC8ZoomUnit11ZMTextLayer")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@protocol ZMUniversalTipViewDelegate;
-SWIFT_CLASS("_TtC8ZoomUnit18ZMUniversalTipView")
-@interface ZMUniversalTipView : ZMBaseView
-@property (nonatomic, weak) id <ZMUniversalTipViewDelegate> _Nullable delegate;
-@property (nonatomic, strong) NSImage * _Nullable decorativeImage;
-@property (nonatomic, strong) ZMLabel * _Nonnull titleField;
-@property (nonatomic, strong) ZMLabel * _Nonnull informationField;
-@property (nonatomic) BOOL showClose;
-@property (nonatomic) CGFloat maxWidth;
-@property (nonatomic) CGFloat minWidth;
-@property (nonatomic) BOOL showNew;
-@property (nonatomic) BOOL showBeta;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@end
-
-@interface ZMUniversalTipView (SWIFT_EXTENSION(ZoomUnit))
-- (nonnull instancetype)initWithTitle:(NSString * _Nullable)title information:(NSString * _Nullable)information;
-- (void)setTitleMuiltipleLineModeWithMaxWidth:(CGFloat)titleMaxWidth;
-- (void)updteTipViewWithTitle:(NSString * _Nonnull)title information:(NSString * _Nonnull)information;
-- (void)updateTitle:(NSString * _Nonnull)title;
-- (void)updateInformation:(NSString * _Nonnull)information;
-- (void)configActionButtonsWithPrimaryButtonTitle:(NSString * _Nullable)primaryButtonTitle primaryButtonAction:(void (^ _Nullable)(void))primaryButtonAction secondaryButtonTitle:(NSString * _Nullable)secondaryButtonTitle secondaryButtonAction:(void (^ _Nullable)(void))secondaryButtonAction;
-@end
-
-SWIFT_PROTOCOL("_TtP8ZoomUnit26ZMUniversalTipViewDelegate_")
-@protocol ZMUniversalTipViewDelegate
-@optional
-- (void)chatTabTipViewClose:(ZMUniversalTipView * _Nonnull)tipView;
-@end
-
 @class NSTimer;
 SWIFT_CLASS("_TtC8ZoomUnit21ZPHUDWindowController")
 @interface ZPHUDWindowController : NSWindowController
@@ -1012,7 +529,8 @@ SWIFT_CLASS("_TtC8ZoomUnit21ZPHUDWindowController")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@class PZMToastView;
+@class ToastView;
+@class NSTextField;
 @interface ZPHUDWindowController (SWIFT_EXTENSION(ZoomUnit))
 - (void)windowDidLoad;
 + (void)awakeFromNib;
@@ -1023,7 +541,7 @@ SWIFT_CLASS("_TtC8ZoomUnit21ZPHUDWindowController")
 - (void)startFadeout;
 - (void)onFadeoutTimer;
 - (void)onTimer;
-- (void)relayoutWindowHeight:(PZMToastView * _Nullable)toastView;
+- (void)relayoutWindowHeight:(ToastView * _Nullable)toastView;
 - (void)recalWindowHeight:(NSTextField * _Nullable)theField;
 - (void)closeHudWindow;
 - (void)cleanUp;
@@ -1043,6 +561,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZPHUDWindowM
 @end
 
 @interface ZPHUDWindowManager (SWIFT_EXTENSION(ZoomUnit))
+/// Sets the application whose overlapping floating windows should be considered when adjusting toast levels.
+/// note:
+/// Call on the main thread before showing the toast.
+/// \param bundleIdentifier The target application’s bundle identifier, or <code>nil</code> to clear it.
+///
+- (void)setToastWindowLevelTargetApplicationBundleIdentifier:(NSString * _Nullable)bundleIdentifier;
 - (void)cleanupHudWindows;
 - (ZPHUDWindowController * _Nullable)lastObjectInControllers SWIFT_WARN_UNUSED_RESULT;
 - (ZPHUDWindowController * _Nullable)hudWindowControllerWithFriendId:(NSString * _Nullable)friendId SWIFT_WARN_UNUSED_RESULT;
@@ -1075,7 +599,11 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZPHUDWindowM
 @end
 
 @class PZMSystemNotificationButton;
+@class NSView;
+@class PZMMenuItem;
+@class NSAttributedString;
 @class NSAppearance;
+@class PrismColor;
 @class PZMCheckboxView;
 SWIFT_CLASS("_TtC8ZoomUnit16ZPHUDWindowModel")
 @interface ZPHUDWindowModel : NSObject
@@ -1097,6 +625,10 @@ SWIFT_CLASS("_TtC8ZoomUnit16ZPHUDWindowModel")
 @property (nonatomic) enum PZMToastType type;
 @property (nonatomic, copy) NSArray<PZMSystemNotificationButton *> * _Nullable buttons;
 @property (nonatomic) BOOL isVisible;
+/// Maximum number of post-display occlusion checks, one second apart. Zero disables retries.
+@property (nonatomic) NSInteger retryTopCount;
+/// Called once after the registered toast panel is confirmed visible.
+@property (nonatomic, copy) void (^ _Nullable didShowAction)(void);
 @property (nonatomic) BOOL hiddenCloseButton;
 @property (nonatomic, copy) NSDictionary<NSString *, NSString *> * _Nullable extraDict;
 @property (nonatomic, copy) NSString * _Nonnull appName;
@@ -1105,6 +637,8 @@ SWIFT_CLASS("_TtC8ZoomUnit16ZPHUDWindowModel")
 @property (nonatomic, strong) NSImage * _Nullable buttonIcon;
 /// The title for the split button
 @property (nonatomic, copy) NSString * _Nullable splitButtonTitle;
+/// Custom content view rendered by the toast. When set, it takes precedence over the split-button layout.
+@property (nonatomic, strong) NSView * _Nullable customView;
 /// Whether the split button uses the filled primary style (ECMS buttonStyle == “primary”).
 /// Defaults to the legacy secondary (outlined) style.
 @property (nonatomic) BOOL buttonStyleIsPrimary;
@@ -1170,6 +704,8 @@ SWIFT_CLASS("_TtC8ZoomUnit16ZPHUDWindowModel")
 @property (nonatomic, copy) NSString * _Nullable panelAccessibilityLabel;
 /// Label text for the checkbox
 @property (nonatomic, copy) NSString * _Nullable checkboxLabel;
+/// Opts in to the separated checkbox appearance and sets its label color.
+@property (nonatomic, strong) PrismColor * _Nullable checkboxTextColor;
 /// Whether the checkbox is checked, default is false
 @property (nonatomic) BOOL checkBoxChecked;
 /// Callback when the checkbox state changes

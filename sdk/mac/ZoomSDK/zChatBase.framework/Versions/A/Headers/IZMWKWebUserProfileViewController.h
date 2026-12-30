@@ -15,6 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, retain) ZMProfileConfig *floatConfig;
 @property (nonatomic, copy, nullable) void (^updateComplete)(void);
+@property (nonatomic, assign) BOOL keepContentSizeForSameUser;
 
 - (void)updateCurrentProfileJid:(NSString *)jid
              dataUpdateComplete:(nullable void (^)(void))complete;
@@ -22,6 +23,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updateCurrentProfileJid:(NSString *)jid
              dataUpdateComplete:(nullable void (^)(void))complete
               tabSwithchComplete:(nullable void(^)(void))tabSwitchComplete;
+
+- (BOOL)isWebViewAvailable;
 
 @end
 

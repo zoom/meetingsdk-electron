@@ -2,7 +2,7 @@
 //  IZMClipsTab.h
 //  PTUIBridge
 //
-//  Clips tab protocol; same pattern as IZMHubTab, IZMVodTab, IZMWhiteBoardTab.
+//  Clips tab protocol; same pattern as IZMHubTab, IZMVodTab, IZMWhiteBoardTabMgr.
 //
 
 #ifndef IZMClipsTab_h

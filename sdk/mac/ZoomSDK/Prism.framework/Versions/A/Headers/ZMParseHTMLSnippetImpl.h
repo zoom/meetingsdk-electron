@@ -7,7 +7,6 @@
 //
 
 #import <AppKit/AppKit.h>
-@class ZMImageNode;
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -18,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (nullable NSAttributedString *)parseHTMLSnippet:(NSString *)htmlString attachments:(nullable NSDictionary * )attachments;
 
-+ (nullable NSArray <ZMImageNode *> *)parseHTMLImage:(nonnull NSString *)htmlString;
++ (void)enumerateHTMLImageAttributes:(NSString *)htmlString usingBlock:(void (^)(NSDictionary *attributes))block;
 
 @end
 

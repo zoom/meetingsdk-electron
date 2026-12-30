@@ -33,7 +33,6 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 @interface NSString (ZoomKit)
 
 - (BOOL)zm_containsString:(NSString *)str;
-- (BOOL)hasPrefixCaseInsensitive:(NSString*)str;
 
 - (BOOL)zm_openURL;
 
@@ -59,9 +58,7 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 //Path
 @property (nonatomic, readonly) BOOL pathExist;
 @property (nonatomic, readonly) BOOL pathIsDirectory;
-- (BOOL)pathRemove;
 - (nullable NSString *)zmImageSavedPathByAppendingSelf;
-- (NSString*)stringByReplaceNewlineAndParagraphWithString:(NSString*)string;
 - (BOOL)isURLEncoded;
 - (NSString *) MD5;
 
@@ -80,11 +77,7 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 
 - (NSString *)trimWhitespaceAndNewline;
 
-- (NSString *)firstComponent;
-
 - (NSString *)stringByUrlEncoding;
-
-- (nullable NSURL *)matchUrl;
 
 - (NSString *)formatMeetingNumber;
 
@@ -95,14 +88,10 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 
 - (BOOL)isEmptyOrSpacesOnly;
 
-- (nullable NSArray <NSValue *> *)transUTF8RangesToNSStringRanges:(NSArray <NSValue *> *_Nullable)ranges;
-
 - (NSString *)replaceChineseColonToEnglish;
 
 - (BOOL)containsTWFlagEmoji;
 - (NSString *)replaceTWFlagEmoji;
-
-- (nullable NSImage *)asImageWithAttributes:(NSDictionary<NSAttributedStringKey, id> *_Nullable)attributes;
 
 - (NSInteger)countOfCharacters:(NSCharacterSet*)characters inRange:(NSRange)range;
 
@@ -126,8 +115,6 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 @interface NSString (File)
 + (nullable NSImage *)iconImageWithFileName:(NSString *)fileName filePath:(nullable NSString *)filePath;
 + (NSDictionary *)preparedFileInfoAtDownloadDirectoryWithName:(NSString *)aFileName;
-/// This method will give user a chance to choice a download dir when default download dir be deleted or permission denied
-+ (void)preparedFileInfoAtDownloadDirectoryWithName:(NSString *)fileName completion:(void (^)(NSDictionary * fileInfo, BOOL isCustomFilePath))completion;
 
 /// Returns a new string made by appending to the receiver a suitable sequential number.
 ///
@@ -144,19 +131,18 @@ APPKIT_EXTERN NSString * const ZMFileInfoFileNameKey;
 - (NSString *)stringByAppendingFileSequentialNumberIfNecessaryUsingPredicateBlock:(BOOL (^)(NSString *proposalString))block;
 @end
 
-@interface NSMutableString (ZoomKit)
-- (void)mutableReplaceTWFlagEmoji;
-- (void)replaceNewlineAndParagraphWithString:(NSString *)string;
-@end
-
 @interface ZMHTMLStringAdjustment : NSObject
 @property (nonatomic, strong, nullable) NSColor *textColor;
 @property (nonatomic, assign) CGFloat paragraphSpacing;
+@property (nonatomic, assign) CGFloat listIndentPerLevel;
+@property (nonatomic, assign) CGFloat listParagraphSpacing;
 @property (nonatomic, assign) CGFloat fontSize;
 @property (nonatomic, assign) BOOL shouldRemoveLastNewlineCharacter;
 
 /// textColor = NSColor.zmPriTextColor
 /// paragraphSpacing = 0
+/// listIndentPerLevel = 20
+/// listParagraphSpacing = 12
 /// fontSize = 12
 /// shouldRemoveLastNewlineCharacter = NO
 + (instancetype)defaultAdjustment;

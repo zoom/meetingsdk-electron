@@ -27,7 +27,8 @@ extern "C"
 	 * @brief Switches ZOOM SDK domain.
 	 * @param new_domain The new domain to switch to.
 	 * @param bForce true to force the domain switch, false otherwise.
-	 * @return If the function succeeds, the return value is SDKERR_SUCCESS. Otherwise, this function returns an error.
+	 * @return SDKERR_FIPS_RESTART_REQUIRED if the target is Gov and enableFips was false at initialization.
+	 * Otherwise, SDKERR_SUCCESS on success or another error on failure.
 	 */
 	SDK_API SDKError SwitchDomain(const zchar_t* new_domain, bool bForce);
 	

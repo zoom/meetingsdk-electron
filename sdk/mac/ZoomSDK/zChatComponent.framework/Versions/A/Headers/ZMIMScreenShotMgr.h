@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <zChatBase/ZMIMScreenShotMgrProtocol.h>
+#import <ZoomUnit/ZMScreenShotItem.h>
 
 #define zoomIdentifier @"us.zoom.xos"
 

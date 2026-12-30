@@ -21,13 +21,18 @@
 #endif
 #include "zUIClient/zui_client_data_define.h"
 #include "cmmlib/CmmEmojiReactionDefine.h"
+#include "zPSApp/app/IPSContext.h"
 
-class ZUIClient_API CMeetingSettingDataModel : public IInitializable
+class ZUIClient_API CMeetingSettingDataModel
+    : public IInitializable,
+      public ps::IPSContextSink
 {
 public:
 
   static CMeetingSettingDataModel& GetInstance();
   static void ReleaseInstance();
+  // Call on the UI thread before PS teardown; does not create the settings model.
+  static void StopDeepfakeAutoStartSink();
   
   CMeetingSettingDataModel();
   ~CMeetingSettingDataModel();
@@ -37,6 +42,10 @@ public:
   virtual void initializeState() override;
 
   virtual void initializeStateHandler() override;
+
+  void OnDeepfakeAutoStartSettingChanged(CmmBool enable,
+                                         CmmBool locked,
+                                         CmmBool visible) override;
 
   zpref::zPolicyIds GetPolicyIds();
   void OnPolicyUpdated(zpref::zPolicyId policeId);
@@ -79,6 +88,8 @@ public:
   void UpdateHideMyVideoUI();
   void UpdateSelfViewDisplayModeUI();
   void UpdateHideNoVideoUI();
+  void UpdateAutoStartDeepfake();
+  void RegisterDeepfakeAutoStartSink();
 #if (defined BUILD_FOR_VDI) && (defined WIN32)
   bool IsVDISupportDualMonitor();
   ns_vdi::IVdiPluginCapacity* GetVDIPluginCapacity();
@@ -93,6 +104,8 @@ public:
   SwitchControl _autoJoinAudio;
   SwitchControl _enterFullScreenAuto;
   SwitchControl _autoStartMyNotes;
+  SwitchControl _autoStartDeepfake;
+  ps::IPSContext* deepfake_auto_start_context_ = nullptr;
 
   zui::State<bool> _showManageSelectedApps = false;
   zui::State<bool> _showSelectedZappOverview = true;
@@ -107,6 +120,7 @@ public:
   SwitchControl _keepParticipantNamesVisible;
   SwitchControl _showMeetingTimer;
   SwitchControl _showParticipantProfilePicInChat;
+  SwitchControl _meetingEventBringToFront;
   SwitchControl _showPMIOnMeetingTab;
   
   SwitchControl _keepMeetingControlsVisible;
@@ -212,6 +226,7 @@ public:
   SwitchControl _doNotAutoEndMeeting;
 
 private:
+  void UnregisterDeepfakeAutoStartSink();
   static CMeetingSettingDataModel* _instance;
   bool _ignore_update_limit_text = false;
 };

@@ -152,6 +152,8 @@ typedef NS_ENUM(NSInteger, ZMListViewAutoPreventDitheringPreference){
 @property (nonatomic, assign) BOOL useAutoresizing;//default is YES
 
 @property (nonatomic, assign) BOOL isEnableTrack;//default is NO
+/// Enables touch-click hover handling when tracking is enabled. Defaults to NO.
+@property (nonatomic, assign) BOOL touchToHover;
 @property (nonatomic, assign) NSInteger hoveredRow;
 
 @property (nonatomic, assign) NSInteger selectedRow;

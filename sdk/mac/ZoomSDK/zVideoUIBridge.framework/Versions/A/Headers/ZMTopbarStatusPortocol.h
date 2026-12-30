@@ -21,23 +21,23 @@ typedef NS_ENUM(NSUInteger, ZMTopbarItemType) {
     ZMTopbarItemTypeDisaster,
     ZMTopbarItemTypeIQ,
     ZMTopbarItemTypeTranscript,
-    ZMTopbarItemTypeSummary,
-    ZMTopbarItemTypeVoiceTranslation,
+    // Retired in 7.3.0: ZMTopbarItemTypeSummary,
+    ZMTopbarItemTypeVoiceTranslation = ZMTopbarItemTypeTranscript + 2,
 #ifdef ENABLE_ZAPP
     ZMTopbarItemTypeRTMS,
 #endif
     ZMTopbarItemTypeOnAir,
     ZMTopbarItemTypeRecording,
-    ZMTopbarItemTypeRecordAction,
-    ZMTopbarItemTypeLiveStream,
+    // Retired in 7.3.0: ZMTopbarItemTypeRecordAction,
+    ZMTopbarItemTypeLiveStream = ZMTopbarItemTypeRecording + 2,
     ZMTopbarItemTypeMediaStream,
     ZMTopbarItemTypeClinicalNote,
     ZMTopbarItemTypeWorkflow,
     ZMTopbarItemTypeAISalesAssist,
     ZMTopbarItemTypeBackstage,
-    ZMTopbarItemTypeWatchBackstagePresenting,
-    ZMTopbarItemTypeWatchLiveWebinarFeed,
-    ZMTopbarItemTypeArchive,
+    // Retired in 7.3.0: ZMTopbarItemTypeWatchBackstagePresenting,
+    // Retired in 7.3.0: ZMTopbarItemTypeWatchLiveWebinarFeed,
+    ZMTopbarItemTypeArchive = ZMTopbarItemTypeBackstage + 3,
     ZMTopbarItemTypeAppSignal,
     ZMTopbarItemTypeRemainTime,
     ZMTopbarItemTypeBilling,
@@ -65,23 +65,21 @@ typedef NS_ENUM(NSUInteger, ZMTopbarItemType) {
     ZMTopbarItemTypeGatewaysIcon,
     ZMTopbarItemTypePairZoomRoom,
     ZMTopbarItemTypeNewSimulive,
-    ZMTopbarItemTypeCertification,
-    ZMTopbarItemTypeMyNotes,
+    // Retired in 7.3.0: ZMTopbarItemTypeCertification,
+    ZMTopbarItemTypeMyNotes = ZMTopbarItemTypeNewSimulive + 2,
     ZMTopbarItemTypeAIConfig,
     ZMTopbarItemTypeMore,
     ZMTopbarItemTypeViewOptions,
-    ZMTopbarItemTypeSeperator,
-    ZMTopbarItemTypeSwitchCamera,
+    // Retired in 7.3.0: ZMTopbarItemTypeSeperator,
+    ZMTopbarItemTypeSwitchCamera = ZMTopbarItemTypeViewOptions + 2,
     ZMTopbarItemTypeBackToSharing,
 };
 
 typedef NS_ENUM(NSUInteger, ZMTopbarStyle) {
     ZMTopbarStyleInvalid = 0,
-    ZMTopbarStyleTopbar = 1 << 0,
     ZMTopbarStyleInfoBar = 1 << 1,
     ZMTopbarStyleMoreMenu = 1 << 2,
-    ZMTopbarStyleNewUIStyle = ZMTopbarStyleInfoBar|ZMTopbarStyleMoreMenu,
-    ZMTopbarStyleAll = ZMTopbarStyleTopbar|ZMTopbarStyleInfoBar|ZMTopbarStyleMoreMenu,
+    ZMTopbarStyleAll = ZMTopbarStyleInfoBar|ZMTopbarStyleMoreMenu,
 };
 
 /**
@@ -104,7 +102,6 @@ typedef NS_ENUM(NSUInteger, ZMTopbarStyle) {
 
 - (void)onTopbarRecordingShownChanged;
 
-- (void)showTopbarAppSignalTip;
 - (void)setTopbarRemainTime:(int)remainTime;
 - (void)updateTopbarRemainTimeView;
 - (void)showTopbarCameraControllerTip;

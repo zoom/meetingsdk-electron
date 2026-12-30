@@ -85,13 +85,11 @@ const version = ref()
 const joinRef = ref()
 const with_rawdata = ref(false)
 const disabled = ref(false)
-let demo_render_window: Window|null, demo_meeting_window: Window|null
+let demo_meeting_window: Window|null
 
 const meetingstatuscb = (meetingStatus: number, result: number) => {
   console.log('meetingstatuscb', meetingStatus, result)
-  if (demo_render_window && !demo_render_window.closed) {
-    demo_render_window.postMessage({ meetingStatus, result }, '*')
-  }
+  window.zoomElectronBridge.sendRawDataMeetingStatus(meetingStatus, result)
   if (demo_meeting_window && !demo_meeting_window.closed) {
     demo_meeting_window.postMessage({ meetingStatus, result }, '*')
   }
@@ -99,9 +97,6 @@ const meetingstatuscb = (meetingStatus: number, result: number) => {
     disabled.value = true
   } else {
     disabled.value = false
-    if (meetingStatus == ZoomMeetingStatus.MEETING_STATUS_DISCONNECTING && demo_render_window && !demo_render_window.closed) {
-      demo_render_window.close()
-    }
   }
 }
 
@@ -116,10 +111,7 @@ const startMeeting = () => {
       toastResult('please call SetPipeName interface to set pipe name')
       return
     }
-    let routeData = router.resolve({ 
-      path: '/rawdata'
-    })
-    demo_render_window = window.open(routeData.href, 'Rawdata', 'width=1000,height=900,nodeIntegration=yes,contextIsolation=no')
+    window.zoomElectronBridge.openRawDataWindow()
   }
 } 
 
@@ -134,14 +126,14 @@ const handleSetting = () => {
   let routeData = router.resolve({ 
     path: '/setting/general'
   })
-  window.open(routeData.href, 'Setting', 'width=700,height=900,nodeIntegration=yes,contextIsolation=no')
+  window.open(routeData.href, 'Setting', 'width=700,height=900')
 }
 
 const handleMeeting = () => {
   let routeData = router.resolve({ 
     path: '/meeting/meeting'
   })
-  demo_meeting_window = window.open(routeData.href, 'Meeting', 'width=1600,height=900,nodeIntegration=yes,contextIsolation=no')
+  demo_meeting_window = window.open(routeData.href, 'Meeting', 'width=1600,height=900')
 }
 
 onMounted(() => {

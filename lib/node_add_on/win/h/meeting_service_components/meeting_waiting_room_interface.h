@@ -178,6 +178,12 @@ public:
 	 * @return true indicates to support.
 	 */
 	virtual bool IsSupportWaitingRoom() = 0;
+
+	/**
+	 * @brief Gets the web setting for 'Hide meeting title for waiting room participants'
+	 * @return true if the setting is enabled. Otherwise, false.
+	 */
+	virtual bool IsHideMeetingTitleForWaitingRoomParticipantsEnabled() = 0;
 	
 	/**
 	 * @brief Determines if the attendee is enabled to enter the waiting room when joining the meeting.

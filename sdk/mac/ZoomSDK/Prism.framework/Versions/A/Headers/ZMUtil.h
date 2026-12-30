@@ -100,14 +100,13 @@ typedef enum
     ID_Turkish_Languate,
     ID_Indonesian_Languate,
     ID_Dutch_Languate,
-    ID_Swedish_Languate
+    ID_Swedish_Languate,
+    ID_Danish_Languate
 } ID_CLIENT_LANGUAGE;
 
 @interface ZMUtil : NSObject
 
-//change key event to mouse event, change menu location
-+ (NSEvent*)zmEventWithEvent:(NSEvent*)inOldEvent newLocation:(NSPoint)inNewLocation;
-//+ (ID_CLIENT_LANGUAGE)getCurrentLaguageIdentifer;
++ (ID_CLIENT_LANGUAGE)getCurrentLaguageIdentifer NS_SWIFT_NAME(getCurrentLaguageIdentifer());
 + (NSString*)getCurrentLaguageCode;
 
 @property (class, readonly) NSString *currentLaguage;
@@ -123,27 +122,23 @@ typedef enum
 +(CGFloat)heightForWidth:(CGFloat)inWidth attributeString:(NSAttributedString*)inAttString;
 +(CGFloat)widthForHeight:(CGFloat)inHeight attributeString:(NSAttributedString*)inAttString;
 +(NSSize)sizeForWidth:(float)width height:(float)height attributeString:(NSAttributedString*)inAttString;
-+ (NSSize)threadSafe_sizeForWidth:(CGFloat)width height:(CGFloat)height attributedString:(NSAttributedString *)attributedString;
-+ (NSString*)clipString:(NSString*)string limitHeight:(CGFloat)limitHeight limitWidth:(CGFloat)limitWidth attribute:(NSDictionary*)attr isMyNote:(BOOL)isMyNote;
-+ (NSMutableArray*)parseHTTPURLs:(NSAttributedString*)inMsg;
 
 #pragma mark - window level
-//+ (NSInteger)getNormalWindowLevel;//0
-//+ (NSInteger)getFloatingWindowLevel;//3
-//+ (NSInteger)getModalPanelWindowLevel;//8
-/// solve web input cover the keyboard input window
-//+ (NSInteger)getWebViewWindowLevel;//20
-//+ (NSInteger)getPopUpWindowLevel;//97
-//+ (NSInteger)getPopUpMenuLevel;//99
++ (NSInteger)getNormalWindowLevel NS_SWIFT_NAME(getNormalWindowLevel());
++ (NSInteger)getFloatingWindowLevel NS_SWIFT_NAME(getFloatingWindowLevel());
++ (NSInteger)getModalPanelWindowLevel NS_SWIFT_NAME(getModalPanelWindowLevel());
++ (NSInteger)getWebViewWindowLevel NS_SWIFT_NAME(getWebViewWindowLevel());
++ (NSInteger)getPopUpWindowLevel NS_SWIFT_NAME(getPopUpWindowLevel());
++ (NSInteger)getPopUpMenuLevel NS_SWIFT_NAME(getPopUpMenuLevel());
++ (BOOL)isValidEmail:(NSString * _Nullable)email NS_SWIFT_NAME(isValidEmail(_:));
++ (NSRect)getScreenCoordinatesRectForView:(NSView * _Nullable)view NS_SWIFT_NAME(getScreenCoordinatesRectForView(_:));
++ (BOOL)isContainEmail:(NSString * _Nullable)email NS_SWIFT_NAME(isContainEmail(_:));
++ (void)parseEmails:(NSMutableAttributedString * _Nonnull)textContent NS_SWIFT_NAME(parseEmails(_:));
++ (void)cleanPasteboard NS_SWIFT_NAME(cleanPasteboard());
 
-+ (NSData*)getPicPreviewDateWithPath:(NSString*)filePath;
-+ (NSString *)getFileIntegrationTypeString:(NSInteger)fileIntegrationType defaultRetString:(NSString*)ret;
 + (NSComparisonResult)compareVersionString:(NSString*)string1 with:(NSString*)string2;//ZOOM-68189
 + (BOOL)recreateSymbolicLinkForLib:(NSString*)libName inPath:(NSString*)path error:(NSError **)error;//ZOOM-68189
 + (BOOL)recreateSymbolicLinkForLib:(NSString*)libName mainPath:(NSString *)mainPath inPath:(NSString*)path error:(NSError **)error;
-+ (NSSize)calculateAttributeString:(NSAttributedString *)string maxWidth:(CGFloat)maxWidth textContainer:(NSTextContainer *)textContainer isBotFieldMessage:(BOOL)isBotField;
-+ (NSSize)calculateAttributeString:(NSAttributedString *)string maxWidth:(CGFloat)maxWidth textContainer:(NSTextContainer *)textContainer;
-+ (NSSize)calculateAttributeString:(NSAttributedString *)string maxWidth:(CGFloat)maxWidth textContainer:(NSTextContainer *)textContainer maxLine:(NSInteger)maxLine;
 
 #pragma mark - draw elements
 //ZOOM-72640 RTT

@@ -695,6 +695,38 @@ public:
 
 		fn->Call(context, global, argc, argv);
 	}
+	virtual void onAudioSharingStatusChanged(ZNZoomSDKSharingSourceInfo shareInfo)
+	{
+		if (ZoomNodeSinkHelper::GetInst().onAudioSharingStatusChanged.IsEmpty())
+			return;
+
+		auto isolate = v8::Isolate::GetCurrent();
+		v8::HandleScope scope(isolate);
+		auto context = isolate->GetCurrentContext();
+		auto global = context->Global();
+
+		v8::Local<v8::Object> node = NodeWrapUtil::CreateSharingSourceInfoObject(isolate, shareInfo);
+		v8::Local<v8::Value> argv[1] = { node };
+		auto fn = v8::Local<v8::Function>::New(isolate, ZoomNodeSinkHelper::GetInst().onAudioSharingStatusChanged);
+
+		fn->Call(context, global, 1, argv);
+	}
+	virtual void onFailedToShareAudio(ZNZoomSDKSharingSourceInfo shareInfo)
+	{
+		if (ZoomNodeSinkHelper::GetInst().onFailedToShareAudio.IsEmpty())
+			return;
+
+		auto isolate = v8::Isolate::GetCurrent();
+		v8::HandleScope scope(isolate);
+		auto context = isolate->GetCurrentContext();
+		auto global = context->Global();
+
+		v8::Local<v8::Value> node = NodeWrapUtil::CreateSharingSourceInfoObject(isolate, shareInfo);
+		v8::Local<v8::Value> argv[1] = { node };
+		auto fn = v8::Local<v8::Function>::New(isolate, ZoomNodeSinkHelper::GetInst().onFailedToShareAudio);
+
+		fn->Call(context, global, 1, argv);
+	}
 	/**
 	 * @brief Callback when the video sharing quality has changed.
 	 * @param quality The new quality in effect.
@@ -1962,6 +1994,25 @@ public:
 		node->Set(context, v8::String::NewFromUtf8(isolate, "content", v8::NewStringType::kInternalized).ToLocalChecked(), v8::String::NewFromUtf8(isolate, zs2s(reminderContent.content).c_str(), v8::NewStringType::kInternalized).ToLocalChecked());
 		node->Set(context, v8::String::NewFromUtf8(isolate, "is_blocking", v8::NewStringType::kInternalized).ToLocalChecked(), v8::Boolean::New(isolate, reminderContent.is_blocking));
 		node->Set(context, v8::String::NewFromUtf8(isolate, "actionType", v8::NewStringType::kInternalized).ToLocalChecked(), v8::Integer::New(isolate, (int32_t)reminderContent.actionType));
+		if (reminderContent.handlerId != 0)
+		{
+			if (!node->Set(context, v8::String::NewFromUtf8(isolate, "handlerId", v8::NewStringType::kInternalized).ToLocalChecked(),
+				v8::Integer::NewFromUnsigned(isolate, reminderContent.handlerId)).FromMaybe(false))
+				return;
+		}
+
+		if (reminderContent.type == ZNTYPE_MULTI_DISCLAIMER ||
+			reminderContent.type == ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER)
+		{
+			auto types = v8::Array::New(isolate);
+			for (uint32_t i = 0; i < reminderContent.multiReminderTypes.size(); ++i)
+			{
+				if (!types->Set(context, i, v8::Integer::New(isolate, (int32_t)reminderContent.multiReminderTypes[i])).FromMaybe(false))
+					return;
+			}
+			if (!node->Set(context, v8::String::NewFromUtf8(isolate, "multiReminderTypes", v8::NewStringType::kInternalized).ToLocalChecked(), types).FromMaybe(false))
+				return;
+		}
 
 		int argc = 1;
 		v8::Local<v8::Value> argv[1] = { node };

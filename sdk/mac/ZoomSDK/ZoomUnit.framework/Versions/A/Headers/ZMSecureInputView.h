@@ -5,7 +5,16 @@
 //  Created by Davies Zhao on 2025/6/6.
 //
 
-#import <ZoomKit/ZoomKit.h>
+#import <ZoomUnit/zoom_client_conf.h>
+#import <Prism/Prism.h>
+#import <ZoomUnit/ZPBundleHelper.h>
+#import <ZoomUnit/ZMProductBuildMgr.h>
+#import <ZoomUnit/ZMAppProtocol.h>
+#import <ZoomUnit/ZMPkgAuthHelper.h>
+#import <ZoomUnit/ZMMessagePort.h>
+#import <ZoomUnit/ZPLogHelper.h>
+#import <ZoomUnit/NSView+ZoomUnit.h>
+#import <ZoomUnit/NSBundle+ZoomUnit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

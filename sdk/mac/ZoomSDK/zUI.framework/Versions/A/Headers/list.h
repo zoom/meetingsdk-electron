@@ -48,13 +48,11 @@ public:
    * )
    * @endcode
    */
-  template<typename... Views,
-           typename = typename std::enable_if<std::conjunction<std::is_base_of<View, std::decay_t<Views>>...>::value>::type>
-  List(Views&&... views)
+  List(std::initializer_list<View> views = {})
     : View(View::Type::List, [this]() { return BuildList(); })
   {
-    int dummy[] = { 0, (AddChildView(views.GetViewNode()), 0)... };
-    static_cast<void>(dummy); // Prevent unused variable warning
+    for (const auto& view : views)
+      AddChildView(view.GetViewNode());
   }
 
   /**
@@ -120,56 +118,5 @@ private:
   std::function<std::shared_ptr<View>(zui::any& cellData, size_t index)> _cellFactory;
 };
 
-namespace p
-{
-
-  // List-specific pipe modifiers
-  class ZUI_API listCell : public PipeModifier
-  {
-  public:
-    explicit listCell(const std::function<std::shared_ptr<View>(zui::any& cellData, size_t index)>& cellFunc);
-    ~listCell();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API listCellHeight : public PipeModifier
-  {
-  public:
-    explicit listCellHeight(float cellHeight);
-    ~listCellHeight();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API listCellPadding : public PipeModifier
-  {
-  public:
-    explicit listCellPadding(const Layout::EdgeInsets& cellPadding);
-    ~listCellPadding();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace list {
-        using zui::p::listCell;
-        using zui::p::listCellHeight;
-        using zui::p::listCellPadding;
-      }
-    }
-  }
-
-} // namespace p
 
 }

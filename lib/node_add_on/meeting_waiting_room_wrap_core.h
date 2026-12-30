@@ -12,6 +12,7 @@ public:
 	void SetSink(ZNativeSDKMeetingWaitingRoomWrapSink* pSink);
 
 	bool IsSupportWaitingRoom();
+	bool IsHideMeetingTitleForWaitingRoomParticipantsEnabled();
 	bool IsWaitingRoomOnEntryFlagOn();
 	ZNSDKError EnableWaitingRoomOnEntry(bool bEnable);
 	ZNList<unsigned int> GetWaitingRoomList();

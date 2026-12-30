@@ -19,9 +19,6 @@ NS_ASSUME_NONNULL_BEGIN
                                  actualCharIndex:(NSInteger * _Nullable)actualCharIndex;
 - (NSTextAttachment*)textAttachmentWithCharIndex:(NSInteger)charIndex;
 - (NSRect)rectOfCharacterAtIndex:(NSUInteger)charIndex;
-- (NSRect)rectOfCharacterWithRange:(NSRange)charRange;
-
-+ (void)changeGifCellMethod;
 
 - (void)selectFromPoint:(NSPoint)fromPoint toPoint:(NSPoint)toPoint;
 

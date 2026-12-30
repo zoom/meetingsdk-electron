@@ -9,7 +9,6 @@
 #import <Foundation/Foundation.h>
 #import <zVideoUIBridge/ZMBaseHelper.h>
 #import <ZoomUnit/ZoomUnit.h>
-#import <ZoomKit/ZoomKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -61,6 +60,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isAllowParticipantRename;//ZOOM-68095
 - (void)setAllowParticipantRename:(BOOL)allow;//ZOOM-68095
 - (BOOL)isHostRenameWaitingRoomAttendeesEnabled;
+- (BOOL)isHostRenameAttendeesInMeetingDisabled;
 
 - (BOOL)isAllowAttendeeRaiseHand;//ZOOM-15291
 - (BOOL)isAttendeeVideoControlFollow;//ZOOM-15291
@@ -187,7 +187,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)needPromotePotentialSecurityIssueDialog:(NSString *)messageId needShowCheck:(BOOL *)needShow;
 - (void)setAlwaysTrustFileSender:(NSInteger)senderId alwaysTrust:(BOOL)alwaysTrust;
 
-- (NSInteger)getConfStatus;//CONF_STATUS
+- (NSInteger)getConfStatus;//legacy, returns zm::ConfMgrStatus value
+- (NSInteger)getConfMgrStatus;//zm::ConfMgrStatus
+- (NSInteger)getConfInstStatus;//zm::ConfInstStatus
 
 - (BOOL)isE2EMeetingPQCProtected;
 - (nullable NSString *)getE2EELearnMoreLink;

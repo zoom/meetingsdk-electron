@@ -6,44 +6,121 @@
 	<dict>
 		<key>Resources/Info.plist</key>
 		<data>
-		3rge7nFsbMTsIE7Ex2nmk+XPCtw=
+		jQ0PAsWAn8C9fa+7a8+zNPIS7V4=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Headers/IZMAICPlusMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Us2L3F4K/F6MQIMkLhBllECTiFLoEG6wdl8weaCSVMk=
+			</data>
+		</dict>
+		<key>Headers/IZMAIMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tluCiVlhqTPXoU8fhlpSKyHFCoAYYhUy3mheBZngKIQ=
+			</data>
+		</dict>
+		<key>Headers/IZMAppSignalMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			azIvOBeMthYDh9PZUONMTJ9jC+DRJL5tLkjcSDB5aWs=
+			</data>
+		</dict>
 		<key>Headers/IZMAuxUIMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CVjxJTHk+RxAWLwvEUCt5wcTAoaq+DBkeoyqifMU4A8=
+			GD7HDMWUSyMewYge7Wpz111LsD3Donaid5cFVRr2UWM=
+			</data>
+		</dict>
+		<key>Headers/IZMAvatarMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			si58xvfBVPLCyxSVfQjCbq7gvJacFNWnmnhsU2J3p7Q=
+			</data>
+		</dict>
+		<key>Headers/IZMBRTransformMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			s/mRzaDwmsVS8YXqfs6mEjRWH7836WsDI3bhlx57yys=
+			</data>
+		</dict>
+		<key>Headers/IZMBSScreenViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pP9iOnw6z8ebi21S23Z78qcWT+ngBaBZlGlkbkXGKlM=
+			</data>
+		</dict>
+		<key>Headers/IZMBackStageViewMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7W9Wfz0zn3Tr8geV9Yg34EDqcpd72cP2hYLN73JCPsY=
+			</data>
+		</dict>
+		<key>Headers/IZMBandWidthLimitMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ClmQy0GywpTLMqcerkZ5QsYu6CmPRVXPI7oSQSjDrDo=
 			</data>
 		</dict>
 		<key>Headers/IZMBreakoutRoomMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3ELb5yXZKa27FKGLECqhjV+UTxjaXHIuezzya9hm9/E=
+			sU5pCSnYTNhRBoMMAIVxESNLAaz8Z7+okzZOn0xyQN8=
 			</data>
 		</dict>
 		<key>Headers/IZMClosedCaptionMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uUAX3H3wchy6Y/5M0ElkCe1Vs6LjX7qzB6vROxl3JDE=
+			iarHIuTbaMUmIkraKiHr9u+bEtdSEB/UYbHVqzfqI9A=
 			</data>
 		</dict>
 		<key>Headers/IZMConfReactionsMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			A4lsYcAb1vw2se4pwCZb7wNrp4MoGS7fnVwP1gfT9oM=
+			kdqcaZVACET42UuylmaQFjPtcUHEcton+BL0JJlXez8=
 			</data>
 		</dict>
 		<key>Headers/IZMConfTipMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3UYhnmP0YBxaN/ZOvp1MmgzXZ1zvI04Whpjqp7pDvtE=
+			+nGyDSET8bXfVD3mAZVubbbwO8qcCJ7bAdV0L6P+0iI=
+			</data>
+		</dict>
+		<key>Headers/IZMCountDownMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iDI+AIEbRk/rQjPOKPI+4086elILKKTkPqsSARWoFKw=
+			</data>
+		</dict>
+		<key>Headers/IZMDialInPadMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HlMlaH789v1W/EsV4I8hgA/I/lYW3utm+XdxuPtc+00=
+			</data>
+		</dict>
+		<key>Headers/IZMExtendMeetingMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PtWwZDLF3r1ndhKlA+V0QUXqFC4WzHjAQlAfAExiqDw=
 			</data>
 		</dict>
 		<key>Headers/IZMFeatureInitiator.h</key>
@@ -51,6 +128,13 @@
 			<key>hash2</key>
 			<data>
 			u1N/ZQofe5JcUCtMi2MWRA8yn1VxPRr8gn7EAK8zXGU=
+			</data>
+		</dict>
+		<key>Headers/IZMFilePickerAppMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			k18hehqZNY+Gjgj2WxlpXl7llMuPDaInjvnp4jX/V60=
 			</data>
 		</dict>
 		<key>Headers/IZMFitBar.h</key>
@@ -71,21 +155,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5nTgVr7qmcHlisYHtJu0u1pIbhsi14myLHogqwkUifI=
+			sSdhlDhcQEDwnKdfp8TFnzbnmB/gmVU5dcwNgYjYaIo=
 			</data>
 		</dict>
-		<key>Headers/IZMGreenRoomMgr.h</key>
+		<key>Headers/IZMFloatingVideoMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MENy2+FVvKH/rHU73EH0QJXpzhxBKUpTxRpBRyW0ifM=
+			4OX/Rmk1c/dWfu60hriPbJwwXHEdvUWyJ13t2HzccNc=
+			</data>
+		</dict>
+		<key>Headers/IZMGRMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lemOKynt3w+3DoLF+WqVAuEsX8l2TmFWOvZ+ag0kJF0=
+			</data>
+		</dict>
+		<key>Headers/IZMGRWelcomeMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NAWb5EhKood6YtnEhJgInLDS/u3uCBjv2WEeEIzh72M=
+			</data>
+		</dict>
+		<key>Headers/IZMIncomingStreamMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TGOqcsZK90/yeYvEIH4ZbzSjx7YcdngnzmX4/p41zPo=
 			</data>
 		</dict>
 		<key>Headers/IZMLeaveMeetingMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Mn1FicMf4YWQZ9YOS9w6mmhs9cODi+/zsuzgOuwFNgk=
+			B/puFhr2NxjNvSETDPhqlSzF7YGHQOPAZ2wzWT41fRY=
 			</data>
 		</dict>
 		<key>Headers/IZMLipsyncMgr.h</key>
@@ -93,6 +198,13 @@
 			<key>hash2</key>
 			<data>
 			bnqw0Rp1EseITOXXo9fPOPTueezMeI2YePXT+sSlgt4=
+			</data>
+		</dict>
+		<key>Headers/IZMLiveStreamIndicatorView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			z/nM/H2MGJGMGMqqx527ss5DzlWSekW5WoGCJaLoKk8=
 			</data>
 		</dict>
 		<key>Headers/IZMLiveStreamToLobbyMgr.h</key>
@@ -106,7 +218,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZqqSLKGyPCMiKugveuqXVUMDCV9BVdVKHMkEkfzRIQE=
+			9FiX/SnwAk5dVBYxysEeSbHCESqqSwFNBl/dBapsonM=
 			</data>
 		</dict>
 		<key>Headers/IZMMTAIAccessibleMgr.h</key>
@@ -123,11 +235,25 @@
 			idmmZRUVXLn1rT9rcTyqYmbjZVoec+/17ZKSaK9Szdo=
 			</data>
 		</dict>
+		<key>Headers/IZMMTActiveVideoMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rBwNQ5BNxnKxhWPi9fRza55B7TTFwc0RXz+Uc1um+Ig=
+			</data>
+		</dict>
+		<key>Headers/IZMMTAlertMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+q2il71qpqO2IUcD/jS4xKif5Za0aQUO36PC8ziCBvU=
+			</data>
+		</dict>
 		<key>Headers/IZMMTAnnotationEventProtocol.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			h/nP9IrR5CNkZtDCHo/MhcMKr5vapteWdxhxn3bY71k=
+			13pgfWzsu5I6/qnbC/pf+thdnguoF7MIoAusZNDCuqw=
 			</data>
 		</dict>
 		<key>Headers/IZMMTArchiveMgr.h</key>
@@ -141,7 +267,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			o7x2+NZiq+Yxj+yamWVBodBvXbnqOd7db5Vav9m038E=
+			qfBhW/Yzu4P9DX/cQByXtNtZYu6yrVLMieLUPdbNK2I=
+			</data>
+		</dict>
+		<key>Headers/IZMMTAudioControlMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			InekeQ/eBYaDRO27HR0aSWK/1xyqF7fNq9ybFsdHO1A=
+			</data>
+		</dict>
+		<key>Headers/IZMMTAudioDeviceTester.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AqPDEDdJ6are1xhgnIWYEm1d3gIuiSHB1lX5NZMOGW4=
 			</data>
 		</dict>
 		<key>Headers/IZMMTAudioMgr.h</key>
@@ -179,6 +319,13 @@
 			vj4H0BbFgT3w/N2VMigbD5VAnWzFYHeFKtPu3LoRne4=
 			</data>
 		</dict>
+		<key>Headers/IZMMTBillingBtnController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7X7VPLc7UY8eM4L2eTMgICzxnbNMSpqBU/Ro3ueTKic=
+			</data>
+		</dict>
 		<key>Headers/IZMMTBillingMgr.h</key>
 		<dict>
 			<key>hash2</key>
@@ -190,14 +337,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			obJw0axJ8xizj5Tolk/WuhZeg8Y1qIqWwppLDUtIjrg=
+			QQzomWVACLO15cyVZJv++yrxaD6lUCy6xK4P5Ues/Dg=
 			</data>
 		</dict>
 		<key>Headers/IZMMTBreakoutSessionMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JIm+vskzQWr3HN693lLwmMT5VuLsjMjH+8Sm/O0IIGQ=
+			VOBOCY3ZdqRTLwZnJ87MQQ+bgh8AA3b4kRZjcVqSGC0=
 			</data>
 		</dict>
 		<key>Headers/IZMMTCCChangeLanguageView.h</key>
@@ -218,49 +365,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			uib35ZnzOwFAKL9nfz3N7wm48Y5Zp68yjTyzcEK1xQA=
+			VmAQTpv2FeREacMK/ArhGegturhhFdSYuyxk/0ybL8Q=
+			</data>
+		</dict>
+		<key>Headers/IZMMTCertificationsMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6Tu+RyG/ibHvYZbYOGalhQhWVZyajHfT1VbEcFGVcuE=
 			</data>
 		</dict>
 		<key>Headers/IZMMTChatMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Nu6eM4NIkucHNwkU6YeqQaQQ+pdcMDPa70AUSj/XzqA=
+			TWZrh7qQHSIvZBxAD0iuzfFP7icOMRKUVHYJC67fiP0=
 			</data>
 		</dict>
 		<key>Headers/IZMMTClinicalNoteMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/F3CQ6AAGlfExbN+j3R83vvcKd6w1gg4xF+g0VPmxvc=
+			odD/j7c54n/aZKSh1zUta9Ndz8O3uSjWmJ1+YP+NHsw=
 			</data>
 		</dict>
 		<key>Headers/IZMMTClipsShareMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9a2bIqedyHFEzEa1+wyTpE+AMMY6kB0t+HM+l9TRjtw=
+			UL2qoku8Xr0JLCIVfOYMQ+YtGeW2OxV38041MVVN57o=
 			</data>
 		</dict>
 		<key>Headers/IZMMTCoachMarkMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eNJR2W7Hrp4dZ6ODU5ohB7Qf5EDq4i577dbF9T6ObPM=
+			CeMBH/oWWRc89qg1H5LUVWS9MtaQ6EcWHAGLqVuTI8o=
+			</data>
+		</dict>
+		<key>Headers/IZMMTCompanionMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2NRrNQGWqTsoSrtyoVeQ1ou8c6nIc8SXUeE/DXc4Q/I=
 			</data>
 		</dict>
 		<key>Headers/IZMMTCompanionZEMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			95TWzZK2lm0BTT4azg+DutS6Hg5rON0AkDzFYE6t2GU=
-			</data>
-		</dict>
-		<key>Headers/IZMMTConsolidatedDisclaimerMgr.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			/SIFjwxFN7e42b++0IWefA/WEnT/rbtMrZ+uRtlNF+8=
+			9ystUi/6KGL8FmCrg3Jt+a6Jn+u3N/T3rRe8O7dk4go=
 			</data>
 		</dict>
 		<key>Headers/IZMMTCustomSharePort.h</key>
@@ -274,21 +428,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q+o72WFdzhOHcUwfsdAgZWPEDU+4eyW1hnOBoQ/0eyI=
+			QxcmAsYqi/OhXMgMqtW0H24+mWaDYR4T669IQtPVbXk=
+			</data>
+		</dict>
+		<key>Headers/IZMMTDeepfakeMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			i+Bkduj7R4gyfIaQ0uKx7y5E/kcsWGKtGImI5Z6AHTU=
+			</data>
+		</dict>
+		<key>Headers/IZMMTDirectShareStateMirror.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+qDJ0m7i3cHnzs4PrYm/KoY5WaU+QU7ajZZtR8ISic0=
+			</data>
+		</dict>
+		<key>Headers/IZMMTDisclaimerMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n1a34duhjCTWv98jgEkSfSjxdL31ewI0mEiRCSp5cJ0=
 			</data>
 		</dict>
 		<key>Headers/IZMMTDocMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			NDg/qifTXfz31m88FDwV/onSzs3aO2Zai7Q1N3HWFDI=
+			u7BQ1EmXFzv3JI5mZVMtEhWVL/EkJEK/Zt2TUOIG3sU=
 			</data>
 		</dict>
 		<key>Headers/IZMMTDynamicViewMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sjWNJlDHkdC7IpysU1B1HcqnYHwOY2uyfP0hMsHVKKk=
+			Xq/A5SrWyNCFELAc7MI8XhjGD+SQTATjdT8lDVXXy94=
 			</data>
 		</dict>
 		<key>Headers/IZMMTEventV2Tracker.h</key>
@@ -302,56 +477,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			G6iYBme7/LMfCYDl2n+eZe5nYnkN7O50Stg5PS5/7Pw=
+			1mZXffDB3R+Hag0/MxvooJK0E2mBOxctsy/N65nOQoQ=
+			</data>
+		</dict>
+		<key>Headers/IZMMTFeedbackCountView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			H2r8k5PlrQ/hiP0ZG4Y3sku4YIOD2q+Kp/teZ+5KMBA=
 			</data>
 		</dict>
 		<key>Headers/IZMMTGalleryPlusMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			r+JyT4q3hEVz2JNExBXU9DFCtSBS5/pFWKewGMILtd4=
+			geF4xrGQ7ol1WqJD0lQsmjIi225GY4jK8qpP1EoHTu4=
+			</data>
+		</dict>
+		<key>Headers/IZMMTGiftMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gWUG7iUcMOGF4Flr1hY+mxXl0H6eXAHOOqIzE4u+U1Y=
 			</data>
 		</dict>
 		<key>Headers/IZMMTGroupMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7ljLxu05SW4HD8OV/OuoclYQqCSSNjSLPCiyCtzFFmw=
+			FezFSY8I6cdGgrlkPdd5ZgAbzQ7jJ9QORUddPKPCCrI=
 			</data>
 		</dict>
 		<key>Headers/IZMMTHostToolMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1938v7mrtvv7bPl1EHrhZYFjf1O4CMJnZxU4w5/p834=
+			fFHn8gVvZrFoKaqUmzUkCw2/NNRBXzeB7DFfAqc9w6c=
 			</data>
 		</dict>
 		<key>Headers/IZMMTIQMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			c3SAwzHwU/h2tSqIgzbpz0BGN+BbC8ccgrAFnWC12yE=
+			N+W3qOkzWfoU7s8QQGRYJcAhZ57mO5PeJQkKo7RS27I=
 			</data>
 		</dict>
 		<key>Headers/IZMMTImprovedCompanionMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			quXeYySkCoDoF5LvUse6skjkTiZ9INjcTV4Qls64Yoc=
-			</data>
-		</dict>
-		<key>Headers/IZMMTInterpretExMgr.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			zsEp3UkySMKDT1ytafmdSnVuTRwOUZC8Dr4aV3W9LYM=
+			+C0IDcCgV84GjQb9F9V5eKIAqVIVCwOA03VElD/t84U=
 			</data>
 		</dict>
 		<key>Headers/IZMMTInterpretationMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2Mjm5ZgRX89Vy1FUSvqt9Aro4cguwVD8G9aLKV9zf+Q=
+			bYGYKxVgWSHEtjy6byvF4tmzWUatSUdx+puOe+iXNuM=
+			</data>
+		</dict>
+		<key>Headers/IZMMTJoinMeetingMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DebiS+kW/cbeYRyZ9J3oo+MBOFERm7sTViZ0l+U9HKI=
 			</data>
 		</dict>
 		<key>Headers/IZMMTLiveStreamMgr.h</key>
@@ -361,11 +550,32 @@
 			5U158DkN7VzW6JUzqkE2Z56YhQJucN1rLcBzGg9MsL0=
 			</data>
 		</dict>
+		<key>Headers/IZMMTMediaStreamDisclaimerMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fS/tvfB3B7PjD2Uaoqh8Ei96JQwi5nlxbianbve4TgU=
+			</data>
+		</dict>
 		<key>Headers/IZMMTMediaStreamMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yoLk5YpK/MdTHqBdZgyCa1NRB3ih6jZ4PPGE5aptXcI=
+			i3H4nuKfiwu2IfJ1O5R15CsK3utGGEOAZ5m+Kw6apVA=
+			</data>
+		</dict>
+		<key>Headers/IZMMTMeetingInfoMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oAhlbMhHh/a6u/5wd8yneJMPl1tyZ3c6iUAxRiFkopY=
+			</data>
+		</dict>
+		<key>Headers/IZMMTMergeMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5rDz86djwZqubkn9sl3KFSojrcHEPdf5E1U8W4W6/Uw=
 			</data>
 		</dict>
 		<key>Headers/IZMMTMiniViewMgr.h</key>
@@ -386,14 +596,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AO4j9SS+CxvUVtHzNJZpkd8U9trI+rUAyuBPQXWqaVs=
+			D5rv64V/Mhf63XVTGQG6/z5SCcmc2FKILcQW+y5qghc=
 			</data>
 		</dict>
 		<key>Headers/IZMMTNewMeetingInfoMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Od4KW5WYW4/dXnPDUdOGxLCGrJeGUb9+olnYrlqfGHw=
+			YrYLXTQmyVVAj569o14WSTQIBT6cpGBcHcYiwbJMsOw=
 			</data>
 		</dict>
 		<key>Headers/IZMMTNotesMgr.h</key>
@@ -414,7 +624,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Cu3o4TWD87sq14u8X/xeqxIHElfXQdxChObPolVzbvU=
+			Xdhd7fj0tPPKKjh79gOrrAhghMxCeNjI79FDW76zT2A=
 			</data>
 		</dict>
 		<key>Headers/IZMMTPolicyUpdateProtocol.h</key>
@@ -428,7 +638,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F6TQHsdWG8BZklWxkKXoj9nXp9gMq14EQ1Xd/YsQUy4=
+			1OLbSYcBXKZ0PJr12eUqD9bvEh0n4kmZMs9htD6jCYY=
 			</data>
 		</dict>
 		<key>Headers/IZMMTPracticeMgr.h</key>
@@ -442,7 +652,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			9W9cGkC2iRZz7RhIQMOqEdt7832eUNa6PaYBHyi8Qf8=
+			tCFzYNQBD7XR89HJ6JaJRqvcR/mCou7WZXjiXnrYj88=
+			</data>
+		</dict>
+		<key>Headers/IZMMTProctoringSharingMainView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			llVvMaccxQVjVTwfdJgC+kpluY3Nk2/5wRDPN6uGWPM=
+			</data>
+		</dict>
+		<key>Headers/IZMMTProctoringSideBySideSharingViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1nC03ln64bUaxkyfdyGOLgoF4y69S7ekXn86iSpP+KU=
 			</data>
 		</dict>
 		<key>Headers/IZMMTProductionStudioViewController.h</key>
@@ -459,11 +683,39 @@
 			xvBGwAZbkMK9eqS5n/WNzPgy94llU6xdsBaQTBtQaSo=
 			</data>
 		</dict>
+		<key>Headers/IZMMTRecordingLayoutAdapter.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			swRrPIS3sbEm1FmdWLZqdYmy1Icy3bZMgoVs+dZGMCo=
+			</data>
+		</dict>
 		<key>Headers/IZMMTScreenResolutionMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KLssmtOyqrvLQlr2X0s0CKV5zW/EZSB+0/IStqhjReg=
+			kFla0RC1DyiQT9FVfeo9LMW4cwCbbnjP82AsbTNMuY8=
+			</data>
+		</dict>
+		<key>Headers/IZMMTSelectShareMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			E9+BbjIO8vM2p9sR3VtBKcHWeF6nrknsFd2rvp2XI4Q=
+			</data>
+		</dict>
+		<key>Headers/IZMMTSendSlideViewMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0/62XjJMWqSaoxr74ewwXKwHVpIhnJphhpvQZsEvhGU=
+			</data>
+		</dict>
+		<key>Headers/IZMMTServiceHubMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3X2a3qeosQKzxZUQQFg1zZxcCDMS511t+9RC74QOVgs=
 			</data>
 		</dict>
 		<key>Headers/IZMMTSessionLifeMgr.h</key>
@@ -477,21 +729,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZAR5njq25nsrVmaj3bG58rhy1zhgSDKu0tqU9H65Cgw=
+			GAetF9PV1YoVb1/gY6QRSnVSCdG+bX/dajx+fXEGZNI=
+			</data>
+		</dict>
+		<key>Headers/IZMMTShareSelectFileListMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VvT9fSacB372pu1S0ZtCBa4MXcHB7X4fWC0YOXypLMY=
+			</data>
+		</dict>
+		<key>Headers/IZMMTShareSlideMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DTxX8vksUB5HjjceQgB/h5WcWly2Q4nj3xte5NJGLQs=
+			</data>
+		</dict>
+		<key>Headers/IZMMTShareTabSpotlightMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FpCaOpr8SkEIphUeRcYQLfo/PXGvt/cwc88wsdyo2h0=
 			</data>
 		</dict>
 		<key>Headers/IZMMTShareViewMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HtOOVxUmLRnHd6SdddUEcGO+OQkByAaYOLFSl8XZU8Y=
+			RPe/ZVr2snep0gwKBev1kgWcOfnBKqj+qEOznghQoAA=
 			</data>
 		</dict>
 		<key>Headers/IZMMTSharingViewController.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vtOBT87/1WASZEjx+xRxxlXAsvp+Yq9N/Fby+VkdRhc=
+			QLcZVn1O88SC0qE8nzGHLbNXLj8G6Ts6oxU7pchgcYU=
 			</data>
 		</dict>
 		<key>Headers/IZMMTShortcutMgr.h</key>
@@ -501,11 +774,25 @@
 			3JXbsMr1f/Ri2TTdlCQbLPG5GP9CB3QJlXmq3vT0ZIU=
 			</data>
 		</dict>
+		<key>Headers/IZMMTSideBySideSplitDivider.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/2OKIjwvEBrUdE2MVPENyVgJydkLVdbNnQIsKESOKq4=
+			</data>
+		</dict>
 		<key>Headers/IZMMTSidePanelMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			6AFDwnBDoXRcvxGQuqgg5M5tNb6HVfWoCdozd+AWXGc=
+			</data>
+		</dict>
+		<key>Headers/IZMMTSidecarMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4G6ZN+sqYwtxkud/Q1+RELejhNTSI6nZ/rhNf09ErBI=
 			</data>
 		</dict>
 		<key>Headers/IZMMTSignInterpretVideoMgr.h</key>
@@ -526,7 +813,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5TC3O7StN4cOh563eh6BuW5G6pMvIv/xmjHaiKYeT8w=
+			4x7lLzbYDiP9KYMpi159DOJeR184eswODlSr1oboj1U=
+			</data>
+		</dict>
+		<key>Headers/IZMMTStatusBarMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ouaJiDAswisNqdTlH1oiTdJJDBQV0KsmHjEN514pfiQ=
 			</data>
 		</dict>
 		<key>Headers/IZMMTStudioHelper.h</key>
@@ -543,6 +837,34 @@
 			UdC8zTU2RHOfPx2lbs00iX3WWcp3+nspb50tzIUj/zM=
 			</data>
 		</dict>
+		<key>Headers/IZMMTStudioRecordingMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Eys5fjBTaWqsKm+0Cir8QS/bbdprfc2Ii72u6+5V054=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTabBarMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			A1+Ec6SDJ6aSYlLOaabW6Ss43+BTARGObNytjlzwb7E=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTabBarService.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XQ8EnmYfO0VNI89je6LgNfxnqUKnmFjzg7+OFLVxqic=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTabBarViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			910DyqDoC8sdWpjb4XF1+BJsyrU2UeatnfCpJ2tDr8Q=
+			</data>
+		</dict>
 		<key>Headers/IZMMTThemeMgr.h</key>
 		<dict>
 			<key>hash2</key>
@@ -550,32 +872,67 @@
 			/PU7aSBEZ2kFJCHcPrxIJDXDmPm8fdUdyyYUUnJDTHI=
 			</data>
 		</dict>
+		<key>Headers/IZMMTTimerBtnController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			B1o6KjoLP7SpHjI1U/or+eWRfiGGLWhwB7svM4oV6Zw=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTimerMenuMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XMR3DIIrYMa4BLR9ePisHww/vGFwBTniGE99PeG1v94=
+			</data>
+		</dict>
 		<key>Headers/IZMMTToastMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3aijOvfJpAnTpqdEzgFSi6FpeVSo5Tb63f45qT3dJtE=
+			s1KV5AkgarFWWPrK9NU554kqwD5qGg6vs2WNNnxTLvs=
 			</data>
 		</dict>
 		<key>Headers/IZMMTToolbarMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			w6oEPott1VVrmpwM6gWIVRo8vV1yzeHbH7O1R++Wq8c=
+			8hsi1M2oaGjCncecZh57dQ7rWP81acOU2WP6VkMCzR4=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTopBarMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZUFau31P5cy8tddq+2EfoivVawfteNZRhUzyhH0ACf0=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTopRightBarMenuHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+thqr20dYLnvX0mCLMo+n+xcziCQDPyODMe/af8IzIw=
 			</data>
 		</dict>
 		<key>Headers/IZMMTTranscriptMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kisUIlGzn0TAE4Kq8rA8kofP/1T7PwswSj1sdnOdbWY=
+			wU4S2DMQL00C1KPIz+ELVTMiqk9G29uC2pzgAksoeOU=
 			</data>
 		</dict>
 		<key>Headers/IZMMTTransitionMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dUj+V+ZEJx6CXsv+BN7eNDLuulwFTYjpDlLTY/Bc7w8=
+			7aTy/Dol3jp/d/t/36coGRycnh7bvJOYvPgqV37/7BE=
+			</data>
+		</dict>
+		<key>Headers/IZMMTTransitionViewController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wMwyks/3koo6vzya6CS7zqf/X01iMtwDWh/MvJrVybs=
 			</data>
 		</dict>
 		<key>Headers/IZMMTUserStatusProtocol.h</key>
@@ -610,14 +967,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			l5pLX8mK+QMlb3zIDCEaU39jyV5ASvg2nO5ZapFTe4M=
+			pPCcsOPGbQIxCmuyCqM1IRAjROg1GJbVEIbjpQEsgYQ=
 			</data>
 		</dict>
 		<key>Headers/IZMMTVideoMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Yotbee8G1rQCRqUWos++tfzTLupaVDCEdG3Yc1Lky4I=
+			FtZtbfz585kbHMY+EZZ4YOxeFxIuNAG/Wx7d7/GyqJw=
+			</data>
+		</dict>
+		<key>Headers/IZMMTVideoRenderTranslatingTagView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			USxO/RIkzFiJ5CTvgIaDWimt/ViwJyrgXfkmLSWZuH4=
 			</data>
 		</dict>
 		<key>Headers/IZMMTVideoRenderView.h</key>
@@ -632,6 +996,20 @@
 			<key>hash2</key>
 			<data>
 			MVthQ8U5z2OlmxHD7jSQMAeQSyewpaFFYkwnU5jF0oc=
+			</data>
+		</dict>
+		<key>Headers/IZMMTVideoTitlebarController.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			L0z96UrEnKoEtJ0GzcrS8hpK/ceF80NUtog5cLtqa4A=
+			</data>
+		</dict>
+		<key>Headers/IZMMTVideoUIEx.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rCLSsik7QCIfNN6M4RFwObGyeeZp83YIoiELby7w230=
 			</data>
 		</dict>
 		<key>Headers/IZMMTVoiceTranslationMgr.h</key>
@@ -652,21 +1030,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			uBDsYNxwDN1GSjF3O7H2wrWGFJ94Zqn+oRMasR4nhME=
+			sbB4wM1F6WxORck+i3n+jI50SoBPb+jYVf2B+noZsb4=
 			</data>
 		</dict>
-		<key>Headers/IZMMTWallpaperViewController.h</key>
+		<key>Headers/IZMMTWebAgentMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			h9CDg7t7y8E31HBw7pcSYDxV9ucEpZixHwII1ZpipxI=
+			ocJx5lxBq+QgZ/U8cJV/AL3TQNtFno60G0oSYzxD1G0=
 			</data>
 		</dict>
 		<key>Headers/IZMMTWhiteboardMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Bxor2G2bcrF3vqIv3OqvkMAfBvKHQv3aXjUP0m/SmuE=
+			Hsx0I1xyPKQPUvhWcvmOIV4ia6Axh+VoHEcwMYUpF+k=
 			</data>
 		</dict>
 		<key>Headers/IZMMTWindowModeMgr.h</key>
@@ -683,18 +1061,25 @@
 			kFyzilUPu5n6OKNfEfAgpE+XKcDSiwG08VHLI3dNLN0=
 			</data>
 		</dict>
+		<key>Headers/IZMMTZZHostMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vBc+foqLp3boQeWM/s/GaNZQthWbW0N8Y8E6GXfYMvs=
+			</data>
+		</dict>
 		<key>Headers/IZMMTZrcMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nf+89lSYjAQOhmaRUD2OGRuVsLTAEdWAqPfhRO5Hh2M=
+			ZTl//IE3dhIogvc7f25eHSCOIdMU6Q082FxE+6rzkX4=
 			</data>
 		</dict>
 		<key>Headers/IZMMainUIMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7jeQTh1jaV/qUj2Bd/farmY/9kTegHdoH0ERCNq6MY4=
+			KwTPBU0fyXSOK9Llc5EeezLBGMCYs4BP+cu8+rhfnRs=
 			</data>
 		</dict>
 		<key>Headers/IZMPBOControlMgr.h</key>
@@ -711,18 +1096,18 @@
 			F6iC07ulj0XMx/YwxMAej9EYdj8grLmDve6JmwbQ7qM=
 			</data>
 		</dict>
-		<key>Headers/IZMPostMeetingMgr.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			tIclPz2+WyEKCoSZC2+18rMOGBdwSXJ5S/4ZyxekPWw=
-			</data>
-		</dict>
 		<key>Headers/IZMRecordMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ovK4sW6R7xLlND4cerLmtECAqNCyhM8Aw9CqyNVIDnc=
+			KQ4jAIcJCrFM7Q0Bkzo4YNvRIrDv73C2R9T11ADRDaU=
+			</data>
+		</dict>
+		<key>Headers/IZMRemainTimeView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V9SR6lMLBy2RqT/mZpLyhJbxX/RX7c76TSQ/zZxTEoI=
 			</data>
 		</dict>
 		<key>Headers/IZMSDKFeaturesMgr.h</key>
@@ -730,6 +1115,13 @@
 			<key>hash2</key>
 			<data>
 			7B2gWGf6ig7MCJSN59Hbo5kUKTPsP7VYW3JKONyizic=
+			</data>
+		</dict>
+		<key>Headers/IZMSecurityReportMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lO9P+y3uRuTszTdKP3sgnSNxDsMGwijK/La4HQAmqjo=
 			</data>
 		</dict>
 		<key>Headers/IZMSelfViewMiniViewMgr.h</key>
@@ -743,7 +1135,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wfS6cGmtkqdxSFLKnunqgdUUHkEolea2lx7LXOtzPA4=
+			LdzGInHZ9wgvdleo5AbUxWDUGmkaZcM9l8g9ox7ehTY=
+			</data>
+		</dict>
+		<key>Headers/IZMShareSelectFileListItem.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vipfVjlUhGyQKAv6TErsHyHXZLcdLDnf2hTlRI+ejtE=
+			</data>
+		</dict>
+		<key>Headers/IZMSidePanelWebBridge.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			r3MBert+zKGNlS8BX7mx9Fki5pCvVK7PVrT2uzvYmGE=
 			</data>
 		</dict>
 		<key>Headers/IZMSummaryMgr.h</key>
@@ -760,25 +1166,25 @@
 			Jz8eFoq76Nujm24DQd7uEC6F5b0dqbh0hpLlWifXcKU=
 			</data>
 		</dict>
-		<key>Headers/IZMTopbarMgr.h</key>
+		<key>Headers/IZMTopbarAIConfigMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WuxopzpXHIALADl5E1ICSxjEG44LxGrxl9+K7DCx9zM=
+			Z+uyUIO3ChDRSKCvCN1aO6sOhRwqvudh7KybY4oplSk=
 			</data>
 		</dict>
-		<key>Headers/IZPAlertManager.h</key>
+		<key>Headers/IZPConfInfoViewController.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			u4bv/8V8CVHpdNqtkjVp7QMoC83mlXeEGTZ4aPaqjZ0=
+			I257aVGsWsrfdVba1iukJybJBlON65E7EQ7fDE+Fw2Y=
 			</data>
 		</dict>
 		<key>Headers/IZPConfLayoutMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8qQAkd+8BxFEb9ulnP4RGzrgETsoKbHVZh+sDXEeOVw=
+			p5aJfBoZ1uIb/ex9E6zylxjevckEB3DruL3JEnICll8=
 			</data>
 		</dict>
 		<key>Headers/IZPConfToolbarTipsMgr.h</key>
@@ -792,7 +1198,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			SFcVGkLUbFW1SE9jsFD2caKnlf2/KpsRtzr0kRWbLPg=
+			YnsQJa9TpFZUrVSdBJVh+8yKpmHoqDzS+jk2p5SytBk=
 			</data>
 		</dict>
 		<key>Headers/NSAppearance+ZmmtKit.h</key>
@@ -827,7 +1233,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nFYNSMSJrkrj1s+weR4UCu7nYqE7iQyAoU/0Z5G1Vmg=
+			Q9rZ1Fzo7HiXC4eC7SnQ2cC9AQ1jIzsS2lgECn4zEp8=
 			</data>
 		</dict>
 		<key>Headers/NSWindow+ZmmtKit.h</key>
@@ -844,6 +1250,13 @@
 			3xYnK1EEkpo3tpjU8T0AbsDJoB3yUAmfm0+HN8qffak=
 			</data>
 		</dict>
+		<key>Headers/ZMAnnoAttendeeMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			N6mvrjgmpyze+NCIrayfY9KYtPFlfRmaG6ZWLkw++xE=
+			</data>
+		</dict>
 		<key>Headers/ZMAvatarHelper.h</key>
 		<dict>
 			<key>hash2</key>
@@ -851,11 +1264,18 @@
 			s3hmRswHp1Q0zSPoiQlaS2qIhXI6kYPxxsY9LvGDWVE=
 			</data>
 		</dict>
+		<key>Headers/ZMBOBroadcastVioceButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			j7wwsfznvNjbHjbdkzfyXOwqBBwT7QuAEqcM1fe52bg=
+			</data>
+		</dict>
 		<key>Headers/ZMBOHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HhDfN4f85C8A+rjjso3tSuyVkNQN/R5BLPrwlwgKAOs=
+			VxeMRzC9teGN9yftuY16POSzZ1q+1iU8YXYoqCk44VA=
 			</data>
 		</dict>
 		<key>Headers/ZMBaseHelper.h</key>
@@ -865,39 +1285,18 @@
 			JprrcAEwaL8HpRKHhPK/eZ46WhEKgdl8IEmvq4sQ2FM=
 			</data>
 		</dict>
-		<key>Headers/ZMCCLanguage.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			7ekYntDFitwMS/ddkGKWCwGp0fSm3j5g8m/sZNpRKcQ=
-			</data>
-		</dict>
-		<key>Headers/ZMCCPopupButton.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			KDsNf37YUro06Ot8bAg3fs7BgmINnsVgu+rBuuMgWIQ=
-			</data>
-		</dict>
-		<key>Headers/ZMCCSelectCaptionsLanguageConfig.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			I0SbQUX8ttZWCr/hg1uxOfCJWcrwj7sxj1xw2wuUbZQ=
-			</data>
-		</dict>
 		<key>Headers/ZMCCSubtitlesContainer.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aE6+uR32SCR6E9reiKPEmU75Xn730EAZG+f5OIiC/ss=
+			K803dsF9V+fOFuZRhgSMzdiZrjeNG0gE+wxK35obMjY=
 			</data>
 		</dict>
 		<key>Headers/ZMChatUIInterfaceProtocol.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wTJ8xEM02BlDlvEbpWf0JS1H4D5q8QIh9B9SEA2YbTQ=
+			gaJxygM9H4ZPhFlb9RSRFlC2+1lTkWRSLeQana2d0Ec=
 			</data>
 		</dict>
 		<key>Headers/ZMClinicalNoteInfo.h</key>
@@ -911,42 +1310,112 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			J9KY1LUUYhIwQWZPz0io/MvPFKpvqHd7zYDKii/j5jg=
+			swglkgisr4FK0PEN9Q8g1U0eGelfoJ5Gw2ps4E3JEgM=
 			</data>
 		</dict>
 		<key>Headers/ZMConfBaseSinkAdapter.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CCs9VV0YnJO9DOGpEfj3iQC2CPJ8L7PdEbSvwgezwI4=
+			zchCJNJUz0/bq+dJvu+2UCQk2+P12q6CgrN7XsJD1Gc=
 			</data>
 		</dict>
 		<key>Headers/ZMConfCallbackDispatcherHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HUZdQMBkne4uLF5OBhAqoQNcCyepgv6mkw725QSU310=
+			Th8I1Ec2YkJK5gJtI/F7oXf1eIJ5+BMa9/WxF0JNqEs=
 			</data>
 		</dict>
 		<key>Headers/ZMConfHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xV39e2vOkdvR/Xc87MXQ4RcWf785+JbIM/uKm93Cvk8=
+			qr7a0W+XfJSkJo1L2ppLlVsZrUmSJXHTC5kB8Ahx5OQ=
 			</data>
 		</dict>
 		<key>Headers/ZMConfSession.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AJqx7mSJVZxz4bAfbfrlh5JAFJ1r5dhLV7W+C+Au+is=
+			gRfrsuvxPsO0kquePOpvGzHQ4RVSVkBnbOABlVxzjUE=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingAssistView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vH0suytvgGD1bCB1Zdz/SQPL3/xfBnb0p3xddd3W/5A=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingControlBarView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			h6eUv6a5oMfbEbBMC/i7IoNmDNAeE2cGQHfldOY7BOk=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingDecorativeView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0hDKPzknoqzDwBQsSkrPGzZ+MbUl6rrJ9CrH4AleoEo=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingRecordingInfo.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			U2ZCr/i9r06tE62yK3VSykKXtHWgNdnloZsKb9HEjhI=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingViewControllerBase.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bInCQBx1Alzddqupxtodkr1x04tEcIw8EfFigevn7OY=
+			</data>
+		</dict>
+		<key>Headers/ZMConfSharingViewControllerDef.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pa/wNq9pO45Q9BnlILNy+tyyBPwlF6pO+43LYj/0kI0=
+			</data>
+		</dict>
+		<key>Headers/ZMConfWaterMarkView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0xukAiE/UrxpO++vDhg/DlCRVRLf4lUB1ZDv8hKiUUM=
+			</data>
+		</dict>
+		<key>Headers/ZMDeepfakeHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			baol9BU/+TTBJmOk2jPMSOi6OJUJOIMgWSRNk+l+SL8=
 			</data>
 		</dict>
 		<key>Headers/ZMDocHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3sxEbh1QJPKHlLp3eIXS+KoE3w2mtTY/xCpd1HfjsOI=
+			9s4QQ+lZPBx9RhVIwJTVjwUae4o7NZY5jNczzKTaXPQ=
+			</data>
+		</dict>
+		<key>Headers/ZMDocImportTaskInfo.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JaqXtuHFUOxv954pYAgxCPDLlo28UXwdBfkJr87NoUg=
+			</data>
+		</dict>
+		<key>Headers/ZMDocImportTypes.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PVXZHqhfJOGCtkO5b7xwVCtRYauLcYnVPgMr2h1LdYU=
 			</data>
 		</dict>
 		<key>Headers/ZMDocShareSource.h</key>
@@ -956,6 +1425,20 @@
 			mRSdP+tHIzZGedPDrq62FQ0K9CznL76J3WYeszK1Y7g=
 			</data>
 		</dict>
+		<key>Headers/ZMFitToolbarButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0ux+PRjgzIiMkAy3PzgiNrGhvWE0WWBgLg1X1tbO2Yw=
+			</data>
+		</dict>
+		<key>Headers/ZMFloatOutlineView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OTD5duK0sDzgbaDQ7JyQryhsap6SlWqWFb0+OjXGii8=
+			</data>
+		</dict>
 		<key>Headers/ZMFloatThumbnailHelper.h</key>
 		<dict>
 			<key>hash2</key>
@@ -963,18 +1446,25 @@
 			KD0eF3478HW0tt2R99bOqK+z1k5BbUUNX9c+Ho1S4v0=
 			</data>
 		</dict>
+		<key>Headers/ZMFloatWallViewHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FdBcrPjsyDCWBkOI3bL5+YqgVGR1IyW/SHxxjLvCICE=
+			</data>
+		</dict>
 		<key>Headers/ZMGuideHelpButton.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			G3jtYBSBlTsxvFnAg098k51sHrrBGqxIZIej81yIW6A=
+			D9qMx/Gvyztw7p1C4CoUxgrijnPDajcqQeS0itXQOYA=
 			</data>
 		</dict>
 		<key>Headers/ZMHelperMgr.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vrP+Hf9/CiY0s3y+2MpqBaHtThwdr9UNj60xD4Nmyck=
+			HphsnH+zi7VJeKyZ+j67Y1zsryeS5F3bVez5sFwSob8=
 			</data>
 		</dict>
 		<key>Headers/ZMIQConstant.h</key>
@@ -989,6 +1479,20 @@
 			<key>hash2</key>
 			<data>
 			LTDsxOv657Vq5s2FfDZa00eTJvW5vYajR/b/6V6BCNs=
+			</data>
+		</dict>
+		<key>Headers/ZMInfoHelpButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EfQ0lr6vKtTzs5s9Cgq/0SOrJc2lJxwql91B7DM0D9U=
+			</data>
+		</dict>
+		<key>Headers/ZMInfoMenuView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XtKVW5YZEOBYJFw+diGlfm4Sz3bJD2ETBBvCw0FUAgw=
 			</data>
 		</dict>
 		<key>Headers/ZMInterpretLanguage.h</key>
@@ -1012,18 +1516,46 @@
 			8XkZPa4D4OvD4MZ4HNe+Ey5VxazE7l2ArXJ0JKyhRDQ=
 			</data>
 		</dict>
+		<key>Headers/ZMInviteDialKeypadProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			loN8yaXbOELXoFTz+wcHy5qAHXPKyyl4RR9E/X7mSpg=
+			</data>
+		</dict>
+		<key>Headers/ZMLegacyBOHelper.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			aO42X4fhk+Sog2yNPFiR8Xjc9GOT8dcgyj9o1MX06+A=
+			</data>
+		</dict>
 		<key>Headers/ZMMEventTracker.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qb0MnQV+6fOSFbmEvtuX6Wq2EtokDrkuBMF3/5sFI5M=
+			65xeiE1EU9ubnBzcTm01aXynGAnEq2Nca62Ukutv9OE=
+			</data>
+		</dict>
+		<key>Headers/ZMMTAicStatusProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			npAKX0Ce4HrOGMBsJwu3yNn9Q5icgp2IAJK74M+h3H8=
+			</data>
+		</dict>
+		<key>Headers/ZMMTAlertPanel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t7HF2EqhRRPFEJJOhezjSfFQRK6/nfRiGVrN4FERaYM=
 			</data>
 		</dict>
 		<key>Headers/ZMMTAnnotationHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			je60E9X93WJiqB589Yt3yYmI0coHXQMqYJMzmNd0Eos=
+			cpLlYzz2aDDmSISWBHtqyZhOBrz6M4BG6DxFHRDptQM=
 			</data>
 		</dict>
 		<key>Headers/ZMMTArchiveHelper.h</key>
@@ -1033,11 +1565,25 @@
 			tBlm67FnNq9NM6XsVbW2aW9imfX8y7Pt8XhiIvum3eA=
 			</data>
 		</dict>
+		<key>Headers/ZMMTAudioCompanionModel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7L06xf/TKPIdbOAMqtYHgsosC/ExWgUl68zvnfdArlw=
+			</data>
+		</dict>
 		<key>Headers/ZMMTAudioHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			P0HPfkJd6XWb2HCb7mXqQlNqY7MAZLDOTV6cot8q2j0=
+			</data>
+		</dict>
+		<key>Headers/ZMMTAudioProfileStatusProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tG1bSGhOlITlZSiQyfbOMXBNDHvbm4ZwyhnBGM4BbrY=
 			</data>
 		</dict>
 		<key>Headers/ZMMTAudioUUIHelper.h</key>
@@ -1072,7 +1618,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rIJzBpOKgoSesm0eG1b86q+OU5/JkmEIl2oq67qBciI=
+			Ta4VNj155QSoiii0uBTLOUa+l4W07+wYmQDsHglq+KA=
 			</data>
 		</dict>
 		<key>Headers/ZMMTBORoomModel.h</key>
@@ -1093,7 +1639,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Tl8ALHD7QEUdQo6VzhjnwnoaCaf7nq8Zcc2e+XqWyZ0=
+			J06fjrZ+3nNT2HkxsfeIWCvI6mQK2fIkQqSVgTOQFog=
 			</data>
 		</dict>
 		<key>Headers/ZMMTBaseViewController.h</key>
@@ -1128,7 +1674,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			c4pmUJSODQ7uqJhHR9EsEhpk+WxYjsgW/NBRBHxHZSU=
+			Gp6oxTLmoxxScGihyvKP+c6P1j6NSkLREOVBFfzojp4=
 			</data>
 		</dict>
 		<key>Headers/ZMMTCheckboxItemView.h</key>
@@ -1142,7 +1688,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hLdYX0iF6xc0TtYskfVxHtlZJ4sO93ZJyXtiMAIozgI=
+			/kkei65voqHZSzgYlPMymzvEF0PvjYOHZjY+5Xrzo5w=
 			</data>
 		</dict>
 		<key>Headers/ZMMTClipsHelper.h</key>
@@ -1156,21 +1702,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8gL8GHMDb1fl3oQcJZG6852VwKshVCEq/FCBhqK0pQ8=
+			oE1GMPec+IETqwReQZXpFOCX6yBpUyqWHb2ZDERhY0M=
 			</data>
 		</dict>
 		<key>Headers/ZMMTConfInstSink.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			J9V1zejdBQf/tqE/Ur+TM6FivL0NnsOj/57iphgvja0=
+			4UAQyJBFiewEMFbBNjZq1aRoD+/iwzZhXw272ZwaSk8=
 			</data>
 		</dict>
 		<key>Headers/ZMMTConfMgrEventSink.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			E2TMrkamfiYFnezIB6xcBrzHVqrr/iGpC8H5qsevKFM=
+			2i4z4zw//GY45RhAcQ19urbfzfzl57c29mFob8quJ/4=
 			</data>
 		</dict>
 		<key>Headers/ZMMTConfStatusProtocol.h</key>
@@ -1198,7 +1744,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YoHsM3F/efeH8ZQQgN3wYL4Tso0M7Mut9p7sAH8a8K4=
+			IpJSmj+9e4nZj3YbhwzyoCzpewzZ53TcU+7Q2kZl8h0=
 			</data>
 		</dict>
 		<key>Headers/ZMMTCustomRecordingInfo.h</key>
@@ -1226,7 +1772,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0bhz7DkhiMR2UM/fDNzfm7dVd9usrWmXlwqzn6+tDUI=
+			s39wTpcqk/mEG0aSDKJUS/6PFZI/45+pZEcT/6pe93s=
 			</data>
 		</dict>
 		<key>Headers/ZMMTDisclaimerStringSink.h</key>
@@ -1236,18 +1782,25 @@
 			1lkfRlVnRAuRVWVW+oLoHIQRKhF6HvWdMVob94NRL+c=
 			</data>
 		</dict>
+		<key>Headers/ZMMTDocShareDashboardOptions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QIXoP5oomTc50JmwM37XFdeYmxPAk8SkGN+fFIYRD3I=
+			</data>
+		</dict>
 		<key>Headers/ZMMTDocSharePickerEmptyStateStrings.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ok7LhraRnQvBQUmbsf2Yo8wHHtuq8sKTvwM2xadNOjg=
+			PzLXGcpi6DajhZ4/Os8zmkWllvSfAbm+gTCCpI+eiVM=
 			</data>
 		</dict>
 		<key>Headers/ZMMTDocSharePickerRecentFileItem.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZDnFxUcDhQEnerlaxbQvRIwDvQNN21hD6UwbNjVx5oI=
+			/2O814O4ONkMuo6zGu4OLUcQwxUnqRHsVqcGvamkfc8=
 			</data>
 		</dict>
 		<key>Headers/ZMMTDynamicLayoutModel.h</key>
@@ -1261,7 +1814,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7Pw9FJ32dnHf8FTO4+FXf7pFhrHYExGCs0ae8h0c2hc=
+			qjdYudOG3wO2TlQMyoDNP3Sus8w0w2Ht+fyVJ5APdbM=
 			</data>
 		</dict>
 		<key>Headers/ZMMTFeatureMgrSink.h</key>
@@ -1269,6 +1822,20 @@
 			<key>hash2</key>
 			<data>
 			RV08CT7MyK7Hp4TjbEmUKFlXXZtRBZ58jS7QW8R2r6Y=
+			</data>
+		</dict>
+		<key>Headers/ZMMTFlowView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zPQUM86Xn0WjG4roBdiAc4YTzGP68ct4U8SIaGXxoDs=
+			</data>
+		</dict>
+		<key>Headers/ZMMTFlowViewItem.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xPChKffu4gLWNNvQUVXQvCc+b01DIUcZtqsAW09KccQ=
 			</data>
 		</dict>
 		<key>Headers/ZMMTGRHelper.h</key>
@@ -1289,7 +1856,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			TIvbpKl3v7kGkWVTVdCghlFadtDO1OrmWxDg79Vhqtk=
+			qZzEtZWAVN5ZayEsgjup6N066KnaxBlPMbjvjMsKGXs=
 			</data>
 		</dict>
 		<key>Headers/ZMMTGridDragView.h</key>
@@ -1304,13 +1871,6 @@
 			<key>hash2</key>
 			<data>
 			r0qJFrgjeoBZqUm0qGBRbbG4Dh+sAw8fW/eoSbrvnDw=
-			</data>
-		</dict>
-		<key>Headers/ZMMTHeightCalculableProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			6/E++ftm3wz3V500hoDGz4XyLTVRnUTVe9FUSBfRaC4=
 			</data>
 		</dict>
 		<key>Headers/ZMMTImageView.h</key>
@@ -1334,25 +1894,11 @@
 			CuYH1QOSSCn9Ny/TSocPdqyyxc9piE8YZzhwRItcp3I=
 			</data>
 		</dict>
-		<key>Headers/ZMMTMainSessionManagerSink.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			X2AEhGPn2dFHvGqNib1MOed4WhMECy+eXjE6MEM6UfI=
-			</data>
-		</dict>
 		<key>Headers/ZMMTMeetingInfoHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QvWv9p/EEGMdVzXpp7/scFFP+H4L5tfcPjjBIYnKsAk=
-			</data>
-		</dict>
-		<key>Headers/ZMMTMessageTextView.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			qtcJ11s2Qg2EPMwrrMwl+jXBbF58OQheRjkz+giPoyg=
+			Kw2y+bCYLqygHR78mYtNyr1XYnWNcLbzZ6rOJTT7ADE=
 			</data>
 		</dict>
 		<key>Headers/ZMMTModuleProtocol.h</key>
@@ -1362,25 +1908,18 @@
 			aaFsiJs0uRduFFE/MkVBHVjQmNpjhEOp+GNKRv7x5m8=
 			</data>
 		</dict>
-		<key>Headers/ZMMTMultipleSelectTableView.h</key>
+		<key>Headers/ZMMTNavigationTheme.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9hIT4T1s74uQm96+T6N7idIsOwrG70yStZZIRVkA8Uk=
-			</data>
-		</dict>
-		<key>Headers/ZMMTMultipleSelectTextAdapter.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			lwHAyEZ/ITcuMeK0VswfwULou/fm1RwjD7veTHKBrtU=
+			ZnCCzOvpIERFQ1cSRejcYJ5KCFeCrpd6XLuLZ//IZgk=
 			</data>
 		</dict>
 		<key>Headers/ZMMTNewTranscriptHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			EpFrxBsYHxiqWR2CdzSvtELxvlx5rJ1GeDUTsEr3wRA=
+			6gvQHWYyn31IPBPBf50TdYHyKVvxZNGbRkO47356TaQ=
 			</data>
 		</dict>
 		<key>Headers/ZMMTOnlineBusinessHelper.h</key>
@@ -1429,14 +1968,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			2DpHiNfnqj8QLhjbByAmosaDdfME0502eFEJ+Xnac9Y=
+			W23o6DT8VcG9Zy9PBJKDoyZI2918TOHZXfpUpvvoqt8=
 			</data>
 		</dict>
 		<key>Headers/ZMMTReactionHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			k/UeBNa04cZUminuI629Hm4OIM4TOzZX8FOPEa7EvQQ=
+			nd1qOqt/AdNLjZADn5YaG1B6CqLcm+YWI+IW1Am6C8A=
+			</data>
+		</dict>
+		<key>Headers/ZMMTRecordEventProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/8iUU91tBxOq6bC1GgwqxHde4P0OMq7of/NUCs/ZyfY=
 			</data>
 		</dict>
 		<key>Headers/ZMMTRemoteControlHelper.h</key>
@@ -1474,25 +2020,18 @@
 			sd/lm0f4j8jCp07nThJ5DFGFTbX061FNARrM2dpVLyY=
 			</data>
 		</dict>
-		<key>Headers/ZMMTSelectableTextItemProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			H4rq3RzEgYGrhfJvCU0VZHbVnE/5xbFXeXyLGfnRzNc=
-			</data>
-		</dict>
 		<key>Headers/ZMMTSessionManager.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5J3tJMIehOgpIH5fBk3Sbqr4WcTohMcnOxogh59VjSg=
+			AJVmh7RKtm7fcxYmE8WGad95NOXTgNGqQmq94s4rPF4=
 			</data>
 		</dict>
 		<key>Headers/ZMMTSessionObject.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			j8zg+RxWWjFN+qN72bN5nxH8CCUKyto5nNZb6nU6y68=
+			Ev0vO1c2ChXahEzkYhzZE5JJadhQXzc+ADLp9Qd+MY8=
 			</data>
 		</dict>
 		<key>Headers/ZMMTSettingProtocol.h</key>
@@ -1506,7 +2045,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			KNJBrc8wWpzECWbWBSXF1TEMJpjuvQZR+GQ2SuI4p20=
+			rtNWXgkLobBju0SA8VR0nIOOZDclT6WkN7W76qFca68=
 			</data>
 		</dict>
 		<key>Headers/ZMMTShareStatusProtocol.h</key>
@@ -1516,6 +2055,13 @@
 			y/bAIH+qQiAOAstdbf9L6xFWGVOPCjVLrVOeIOIJVCo=
 			</data>
 		</dict>
+		<key>Headers/ZMMTShareViewStatusProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oSnFED5OvVz4PMbcnewU9HehLQWnqrF937npJxNtYlo=
+			</data>
+		</dict>
 		<key>Headers/ZMMTShareWatermarkOption.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1523,18 +2069,32 @@
 			dqW59czt64snYJTmus+pe2GNfr+lX19mphdLOAse788=
 			</data>
 		</dict>
+		<key>Headers/ZMMTSharingVideoCellView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1YvkeEHBpKqsRtMR+3L2qcZ+fvq6BRoYbHxv/QxoLhc=
+			</data>
+		</dict>
 		<key>Headers/ZMMTSidePanel.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lSEvx/27PWv40A7aCOtuWARMLE7l+nZth9MqBbV3edI=
+			ximS+5UpY9rQiWhwbvUDngCmhvgOIRY+XxbFsOyWmvA=
 			</data>
 		</dict>
 		<key>Headers/ZMMTSidePanelItem.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JB40HRAtHYbHYxf2nAKfOwAktpZIQ1DMqLXfEA/btu0=
+			ju99yRwQd5AnZqRFbDU4R7TMxsGB/vYhVX3i9HZpDFA=
+			</data>
+		</dict>
+		<key>Headers/ZMMTSidePanelTheme.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HpbZF7FvWho1IkUyuSkz3kygmn701XWSucsq8qoRvLA=
 			</data>
 		</dict>
 		<key>Headers/ZMMTSlideControlHelper.h</key>
@@ -1548,7 +2108,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OOfp8jw1DQRYGc980uk21tWuByxqKRmvDt2zXQxNcSg=
+			/rmxodBg0dwyCpZZpY4H2hR6XNpkM/TeGwe893gE+8E=
 			</data>
 		</dict>
 		<key>Headers/ZMMTSwitchItemView.h</key>
@@ -1558,11 +2118,11 @@
 			rTuIS3ehA2M+Y7U/QQZIrWqgXFt0eXixBzHXioO3NfE=
 			</data>
 		</dict>
-		<key>Headers/ZMMTTableViewRowHeightCalculator.h</key>
+		<key>Headers/ZMMTTheme.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yjvbw2rScmHF6dmbYUIZ/1U9rRFylR9uAFr6E3JSPfM=
+			RpwVKPJfpwdvvzAyz+w+k90wImVKBdci+N0a73MIyXg=
 			</data>
 		</dict>
 		<key>Headers/ZMMTThumbnailView.h</key>
@@ -1572,18 +2132,46 @@
 			WAbuMroUEhmsKby9lbBG89iJ2YMe4ICsTylRCmOuu0I=
 			</data>
 		</dict>
+		<key>Headers/ZMMTTimerAppProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bP9qh16dclzdHWyTkxkg/Pq2jXpwv7RwlOEHj0FZGWY=
+			</data>
+		</dict>
+		<key>Headers/ZMMTToolbarConstants.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ei6P06hDv3YRjD36QWPBZSCGbDlcQMCTX63W06xYckM=
+			</data>
+		</dict>
+		<key>Headers/ZMMTToolbarDefinations.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gd0A8zadOPJyNlhmgvZeVhUU0F8WSQlrsoIygNKRWxc=
+			</data>
+		</dict>
+		<key>Headers/ZMMTToolbarTheme.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7zSAiMzOy5MpeNajcZ2YIeP2NJU6fLDtMFd7MidKBs0=
+			</data>
+		</dict>
 		<key>Headers/ZMMTToolbarTipEventsProtocol.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			t3Gw5jwhJwYv7O8vxy3yBAu7iwaP38LfYT1gZbGPu7s=
+			C+6IaR88a+ydwJIeFa2lrpF3OJKyEgl3mW9WTW/zCzU=
 			</data>
 		</dict>
 		<key>Headers/ZMMTTrackingView.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			s8Nol5yUv/CfijQik64pe4Y2+6rCT4Xc0kyYNlqf01g=
+			/AVeXT7SxyHNtd8Xtf5hnfFGcMpGM9SzID5MCqTOz64=
 			</data>
 		</dict>
 		<key>Headers/ZMMTTrafficLight.h</key>
@@ -1591,55 +2179,6 @@
 			<key>hash2</key>
 			<data>
 			be6HtJp+JnfmLcboIN2eyp/XZqBFEc9DWU2icHTobVc=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptMessage.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			nlkObPbz0AZae5ieHn/LSydjGQczXoMRUduJWoIZ5YY=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptStatusCellView.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ib7c32oC0EmAKpQnoKG3OHAJiXAb2DvyI7VbP/OqOZw=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptTextCellView.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			a4hxHgnamEXj4kpnWPOqFum1g0ZmyF7SbuZQOlKrGOw=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptTextSearcher.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			KS5xSUXf8CuTyE7F0LE8uSrO4AeJh9dpP5MDbF15bqI=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptUser.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			f4hwchvPansS1r/+mc4uQygmbKJ+uiDolDoCOx7nVrI=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptUserInfoCellView.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			kT/PyHWSrrR7LGQ2O/ugrRgJiHkHsTUbZGQrcks95fA=
-			</data>
-		</dict>
-		<key>Headers/ZMMTTranscriptViewController.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hqZaI0YoqERbqyrnneryImO+j9rdDQ7SIr+ky9Nu9rk=
 			</data>
 		</dict>
 		<key>Headers/ZMMTTransitionMgr.h</key>
@@ -1667,21 +2206,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5wewlxAws2e28YuSRH8wT1hPm2Paby4sDn5UsAULgKE=
+			Fy4GP3Xpv9IGixbeRU1lPc+B9gnRWzVh8I/Iq58MElM=
 			</data>
 		</dict>
 		<key>Headers/ZMMTUserHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7nhjgDe/r5wXEi357hD//4pZv6eVNpMXLpa8uq8evD0=
+			WEqrGlvJ4rVbknjjmPS08ZzqHeWRXrV57o0TbQtVfn4=
 			</data>
 		</dict>
 		<key>Headers/ZMMTVideoCellView.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			mbom4jnjvYsGrJYm3ySZGHw2CF+GUT8thLX9CTwEP0A=
+			jtAKl6OhLB4v5/6eGiNSn9tBzCoKYDirM7t3Jjunkv8=
 			</data>
 		</dict>
 		<key>Headers/ZMMTVideoPlayControl.h</key>
@@ -1696,6 +2235,13 @@
 			<key>hash2</key>
 			<data>
 			aai4V0oR8buEHI0xOhcxbBgPx3WhsMdG9uVvROztkb8=
+			</data>
+		</dict>
+		<key>Headers/ZMMTVideoTheme.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NtH6Ns5SfFUb22o/88O7FPSnQIOUmlniMAZKUq0KhTo=
 			</data>
 		</dict>
 		<key>Headers/ZMMTVideoView.h</key>
@@ -1740,11 +2286,25 @@
 			2ev6hhjiAB8w6oelBgOOuhT0DFsZlmzhTyqvUioAOMk=
 			</data>
 		</dict>
+		<key>Headers/ZMMTWebAgentProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l9puIkEsa3HxSB+G6YGDPp0SOFzZ2y0Umrd4DaOCZJg=
+			</data>
+		</dict>
+		<key>Headers/ZMMTWebContainerView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			U1wXWoTXZ8BK/eq4NneEM2C41NDMc6G+hwqjIGDG1KU=
+			</data>
+		</dict>
 		<key>Headers/ZMMTWindow.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aGmNX/SPSpWOGjVLQuN/JvsG+wpHCEVzXEhXIZm7j+A=
+			jBrclVE2U2k3Sbf19arSNSN/iV103x5Gikh6sj8sdKQ=
 			</data>
 		</dict>
 		<key>Headers/ZMMacroForSwift.h</key>
@@ -1754,18 +2314,39 @@
 			ZCkPc3K3GZVSleNIgTMRsAGS4HwLyeYN1PTz7QpgHEs=
 			</data>
 		</dict>
+		<key>Headers/ZMMainConfDispatcherSinkAdapter.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UL9b2KEM8iOX3xrqipowvq7ZuYne7fTaoeGMSiis53I=
+			</data>
+		</dict>
+		<key>Headers/ZMMediaStreamServer.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XWRgVy2l1V4tTrcjcylyKcujpoGiFYmpZNF42ZqnndM=
+			</data>
+		</dict>
+		<key>Headers/ZMMeetingWindowUtilProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Nj3MHuF3QiytWT8BgIi1xGHpdWUQyw/OUZfbIc1Mbhc=
+			</data>
+		</dict>
 		<key>Headers/ZMMenu.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PYtJZ5U9d2sO5QGXjFB2wN5U24enUJEhh9SWyLVc25g=
+			LxVOdwBUnIGvcZOpcqCTQBqBKZQBtUz/pGBAxLkW4y0=
 			</data>
 		</dict>
 		<key>Headers/ZMMenuItem.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pajqB1F5Fti4qYZ4jpA+9p50eieKTxg4PzmZTAz/eB8=
+			4bIw4PtuBVI8ZS9Obw/gDQc9/IfV/1I/HaIJuj3t7Z4=
 			</data>
 		</dict>
 		<key>Headers/ZMMenuWindow.h</key>
@@ -1780,13 +2361,6 @@
 			<key>hash2</key>
 			<data>
 			HRXSBuV/CU7n9secExsNbzbgs3EoEAMXm/FmM+a09sM=
-			</data>
-		</dict>
-		<key>Headers/ZMMultipleSelectCellViewProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			XcxJ0TzsC/ube3HousBaDZT2EaoEDykeVuBJMreo7TM=
 			</data>
 		</dict>
 		<key>Headers/ZMNsMenu.h</key>
@@ -1817,6 +2391,13 @@
 			A8axMTAYzprNcwirGDf2T8lbLR+1Fsvgmys5ile3v24=
 			</data>
 		</dict>
+		<key>Headers/ZMPlistImageView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9bJc6IX6wV52mX1kzJN3Uyp6og7Pf9DDLN9NilB0gIQ=
+			</data>
+		</dict>
 		<key>Headers/ZMPlistTextField.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1828,7 +2409,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			h8VJ8h36It2ENLnzIqNnMBhVoz/hYNXLH/Z2ABBvlEQ=
+			MpwbhZN8xNm3Mrb1F2rO3JEnBvQbRdAHY1pq21F32HI=
 			</data>
 		</dict>
 		<key>Headers/ZMQueryResponse.h</key>
@@ -1849,7 +2430,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			IW0rN2WTxdU4fQlMIpwZGcyf9zF+FM2Wm2DU7TPnuLg=
+			Eclm4XdR4W3ozzTCtey71Pwmhi8CCXpFPbrgOc1lUGo=
+			</data>
+		</dict>
+		<key>Headers/ZMRecordPermissionReq.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0wQPTHfos/SdDyxvnROHwQNVDkdPyTV0QpDuZtp4HCU=
+			</data>
+		</dict>
+		<key>Headers/ZMRemoteControlSendMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YAkEhdqfAZ7wQ23UAwJphsvoesRE0uEmRHRamIQ6fmk=
+			</data>
+		</dict>
+		<key>Headers/ZMRemoteSupportSendOperateMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l6pmwCfPK9ObqSUFBkNt055vnzJPen4eqyGctVz+qJo=
+			</data>
+		</dict>
+		<key>Headers/ZMSTVirtualEffectsEventProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NJCzDIUvIz4noZfV8gH+GHRxHu5SVsTMrzRUqIyBDnk=
 			</data>
 		</dict>
 		<key>Headers/ZMSharePort.h</key>
@@ -1857,6 +2466,27 @@
 			<key>hash2</key>
 			<data>
 			Kp0Y9NnXLTeDleynwNg967spItFdiL0WCu6bgvZWyfc=
+			</data>
+		</dict>
+		<key>Headers/ZMShareSelectFileListImportedItem.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			M1b0XOd1V6NQ2Z5OibrxYGTcFapIHT/1yeQbn5zBZwU=
+			</data>
+		</dict>
+		<key>Headers/ZMShareSelectFileListItemType.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZYmBfrXhGbsCpszcz/TmdsdGsjpigSYtm8Pd5JtLZmE=
+			</data>
+		</dict>
+		<key>Headers/ZMShareSendingLayoutsOptions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PuHukvxmwl70mNqsFllKriIvyWKTl99PEMAFbwrcbJU=
 			</data>
 		</dict>
 		<key>Headers/ZMShareSource.h</key>
@@ -1894,13 +2524,6 @@
 			vlDYI0ktiTgr1aRVkqIr+0uLH07shuvnMzYPX5HeoL4=
 			</data>
 		</dict>
-		<key>Headers/ZMStepperButton.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JOH9RqNM5+tLmi4AAvDMERDoYQKCnSbOrEdXYHa4a+c=
-			</data>
-		</dict>
 		<key>Headers/ZMTimerMgr.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1919,21 +2542,63 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			sIBYJYGZ2DZL0wi1UeW40Wh20IrENyVYbbWpv8/i1sk=
+			MFua/xHRzREqynlbkvTUovbkEUyBB/L8q4WyNNdBWxo=
+			</data>
+		</dict>
+		<key>Headers/ZMToolBarComponent.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			j1IQCZCiJRcnM0TFFPb1G0OnRO+Xf4MikD6PGXBNdck=
+			</data>
+		</dict>
+		<key>Headers/ZMToolSuiteVideoUIEventProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			45+r/G1FtV6PDfPIpneDB6GAzHgUdXyAeSUpQQ2w8ZA=
+			</data>
+		</dict>
+		<key>Headers/ZMToolSuiteVideoUIProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yjVaxE3YO7jmREAn0iyG1WXOU3Ung/63S7Mw9EYv8+U=
+			</data>
+		</dict>
+		<key>Headers/ZMToolbarButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			y/fE84TvyO1412NX52f1+KVk9ubE+hZaU94/HSio+/c=
+			</data>
+		</dict>
+		<key>Headers/ZMToolbarMoreMenuItemData.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Wgjs25MneERa5ijmQysnRt32fdvcwApl+Sk+IsGhqBo=
+			</data>
+		</dict>
+		<key>Headers/ZMTopbarBaseItem.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MGKpEaFRyCjT1x77uAAhgNEqrNzwixdNVX8ejoaxGpw=
 			</data>
 		</dict>
 		<key>Headers/ZMTopbarStatusPortocol.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hqIA2HEttvOVCtDkRlXCztxnp6oSeTh13mlAD03Nmj0=
+			BNp49CYtdT7QvpR7+hBjv0Da5MeKVmvAZvez0ZgeIVM=
 			</data>
 		</dict>
 		<key>Headers/ZMUIConstants.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vzgyOsd+gqrVo2EbBnYWb2DQI5Jx90jFwyqCu3CRjdw=
+			j92TwxXQ9CWMdy4+kAClyk058rz+mkrdBmry+ATGFHs=
 			</data>
 		</dict>
 		<key>Headers/ZMUser+AppTag.h</key>
@@ -1982,28 +2647,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/Z/tQbD4l7DYcclKM/g58WngIZtD0/5lrs07YOoRR8Q=
+			2dkVMHSjOhgTIH3trzLzHykGCxVBEQLjf6LpRnVCqhU=
 			</data>
 		</dict>
 		<key>Headers/ZMVideoUIBridgeProtocol.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eNkzj6nRSeyMs78KmV2A7obPeXlmoOdnPPRhKoewT30=
+			olYLp5NZQdQsAfi1K2ldiLkXUg0f12aKTwtVZvkFcsg=
+			</data>
+		</dict>
+		<key>Headers/ZPConfConstants.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9kNx0kmzmnTpQeqcmX5TGa7yt8A1HYVkXQBpzZjMM9A=
 			</data>
 		</dict>
 		<key>Headers/ZPConfEventHandler.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dVAR6TaQOmoWgENGSyCzwucgKCupW90Y4+12KWbV5O8=
+			GOZYNB/DSOw6EzMniB1Ra4bLzO+TFyLkVtmh0XWyx/Y=
 			</data>
 		</dict>
 		<key>Headers/ZPConfHelper.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+RQpVSKzgEaLoGob55nbCMzMg/j6i//1qtMhfYgP/iQ=
+			W0vWarDA/QLjCN5rt0xzXKjw92Ei5p9eJomao/WhL58=
+			</data>
+		</dict>
+		<key>Headers/ZPConfSharingContent.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BillBTwjSzcyAVc+3foqRiZZq9R7qqn6SyYU9p3H6SU=
+			</data>
+		</dict>
+		<key>Headers/ZPConfSharingMainView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qRUjDQJQCnZnp6GRa7f0oBU6DCEkDJ91fK3YbAVCzfQ=
+			</data>
+		</dict>
+		<key>Headers/ZPConfSharingRender.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RcpEdSv8LJk2sNLYWn5YuTpI1sMEWK4rKHPMkwQ/y/Q=
+			</data>
+		</dict>
+		<key>Headers/ZPConfSharingScrollView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xwZyph/JDKLL49jxMhZa6mrkZeyQ2lftLRu624hCRU4=
+			</data>
+		</dict>
+		<key>Headers/ZPConfSharingView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jy3egTlTVuTacCy9vyFBruy5D+XjOWjUofm271XZafk=
 			</data>
 		</dict>
 		<key>Headers/ZPConfUIConstants.h</key>
@@ -2013,18 +2720,25 @@
 			Hyzz2dFblAho7PGBK5Y/e6eWebyLBXBHF8QlnL2DZWE=
 			</data>
 		</dict>
+		<key>Headers/ZPStartViewSharingIndicator.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ayjVmyLOnBfWLXNsYKhB6F3WmcnE8URS+qyhuLZZmLw=
+			</data>
+		</dict>
 		<key>Headers/zVideoUIBridge-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			w3leOVhGHpYp2PJriOSNYZhfkLIcN0WJaqrM3kQLNFo=
+			du+Mhda+AxbmM/RLcKwornP2VEqeLQDb4v73VZrq24M=
 			</data>
 		</dict>
 		<key>Headers/zVideoUIBridge.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Zd376bM31VqZ55NcL2hFYHl3EYFIiu9snIz0FWsvDSU=
+			j4Hr6AA0hEpHl5deF1Vx6xZTHV39Msrminmuc+I0aJY=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -2052,14 +2766,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6/FjqwKxA9YfAS2qjml2sMhavu3DAujba0XpsX9PG2c=
+			TrcCvFpPIoxPCu8RB3E9d9tEYSolc47vpnIwlbzNgPE=
 			</data>
 		</dict>
 		<key>Resources/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QZpQGbqCcqCsjUR7hL2x6BE1mraheUdK1oM5rtwbw8E=
+			6aeRr76qGrYPrJ0E+usM/2dlTYrOgX/qfsq6NmNHuHk=
 			</data>
 		</dict>
 	</dict>

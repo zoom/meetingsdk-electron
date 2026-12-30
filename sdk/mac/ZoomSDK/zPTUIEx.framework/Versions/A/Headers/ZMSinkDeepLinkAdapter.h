@@ -18,6 +18,13 @@ typedef NS_ENUM(NSInteger, ZMChatDisplayMode) {
     ZMChatMode_Both = 3
 };
 
+typedef NS_ENUM(NSInteger, ZMHistoryNavigationFrom) {
+    ZMHistoryNavigationFromNone = 0,
+    ZMHistoryNavigationFromHistoryNavigationBar = 5,
+    ZMHistoryNavigationFromHistoryNavigationBack = 15,
+    ZMHistoryNavigationFromHistoryNavigationForward = 16
+};
+
 @interface ZMSinkDeepLinkAdapter: NSObject
 
 + (nullable NSArray <ZMDeepLinkInfo *>*)getRecentDeeplinks;
@@ -73,6 +80,8 @@ typedef NS_ENUM(NSInteger, ZMChatDisplayMode) {
 + (void)navigateForward;
 
 + (void)navigateBackward;
+
++ (ZMHistoryNavigationFrom)currentHistoryNavigationFrom;
 
 + (void)addIMHistoryWithSessionID:(NSString *)sessionID;
 

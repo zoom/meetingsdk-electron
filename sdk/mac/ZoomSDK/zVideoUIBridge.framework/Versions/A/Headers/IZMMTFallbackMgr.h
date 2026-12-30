@@ -29,7 +29,6 @@ typedef NS_ENUM(NSUInteger, ZMConfEventType) {
 - (void)sendInvitation:(id<IZMMTChatMessageModel>)message;
 - (void)receiveInvitation:(id<IZMMTChatMessageModel>)message;
 
-- (void)chatMessageReceived:(NSString*)json;
 - (void)jumpZappByShareInfo:(ZMZAppConfShareInfo*)info;
 - (void)getZappHeadById:(NSString*)appId completion:(void (^)(ZPZAppHeader *header, NSError *error))completion;
 

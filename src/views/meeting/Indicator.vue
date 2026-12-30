@@ -31,7 +31,7 @@ import { ref, onBeforeMount } from 'vue'
 import { getSDKResult } from '../../assets/ts/util'
 const remote = window.require('@electron/remote')
 const desktopCapturer = remote.desktopCapturer
-const platform = ref(process.platform)
+const platform = ref(remote.getGlobal('platform'))
 
 const result = ref()
 const onIndicatorItemReceived_count = ref(0)

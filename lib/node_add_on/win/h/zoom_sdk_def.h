@@ -135,6 +135,18 @@ enum SDKError
 	SDKERR_BREAKOUT_ROOM_NOT_CREATED,
 	/** Too much data sent in a single call. */
 	SDKERR_SEND_TOO_MUCH_DATA_IN_SINGLE_TIME,
+	/** The local user is muted. */
+	SDKERR_YOU_ARE_ON_MUTE,
+	/**
+	 * Reserved for a lower-layer FIPS initialization error. The current boolean
+	 * mainboard initialization path reports all failures as SDKERR_INTERNAL_ERROR.
+	 */
+	/** FIPS provider initialization failed during SDK initialization. */
+	SDKERR_FIPS_INITIALIZATION_FAILED,
+	/** Changing the SDK FIPS selection requires restarting the process. */
+	SDKERR_FIPS_RESTART_REQUIRED,
+	/** Gov domains require enableFips to be true. */
+	SDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN,
 
 };
 
@@ -438,6 +450,11 @@ typedef struct tagInitParam
 #endif
 	/** Wrapper type. */
 	int wrapperType;
+	/** Enable FIPS during initialization. Default is false.
+	 *  Gov domains require this to be true, or InitSDK returns SDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN.
+	 *  Changing the selection after SDK cleanup requires restarting the process.
+	 *  This setting does not disable FIPS already enabled in the process. */
+	bool enableFips;
 
 	tagInitParam()
 	{
@@ -449,6 +466,7 @@ typedef struct tagInitParam
 		enableLogByDefault = false;
 		uiLogFileSize = 5;
 		wrapperType = 0;
+		enableFips = false;
 #if defined(WIN32)
 		hResInstance = (void*)-1;
 		uiWindowIconSmallID = 0;

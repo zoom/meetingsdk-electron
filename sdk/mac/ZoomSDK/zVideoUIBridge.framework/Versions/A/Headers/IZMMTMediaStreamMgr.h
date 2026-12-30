@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class ZMAlertPanel;
+@protocol ZMMediaServerDataSourceDelegate;
 
 /**
  * @router ZMMTShared
@@ -19,12 +19,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong, readonly) NSArray *servers;
 @property (nonatomic, strong, readonly) NSArray *serversForMediaStreamTopBar;
+@property (nonatomic, weak, nullable) id<ZMMediaServerDataSourceDelegate> dateSouceDelegate;
 
 - (BOOL)canShowEntrance;
 - (BOOL)isCurrentSessionSupport;
 - (NSString *)appId;
-
-- (ZMAlertPanel *_Nullable)alertPanelWithIdentifier:(nullable NSString *)identifier makeIfNecessary:(BOOL)makeIfNecessary;
 
 - (void)popupWindowEnalbed:(BOOL)enable;
 - (BOOL)isPopupWindowEnabled;
@@ -33,18 +32,16 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)closeMediaStreamPanel;
 - (void)showFloatPanel;
 - (void)closeFloatPanel;
+- (void)showServerBubbleAtPoint:(NSPoint)point parentWindow:(NSWindow *)parentWindow tabID:(NSString *)tabID;
+- (void)closeServerBubble;
 
 //callback
-- (void)onCommonDiclaimerReceived:(NSString *)noticeId status:(int)noticeStatus;
-- (void)onToastStatusUpdated:(NSString *)noticeId status:(int)noticeStatus;
 - (void)onIndicatorTabReceived:(NSString *)tabId;
 - (void)onIndicatorAppStatusUpdated:(NSString *)noticeId app:(const CmmIndicatorAppItem&)indicator_app;
-- (void)onCommonNoticeReceived:(const CmmNoticeSet&)cmm_notice;
 - (void)onIndicatorTabDeleted:(NSString *)tabID;
 - (void)onCommonNoticeDeleted:(const CmmNoticeSet&)cmm_notice;
 - (void)onZoomStreamingServiceSwitchChanged:(BOOL)newSwitch;
 - (void)onZssStatusChanged;
-- (void)onRTMSMgrReady;
 @end
 
 NS_ASSUME_NONNULL_END

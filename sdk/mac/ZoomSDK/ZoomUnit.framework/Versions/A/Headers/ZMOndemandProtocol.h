@@ -46,8 +46,8 @@ typedef NS_ENUM(NSUInteger, ZMDownloadType) {
     ZMDownloadTypeASRModel,
     ZMDownloadTypeLocalization,
     ZMDownloadTypeZoomClips,
-    ZMDownloadTypeZoomInterFont,
     ZMDownloadTypeZoomMeeting,
+    ZMDownloadTypeMeetingComponents,
 };
 
 /// Resource type for check update callback routing

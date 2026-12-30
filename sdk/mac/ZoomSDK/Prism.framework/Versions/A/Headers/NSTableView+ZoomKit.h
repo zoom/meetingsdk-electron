@@ -31,7 +31,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nullable, nonatomic) NSTableRowView  *latestHoveredRowView;
 @property (nullable, readonly)  NSTableCellView *selectedCellView;
-@property (nullable, readonly)  NSTableRowView *selectedRowView;
 @property (nonatomic, assign) BOOL loopDisable;  //ZOOM-78260 Rephontil.Zhou
 @property (nonatomic, assign, nullable) SEL loadMoreAction;  //ZOOM-78260 Rephontil.Zhou
 @property (nonatomic, assign) BOOL usingHoveredRow;
@@ -41,7 +40,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL zm_disableEstimatingRowHeights;
 
 - (void)scrollRowToTopVisible:(NSInteger)row;
-- (void)scrollRowToBottomVisible:(NSInteger)row;
 
 @end
 NS_ASSUME_NONNULL_END

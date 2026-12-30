@@ -123,7 +123,7 @@ import { useRouter } from 'vue-router'
 import { useAppStore } from '@/store'
 import type { ElForm, TabsPaneContext  } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue'
-import { getResultDesc } from '../assets/ts/util'
+import { getResultDesc, toastResult } from '../assets/ts/util'
 const { shell } = window.require('electron')
 const remote = window.require('@electron/remote')
 const router = useRouter()
@@ -201,12 +201,16 @@ const rules = reactive({
     }
   ]
 })
-let demo_render_window: Window|null
-
 const generateSSOLoginWebURL = () => {
-  let url = zoomAuth.GenerateSSOLoginWebURL(ssoForm)
-  console.log(url)
-  shell.openExternal(url)
+  ssoFormRef.value?.validateField('prefixOfVanityUrl', (valid) => {
+    if (!valid) return
+    const url = zoomAuth.GenerateSSOLoginWebURL(ssoForm)
+    if (typeof url !== 'string' || !url.trim()) {
+      toastResult('Failed to generate SSO login URL')
+      return
+    }
+    shell.openExternal(url).catch(() => toastResult('Failed to open SSO login URL'))
+  })
 }
 
 const handleClick = (tab: TabsPaneContext, event: Event) => {
@@ -228,12 +232,7 @@ const setPipeName = () => {
 }
 
 const openRawdataWindow = () => {
-  if (with_rawdata.value) {
-    let routeData = router.resolve({ 
-      path: '/rawdata'
-    })
-    demo_render_window = window.open(routeData.href, 'Rawdata', 'width=1000,height=900,nodeIntegration=yes,contextIsolation=no')
-  }
+  if (with_rawdata.value) window.zoomElectronBridge.openRawDataWindow()
 }
 
 const submitForm = (formEl: InstanceType<typeof ElForm> | undefined, type: string | undefined) => {

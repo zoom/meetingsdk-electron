@@ -77,6 +77,21 @@ ZNSDKError ZMeetingShareWrap::StartMonitorShare(ZoomSTRING monitorID)
     return ZNSDKERR_SERVICE_FAILED;
 }
 
+ZNSDKError ZMeetingShareWrap::StartSharePureComputerAudio()
+{
+    ZoomSDKMeetingService *service = [[ZoomSDK sharedSDK] getMeetingService];
+    if (!service)
+        return ZNSDKERR_SERVICE_FAILED;
+
+    ZoomSDKASController *asController = [service getASController];
+    if (!asController)
+        return ZNSDKERR_SERVICE_FAILED;
+
+    ZoomSDKError error = [asController startAudioShare];
+    nativeErrorTypeHelp Help_type;
+    return Help_type.ZoomSDKErrorType(error);
+}
+
 ZNSDKError ZMeetingShareWrap::StopShare()
 {
     ZoomSDKMeetingService *service = [[ZoomSDK sharedSDK] getMeetingService];
@@ -187,5 +202,21 @@ void ZMeetingShareWrap::onOptimizingShareForVideoClipStatusChanged(ZNZoomSDKShar
     if (m_pSink)
     {
         m_pSink->onOptimizingShareForVideoClipStatusChanged(shareInfo);
+    }
+}
+
+void ZMeetingShareWrap::onAudioSharingStatusChanged(ZNZoomSDKSharingSourceInfo shareInfo)
+{
+    if (m_pSink)
+    {
+        m_pSink->onAudioSharingStatusChanged(shareInfo);
+    }
+}
+
+void ZMeetingShareWrap::onFailedToShareAudio(ZNZoomSDKSharingSourceInfo shareInfo)
+{
+    if (m_pSink)
+    {
+        m_pSink->onFailedToShareAudio(shareInfo);
     }
 }

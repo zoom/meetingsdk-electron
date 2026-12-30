@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <zVideoUIBridge/zVideoUIBridge.h>
+#import <zVideoUIBridge/ZMMTDocShareDashboardOptions.h>
 
 @class ZMMTBaseViewController, ZMConfSession, ZMUser;
 @class ZMShareSource;
@@ -40,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @optional
 
-/// Re-read via ZMDocHelper.allRecentFileItems / recentFileListEmptyStateStrings.
+/// Re-read via ZMDocHelper.allRecentFileItemsWithFilter: / recentFileListEmptyStateStrings.
 - (void)onRecentFileListUpdated;
 
 /// Recent-file-list request errored out (alert is presented by the mgr). Listeners re-read
@@ -52,6 +53,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Search results updated (kSearchFileListUpdate). Re-read via ZMDocHelper.searchFileItems.
 - (void)onSearchFileListUpdated;
+
+/// Import operation state changed (kImportOperationUpdated). Re-read via ZMDocHelper.importTaskInfoForOperationId:.
+- (void)onImportOperationUpdated:(NSString *)operationId;
 
 /// Search request failed (kApiRequestError / kSearchFileList); result is empty → no-result state.
 - (void)onSearchFileListRequestFailed;
@@ -75,6 +79,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)showDashboardIfNeededWithFromShare:(BOOL)fromShare;
 - (void)showDashboardIfNeededWithFromShare:(BOOL)fromShare Query:(nullable NSString *)query;
 - (void)showDashboardIfNeededWithFromShare:(BOOL)fromShare ShowTemplates:(BOOL)showTemplates;
+- (void)showDashboardIfNeededWithOptions:(ZMMTDocShareDashboardOptions *)options;
 - (void)closeDashboard;
 
 - (void)showSettingPanel;
@@ -86,6 +91,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)stopAllShareDocs;
 
 - (ZMMTBaseViewController<IZMMTDocViewController> *)newViewControllerWithType:(ZMMTType)type;
+- (ZMMTBaseViewController<IZMMTDocViewController> *)newShareViewControllerWithType:(ZMMTType)type;
 
 - (void)showDocDeferShareAlert:(_Nullable dispatch_block_t)completionHandler;
 - (void)showDocDeferShareAlert:(_Nullable dispatch_block_t)completionHandler

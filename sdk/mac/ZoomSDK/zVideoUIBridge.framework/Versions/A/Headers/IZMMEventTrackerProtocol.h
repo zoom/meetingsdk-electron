@@ -7,6 +7,7 @@
 
 #import <Foundation/Foundation.h>
 #import <ZoomPaapDef.h>
+#import <zVideoUIBridge/ZMMEventTracker.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -15,6 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @protocol IZMMEventTrackerProtocol <ZMRoutableObject>
 
+- (void)trackMenuTitles:(NSArray<NSString *> *)titles forFeature:(ZMMEventTrackerFeature)feature inShareScreen:(BOOL)inShareScreen;
 - (ZoomPAAP::PAAPMeetingSettingInteract)getMeetingSettings;
 - (ZoomPAAP::MeetingPreferences)getMeetingPreferences;
 - (ZoomPAAP::PAAPChat)getChatEntity;

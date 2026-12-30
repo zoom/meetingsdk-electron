@@ -20,6 +20,11 @@ public:
 	 */
 	static void IsSupportWaitingRoom(const v8::FunctionCallbackInfo<v8::Value>& args);
 	/**
+	 * @brief Gets the web setting for 'Hide meeting title for waiting room participants'.
+	 * @return true if the setting is enabled. Otherwise, false.
+	 */
+	static void IsHideMeetingTitleForWaitingRoomParticipantsEnabled(const v8::FunctionCallbackInfo<v8::Value>& args);
+	/**
 	 * @brief Determines if the attendee is enabled to enter the waiting room when joining the meeting.
 	 * @return true if enabled to enter. Otherwise, false.
 	 */
@@ -156,6 +161,7 @@ void InitClassAttribute<ZoomNodeMeetingWaitingRoomCtrlWrap >(const v8::Local<v8:
 
 	// Prototype
 	NODE_SET_PROTOTYPE_METHOD(tpl, "IsSupportWaitingRoom", ZoomNodeMeetingWaitingRoomCtrlWrap::IsSupportWaitingRoom);
+	NODE_SET_PROTOTYPE_METHOD(tpl, "IsHideMeetingTitleForWaitingRoomParticipantsEnabled", ZoomNodeMeetingWaitingRoomCtrlWrap::IsHideMeetingTitleForWaitingRoomParticipantsEnabled);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "IsWaitingRoomOnEntryFlagOn", ZoomNodeMeetingWaitingRoomCtrlWrap::IsWaitingRoomOnEntryFlagOn);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "EnableWaitingRoomOnEntry", ZoomNodeMeetingWaitingRoomCtrlWrap::EnableWaitingRoomOnEntry);
 	NODE_SET_PROTOTYPE_METHOD(tpl, "GetWaitingRoomList", ZoomNodeMeetingWaitingRoomCtrlWrap::GetWaitingRoomList);

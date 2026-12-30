@@ -30,6 +30,8 @@ typedef NS_ENUM(NSUInteger, ZMConfInstType) {
 };
 
 #define kZMConfInstType_Default @"kZMConfInstType_Default"
+#define kZMConfInstType_MainConf_Prefix "kZMConfInstType_MainConf:"
+#define ZMMainConfIdentifer(confInstId) [NSString stringWithFormat:@"%s%@", kZMConfInstType_MainConf_Prefix, @(confInstId)]
 #define kZMConfInstType_BOMaster @"kZMConfInstType_BOMaster"
 #define kZMConfInstType_Backstage @"kZMConfInstType_Backstage"
 #define kZMConfInstType_Common @"kZMConfInstType_Common"
@@ -48,6 +50,7 @@ typedef NS_ENUM(NSUInteger, ZMConfInstType) {
 
 #pragma mark - Video Log Module Name
 #define ZMLoggingModule_StudioUI  "StudioUI"
+#define ZMLoggingModule_VideoUIEx "VideoUIEx"
 #define ZMLoggingModule_VideoUI_CC  "VideoUI_CC"
 #define ZMLoggingModule_VideoUI_SDKMeeting  "VideoUI_SDKMeeting"
 #define ZMLoggingModule_VideoUI_Interpretation  "VideoUI_Interpretation"
@@ -64,6 +67,8 @@ typedef NS_ENUM(NSUInteger, ZMConfInstType) {
 #define ZMLoggingModule_VideoUI_Record "VideoUI_Record"
 #define ZMLoggingModule_VideoUI_Doc "VideoUI_Doc"
 #define ZMLoggingModule_VideoUI_Share "VideoUI_Share"
+#define ZMLoggingModule_VideoUI_CoachMark "VideoUI_CoachMark"
+#define ZMLoggingModule_VideoUI_Merge "VideoUI_Merge"
 
 #pragma mark - video render
 typedef NS_OPTIONS(NSUInteger, ZMVideoUpdateStrategy) {
@@ -392,7 +397,7 @@ typedef NS_OPTIONS(NSUInteger, ZMMTVideoFilter) {
     ZMMTVideoFilter_VirtualUser             = 1 << 10,
     ZMMTVideoFilter_NotAssitantUser         = 1 << 11,
     ZMMTVideoFilter_NotRSGeteway            = 1 << 12,
-    ZMMTVideoFilter_CompanionUser_NoVideo   = 1 << 13,
+    ZMMTVideoFilter_CompanionUser_NoVideoAndNoRaiseHand = 1 << 13,
     ZMMTVideoFilter_ViewOnlyUser            = 1 << 14,
     ZMMTVideoFilter_RTMPUser                = 1 << 15,
     ZMMTVideoFilter_NotActiveRTMPUser       = 1 << 16|ZMMTVideoFilter_RTMPUser,
@@ -477,4 +482,11 @@ typedef NS_OPTIONS(NSUInteger, ZMVideoMenuPlaceID) {
     ZMVideoMenuPlaceID_VideoTile = 1 << 3,
     ZMVideoMenuPlaceID_BestFit = 1 << 4,
 };
+
+// 680 = 495 + 0 + 132 + 53
+#define kNormalWindowViewWidth 880
+#define kNormalWindowViewHeight 495
+#define kFloatingMinusWindowWidth 244
+#define kFloatingMinusWindowBaseHeight 40
+
 #endif /* ZMUIConstants_h */

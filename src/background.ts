@@ -1,6 +1,6 @@
-import { app, protocol, BrowserWindow, ipcMain } from 'electron'
+import { app, protocol, BrowserWindow, ipcMain, shell, desktopCapturer, dialog } from 'electron'
 import * as path from 'path'
-const { platform, arch } = process
+const { platform } = process
 const { ZoomSDK } = require('../lib/zoom_sdk.js');
 const isDevelopment = process.env.NODE_ENV !== 'production'
 const remote = require('@electron/remote/main')
@@ -9,8 +9,9 @@ remote.initialize()
 const zoomSdk = ZoomSDK.getInstance();
 (app as any).zoomSdk = zoomSdk;
 (app as any).platform = platform;
-(app as any).arch = arch;
 let win: BrowserWindow
+let rawDataWindow: BrowserWindow | undefined
+const trustedWebContents = new WeakSet<Electron.WebContents>()
 
 function createProtocol () {
   protocol.registerFileProtocol('app', (request, callback) => {
@@ -59,6 +60,172 @@ function ensureProtocol () {
   protocolRegistered = true
 }
 
+function parseLocalUrl (value: string): URL | null {
+  try {
+    const url = new URL(value)
+    const isPackagedApp = url.protocol === 'app:' && (url.hostname === '.' || url.hostname === '')
+    const isDevServer = isDevelopment && url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1')
+    return isPackagedApp || isDevServer ? url : null
+  } catch (_) {
+    return null
+  }
+}
+
+function isSameLocalOrigin (candidateUrl: string, currentUrl: string): boolean {
+  const candidate = parseLocalUrl(candidateUrl)
+  const current = parseLocalUrl(currentUrl)
+  return Boolean(candidate && current && candidate.protocol === current.protocol && candidate.host === current.host)
+}
+
+function isRawDataRoute (value: string): boolean {
+  return getAppRoute(value) === '/rawdata'
+}
+
+function getAppRoute (value: string): string | null {
+  const url = parseLocalUrl(value)
+  return url ? (url.hash ? url.hash.slice(1) : url.pathname).split(/[?#]/, 1)[0].toLowerCase() : null
+}
+
+function isAllowedAppWindow (value: string): boolean {
+  const route = getAppRoute(value)
+  return route !== null && ['/rawdata', '/meeting/meeting', '/setting/general', '/setting/video'].includes(route)
+}
+
+function isTrustedRenderer (event: Electron.IpcMainInvokeEvent | Electron.IpcMainEvent): boolean {
+  const frameUrl = event.senderFrame?.url
+  return trustedWebContents.has(event.sender) && Boolean(frameUrl) && isSameLocalOrigin(frameUrl as string, event.sender.getURL())
+}
+
+function getSecureWebPreferences (rawDataWindow = false): Electron.WebPreferences {
+  return {
+    nodeIntegration: false,
+    contextIsolation: true,
+    // shortcut: Rawdata loads a native addon in preload; move it to main to sandbox this window too.
+    sandbox: !rawDataWindow,
+    preload: path.join(__dirname, rawDataWindow ? 'rawdataPreload.js' : 'preload.js')
+  }
+}
+
+function secureWindow (browserWindow: BrowserWindow, initialUrl?: string): void {
+  const contents = browserWindow.webContents
+  trustedWebContents.add(contents)
+  remote.enable(contents)
+  contents.on('will-navigate', (event, url) => {
+    const currentUrl = contents.getURL()
+    const isApprovedInitialRoute = Boolean(initialUrl && isSameLocalOrigin(url, initialUrl) && isAllowedAppWindow(url))
+    if (!isSameLocalOrigin(url, currentUrl) && !isApprovedInitialRoute) event.preventDefault()
+  })
+  contents.setWindowOpenHandler(({ url }) => {
+    if (!isSameLocalOrigin(url, contents.getURL()) || !isAllowedAppWindow(url)) return { action: 'deny' }
+    const rawDataWindow = isRawDataRoute(url)
+    const webPreferences = getSecureWebPreferences(rawDataWindow)
+    return {
+      action: 'allow',
+      createWindow: (options) => {
+        const childWindow = new BrowserWindow({
+          ...options,
+          webPreferences: { ...options.webPreferences, ...webPreferences }
+        })
+        secureWindow(childWindow, url)
+        return childWindow.webContents
+      }
+    }
+  })
+}
+
+ipcMain.handle('auth-success', (event) => {
+  if (!isTrustedRenderer(event)) throw new Error('Untrusted renderer')
+  if (!(app as any).zoomSdkModule) {
+    (app as any).zoomSdkModule = { Auth: zoomSdk.GetAuth(), Meeting: zoomSdk.GetMeeting(), Setting: zoomSdk.GetSetting() }
+  }
+})
+
+ipcMain.handle('open-external', async (event, urlInput: unknown) => {
+  if (!isTrustedRenderer(event)) throw new Error('Untrusted renderer')
+  if (typeof urlInput !== 'string' || urlInput.length > 2048) throw new Error('Invalid external URL')
+  let url: URL
+  try {
+    url = new URL(urlInput)
+  } catch (_) {
+    throw new Error('Invalid external URL')
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid external URL')
+  await shell.openExternal(url.href)
+})
+
+ipcMain.handle('open-rawdata-window', async (event) => {
+  if (!isTrustedRenderer(event)) throw new Error('Untrusted renderer')
+  const url = parseLocalUrl(event.sender.getURL())
+  if (!url) throw new Error('Invalid app URL')
+  url.username = ''
+  url.password = ''
+  url.pathname = '/'
+  url.search = ''
+  url.hash = '/rawdata'
+
+  if (rawDataWindow && !rawDataWindow.isDestroyed()) {
+    if (rawDataWindow.isMinimized()) rawDataWindow.restore()
+    rawDataWindow.focus()
+    return
+  }
+
+  const childWindow = new BrowserWindow({
+    width: 1000,
+    height: 900,
+    webPreferences: getSecureWebPreferences(true)
+  })
+  rawDataWindow = childWindow
+  secureWindow(childWindow, url.href)
+  childWindow.once('closed', () => { rawDataWindow = undefined })
+  try {
+    await childWindow.loadURL(url.href)
+  } catch (error) {
+    if (!childWindow.isDestroyed()) childWindow.close()
+    throw error
+  }
+})
+
+ipcMain.on('rawdata-meeting-status', (event, meetingStatus: unknown, result: unknown) => {
+  if (!isTrustedRenderer(event) || !Number.isSafeInteger(meetingStatus) || !Number.isSafeInteger(result)) return
+  if (rawDataWindow && !rawDataWindow.isDestroyed()) {
+    rawDataWindow.webContents.send('rawdata-meeting-status', meetingStatus, result)
+  }
+})
+
+ipcMain.handle('get-desktop-sources', async (event, options: unknown) => {
+  if (!isTrustedRenderer(event)) throw new Error('Untrusted renderer')
+  const candidate = options && typeof options === 'object' ? options as Record<string, unknown> : {}
+  const sourceTypes = candidate.types
+  if (!Array.isArray(sourceTypes) || sourceTypes.length === 0 || sourceTypes.length > 2 || !sourceTypes.every(type => type === 'screen' || type === 'window')) {
+    throw new Error('Invalid capture source request')
+  }
+  const sources = await desktopCapturer.getSources({
+    types: sourceTypes as Array<'screen' | 'window'>,
+    thumbnailSize: { width: 0, height: 0 }
+  })
+  return sources.slice(0, 256).map(({ id, name, display_id }) => ({
+    id: id.slice(0, 512),
+    name: name.slice(0, 512),
+    display_id: display_id.slice(0, 128)
+  }))
+})
+
+ipcMain.handle('show-recording-directory-dialog', async (event) => {
+  if (!isTrustedRenderer(event) || getAppRoute(event.sender.getURL()) !== '/setting/recording') {
+    throw new Error('Invalid recording directory dialog request')
+  }
+  const parent = BrowserWindow.fromWebContents(event.sender)
+  const result = parent
+    ? await dialog.showOpenDialog(parent, { properties: ['openDirectory'] })
+    : await dialog.showOpenDialog({ properties: ['openDirectory'] })
+  return { canceled: result.canceled, filePaths: result.filePaths }
+})
+
+ipcMain.on('close-current-window', (event) => {
+  if (!isTrustedRenderer(event) || !isRawDataRoute(event.sender.getURL())) return
+  BrowserWindow.fromWebContents(event.sender)?.close()
+})
+
 // Scheme must be registered before the app is ready
 try {
   protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { secure: true, standard: true } }]) 
@@ -91,15 +258,13 @@ async function createWindow() {
     minHeight: 750,
     center: true,
     hasShadow: true,
-    webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false
-    }
+    webPreferences: getSecureWebPreferences()
   })
+  secureWindow(win)
   
   if (isDevelopment) {
     // Load the url of the dev server if in development mode (PORT is set by serve script)
-    const port = process.env.PORT || 5173
+    const port = process.env.PORT || 5273
     await win.loadURL(`http://localhost:${port}`)
     if (!process.env.IS_TEST) win.webContents.openDevTools()
   } else {
@@ -123,10 +288,6 @@ async function createWindow() {
 
 (global as any).platform = platform
 
-ipcMain.on('auth-success', (event, arg) => {
-  (app as any).zoomSdkModule = { Auth: zoomSdk.GetAuth(), Meeting: zoomSdk.GetMeeting(), Setting: zoomSdk.GetSetting() }
-})
-
 app.on('will-quit', () => {
   zoomSdk.CleanUPSDK();
   app.quit()
@@ -145,10 +306,6 @@ app.on('ready', async () => {
 
 app.on("browser-window-created", (e, win) => {
   win.center()
-});
-
-app.on("web-contents-created", (e, webContents) => {
-  remote.enable(webContents);
 });
 
 if (isDevelopment) {

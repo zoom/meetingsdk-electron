@@ -56,6 +56,10 @@ ZNSDKError ZMeetingShareWrap::StartMonitorShare(ZoomSTRING monitorID)
 	return Map2WrapDefine(ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingShareController().StartMonitorShare(NULL));
 	
 }
+ZNSDKError ZMeetingShareWrap::StartSharePureComputerAudio()
+{
+	return Map2WrapDefine(ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingShareController().StartSharePureComputerAudio());
+}
 ZNSDKError ZMeetingShareWrap::StopShare()
 {
 	ZOOM_SDK_NAMESPACE::SDKError err = ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingShareController().StopShare();
@@ -80,6 +84,20 @@ void ZMeetingShareWrap::onOptimizingShareForVideoClipStatusChanged(ZNZoomSDKShar
 	if (m_pSink)
 	{
 		m_pSink->onOptimizingShareForVideoClipStatusChanged(shareInfo);
+	}
+}
+void ZMeetingShareWrap::onAudioSharingStatusChanged(ZNZoomSDKSharingSourceInfo shareInfo)
+{
+	if (m_pSink)
+	{
+		m_pSink->onAudioSharingStatusChanged(shareInfo);
+	}
+}
+void ZMeetingShareWrap::onFailedToShareAudio(ZNZoomSDKSharingSourceInfo shareInfo)
+{
+	if (m_pSink)
+	{
+		m_pSink->onFailedToShareAudio(shareInfo);
 	}
 }
 void ZMeetingShareWrap::onVideoSharingQualityChanged(ZNSDKVideoSharingQuality quality)

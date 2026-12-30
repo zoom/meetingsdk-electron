@@ -152,7 +152,7 @@ public:
 	
 	/**
 	 * @brief Get the list of all talkback channels.
-	 * @return If the function succeeds, the return value is a pointer to the IList<IMeetingTalkbackChannel*>. Otherwise, the return value is nullptr.
+	 * @return A pointer to the channel list. Returns NULL when the caller is not host, co-host, master-conference host, or BO moderator.
 	 */
 	virtual IList<IMeetingTalkbackChannel*>* GetChannelList() = 0;
 	
@@ -264,6 +264,8 @@ public:
 	 * @param channel Specify the audio channel type either mono or stereo.
 	 * @return If the function succeeds, the return value is SDKErr_Success. Otherwise the function fails.
 	 *         If the return value is SDKERR_TOO_FREQUENT_CALL, please slow down the sending frequency.
+	 *         If the local user has not joined audio, the return value is SDKERR_NOT_JOIN_AUDIO.
+	 *         If the local user is muted, the return value is SDKERR_YOU_ARE_ON_MUTE.
 	 * @note The audio data format should be PCM, 16-bit, mono or stereo. Sample rate 32kHz or 48kHz is recommended.
 	 *  1. The size of a single input must not exceed the number of audio bytes for 80 ms of audio.
 	 *  2. Variable-length input is supported. However, each input is recommended to contain at least 5 ms of audio data to avoid overly frequent system calls.
@@ -298,4 +300,3 @@ public:
 
 END_ZOOM_SDK_NAMESPACE
 #endif
-

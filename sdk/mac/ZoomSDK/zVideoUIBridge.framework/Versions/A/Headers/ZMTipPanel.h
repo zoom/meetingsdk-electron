@@ -38,6 +38,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) void(^actionButtonConfigBlock)(ZMButton *actionButton);
 @property (nonatomic, strong) NSString *otherButtonTitle;
 @property (nonatomic, strong) NSString *actionTitle;
+@property (nonatomic, assign) NSRange actionTitleRange;
 @property (nonatomic, strong) NSString *openHelpAccessibilitySuffix;
 @property (nonatomic, copy) ZMMTTipNotificationResponseBlock actionButtonResponse;
 @property (nonatomic, copy) ZMMTTipNotificationResponseBlock otherButtonResponse;

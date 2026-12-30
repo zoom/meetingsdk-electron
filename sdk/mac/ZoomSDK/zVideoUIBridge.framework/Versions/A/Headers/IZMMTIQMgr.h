@@ -20,7 +20,6 @@
 - (BOOL)isAICViewShowing;
 - (void)initAICApp;
 - (BOOL)isBtnAiCNeedShow;
-- (BOOL)isTranscriptIndicatorNeedShow;
 - (BOOL)isAicFeatureStarted;
 - (BOOL)isAicRemindStartNeedShow;
 - (BOOL)isAicCatchUpNeedShow;
@@ -67,12 +66,8 @@
                            senderId:(ZMUserID)senderId
                         featureType:(ZMMTAICFeatureType)featureType
                     isAccessRequest:(BOOL)isAccessRequest;
-- (void)showRequestStartPanelWithLiveSummaryIfNeed:(NSString *)reqId
-                           senderId:(ZMUserID)senderId
-                        featureType:(ZMMTAICFeatureType)featureType;
 - (void)closeRequestStartQueriesPanel;
 - (BOOL)closeAttendeeRequestTurnOnPanel;
-- (void)closeRequestStartLiveSummaryPanel;
 - (void)closeHostStartConfirmPanelIfNeed;
 - (void)showAdminReceiveRequestEnableAICIfNeed:(ZMUserID)senderId enableBySelf:(BOOL)isBySelf;
 - (void)showAdminReceiveRequestPanelIfNeed:(ZMUserID)senderId enableBySelf:(BOOL)isBySelf featureType:(ZMMTAICFeatureType)featureType;
@@ -115,6 +110,8 @@
 - (void)onConfSessionReadyChanged;
 - (void)showZoomIQDisclaimerIfNeed;
 - (void)forceShowZoomIQDisclaimer;
+- (void)showZoomIQDisclaimer;
+- (void)closeZoomIQDisclaimer;
 - (void)showWatchOnlyDisclaimer;
 - (void)showCustomWatchOnlyDisclaimer;
 - (void)closeZoomRestrictIQDisclaimer;
@@ -129,6 +126,7 @@
 - (void)stopAICByself:(BOOL)deleteAssets;
 - (void)stopTranscription:(BOOL)isRequestedByParticipant requesterUserId:(ZMUserID)requesterUserId deleteAssets:(BOOL)deleteAssets;
 
+- (void)onMeetingTranscriptStatusChanged:(ZMConfSession *)session;
 @end
 
 @protocol IZMMTIQEvent <NSObject>

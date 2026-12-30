@@ -23,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - New BO
 - (BOOL)isNewBOEnabled;
+- (BOOL)isNewBOCMREnabled;
 - (BOOL)isInNewBOSession;
 - (BOOL)isLeavingNewBOSession;
 - (BOOL)needToBeBuilt;
@@ -99,6 +100,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)isAllowChangeBOConfigWhileBOInActionEnabled;
 - (BOOL)canMoveUserFromWaitingRoom;
+- (BOOL)shouldShowWaitingRoomBOInviteInfo;
 
 #pragma mark - NextBO
 - (nullable ICmmNextBOSession *)getNextBOSession;

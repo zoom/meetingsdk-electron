@@ -75,6 +75,7 @@ v8::Local<v8::Object> NodeWrapUtil::CreateSharingSourceInfoObject(v8::Isolate* i
 	node->Set(context, ToV8String(isolate, "isShowingInSecondView"), v8::Boolean::New(isolate, zn_shareInfo.isShowingInSecondView));
 	node->Set(context, ToV8String(isolate, "isCanBeRemoteControl"), v8::Boolean::New(isolate, zn_shareInfo.isCanBeRemoteControl));
 	node->Set(context, ToV8String(isolate, "bEnableOptimizingVideoSharing"), v8::Boolean::New(isolate, zn_shareInfo.bEnableOptimizingVideoSharing));
+	node->Set(context, ToV8String(isolate, "bEnableShareAudio"), v8::Boolean::New(isolate, zn_shareInfo.bEnableShareAudio));
 	node->Set(context, ToV8String(isolate, "contentType"), v8::Integer::New(isolate, zn_shareInfo.contentType));
 #if (defined __MACOS__)
 	node->Set(context, ToV8String(isolate, "windowID"), v8::Integer::NewFromUnsigned(isolate, zn_shareInfo.windowID));

@@ -19,22 +19,21 @@
 - (NSWindow *)responsibleWindow;
 - (PZMToastCoordinator *)toastCoordinator;
 - (void)showFeedbackWindow;
-- (void)showFontDownloadSucceedToast;
 - (BOOL)isChatUILoaded;
 @end
 //ZMSharedFor(IZMPTUIMgr)
 
-@protocol IZMPTWebViewMgr <ZMPTRoutableObject>
+/// Posted when a navigation started by an open_alert deeplink finishes in the webview modal, whether
+/// it loaded or failed. Passed as the notificationNameOnWebviewFinish argument below by whoever
+/// routes the deeplink, and observed by the merchandising banner, which is the only producer of
+/// open_alert links. Defined in ZMPTUIBridgeDefinition.m, next to the other PTUIBridge constants.
+extern NSNotificationName const ZMOpenAlertWebViewFinishNotification;
 
-- (BOOL)showWebViewModalWithParams:(NSDictionary<NSString *, NSString *> *)params
-                         inWindow:(NSWindow *)window
-                independentWindow:(BOOL)independentWindow;
+/// Keys in the navigation-finish notification's userInfo. The URL is the requested URL.
+FOUNDATION_EXPORT NSString * const ZMPTWebViewModalFinishNotificationURLKey;
+FOUNDATION_EXPORT NSString * const ZMPTWebViewModalFinishNotificationErrorCodeKey;
+FOUNDATION_EXPORT NSString * const ZMPTWebViewModalFinishNotificationHTTPStatusKey;
+/// Absent when externalInformation is nil or empty.
+FOUNDATION_EXPORT NSString * const ZMPTWebViewModalFinishNotificationExternalInformationKey;
 
-- (BOOL)showWebViewModalWithParams:(NSDictionary<NSString *, NSString *> *)params
-                         inWindow:(NSWindow *)window
-                independentWindow:(BOOL)independentWindow
-                        moduleType:(NSInteger)moduleType;
-
-@end
-//ZMPTSharedFor(IZMPTWebViewMgr)
 #endif /* IZMPTUIMgr_h */

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>BuildMachineOSBuild</key>
-	<string>24G222</string>
+	<string>25G76</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
@@ -16,12 +16,16 @@
 	<string>ZoomTask</string>
 	<key>CFBundlePackageType</key>
 	<string>FMWK</string>
+	<key>CFBundleShortVersionString</key>
+	<string>7.3.0 (93468)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>7.3.0.93468</string>
 	<key>CSResourcesFileMapped</key>
 	<true/>
 	<key>DTCompiler</key>
@@ -42,5 +46,7 @@
 	<string>17C52</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>10.15</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright ©2012-2026 Zoom Communications, Inc. All rights reserved</string>
 </dict>
 </plist>

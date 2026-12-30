@@ -16,7 +16,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ZoomSDKRemindDelegate : NSObject <ZoomSDKReminderControllerDelegate>
 +(ZoomSDKRemindDelegate *)share;
-@property(nonatomic,strong)ZoomSDKReminderHandler *reminderHandler;
+- (unsigned int)storeReminderHandler:(ZoomSDKReminderHandler *)handler type:(ZNMeetingReminderType)type;
+- (nullable ZoomSDKReminderHandler *)reminderHandlerForId:(unsigned int)handlerId consume:(BOOL)consume;
+- (void)clearReminderHandlers;
 @property(nonatomic,strong)ZoomSDKMeetingEnableReminderHandler *enableReminderHandler;
 @end
 

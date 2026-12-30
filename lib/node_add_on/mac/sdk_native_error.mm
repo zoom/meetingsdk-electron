@@ -22,6 +22,15 @@ ZNSDKError nativeErrorTypeHelp::ZoomSDKErrorType(ZoomSDKError &error)
         case ZoomSDKError_Failed:
             ret = ZNSDKERR_MEMORY_FAILED;
             break;
+        case ZoomSDKError_FipsInitializationFailed:
+            ret = ZNSDKERR_FIPS_INITIALIZATION_FAILED;
+            break;
+        case ZoomSDKError_FipsRestartRequired:
+            ret = ZNSDKERR_FIPS_RESTART_REQUIRED;
+            break;
+        case ZoomSDKError_NeedEnableFipsForGovDomain:
+            ret = ZNSDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN;
+            break;
         case ZoomSDKError_UnKnown:
             ret = ZNSDKERR_UNKNOWN;
             break;
@@ -1039,6 +1048,9 @@ ZNMeetingFailCode  nativeErrorTypeHelp::ZNSDKMeetingFailCode(ZoomSDKMeetingError
         case ZoomSDKMeetingError_OnBehalfTokenNotMatchMeeting:
             ret = ZNMEETING_FAIL_ON_BEHALF_TOKEN_NOT_MATCH_MEETING;
             break;
+        case ZoomSDKMeetingError_AppZakJoinDisabled:
+            ret = ZNMEETING_FAIL_APP_ZAK_JOIN_DISABLED;
+            break;
         case ZoomSDKMeetingError_JmakUserEmailNotMatch:
             ret = ZNMEETING_FAIL_JMAK_USER_EMAIL_NOT_MATCH;
             break;
@@ -1423,6 +1435,12 @@ ZNMeetingReminderType nativeErrorTypeHelp::ZNReminderTypeMap(ZoomSDKReminderType
             break;
         case ZoomSDKReminderType_AICRestrictNotifyDisclamier:
             reminder_type = ZNTYPE_AIC_RESTRICT_NOTIFY_DISCLAIMER;
+            break;
+        case ZoomSDKReminderType_TranscriptDisclaimer:
+            reminder_type = ZNTYPE_TRANSCRIPT_DISCLAIMER;
+            break;
+        case ZoomSDKReminderType_ConsolidatedCustomDisclaimer:
+            reminder_type = ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER;
             break;
         default:
             break;

@@ -281,6 +281,11 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 #if __has_warning("-Watimport-in-framework-header")
 #pragma clang diagnostic ignored "-Watimport-in-framework-header"
 #endif
+@import AppKit;
+@import Foundation;
+@import ObjectiveC;
+@import Prism;
+@import zVideoUIBridge;
 #endif
 
 #endif
@@ -302,6 +307,104 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 #endif
 
 #if defined(__OBJC__)
+
+SWIFT_CLASS_NAMED("ClipsShareManager")
+@interface ZMMTClipsShareMgr : NSObject
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class ZMMTClipsSharePropertyModel;
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <ZMMTClipsSharePropertyStatusProtocol>
+- (void)currentStatusChanged:(ZMMTClipsSharePropertyModel * _Nonnull)model;
+@end
+
+@class ZMUser;
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <IZMMTUserStatusProtocol>
+- (void)hostCohostStatusChanged:(ZMUser * _Null_unspecified)zmUser;
+@end
+
+@class ZMConfSession;
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <ZMMTForceUpdateProtocol>
+- (void)forceUpdateConference:(ZMConfUpdateStrategy)strategy session:(ZMConfSession * _Nonnull)session;
+@end
+
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <ZMShareMgrProcotol>
+- (void)shareSettingTypeChanged:(int32_t)inNewType confSession:(ZMConfSession * _Nonnull)confSession;
+@end
+
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <ZMMTModuleProtocol>
+- (void)launchModule;
+- (void)willTermModule;
+- (void)termModule;
+@end
+
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <ZMMTSessionLifeProtocol>
+- (void)onCurrentSessionChanged:(ZMConfSession * _Nonnull)session;
+- (void)onSessionDidStart:(ZMConfSession * _Nonnull)session;
+- (void)onSessionWillLeave:(ZMConfSession * _Nonnull)session;
+- (void)onSessionDidLeave:(ZMConfSession * _Nonnull)session;
+@end
+
+@class NSNumber;
+@class NSString;
+@class ZMMTClipsShareContentStatus;
+@interface ZMMTClipsShareMgr (SWIFT_EXTENSION(zVideoUIEx)) <IZMMTClipsShareMgr>
+- (BOOL)isFilePickerShown SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)isClipsSharingAllowed SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)isOptimizeVideoShare SWIFT_WARN_UNUSED_RESULT;
+- (NSNumber * _Nullable)isShareWatermarkEnabled SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)isClipsSettingEnable SWIFT_WARN_UNUSED_RESULT;
+- (void)stopClipsShare;
+- (void)showFilePickerWindowWithOptimizeVideoShare:(BOOL)optimizeVideoShare enableWatermark:(BOOL)enableWatermark;
+- (void)closeFilePickerWindow;
+- (void)showClipsShareSetting;
+- (BOOL)isShareClipLinkInChatEnabled SWIFT_WARN_UNUSED_RESULT;
+- (void)setShareClipLinkInChatEnabled:(BOOL)enabled;
+- (void)onClipsStartShareRequestFailed:(BOOL)isTimeOut;
+- (void)onClipsInviteGatewayFailedWithErrorCode:(int64_t)errorCode;
+- (void)onClipsShareStateMessageUpdatedWithGatewayID:(uint32_t)gatewayID code:(NSInteger)code message:(NSString * _Nullable)message session:(ZMConfSession * _Nullable)session;
+- (void)onClipsShareStartedWithIsMyClips:(BOOL)isMyClips shareSourceID:(uint32_t)shareSourceID session:(ZMConfSession * _Nullable)session;
+- (void)onClipsShareStoppedWithIsMyClips:(BOOL)isMyClips shareSourceID:(uint32_t)shareSourceID session:(ZMConfSession * _Nullable)session;
+- (void)onClipsShareContentStatusUpdated:(ZMMTClipsShareContentStatus * _Nonnull)status shareSourceID:(uint32_t)shareSourceID session:(ZMConfSession * _Nullable)session;
+- (ZMMTClipsSharePropertyModel * _Nullable)mySharePropertyModel SWIFT_WARN_UNUSED_RESULT;
+- (void)resetMyPropertyModel;
+- (ZMMTClipsSharePropertyModel * _Nonnull)sharePropertyModelForOwnerID:(uint32_t)ownerID SWIFT_WARN_UNUSED_RESULT;
+- (void)resetSharePropertyModelForOwnerID:(uint32_t)ownerID;
+- (void)startShareClips:(NSDictionary * _Nullable)params;
+@end
+
+@class NSBundle;
+@class NSCoder;
+SWIFT_CLASS_NAMED("ClipsSharePickerViewController")
+@interface ZMMTClipsSharePickerVC : ZMBaseViewController
+@property (nonatomic, readonly, copy) NSNibName _Nullable nibName;
+- (void)viewDidLoad;
++ (NSNumber * _Nonnull)processJSBridgeMessageFromPayload:(NSDictionary * _Nonnull)payload SWIFT_WARN_UNUSED_RESULT;
+- (void)viewWillAppear;
+- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
+@end
+
+@class NSView;
+@class NSEvent;
+SWIFT_CLASS("_TtC10zVideoUIEx20ZMTopbarAIConfigItem")
+@interface ZMTopbarAIConfigItem : ZMTopbarBaseItem
+- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+- (NSView * _Nullable)generateContentView SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)shouldShowButton SWIFT_WARN_UNUSED_RESULT;
+- (ZMTopbarItemType)itemType SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)allowCollapsed SWIFT_WARN_UNUSED_RESULT;
+- (void)viewDidAppear;
+- (void)meetingAppearanceDidChange;
+- (BOOL)isTipShowing SWIFT_WARN_UNUSED_RESULT;
+@property (nonatomic, readonly) BOOL isPrimaryItem;
+- (void)closePopupForOutsideTouch;
+- (void)onAiCompanionPageRefreshed;
+- (void)keyDown:(NSEvent * _Nonnull)event;
+- (nonnull instancetype)initWithContentView:(NSView * _Nonnull)contentView SWIFT_UNAVAILABLE;
+- (nonnull instancetype)initWithContentView:(NSView * _Nonnull)contentView alignment:(ZMMTFlowItemAlignment)alignment SWIFT_UNAVAILABLE;
+@end
 
 #endif
 #if __has_attribute(external_source_symbol)

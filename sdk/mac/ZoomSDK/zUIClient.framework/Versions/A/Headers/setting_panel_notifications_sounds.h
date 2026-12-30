@@ -46,6 +46,7 @@ public:
     kShareLineAppearance,
     kContactCenter,
     kCustomContactRingtones,
+    kAutoCall,
   };
 
   struct CustomRingtones
@@ -100,6 +101,7 @@ public:
   void UpdateRingtoneVolume();
   void UpdateCallWaitingVolume();
   void RefreshActivityCenterSetting();
+  void UpdateActivityCenterVisibility();
   void UpdateIMTeamChatFeatures();
 #ifdef __MACOS__
   void RefreshUpcomingMeetingsNotificationPermission();
@@ -117,6 +119,7 @@ public:
   CmmBool SyncRingtones2db(RingToneType type, const CString& sel_ringtone, const CString& phone_number = _T(""));
   int GetSelectRingtoneIndex(RingToneType type, const std::string& phone_number = "");
   void UpdateCCIInfo();
+  void OpenContactCenterPersonalSettings();
   void SetDNDTimeIndices(int startHour, int startMinute, int endHour, int endMinute, bool notify = true);
   std::string GetSelectedDNDTimeParam();
   void GetDNDTimerParam(int& startHour, int& startMinute, int& endHour, int& endMinute);
@@ -229,6 +232,7 @@ public:
 
   zui::State<int> _upcomingMeetingsTimeType = static_cast<int>(UnComingMeeting5Minutes);
   SwitchControl _upcomingMeetings;
+  zui::State<bool> _upcomingMeetingsHintVisible = false;
   SwitchControl _newRecordingsAvaiable;
   SwitchControl _newChatMessage;
   SwitchControl _autoDetectedVoiceActivity;
@@ -295,6 +299,15 @@ public:
   // MIGRATION NOTES: Older clients without this member will continue to work as long as
   // they don't access this field. New feature is opt-in via server settings (locked/visible flags).
   SwitchControl _firstParticipantJoinControl;
+
+  // Auto-call setting is displayed in Notifications. Appended to preserve the
+  // exported model layout for existing cross-DLL consumers.
+  SwitchControl _callThisDeviceForScheduleMeeting;
+
+  zui::State<bool> _firstParticipantJoinHintVisible = false;
+  RingtoneData _autoCallRingtone;
+
+  zui::State<bool> _contactCenterSettingsRelocated = false;
 };
 
 
@@ -303,7 +316,7 @@ class ZUIClient_API SettingPanelNotifications : public zui::CustomView<SettingPa
 public:
 
   SettingPanelNotifications() = default;
-  ~SettingPanelNotifications() = default;
+  ~SettingPanelNotifications();
 
   std::shared_ptr<zui::View> Clone() const override { return std::make_shared<SettingPanelNotifications>(*this); }
   std::shared_ptr<zui::ViewNode> Build() override;
@@ -312,6 +325,8 @@ public:
 
   zui::View GetNotificationsView();
 
+  zui::View GetScheduleMeetingView();
+
   zui::View GetActivityCenterView();
 
   zui::View GetOtherView();
@@ -319,8 +334,22 @@ public:
   zui::View GetLogoutView();
 
 private:
+  void UpdateAutoCallTips();
+  void UpdateAutoCallTipVisible();
+  void UpdateTeamChatDividerVisible();
+
   zui::Bind<bool> _showCustomRingtones = false;
   zui::State<std::string> _bkColor_notification = std::string("");
+  zui::Bind<bool> _autoCallValue = false;
+  zui::Bind<bool> _autoCallEnable = true;
+  zui::State<bool> _autoCallTipsVisible = false;
+  zui::State<std::string> _autoCallTips;
+
+  zui::State<bool> _teamChatDividerVisible = false;
+  zui::Bind<bool> _newChatMessageVisible = false;
+  zui::Bind<bool> _exceptChatChannelVisible = false;
+  zui::Bind<bool> _keywordsMentionedVisible = false;
+  zui::Bind<bool> _contactsMentionedVisible = false;
 };
 
 

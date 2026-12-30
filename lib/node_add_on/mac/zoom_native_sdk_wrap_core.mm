@@ -15,6 +15,7 @@ ZNSDKError ZNativeSDKWrap::InitSDK(ZNInitParam &initParam)
     params.preferedLanguage = lanStr;
     
     params.enableLog = initParam.enable_log;
+    params.enableFips = initParam.enableFips;
     params.logFileSize = initParam.logFileSize;
     ZoomSDKLocale local = help.ZNSDKAPPLocalType(initParam.locale);
     params.appLocale = local;
@@ -29,7 +30,9 @@ ZNSDKError ZNativeSDKWrap::InitSDK(ZNInitParam &initParam)
         return ZNSDKERR_INVALID_PARAMETER;
 
     params.zoomDomain = [NSString stringWithUTF8String:initParam.domain.c_str()];
-    [[ZoomSDK sharedSDK] initSDKWithParams:params];
+    ZoomSDKError initError = [[ZoomSDK sharedSDK] initSDKWithParams:params];
+    if (initError != ZoomSDKError_Success)
+        return help.ZoomSDKErrorType(initError);
     
     [ZoomSDK sharedSDK].enableRawdataIntermediateMode = initParam.rawdataOpts.enableRawdataIntermediateMode;
     [ZoomSDK sharedSDK].shareRawDataMode = (ZoomSDKRawDataMemoryMode)initParam.rawdataOpts.shareRawdataMemoryMode;
@@ -43,6 +46,7 @@ ZNSDKError ZNativeSDKWrap::InitSDK(ZNInitParam &initParam)
 
 ZNSDKError ZNativeSDKWrap::CleanUPSDK()
 {
+    GetMeetingServiceWrap().GetMeetingReminderCtrl().ClearHandlers();
     [[ZoomSDK sharedSDK] unInitSDK];
     return ZNSDKERR_SUCCESS;
 }

@@ -311,53 +311,6 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 
 #if defined(__OBJC__)
 
-@class NSCursor;
-@class NSString;
-/// A protocol declaring a base button interface.
-SWIFT_PROTOCOL_NAMED("BaseButton")
-@protocol PZMBaseButton
-/// The button’s action, to be invoked when the user interacts with the button.
-@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-/// Determines whether the button’s action will be executed on a <code>mouseDown(with:)</code> event, as opposed to
-/// <code>mouseUp(with:)</code>.
-@property (nonatomic) BOOL runActionOnMouseDown;
-/// Displays a progress indicator over the button.
-/// If the progress indicator is already running, this does nothing.
-/// important:
-/// While the progress indicator is shown, interaction with the button is disabled.
-- (void)showProgressIndicator;
-/// Hides the button’s progress indicator, if it is shown.
-/// If the progress indicator is already stopped, this does nothing.
-- (void)hideProgressIndicator;
-/// Let button show dot.
-/// enable to control whether to display dot.
-@property (nonatomic) BOOL showDot;
-/// Set button tag
-/// enable mark each button
-@property (nonatomic) NSInteger buttonTag;
-/// Whether to tint the button’s image, if any, with the content color.
-/// This typically defaults to <code>true</code>; check the relevant button implementation
-/// for more details on specific cases.
-@property (nonatomic) BOOL tintImage;
-/// Whether the button will update the cursor when it is hovered.
-@property (nonatomic) BOOL updatesCursorOnHover;
-/// The cursor to use when <code>updatesCursorOnHover</code> is set.
-/// If <code>nil</code>, the implementation’s default value is used; this may change
-/// depending on the button type. Refer to the class documentation for more
-/// details.
-@property (nonatomic, strong) NSCursor * _Nullable cursor;
-@optional
-/// The selected status for button
-@property (nonatomic) BOOL isSelected;
-@required
-/// The button type’s default cursor.
-/// This value is used if <code>updatesCursorOnHover</code> is set when <code>cursor</code> is
-/// <code>nil</code>.
-@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
-@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
-@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
-@end
-
 @class PZMVisualEffect;
 @class PZMGradient;
 @class PZMShadow;
@@ -478,10 +431,12 @@ SWIFT_PROTOCOL("_TtP5Prism19CursorStateBindable_")
 
 @class NSWindow;
 @class ZMPigment;
+@class CAGradientLayer;
 @class NSEvent;
 @class NSCoder;
 @class PZMToolTip;
 @class PZMPanel;
+@class NSString;
 @class CALayer;
 @class CAShapeLayer;
 @class NSImage;
@@ -507,7 +462,6 @@ SWIFT_CLASS_NAMED("View")
 @property (nonatomic, copy) void (^ _Nullable onVisibilityStateChange)(id <PZMBaseView> _Nonnull, BOOL);
 @property (nonatomic, readonly) BOOL propagatesKeyEvents;
 @property (nonatomic) BOOL suppressNextLayerAnimation;
-- (void)resetInteractiveBackgroundImmediately;
 /// Determines whether to enable animation in the view’s own updates (such as a fade-in/out or sliding text).
 /// Declared in <code>AnimatedView</code>; defaults to <code>true</code>.
 @property (nonatomic) BOOL enableAnimation;
@@ -532,6 +486,7 @@ SWIFT_CLASS_NAMED("View")
 @property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
 /// The view’s background color, while the mouse is held down during a click event.
 @property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
+@property (nonatomic, strong) CAGradientLayer * _Nullable backgroundGradientLayer;
 @property (nonatomic, readonly, strong) PZMGradient * _Nullable effectiveBackgroundGradient;
 @property (nonatomic, strong) PZMGradient * _Nullable backgroundGradient;
 @property (nonatomic, strong) PZMGradient * _Nullable hoveredBackgroundGradient;
@@ -598,8 +553,12 @@ SWIFT_CLASS_NAMED("View")
 /// The view’s intrinsic content size will always return its overridden value (see <code>setIntrinsicContentSize(_:)</code>);
 /// otherwise, it is always equal to <code>super.intrinsicContentSize</code>.
 @property (nonatomic, readonly) NSSize intrinsicContentSize;
+/// Enables direct-touch hover handling. Defaults to <code>false</code>.
+@property (nonatomic) BOOL touchToHover;
+/// Seconds before resetting hover after a touch click. Defaults to 5; <= 0 disables reset.
+@property (nonatomic) NSTimeInterval touchHoverResetDelay;
 /// The view’s current cursor state.
-@property (nonatomic, readonly) enum PZMCursorState cursorState;
+@property (nonatomic) enum PZMCursorState cursorState;
 @property (nonatomic) NSFocusRingType focusRingType;
 /// Initializes an empty <code>View</code> instance with the given frame.
 /// \param frame The <code>NSRect</code> for the frame.
@@ -643,7 +602,7 @@ SWIFT_CLASS_NAMED("View")
 /// The tooltip model for the view; used to display a tooltip after a short delay when the view is hovered.
 @property (nonatomic, strong) PZMToolTip * _Nullable toolTipModel;
 /// The panel that contains the tooltip.
-@property (nonatomic, readonly, strong) PZMPanel * _Nullable toolTipPanel;
+@property (nonatomic, strong) PZMPanel * _Nullable toolTipPanel;
 /// Displays the view’s tooltip.
 /// Do <em>not</em> invoke this method directly; instead, set <code>toolTipModel</code>.
 - (void)showToolTip;
@@ -662,7 +621,7 @@ SWIFT_CLASS_NAMED("View")
 @property (nonatomic, readonly) BOOL useLayerCompatibilityMode;
 - (void)viewDidChangeBackingProperties;
 @property (nonatomic, readonly, strong) CALayer * _Nonnull backgroundLayer;
-@property (nonatomic, readonly, strong) CALayer * _Nullable backgroundShadowLayer;
+@property (nonatomic, strong) CALayer * _Nullable backgroundShadowLayer;
 @property (nonatomic, readonly, strong) CAShapeLayer * _Nonnull borderLayer;
 - (void)updateTrackingAreas;
 /// Returns <code>nil</code> whenever <code>forbidInteraction</code> <code>== true</code>; otherwise, it is equal to <code>super.hitTest</code>.
@@ -696,7 +655,6 @@ SWIFT_CLASS_NAMED("View")
 /// returning) <code>super.intrinsicContentSize</code>.
 /// \param size The new intrinsic content size that the view should return.
 ///
-- (void)setIntrinsicContentSizeOverride:(NSSize)size;
 - (NSString * _Nullable)accessibilityHelp SWIFT_WARN_UNUSED_RESULT;
 @end
 
@@ -721,7 +679,7 @@ SWIFT_CLASS_NAMED("InteractableView")
 /// This value can be safely set to <code>nil</code> if there is no popover to display.
 @property (nonatomic, strong) PZMPopover * _Nullable popoverModel;
 /// The panel that contains the popover.
-@property (nonatomic, readonly, strong) PZMPanel * _Nullable popoverPanel;
+@property (nonatomic, strong) PZMPanel * _Nullable popoverPanel;
 @property (nonatomic, readonly) BOOL canShowPopover;
 @property (nonatomic, readonly) BOOL isPopoverVisible;
 @property (nonatomic, readonly) BOOL needsPanelToBecomeKey;
@@ -792,248 +750,6 @@ SWIFT_CLASS_NAMED("InteractableView")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
 
-enum PZMAnchorButtonStyle : NSInteger;
-/// An anchor button with a primary action and an optional dismiss action.
-/// The dismiss action is only displayed when <code>style</code> is <code>Style/neutral</code>,
-/// <code>dismissAction</code> is non-nil, and the button has a <code>label</code>.
-/// Icon-only mode (no label) is restricted to <code>Style/neutral</code>. Setting
-/// <code>label</code> to <code>nil</code> or empty when <code>style</code> is not <code>Style/neutral</code> is a
-/// no-op. Similarly, setting <code>style</code> to a non-neutral value when the button
-/// has no label is a no-op.
-SWIFT_CLASS_NAMED("AnchorButton")
-@interface PZMAnchorButton : PZMInteractableView <PZMBaseButton>
-/// The button’s primary action, invoked when the user clicks the main part of the button.
-@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-/// The button’s dismiss action, invoked when the user clicks the dismiss part of the button.
-/// When non-nil, <code>style</code> is <code>Style/neutral</code>, and the button has a
-/// <code>label</code>, a dismiss button is shown. The dismiss button is hidden
-/// whenever this is <code>nil</code>, style is not <code>.neutral</code>, or there is no label.
-@property (nonatomic, copy) void (^ _Nullable dismissAction)(id <PZMBaseButton> _Nonnull);
-/// The button’s style.
-/// Setting this to a non-neutral value when the button has no label is a
-/// no-op, because icon-only mode is restricted to <code>Style/neutral</code>.
-@property (nonatomic) enum PZMAnchorButtonStyle style;
-/// The button’s label.
-/// Setting this to <code>nil</code> or an empty string when <code>style</code> is not
-/// <code>Style/neutral</code> is a no-op, because icon-only mode is restricted
-/// to the neutral style.
-@property (nonatomic, copy) NSString * _Nullable label;
-/// The icon shown in the primary area of the button.
-@property (nonatomic, strong) NSImage * _Nullable icon;
-/// The icon shown in the dismiss area of the button.
-@property (nonatomic, strong) NSImage * _Nullable dismissIcon;
-@property (nonatomic) BOOL runActionOnMouseDown;
-@property (nonatomic) BOOL showDot;
-@property (nonatomic) NSInteger buttonTag;
-@property (nonatomic) BOOL tintImage;
-@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
-@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
-@property (nonatomic) BOOL updatesCursorOnHover;
-@property (nonatomic, strong) NSCursor * _Nullable cursor;
-@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
-@property (nonatomic) NSInteger dismissButtonTag;
-@property (nonatomic) BOOL dismissTintImage;
-@property (nonatomic) BOOL dismissRunActionOnMouseDown;
-@property (nonatomic, strong) PZMVisualEffect * _Nullable backgroundVisualEffect;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (nonnull instancetype)initWithLabel:(NSString * _Nullable)_ocLabel style:(enum PZMAnchorButtonStyle)style action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocAction;
-@property (nonatomic) BOOL enabled;
-@property (nonatomic) BOOL forbidInteraction;
-@property (nonatomic, strong) PZMShadow * _Nullable backgroundShadow;
-@property (nonatomic) CGFloat borderWidth;
-@property (nonatomic, strong) PrismColor * _Nullable borderColor;
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, readonly) BOOL canBecomeKeyView;
-@property (nonatomic, readonly) BOOL acceptsFirstResponder;
-- (void)showProgressIndicator;
-- (void)hideProgressIndicator;
-- (NSView * _Nullable)hitTest:(NSPoint)point SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)isAccessibilityEnabled SWIFT_WARN_UNUSED_RESULT;
-- (void)setAccessibilityIdentifier:(NSString * _Nullable)accessibilityIdentifier;
-- (void)setPrimaryButtonAccessibilityIdentifier:(NSString * _Nullable)accessibilityIdentifier;
-- (void)setDismissButtonAccessibilityIdentifier:(NSString * _Nullable)accessibilityIdentifier;
-- (void)setDismissButtonAccessibilityTitle:(NSString * _Nullable)accessibilityTitle;
-- (void)setDismissButtonAccessibilityLabel:(NSString * _Nullable)accessibilityLabel;
-- (void)setDismissButtonAccessibilityRole:(NSAccessibilityRole _Nullable)accessibilityRole;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// The button styles, as defined in the design specification.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMAnchorButtonStyle, "Style", open) {
-/// The default button style, using primary colors.
-  PZMAnchorButtonStyleDefault = 0,
-/// The alert button style, using error colors.
-  PZMAnchorButtonStyleAlert = 1,
-/// The neutral button style.
-  PZMAnchorButtonStyleNeutral = 2,
-};
-
-enum PZMIconButtonSize : NSInteger;
-SWIFT_CLASS_NAMED("ToggleButton")
-@interface PZMToggleButton : PZMInteractableView
-/// The button’s action, to be invoked when the user interacts with the button.
-@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-/// The label shown on the button; optional.
-@property (nonatomic, copy) NSString * _Nullable label;
-- (void)updateConstraints;
-/// Determines whether the button’s action will be executed on a <code>mouseDown(with:)</code> event, as opposed to
-/// <code>mouseUp(with:)</code>. Defaults to <code>true</code>.
-@property (nonatomic) BOOL runActionOnMouseDown;
-/// Handles the mouse down event.
-/// If <code>runActionOnMouseDown</code> is set, the action is executed.
-- (void)mouseDown:(NSEvent * _Nonnull)event;
-/// Handles the mouse up event.
-/// If <code>runActionOnMouseDown</code> is not set, the action is executed.
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-/// Handles the key up event and sets the cursor state accordingly.
-- (void)keyDown:(NSEvent * _Nonnull)event;
-@property (nonatomic) BOOL updatesCursorOnHover;
-@property (nonatomic, strong) NSCursor * _Nullable cursor;
-@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
-- (void)viewDidChangeEffectiveAppearance;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)showProgressIndicator;
-- (void)hideProgressIndicator;
-@property (nonatomic) NSInteger buttonTag;
-@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
-@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
-/// The icon shown in the button.
-@property (nonatomic, strong) NSImage * _Nullable image;
-@property (nonatomic) BOOL tintImage;
-@property (nonatomic) BOOL showDot;
-/// The button’s current selection state.
-@property (nonatomic) BOOL boolValue;
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-@property (nonatomic) CGFloat borderWidth;
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic) BOOL enabled;
-@property (nonatomic, readonly) CGFloat focusRingSpacing;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder SWIFT_UNAVAILABLE;
-- (void)updateLayer;
-- (nonnull instancetype)initWithImage:(NSImage * _Nullable)_ocImage label:(NSString * _Nullable)_ocLabel size:(enum PZMIconButtonSize)size boolValue:(BOOL)boolValue action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocAction;
-- (nonnull instancetype)initWithImage:(NSImage * _Nullable)_ocImage size:(enum PZMIconButtonSize)size boolValue:(BOOL)boolValue action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocAction;
-- (BOOL)performKeyEquivalent:(NSEvent * _Nonnull)event SWIFT_WARN_UNUSED_RESULT;
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, copy) NSString * _Nullable accessibilityTitleOverride;
-- (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)accessibilityPerformPress SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// A circular icon button with an AI-themed sparkle icon that toggles between
-/// inactive and active states. When triggered, a gradient-stroked ring spins
-/// around the button and then fades out.
-/// The button is a self-contained toggle: clicking it alternates between the two states.
-/// The gradient ring animation can be started externally via <code>startBorderAnimation()</code>.
-/// There is only one size variant (32 px diameter).
-SWIFT_CLASS_NAMED("AnimatedGradientButton")
-@interface PZMAnimatedGradientButton : PZMToggleButton
-/// Creates an <code>AnimatedGradientButton</code>.
-/// \param action A closure invoked when the button is clicked.
-///
-- (nonnull instancetype)initWithAction:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))action OBJC_DESIGNATED_INITIALIZER;
-/// The button’s active/toggle state, proxied to <code>boolValue</code>.
-/// When <code>true</code>, the button displays the AI gradient background and the filled
-/// sparkle icon. When <code>false</code>, the button shows a solid light-gray background
-/// and the outlined sparkle icon.
-@property (nonatomic) BOOL selected;
-@property (nonatomic) BOOL boolValue;
-/// The sparkle icon sourced from the asset bundle.
-/// The setter is a no-op; this button always displays its built-in icon.
-@property (nonatomic, strong) NSImage * _Nullable image;
-/// Always <code>nil</code> — this button has no text label.
-/// The setter is a no-op.
-@property (nonatomic, copy) NSString * _Nullable label;
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic, readonly) CGFloat focusRingSpacing;
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-- (void)updateLayer;
-/// Starts (or restarts) the gradient ring spin animation around the button.
-/// The ring spins for 3 seconds, then fades out over 1 second.
-/// If the button is selected or pressed, the call is ignored.
-- (void)startBorderAnimation;
-@end
-
-enum PZMAvatarBubbleViewSize : NSInteger;
-@class PZMAvatarBubbleViewItem;
-/// Figma: https://www.figma.com/design/fLGhhzkzA1tlvZOg00to2L/Prism-Desktop—Web-1.0?node-id=1008-0&p=f&m=dev
-/// Prism’s Avatar component; used to display an image that represents a user or similar entity.
-/// There are 2 recommanded sizes: 24x24px and 32x32px
-/// But other size are also supported if you restrict this view to any other sizes
-SWIFT_CLASS_NAMED("AvatarBubbleView")
-@interface PZMAvatarBubbleView : PZMInteractableView
-/// The ideal size, determined by the size parameter
-/// You can also restrict the size of this view to any size
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-/// The size of the avatar. Default is small, 24x24px.
-/// This parameter only determines the intrinsicContentSize
-/// If another size is need, please restrict this view to the size you want
-@property (nonatomic, readonly) enum PZMAvatarBubbleViewSize size;
-/// Enable and disable
-@property (nonatomic) BOOL enabled;
-@property (nonatomic, copy) NSArray<PZMAvatarBubbleViewItem *> * _Nullable items;
-/// Initialize a AvatarBubbleView with a size
-/// Only 2 sizes are supported
-/// There are only 2 options of the size parameter
-/// If you want a free-sized view, please use init and do not assign a size
-/// \param size There are only 2 options of the size parameter, The small avatar size (24x24px). The medium avatar size (32x32px).
-///
-- (nonnull instancetype)initWithSize:(enum PZMAvatarBubbleViewSize)size;
-/// Reset the AvatarViews when a new frame is set
-@property (nonatomic) NSRect frame;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) BOOL canBecomeKeyView;
-@property (nonatomic, readonly) BOOL acceptsFirstResponder;
-/// Announces the bubble’s members, e.g. “Group with Ada Lovelace and Alan Turing”.
-/// The group type is spelled into the label rather than left to the role announcement, so
-/// <code>accessibilityRoleDescription()</code> is suppressed to keep VoiceOver from repeating it.
-/// Only the displayed avatars are announced — <code>items</code> counts other than 2 or 3 render no
-/// avatars, and such a bubble reads “Group”.
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-/// Suppressed: the label already opens with “Group”, so letting VoiceOver append the role
-/// description would read it twice (“Group with …, group”).
-- (NSString * _Nullable)accessibilityRoleDescription SWIFT_WARN_UNUSED_RESULT;
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-/// The avatars, in the same order they are laid out, so VoiceOver steps through them as they
-/// appear on screen.
-/// Publishing real children is what lets VoiceOver interact with the bubble (VO + Shift + Down)
-/// and then move between the avatars (VO + arrows); each child announces itself and can be
-/// activated with VO + Space.
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-/// Called when this avatar bubble is clicked
-@property (nonatomic, copy) void (^ _Nullable onClick)(PZMAvatarBubbleView * _Nonnull);
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-SWIFT_CLASS_NAMED("Item")
-@interface PZMAvatarBubbleViewItem : NSObject
-/// The name of the user or entity this avatar stands for, e.g. “Ada Lovelace”. It is what
-/// voiceover announces, and it is displayed as the two-letter initials derived from it —
-/// which the avatar image covers when one is set
-@property (nonatomic, copy) NSString * _Nullable label;
-/// The image displayed on the avatar, the square shaped is recommended. The image will be clipped if it is not square shaped
-@property (nonatomic, strong) NSImage * _Nullable image;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// The avatar sizes, as defined in the design specification.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMAvatarBubbleViewSize, "Size", open) {
-/// The small avatar size (24x24px).
-  PZMAvatarBubbleViewSizeSmall = 0,
-/// The medium avatar size (32x32px).
-  PZMAvatarBubbleViewSizeMedium = 1,
-};
-
 enum PZMAvatarGroupViewSize : NSInteger;
 @class PZMAvatarGroupViewItem;
 /// Prism’s Avatar component; used to display an image that represents a user or similar entity.
@@ -1043,7 +759,6 @@ SWIFT_CLASS_NAMED("AvatarGroupView")
 /// The size of the avatar. Default is small
 @property (nonatomic, readonly) enum PZMAvatarGroupViewSize size;
 @property (nonatomic, readonly) NSInteger maxVisibleAvatarCount;
-@property (nonatomic, readonly) NSInteger visibleAvatarCount;
 /// Called when a user avatar is clicked, the AvatarGroupView self, the Item data and the index in users are revealed
 @property (nonatomic, copy) void (^ _Nullable onAvatarClick)(PZMAvatarGroupView * _Nonnull, PZMAvatarGroupViewItem * _Nonnull, NSInteger);
 /// Called when the number button is clicked, the AvatarGroupView self, and the number on this button are revealed
@@ -1104,6 +819,8 @@ SWIFT_CLASS_NAMED("Item")
 @property (nonatomic, copy) NSString * _Nullable label;
 /// The image displayed on the button, the square shaped is recommended. The image will be clipped if it is not square shaped
 @property (nonatomic, strong) NSImage * _Nullable image;
+/// The background color used when the avatar does not display an image.
+@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
 /// The external data stashed in button, AvatarGroupView does not read it
 @property (nonatomic, strong) NSObject * _Nullable userData;
 /// The identifier stashed in button, AvatarGroupView does not read it. It is used to identify an user.
@@ -1259,6 +976,10 @@ SWIFT_CLASS_NAMED("BannerView")
 /// Whether the body text field allows text selection. Defaults to <code>false</code>.
 /// Set to <code>true</code> when the body contains clickable links or other interactive text attributes.
 @property (nonatomic) BOOL bodySelectable;
+/// Overrides the VoiceOver value announced for the body.
+/// Set this when the body contains <code>NSTextAttachment</code>s, whose object-replacement
+/// placeholders would otherwise be read as “embedded”.
+@property (nonatomic, copy) NSString * _Nullable bodyAccessibilityValueOverride;
 @property (nonatomic) CGFloat bodyFontSize;
 /// Called when a keyDown event bubbles up from the close button via the responder chain.
 /// Set this to intercept arrow/Tab keys for custom navigation.
@@ -1291,34 +1012,50 @@ SWIFT_CLASS_NAMED("BannerView")
 @property (nonatomic, readonly) NSSize intrinsicContentSize;
 @end
 
-@class NSURL;
-SWIFT_CLASS_NAMED("_PrismOCBridge_Decoration")
-@interface PZMBannerViewDecoration : NSObject
-/// A title for the banner.
-+ (PZMBannerViewDecoration * _Nonnull)title:(NSString * _Nonnull)label SWIFT_WARN_UNUSED_RESULT;
-/// A link for the banner; shown inline at the end of the banner body.
-+ (PZMBannerViewDecoration * _Nonnull)linkWithLabel:(NSString * _Nonnull)label :(NSURL * _Nonnull)url SWIFT_WARN_UNUSED_RESULT;
-/// A close button; shown in the top-right.
-+ (PZMBannerViewDecoration * _Nonnull)closeButton:(void (^ _Nonnull)(void))action SWIFT_WARN_UNUSED_RESULT;
-/// An action, with a given label and action; displayed as a standalone link.
-/// note:
-/// Up to 2 <code>action</code> decorations are supported; using more than 2 actions
-/// will cause some to be dropped.
-/// Actions are displayed in the order given in <code>decorations</code>.
-+ (PZMBannerViewDecoration * _Nonnull)actionWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(void))action SWIFT_WARN_UNUSED_RESULT;
-/// A primary action button with primary style.
-+ (PZMBannerViewDecoration * _Nonnull)primaryActionWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(void))action SWIFT_WARN_UNUSED_RESULT;
-/// A secondary action button with secondary style.
-+ (PZMBannerViewDecoration * _Nonnull)secondaryActionWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(void))action SWIFT_WARN_UNUSED_RESULT;
-/// A link-style action using <code>LinkView</code>.
-+ (PZMBannerViewDecoration * _Nonnull)linkActionWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(void))action SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-SWIFT_PROTOCOL_NAMED("BaselineOffsetProvider")
-@protocol PZMBaselineOffsetProvider <PZMBaseView>
-@property (nonatomic, readonly) NSPoint baselineOffset;
+@class NSCursor;
+/// A protocol declaring a base button interface.
+SWIFT_PROTOCOL_NAMED("BaseButton")
+@protocol PZMBaseButton
+/// The button’s action, to be invoked when the user interacts with the button.
+@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
+/// Determines whether the button’s action will be executed on a <code>mouseDown(with:)</code> event, as opposed to
+/// <code>mouseUp(with:)</code>.
+@property (nonatomic) BOOL runActionOnMouseDown;
+/// Displays a progress indicator over the button.
+/// If the progress indicator is already running, this does nothing.
+/// important:
+/// While the progress indicator is shown, interaction with the button is disabled.
+- (void)showProgressIndicator;
+/// Hides the button’s progress indicator, if it is shown.
+/// If the progress indicator is already stopped, this does nothing.
+- (void)hideProgressIndicator;
+/// Let button show dot.
+/// enable to control whether to display dot.
+@property (nonatomic) BOOL showDot;
+/// Set button tag
+/// enable mark each button
+@property (nonatomic) NSInteger buttonTag;
+/// Whether to tint the button’s image, if any, with the content color.
+/// This typically defaults to <code>true</code>; check the relevant button implementation
+/// for more details on specific cases.
+@property (nonatomic) BOOL tintImage;
+/// Whether the button will update the cursor when it is hovered.
+@property (nonatomic) BOOL updatesCursorOnHover;
+/// The cursor to use when <code>updatesCursorOnHover</code> is set.
+/// If <code>nil</code>, the implementation’s default value is used; this may change
+/// depending on the button type. Refer to the class documentation for more
+/// details.
+@property (nonatomic, strong) NSCursor * _Nullable cursor;
+@optional
+/// The selected status for button
+@property (nonatomic) BOOL isSelected;
+@required
+/// The button type’s default cursor.
+/// This value is used if <code>updatesCursorOnHover</code> is set when <code>cursor</code> is
+/// <code>nil</code>.
+@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
+@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
+@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
 @end
 
 /// <code>Invertible</code> declares a protocol for views that have special styles
@@ -1356,8 +1093,6 @@ SWIFT_CLASS_NAMED("Button")
 /// Determines whether the button’s action will be executed on a <code>InteractableView/mouseDown(with:)</code> event, as
 /// opposed to <code>InteractableView/mouseUp(with:)</code>. Defaults to <code>true</code>.
 @property (nonatomic) BOOL runActionOnMouseDown;
-/// Set whether to refresh the button state at the moment of the click, because UI switching operations after the click may block the main thread and prevent the button state from refreshing
-@property (nonatomic) BOOL refreshStatusInUIThread;
 @property (nonatomic, copy) NSString * _Nullable label;
 @property (nonatomic, copy) NSString * _Nullable title;
 /// The button’s style.
@@ -1377,7 +1112,6 @@ SWIFT_CLASS_NAMED("Button")
 @property (nonatomic, strong) PrismColor * _Nullable hoveredBorderColor;
 @property (nonatomic, strong) PrismColor * _Nullable clickedBorderColor;
 @property (nonatomic, readonly) CGFloat focusRingSpacing;
-@property (nonatomic) CGFloat focusRingMargin SWIFT_DEPRECATED_MSG("Use .focusRingSpacing and .usesOffsetFocusRing instead.");
 @property (nonatomic) BOOL showDot;
 @property (nonatomic) NSInteger buttonTag;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder OBJC_DESIGNATED_INITIALIZER;
@@ -1611,6 +1345,8 @@ SWIFT_CLASS_NAMED("CheckboxView")
 @property (nonatomic) BOOL forbidTracking;
 @property (nonatomic) BOOL requiresTracking;
 @property (nonatomic, copy) NSString * _Nullable text;
+/// Optional color for the first checkbox’s label when enabled. Nil uses the default color.
+@property (nonatomic, strong) PrismColor * _Nullable customTextColor;
 @property (nonatomic, copy) NSString * _Nullable descriptionText;
 /// An optional action to take when the state of the checkbox is changed.
 /// The second parameter,  <code>programmatically</code>, is <code>false</code> when the state is changed via user interaction.
@@ -1776,52 +1512,6 @@ SWIFT_CLASS_NAMED("Item")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@class NSStoryboard;
-@class NSBundle;
-SWIFT_CLASS_NAMED("ChipGroupCollectionItem")
-@interface PZMChipGroupCollectionItem : NSCollectionViewItem
-@property (nonatomic, readonly, copy) NSNibName _Nullable nibName;
-@property (nonatomic, readonly, strong) NSStoryboard * _Nullable storyboard;
-@property (nonatomic, readonly, strong) NSBundle * _Nullable nibBundle;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (void)loadView;
-@end
-
-enum PZMChipViewSize : NSInteger;
-@class NSCollectionView;
-@class NSIndexPath;
-@class NSCollectionViewLayout;
-SWIFT_CLASS_NAMED("ChipGroupView")
-@interface PZMChipGroupView : PZMInteractableView <NSCollectionViewDataSource, NSCollectionViewDelegateFlowLayout>
-- (nonnull instancetype)initWithItems:(NSArray<NSString *> * _Nonnull)items selectedIndex:(NSInteger)selectedIndex chipSize:(enum PZMChipViewSize)chipSize OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (NSCollectionViewItem * _Nonnull)collectionView:(NSCollectionView * _Nonnull)collectionView itemForRepresentedObjectAtIndexPath:(NSIndexPath * _Nonnull)indexPath SWIFT_WARN_UNUSED_RESULT;
-- (NSInteger)collectionView:(NSCollectionView * _Nonnull)collectionView numberOfItemsInSection:(NSInteger)section SWIFT_WARN_UNUSED_RESULT;
-- (NSSize)collectionView:(NSCollectionView * _Nonnull)collectionView layout:(NSCollectionViewLayout * _Nonnull)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath * _Nonnull)indexPath SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-SWIFT_CLASS_NAMED("ChipView")
-@interface PZMChipView : PZMInteractableView <PZMSelectable>
-@property (nonatomic) BOOL selected;
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable borderColor;
-@property (nonatomic) CGFloat borderWidth;
-@property (nonatomic) CGFloat cornerRadius;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@property (nonatomic) NSSize intrinsicContentSize;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMChipViewSize, "Size", open) {
-  PZMChipViewSizeSmall = 0,
-  PZMChipViewSizeMedium = 1,
-};
-
 enum ZMThemeName : NSUInteger;
 @class PrismColorTheme;
 /// Prism’s self-managed color type.
@@ -1856,7 +1546,6 @@ SWIFT_CLASS_NAMED("Color")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (nullable instancetype)initWithPasteboardPropertyList:(id _Nonnull)propertyList ofType:(NSPasteboardType _Nonnull)type SWIFT_UNAVAILABLE;
-@property (nonatomic, readonly, copy) NSString * _Nonnull debugDescription;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) SWIFT_METATYPE(PrismColorTheme) _Nonnull theme;)
 + (SWIFT_METATYPE(PrismColorTheme) _Nonnull)theme SWIFT_WARN_UNUSED_RESULT;
 @property (nonatomic, readonly) ZMHtmlNodeColor htmlNodeClor;
@@ -1977,30 +1666,16 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)backgroundDefault SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull backgroundNeutral;)
 + (PrismColor * _Nonnull)backgroundNeutral SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderComplementary;)
-+ (PrismColor * _Nonnull)borderComplementary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderError;)
 + (PrismColor * _Nonnull)borderError SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderNeutral;)
 + (PrismColor * _Nonnull)borderNeutral SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderPrimary;)
 + (PrismColor * _Nonnull)borderPrimary SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongComplementary;)
-+ (PrismColor * _Nonnull)borderStrongComplementary SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongError;)
-+ (PrismColor * _Nonnull)borderStrongError SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongNeutral;)
 + (PrismColor * _Nonnull)borderStrongNeutral SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongPrimary;)
-+ (PrismColor * _Nonnull)borderStrongPrimary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongSuccess;)
 + (PrismColor * _Nonnull)borderStrongSuccess SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongSupplementary1;)
-+ (PrismColor * _Nonnull)borderStrongSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongSupplementary2;)
-+ (PrismColor * _Nonnull)borderStrongSupplementary2 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderStrongWarning;)
-+ (PrismColor * _Nonnull)borderStrongWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderSubtleComplementary;)
 + (PrismColor * _Nonnull)borderSubtleComplementary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderSubtleSuccess;)
@@ -2019,16 +1694,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)borderSubtleWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderSuccess;)
 + (PrismColor * _Nonnull)borderSuccess SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderSupplementary1;)
-+ (PrismColor * _Nonnull)borderSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderSupplementary2;)
-+ (PrismColor * _Nonnull)borderSupplementary2 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull borderWarning;)
 + (PrismColor * _Nonnull)borderWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillBlendStrongTransparent;)
 + (PrismColor * _Nonnull)fillBlendStrongTransparent SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillBlendSubtleTransparent;)
-+ (PrismColor * _Nonnull)fillBlendSubtleTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillBlendTransparent;)
 + (PrismColor * _Nonnull)fillBlendTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillComplementary;)
@@ -2043,20 +1712,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)fillContraryTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillDefault;)
 + (PrismColor * _Nonnull)fillDefault SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillElevatedSubtler;)
-+ (PrismColor * _Nonnull)fillElevatedSubtler SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillElevatedSubtle;)
-+ (PrismColor * _Nonnull)fillElevatedSubtle SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillElevatedDefault;)
 + (PrismColor * _Nonnull)fillElevatedDefault SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillElevatedStrong;)
-+ (PrismColor * _Nonnull)fillElevatedStrong SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillElevatedStronger;)
-+ (PrismColor * _Nonnull)fillElevatedStronger SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalSupplementary1;)
-+ (PrismColor * _Nonnull)fillGlobalSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalSupplementary2;)
-+ (PrismColor * _Nonnull)fillGlobalSupplementary2 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalSupplementary3;)
 + (PrismColor * _Nonnull)fillGlobalSupplementary3 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillError;)
@@ -2069,8 +1726,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)fillGlobalLightTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalPrimary;)
 + (PrismColor * _Nonnull)fillGlobalPrimary SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalStrongDarkTransparent;)
-+ (PrismColor * _Nonnull)fillGlobalStrongDarkTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalStrongLightTransparent;)
 + (PrismColor * _Nonnull)fillGlobalStrongLightTransparent SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillGlobalSubtleDarkTransparent;)
@@ -2107,8 +1762,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)fillSupplementary2 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillWarning;)
 + (PrismColor * _Nonnull)fillWarning SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconComplementary;)
-+ (PrismColor * _Nonnull)iconComplementary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconError;)
 + (PrismColor * _Nonnull)iconError SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconNeutral;)
@@ -2121,38 +1774,16 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)iconStrongerNeutral SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconSuccess;)
 + (PrismColor * _Nonnull)iconSuccess SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconSupplementary1;)
-+ (PrismColor * _Nonnull)iconSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconSupplementary2;)
-+ (PrismColor * _Nonnull)iconSupplementary2 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull iconWarning;)
-+ (PrismColor * _Nonnull)iconWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull inverseDefault;)
 + (PrismColor * _Nonnull)inverseDefault SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull inverseGlobalDefault;)
 + (PrismColor * _Nonnull)inverseGlobalDefault SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull inverseNeutral;)
 + (PrismColor * _Nonnull)inverseNeutral SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull complementaryHovered;)
-+ (PrismColor * _Nonnull)complementaryHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull complementaryPressed;)
 + (PrismColor * _Nonnull)complementaryPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contraryStrongTransparentHovered;)
 + (PrismColor * _Nonnull)contraryStrongTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contraryStrongTransparentPressed;)
-+ (PrismColor * _Nonnull)contraryStrongTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contrarySubtleTransparentHovered;)
-+ (PrismColor * _Nonnull)contrarySubtleTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contrarySubtleTransparentPressed;)
-+ (PrismColor * _Nonnull)contrarySubtleTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contrarySubtlerTransparentHovered;)
-+ (PrismColor * _Nonnull)contrarySubtlerTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contrarySubtlerTransparentPressed;)
-+ (PrismColor * _Nonnull)contrarySubtlerTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contraryTransparentHovered;)
-+ (PrismColor * _Nonnull)contraryTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull contraryTransparentPressed;)
-+ (PrismColor * _Nonnull)contraryTransparentPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull disable;)
 + (PrismColor * _Nonnull)disable SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull errorHovered;)
@@ -2165,26 +1796,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)globalDarkTransparentPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalDisabled;)
 + (PrismColor * _Nonnull)globalDisabled SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalLightTransparentHovered;)
-+ (PrismColor * _Nonnull)globalLightTransparentHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalLightTransparentPressed;)
 + (PrismColor * _Nonnull)globalLightTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalStrongDarkTransparentHovered;)
-+ (PrismColor * _Nonnull)globalStrongDarkTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalStrongDarkTransparentPressed;)
-+ (PrismColor * _Nonnull)globalStrongDarkTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalStrongLightTransparentHovered;)
-+ (PrismColor * _Nonnull)globalStrongLightTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalStrongLightTransparentPressed;)
-+ (PrismColor * _Nonnull)globalStrongLightTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalSubtleDarkTransparentHovered;)
-+ (PrismColor * _Nonnull)globalSubtleDarkTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalSubtleDarkTransparentPressed;)
-+ (PrismColor * _Nonnull)globalSubtleDarkTransparentPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalSubtleLightTransparentHovered;)
-+ (PrismColor * _Nonnull)globalSubtleLightTransparentHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull globalSubtleLightTransparentPressed;)
-+ (PrismColor * _Nonnull)globalSubtleLightTransparentPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull hover;)
 + (PrismColor * _Nonnull)hover SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull hovered;)
@@ -2199,18 +1812,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)press SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull pressed;)
 + (PrismColor * _Nonnull)pressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textAlternativeError;)
-+ (PrismColor * _Nonnull)textAlternativeError SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textAlternativePrimary;)
-+ (PrismColor * _Nonnull)textAlternativePrimary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull primaryHovered;)
 + (PrismColor * _Nonnull)primaryHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull primaryPressed;)
 + (PrismColor * _Nonnull)primaryPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleComplementaryHovered;)
-+ (PrismColor * _Nonnull)subtleComplementaryHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleComplementaryPressed;)
-+ (PrismColor * _Nonnull)subtleComplementaryPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleDisabled;)
 + (PrismColor * _Nonnull)subtleDisabled SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleErrorDisabled;)
@@ -2233,46 +1838,20 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)subtlePrimaryHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtlePrimaryPressed;)
 + (PrismColor * _Nonnull)subtlePrimaryPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSuccessHovered;)
-+ (PrismColor * _Nonnull)subtleSuccessHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSuccessPressed;)
 + (PrismColor * _Nonnull)subtleSuccessPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSupplementary1Hovered;)
-+ (PrismColor * _Nonnull)subtleSupplementary1Hovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSupplementary1Pressed;)
-+ (PrismColor * _Nonnull)subtleSupplementary1Pressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSupplementary2Hovered;)
-+ (PrismColor * _Nonnull)subtleSupplementary2Hovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleSupplementary2Pressed;)
-+ (PrismColor * _Nonnull)subtleSupplementary2Pressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleWarningHovered;)
-+ (PrismColor * _Nonnull)subtleWarningHovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull subtleWarningPressed;)
-+ (PrismColor * _Nonnull)subtleWarningPressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull successHovered;)
 + (PrismColor * _Nonnull)successHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull successPressed;)
 + (PrismColor * _Nonnull)successPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull supplementary1Hovered;)
-+ (PrismColor * _Nonnull)supplementary1Hovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull supplementary1Pressed;)
-+ (PrismColor * _Nonnull)supplementary1Pressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull supplementary2Hovered;)
-+ (PrismColor * _Nonnull)supplementary2Hovered SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull supplementary2Pressed;)
-+ (PrismColor * _Nonnull)supplementary2Pressed SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull warningHovered;)
 + (PrismColor * _Nonnull)warningHovered SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull warningPressed;)
 + (PrismColor * _Nonnull)warningPressed SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textComplementary;)
-+ (PrismColor * _Nonnull)textComplementary SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textError;)
 + (PrismColor * _Nonnull)textError SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textGlobalError;)
 + (PrismColor * _Nonnull)textGlobalError SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textGlobalStrongWarning;)
-+ (PrismColor * _Nonnull)textGlobalStrongWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textNeutral;)
 + (PrismColor * _Nonnull)textNeutral SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textPrimary;)
@@ -2293,34 +1872,18 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)textStrongSupplementary2 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongWarning;)
 + (PrismColor * _Nonnull)textStrongWarning SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerComplementary;)
-+ (PrismColor * _Nonnull)textStrongerComplementary SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerError;)
-+ (PrismColor * _Nonnull)textStrongerError SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerNeutral;)
 + (PrismColor * _Nonnull)textStrongerNeutral SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerPrimary;)
 + (PrismColor * _Nonnull)textStrongerPrimary SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerSuccess;)
-+ (PrismColor * _Nonnull)textStrongerSuccess SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerSupplementary1;)
-+ (PrismColor * _Nonnull)textStrongerSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerSupplementary2;)
-+ (PrismColor * _Nonnull)textStrongerSupplementary2 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textStrongerWarning;)
-+ (PrismColor * _Nonnull)textStrongerWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textSuccess;)
 + (PrismColor * _Nonnull)textSuccess SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textSupplementary1;)
 + (PrismColor * _Nonnull)textSupplementary1 SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textSupplementary2;)
-+ (PrismColor * _Nonnull)textSupplementary2 SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull textWarning;)
 + (PrismColor * _Nonnull)textWarning SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull underlayDark;)
 + (PrismColor * _Nonnull)underlayDark SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull componentNavBackgroundClassic;)
-+ (PrismColor * _Nonnull)componentNavBackgroundClassic SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull componentBorder;)
 + (PrismColor * _Nonnull)componentBorder SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull fillDefaultTransparent;)
@@ -2329,8 +1892,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)underlay SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull invalidTokenColor;)
 + (PrismColor * _Nonnull)invalidTokenColor SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull badgeTextNeutral;)
-+ (PrismColor * _Nonnull)badgeTextNeutral SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull badgeBackgroundDefault;)
 + (PrismColor * _Nonnull)badgeBackgroundDefault SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull badgeTextDefault;)
@@ -2339,154 +1900,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 + (PrismColor * _Nonnull)badgeBackgroundAlert SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor * _Nonnull badgeTextAlert;)
 + (PrismColor * _Nonnull)badgeTextAlert SWIFT_WARN_UNUSED_RESULT;
-@end
-
-/// Prism’s color edit view component, typically used to edit a existing color or add a new color.
-/// The Prism does not have any resources such as string tables, so all localized strings have to be given from externel
-/// The color renaming feature and the alpha adjusting feateure can be closed by some parameters
-/// This view does not support resizing. After calling init, the required size of this view is determined, this size can be get from intrinsicContentSize
-/// If the caller of this view does not use auto-layout, please set this view to what intrinsicContentSize returns
-/// This is a view rather than a window. Please create a window and set this view to its contentView if a window is required
-/// <ul>
-///   <li>
-///     See Also: <code>ColorPickerView</code> to select some predefined colors.
-///   </li>
-/// </ul>
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?node-id=61617%3A8699&mode=dev"><em>Figma</em>: Color Picker Design Specification</a>
-SWIFT_CLASS_NAMED("ColorEditView")
-@interface PZMColorEditView : PZMView
-- (void)drawRect:(NSRect)dirtyRect;
-/// To set this variable is to change the sliders as set
-/// To get this variable is to read the values from the sliders
-@property (nonatomic, strong) NSColor * _Nonnull representedColor;
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// This is the required size of this view
-/// This view can not be resized
-/// If auto-layout is not used, please set the size of this view to what this function returns
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-/// Initialize a view. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// If stringNameThisColor or stringInPopup is nil or zero length, the naming is disabled
-/// Parameters:
-/// initialColor: The initial color to display, default is red
-/// initialName: The initial name to display, default is “”
-/// stringAdd: The localized string on add button. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// stringCancel: The localized string on cancel button. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// stringNameThisColor: The localized string in the label above the naming text field. Typically: “Name this color”. If nil, the naming is disabled
-/// stringInPopup: The localized string in the popup filed. Typically: “Give your color swatch a name for those who are using a screen reader.”, If nil, the naming is disabled
-/// alphable: Whether the alpha compounent can be edited, default is false
-/// action: The response of the cancel button and the add button
-/// \code
-/// Parameters of action
-/// isAddClicked: true, the add button is clicked, false, the cancel button is clicked
-/// colorEditView: the reference of thi view
-/// color: Current color if the add button is clicked, nil if the cancel button is clicked
-/// name: Current string in name textfield if the add button is clicked, nil if the cancel button is clicked
-///
-/// \endcode
-- (nonnull instancetype)initWithInitialColor:(NSColor * _Nullable)initialColor initialName:(NSString * _Nullable)initialName stringAdd:(NSString * _Nullable)stringAdd stringCancel:(NSString * _Nullable)stringCancel stringNameThisColor:(NSString * _Nullable)stringNameThisColor stringInPopup:(NSString * _Nullable)stringInPopup alphable:(BOOL)alphable action:(void (^ _Nullable)(BOOL, PZMColorEditView * _Nonnull, NSColor * _Nullable, NSString * _Nullable))action OBJC_DESIGNATED_INITIALIZER;
-/// Initialize a view. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// If stringNameThisColor or stringInPopup is nil or zero length, the naming is disabled
-/// Parameters:
-/// initialColor: The initial color to display, default is red
-/// initialName: The initial name to display, default is “”
-/// stringAdd: The localized string on add button. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// stringCancel: The localized string on cancel button. There is no string dictionary is Prism, so all localized strings must be given from externel
-/// stringNameThisColor: The localized string in the label above the naming text field. Typically: “Name this color”. If nil, the naming is disabled
-/// stringInPopup: The localized string in the popup filed. Typically: “Give your color swatch a name for those who are using a screen reader.”  If nil, the naming is disabled
-/// alphable: Whether the alpha compounent can be edited, default is false
-/// sampleButton:  Used in ACC, typically: “Color Picker”
-/// colorFieldAXLabel: Used in ACC, typically: “Enter hex color code”
-/// action: The response of the cancel button and the add button
-/// Parameters of action
-/// isAddClicked: true, the add button is clicked, false, the cancel button is clicked
-/// colorEditView: the reference of thi view
-/// color: Current color if the add button is clicked, nil if the cancel button is clicked
-/// name: Current string in name textfield if the add button is clicked, nil if the cancel button is clicked
-- (nonnull instancetype)initWithInitialColor:(NSColor * _Nullable)initialColor initialName:(NSString * _Nullable)initialName stringAdd:(NSString * _Nullable)stringAdd stringCancel:(NSString * _Nullable)stringCancel stringNameThisColor:(NSString * _Nullable)stringNameThisColor stringInPopup:(NSString * _Nullable)stringInPopup alphable:(BOOL)alphable sampleButtonAXLabel:(NSString * _Nullable)sampleButtonAXLabel colorFieldAXLabel:(NSString * _Nullable)colorFieldAXLabel action:(void (^ _Nullable)(BOOL, PZMColorEditView * _Nonnull, NSColor * _Nullable, NSString * _Nullable))action;
-/// Does not support
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// Prism’s color picker view component, typically used to pick a existing color from some predefind colors
-/// The Prism does not have any resources such as string tables, so all localized strings have to be given from externel
-/// Customized colors can also be added to this view to make abundant colors to select
-/// This view does not support resizing. After calling init, the required size of this view is determined, this size can be got from intrinsicContentSize
-/// If the caller of this view does not use auto-layout, please set this view to what intrinsicContentSize returns
-/// This is a view rather than a window. Please create a window and set this view to its contentView if a window is required
-/// <ul>
-///   <li>
-///     See Also: <code>ColorEditView</code> to edit or add a color.
-///   </li>
-/// </ul>
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?node-id=61617%3A8699&mode=dev"><em>Figma</em>: Color Picker Design Specification</a>
-SWIFT_CLASS_NAMED("ColorPickerView")
-@interface PZMColorPickerView : PZMView
-- (void)drawRect:(NSRect)dirtyRect;
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// Initialize a view, note, this view is not resized, but the size varies due to parameters, please call intrinsicContentSize to get ideal size
-/// Parameters:
-/// predefinedColors: The predefined colors to show, can be selected, can not be edited or removed
-/// predefinedNames: The names of the predefined colors, can be nil, default is “”
-/// brightTicks: Sepecify the color indexs which use bright tick mark, if nil, whether bright is auto caculated. When the predefined color is selected, whether the tick mark is in bright color. Typically, the dark colors use bright tick marks
-/// enhancedEdges: Sepecify the color indexs which use enhanced edges, if nil, whether using enhanced edges is auto caculated. When the predefined color is selected, whether the edges are in blue(enhanced edges) rather than represented color. Typically, the light colors use enhanced edges
-/// tipOnAdd: The string of the tip of the add button, default is “”
-/// customizedColors: The initial customized colors, can be nil, in that way, no customized colors are shown initially
-/// customizedNames: The initial customized color names, can be nil, in that way, no customized color tips are shown initially. If customizedColors and customizedNames are given, the count of both names  must be the same, or customizedNames is ignored
-/// countPerRow: Color count per line, minimun is 2, default is 6
-/// selectedString: The locallized string read by voice over, can not be nil
-/// unselectedString: The locallized string read by voice over, can not be nil
-/// rightClickColor: Called when right-clicking on a color. Both predefined colors and customized colors trigger this closure
-/// colorPickerView: The view self
-/// currentButton: The button which is right righted
-/// currentColor: The represented color of currentButton
-/// colorIndex: The index in predefined colors or customized colors, based on 0
-/// name: The name of current color
-/// isCustomized: This right-clicked button is predefined or customized
-/// isSelected: Whether this right-clicked button is selected
-/// addColorAction: Called when a clicking on the add button is triggered. If nil, the add button is not visible and adding colors is not allowed
-/// colorPickerView: The view self
-/// addButton: The add button
-/// colorDidChange: Called when any color on this view is clicked. Both selected and unselceted clicking trigger this closure. Both predefined colors and customized colors trigger this closure
-/// colorPickerView: The view self
-/// selectedColor: The new selected color, nil if no color is selected
-/// colorIndex: The index in predefined colors or customized colors, based on 0
-/// name: The name of new selected color
-/// isCustomized: The new selected is predefined or customized
-- (nonnull instancetype)initWithPredefinedColors:(NSArray<NSColor *> * _Nonnull)predefinedColors predefinedNames:(NSArray<NSString *> * _Nullable)predefinedNames brightTicks:(NSArray<NSNumber *> * _Nullable)brightTicks enhancedEdges:(NSArray<NSNumber *> * _Nullable)enhancedEdges tipOnAdd:(NSString * _Nullable)tipOnAdd customizedColors:(NSArray<NSColor *> * _Nullable)customizedColors customizedNames:(NSArray<NSString *> * _Nullable)customizedNames countPerRow:(NSInteger)countPerRow selectedString:(NSString * _Nullable)selectedString unselectedString:(NSString * _Nullable)unselectedString rightClickColor:(void (^ _Nullable)(PZMColorPickerView * _Nonnull, id <PZMBaseView> _Nonnull, NSColor * _Nonnull, NSInteger, NSString * _Nullable, BOOL, BOOL))rightClickColor addColorAction:(void (^ _Nullable)(PZMColorPickerView * _Nonnull, id <PZMBaseView> _Nonnull))addColorAction colorDidChange:(void (^ _Nullable)(PZMColorPickerView * _Nonnull, NSColor * _Nullable, NSInteger, NSString * _Nullable, BOOL))colorDidChange;
-/// Get the all of the customized colors
-@property (nonatomic, readonly, copy) NSArray<NSColor *> * _Nullable customizedColors;
-/// Get the all of the customized color names
-@property (nonatomic, readonly, copy) NSArray<NSString *> * _Nullable customizedNames;
-/// Remove a customized color
-/// Parameters:
-/// index: Which customized color to remove, based on 0, can get from rightClickColor
-- (void)removeACustomizedColorWithIndex:(NSInteger)index;
-/// Add a customized color to the tail of the customized colors
-/// Parameters:
-/// index: Which customized color to edit, based on 0, can get from rightClickColor
-/// color: The color to add
-/// name: The name to add, default is “”
-- (void)addACustomizedColorWithColor:(NSColor * _Nonnull)color name:(NSString * _Nullable)name;
-/// Edit a customized color
-/// Parameters:
-/// index: Which customized color to edit, based on 0, can get from rightClickColor
-/// newColor: The new color to replace with
-/// newName: The new name to replace with, default is “”
-- (void)editACustomizedColorWithIndex:(NSInteger)index newColor:(NSColor * _Nonnull)newColor newName:(NSString * _Nullable)newName;
-/// This is the required size of this view
-/// This view can not be resized
-/// If auto-layout is not used, please set the size of this view to what this function returns
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-/// To set this variable to true is to show the add button and the feature of add colors is enabled
-/// To set this variable to false is to hide the add button and the feature of add colors is disabled
-/// Typically disabled when the customized colors get the maximun amount
-@property (nonatomic) BOOL isAddButtonVisible;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
 
 enum PZMCounterViewStyle : NSInteger;
@@ -2556,13 +1969,6 @@ SWIFT_CLASS_NAMED("CounterView")
 - (nonnull instancetype)initWithCount:(NSUInteger)count size:(enum PZMCounterViewSize)size style:(enum PZMCounterViewStyle)style OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 - (void)encodeWithCoder:(NSCoder * _Nonnull)coder;
-/// Utility function that returns a counter view with a given count.
-/// \param count The starting count for the counter view.
-///
-///
-/// returns:
-/// A <code>CounterView</code> with the given count.
-+ (PZMCounterView * _Nonnull)makeCounterViewWithCount:(NSUInteger)count SWIFT_WARN_UNUSED_RESULT;
 /// Increments the count by one, and updates the view’s text label (if necessary).
 - (void)increment;
 /// Decrements the count by one, and updates the view’s text label (if necessary).
@@ -2656,8 +2062,8 @@ SWIFT_CLASS_NAMED("CursorStateBinding")
 /// override <code>NSView</code> methods normally (e.g. <code>mouseDown(with:)</code>, <code>mouseUp(with:)</code>).
 /// attention:
 /// Always invoke the <code>super</code> implementation in the event handling methods!
-SWIFT_CLASS_NAMED("CustomButton")
-@interface PZMCustomButton : PZMInteractableView <PZMInvertible>
+SWIFT_CLASS("_TtC5Prism12CustomButton")
+@interface CustomButton : PZMInteractableView <PZMInvertible>
 - (nonnull instancetype)initWithLabel:(NSString * _Nullable)label image:(NSImage * _Nullable)image action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))action OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 /// The button’s action, to be invoked when the user interacts with the button.
@@ -2712,638 +2118,6 @@ SWIFT_CLASS_NAMED("CustomButton")
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
-@class PZMDateViewShortcut;
-/// Prism’s implementation of a <code>DateTimeView</code>, useful for showing a selected date and time and presenting date-time selection.
-/// There are 6 components shown and editable: year, month, day, hour, minute, and second.
-/// It looks like a text field, but it is not editable and only supports date-time picking.
-/// The supported time is from 1970.1.1 00:00:00 to 2069.12.31 23:59:59
-/// Do <em>not</em> attempt to manually change the height of a <code>DateTimeView</code>, but the width can be resized.
-/// The intrinsic height is 32.0
-/// If shortcuts are needed, please prepare <code>DateViewShortcut</code> values.
-/// If a today button is needed, please offer a localized today string
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("DateTimeView")
-@interface PZMDateTimeView : PZMInteractableView
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// Initializes a <code>DateTimeView</code> with a placeholder and no selected components.
-/// If the placeholder is nil or empty, a blank view is created.
-/// \param placeholder A string shown on the <code>DateTimeView</code> when no date and time are selected.
-///
-/// \param secondEnabled Whether the second component is selectable. If false, <code>selectedSecond</code> must be 0.
-///
-/// \param todayString The localized string shown on the today button. Can be nil if the today button is not needed.
-///
-/// \param OKString The localized string shown on the OK button for confirmation. It cannot be nil.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts used by the <code>DateTimeView</code>. They allow users to avoid picking from the calendar. Can be nil if no shortcuts are needed.
-///
-/// \param dateTimeDidSelect Called when a date and time are selected. Even when the initial date and time are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DateTimeView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the new selected hour(0 - 23), minute(1 - 12), second(0 - 59). Please ignore $7 if secondEnabled is false
-///
-- (nonnull instancetype)initWithPlaceholder:(NSString * _Nullable)placeholder secondEnabled:(BOOL)secondEnabled todayString:(NSString * _Nullable)todayString OKString:(NSString * _Nonnull)OKString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts dateTimeDidSelect:(void (^ _Nullable)(PZMDateTimeView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))dateTimeDidSelect;
-/// Initializes a <code>DateTimeView</code> with selected date-time components.
-/// The selected date is shown on the view instead of placeholders.
-/// If the date calculated from selected components is not valid, or not in the range of 1970.1.1 to 2069.12.31, a blank view is created.
-/// \param selectedYear The selected year.
-///
-/// \param selectedMonth The selected month.
-///
-/// \param selectedDay The selected day.
-///
-/// \param selectedHour The selected hour.
-///
-/// \param selectedMinute The selected minute.
-///
-/// \param selectedSecond The selected second.
-///
-/// \param secondEnabled Whether the second component is selectable. If false, <code>selectedSecond</code> must be 0.
-///
-/// \param todayString The localized string shown on the today button. Can be nil if the today button is not needed.
-///
-/// \param OKString The localized string shown on the OK button for confirmation. It cannot be nil.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts used by the <code>DateTimeView</code>. They allow users to avoid picking from the calendar. Can be nil if no shortcuts are needed.
-///
-/// \param dateTimeDidSelect Called when a date and time are selected. Even when the initial date and time are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DateTimeView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the new selected hour(0 - 23), minute(1 - 12), second(0 - 59). Please ignore $7 if secondEnabled is false
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedMonth:(NSInteger)selectedMonth selectedDay:(NSInteger)selectedDay selectedHour:(NSInteger)selectedHour selectedMinute:(NSInteger)selectedMinute selectedSecond:(NSInteger)selectedSecond secondEnabled:(BOOL)secondEnabled todayString:(NSString * _Nullable)todayString OKString:(NSString * _Nullable)OKString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts dateTimeDidSelect:(void (^ _Nullable)(PZMDateTimeView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))dateTimeDidSelect;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (void)drawRect:(NSRect)dirtyRect;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)mouseEntered:(NSEvent * _Nonnull)event;
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-@property (nonatomic, copy) NSString * _Nullable AXBusinessPrefix;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@interface PZMDateTimeView (SWIFT_EXTENSION(Prism))
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-@end
-
-/// Prism’s implementation of a <code>DateView</code>, useful for showing a selected date and presenting date selection.
-/// There are 3 components shown and editable: year, month, and day.
-/// It looks like a text field, but it is not editable and only supports date picking.
-/// The supported date is from 1970.1.1 to 2069.12.31
-/// Do <em>not</em> attempt to manually change the height of a <code>DateView</code>, but the width can be resized.
-/// The intrinsic height is 32.0
-/// If shortcuts are needed, please prepare <code>DateViewShortcut</code> values.
-/// If a today button is needed, please offer a localized today string
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("DateView")
-@interface PZMDateView : PZMInteractableView
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// Initializes a <code>DateView</code> with placeholders and no selected date.
-/// If the placeholder is nil or empty, a blank view is created.
-/// \param placeholder A string shown on the <code>DateView</code> when no date is selected.
-///
-/// \param todayString The localized string shown on the today button. Can be nil if the today button is not needed.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts used by the <code>DateView</code>. They allow users to avoid picking from the calendar. Can be nil if no shortcuts are needed.
-///
-/// \param dateDidSelect Called when a date is selected. Even when the initial date is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DateView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-///
-- (nonnull instancetype)initWithPlaceholder:(NSString * _Nullable)placeholder todayString:(NSString * _Nullable)todayString enabledString:(NSString * _Nullable)enabledString roleString:(NSString * _Nullable)roleString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts dateDidSelect:(void (^ _Nullable)(PZMDateView * _Nonnull, NSInteger, NSInteger, NSInteger))dateDidSelect;
-/// Initializes a <code>DateView</code> with selected date components.
-/// The selected date is shown on the view instead of placeholders.
-/// If the date calculated from selected components is not valid, or not in the range of 1970.1.1 to 2069.12.31, a blank view is created.
-/// \param selectedYear The selected year.
-///
-/// \param selectedMonth The selected month.
-///
-/// \param selectedDay The selected day.
-///
-/// \param todayString The localized string shown on the today button. Can be nil if the today button is not needed.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts used by the <code>DateView</code>. They allow users to avoid picking from the calendar. Can be nil if no shortcuts are needed.
-///
-/// \param dateDidSelect Called when a date is selected. Even when the initial date is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DateView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedMonth:(NSInteger)selectedMonth selectedDay:(NSInteger)selectedDay todayString:(NSString * _Nullable)todayString enabledString:(NSString * _Nullable)enabledString roleString:(NSString * _Nullable)roleString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts dateDidSelect:(void (^ _Nullable)(PZMDateView * _Nonnull, NSInteger, NSInteger, NSInteger))dateDidSelect;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (void)drawRect:(NSRect)dirtyRect;
-- (void)mouseEntered:(NSEvent * _Nonnull)event;
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-/// The intrinsic Size
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, copy) NSString * _Nullable AXBusinessPrefix;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@interface PZMDateView (SWIFT_EXTENSION(Prism))
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-@end
-
-enum PZMOffsetUnit : NSInteger;
-/// This is a data collection to discribe the shortcuts.
-/// Adding several DateViewShortcuts to an array and assign the array to the init of DateView to enable the shortcuts
-SWIFT_CLASS_NAMED("DateViewShortcut")
-@interface PZMDateViewShortcut : NSObject
-/// The text shown on a shortcut
-@property (nonatomic, copy) NSString * _Nonnull name;
-/// The unit to offset from today, can be day, month or year
-@property (nonatomic) enum PZMOffsetUnit unit;
-/// The number of units to offset from today. For example. Positive values stand for the future.
-/// For example, if unit is week, number is 3, a shortcut is created and stands for 3 weeks later
-/// For example, if unit is year, number is -7, a shortcut is created and stands for 7 years ago
-@property (nonatomic) NSInteger number;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// Prism’s implementation of a <code>DayPickerView</code>, useful for date selection.
-/// There are 3 components to select: year, month, and day.
-/// It looks like a calendar for date picking
-/// The supported date is from 1970.1.1 to 2069.12.31
-/// Do <em>not</em> attempt to manually change the size of a <code>DayPickerView</code>
-/// Call intrinsicContentSize to get the intrinsic size
-/// If shortcuts are needed, please prepare <code>DateViewShortcut</code> values.
-/// If a today button is needed, please offer a localized today string
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("DayPickerView")
-@interface PZMDayPickerView : PZMView
-/// The intrinsic size. Do not resize this view.
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-- (void)drawRect:(NSRect)dirtyRect;
-/// Initializes a <code>DayPickerView</code> with no selected components.
-/// There is no blue-backgrounded date button initially
-/// \param visualYear visualMonth, the year and month to preview, can not be nil, must be assigned
-///
-/// \param todayString The localized string, used to show on the today button. Can be nil if the today button is not needed
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts of the DatePickerView. By shortcuts, no need to pick the date from the calendar. Can be nil if no shortcuts are needed
-///
-/// \param yearDidClick Called when the year button is clicked. If nil, the year button is disabled. The parameters are  Selected Year, Visual Year, Visual month.  -1 of Selected Year stands for no year is selected
-///
-/// \param monthDidClick Called when the month button is clicked. If nil, the month button is disabled. The parameters are Selected Year, Visual Year, Visual month, -1 of Selected Year stands for no year is selected
-///
-/// \param dateDidSelect Called when a date is selected. Even when the initial date is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the CalendarView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-///
-- (nonnull instancetype)initWithVisualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth todayString:(NSString * _Nullable)todayString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts yearDidClick:(void (^ _Nullable)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidClick:(void (^ _Nullable)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))monthDidClick dateDidSelect:(void (^ _Nonnull)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))dateDidSelect;
-/// Initializes a <code>DayPickerView</code> with selected components. The selected date is shown on the view with a blue background.
-/// If the date calculated from selected components is not valid or not in the range of 1970.1.1 to 2069.12.31, a blank view is created
-/// \param selectedYear selectedMonth, selectedDay, the components to represent the date
-///
-/// \param visualYear visualMonth, the year and month to preview, can not be nil, must be assigned
-///
-/// \param todayString The localized string, used to show on the today button. Can be nil if the today button is not needed
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts of the DatePickerView. By shortcuts, no need to pick the date from the calendar. Can be nil if no shortcuts are needed
-///
-/// \param yearDidClick Called when the year button is clicked. If nil, the year button is disabled. The parameters are  Selected Year, Visual Year, Visual month.  -1 of Selected Year stands for no year is selected
-///
-/// \param monthDidClick Called when the month button is clicked. If nil, the month button is disabled. The parameters are Selected Year, Visual Year, Visual month, -1 of Selected Year stands for no year is selected
-///
-/// \param dateDidSelect Called when a date is selected. Even when the initial date is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the CalendarView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedMonth:(NSInteger)selectedMonth selectedDay:(NSInteger)selectedDay visualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth todayString:(NSString * _Nullable)todayString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts yearDidClick:(void (^ _Nullable)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidClick:(void (^ _Nullable)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))monthDidClick dateDidSelect:(void (^ _Nonnull)(PZMDayPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))dateDidSelect;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// Prism’s implementation of a <code>DayTimePickerView</code>, useful for date-time selection.
-/// There are 6 components to select: year, month, day, hour, minute, and second.
-/// It looks like a calendar for date picking with a time scroller to the right of it
-/// The supported date is from 1970.1.1 to 2069.12.31
-/// Do <em>not</em> attempt to manually change the size of a <code>DayTimePickerView</code>
-/// Call intrinsicContentSize to get the intrinsic size
-/// If shortcuts are needed, please prepare <code>DateViewShortcut</code> values.
-/// If a today button is needed, please offer a localized today string
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("DayTimePickerView")
-@interface PZMDayTimePickerView : PZMView
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-- (void)drawRect:(NSRect)dirtyRect;
-/// Initializes a <code>DayTimePickerView</code> with selected components.
-/// The selected date and time are shown on the view with a blue background.
-/// If the date and timecalculated from selected components is not valid or not in the range of 1970.1.1 00:00:00 to 2069.12.31 23:59:59, a blank view is created
-/// \param selectedYear selectedMonth, selectedDay: the components to represent the date
-///
-/// \param visualYear visualMonth, the year and month to preview, can not be nil, must be assigned
-///
-/// \param selectedHour selectedMinute, selectedSecond: the components to represent the time
-///
-/// \param secondEnabled Whether the second component is selectable. If false, <code>selectedSecond</code> must be 0.
-///
-/// \param todayString The localized string, used to show on the today button. Can be nil if the today button is not needed
-///
-/// \param OKString The localized string shown on the OK button for confirmation. It cannot be nil.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts of the DayTimePickerView. By shortcuts, no need to pick the date from the calendar. Can be nil if no shortcuts are needed
-///
-/// \param yearDidClick Called when the year button is clicked. If nil, the year button is disabled. The parameters are  Selected Year, Visual Year, Visual month.  -1 of Selected Year stands for no year is selected
-///
-/// \param monthDidClick Called when the month button is clicked. If nil, the month button is disabled. The parameters are Selected Year, Visual Year, Visual month, -1 of Selected Year stands for no year is selected
-///
-/// \param dateTimeDidSelect Called when a date is selected. Even when the initial date and time are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DayTimePickerView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the new selected hour(0 - 23), minute(1 - 12), second(0 - 59). Please ignore $7 if secondEnabled is false
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedMonth:(NSInteger)selectedMonth selectedDay:(NSInteger)selectedDay visualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth visualDay:(NSInteger)visualDay selectedHour:(NSInteger)selectedHour selectedMinute:(NSInteger)selectedMinute selectedSecond:(NSInteger)selectedSecond secondEnabled:(BOOL)secondEnabled todayString:(NSString * _Nullable)todayString OKString:(NSString * _Nullable)OKString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts yearDidClick:(void (^ _Nullable)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidClick:(void (^ _Nullable)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger))monthDidClick dateTimeDidSelect:(void (^ _Nonnull)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))dateTimeDidSelect;
-/// Initializes a <code>DayTimePickerView</code> without selected components.
-/// The <code>visualYear</code> and <code>visualMonth</code> values are used for previewing rather than selected values.
-/// If the date and timecalculated from selected components is not valid or not in the range of 1970.1.1 00:00:00 to 2069.12.31 23:59:59, a blank view is created
-/// \param visualYear visualMonth, the year and month to preview, can not be nil, must be assigned
-///
-/// \param secondEnabled Whether the second component is selectable. If false, <code>selectedSecond</code> must be 0.
-///
-/// \param todayString The localized string, used to show on the today button. Can be nil if the today button is not needed
-///
-/// \param OKString The localized string shown on the OK button for confirmation. It cannot be nil.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param shortcuts Shortcuts of the DayTimePickerView. By shortcuts, no need to pick the date from the calendar. Can be nil if no shortcuts are needed
-///
-/// \param yearDidClick Called when the year button is clicked. If nil, the year button is disabled. The parameters are  Selected Year, Visual Year, Visual month.  -1 of Selected Year stands for no year is selected
-///
-/// \param monthDidClick Called when the month button is clicked. If nil, the month button is disabled. The parameters are Selected Year, Visual Year, Visual month, -1 of Selected Year stands for no year is selected
-///
-/// \param dateTimeDidSelect Called when a date is selected. Even when the initial date and time are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the DayTimePickerView self
-/// $2 $3 $4 the new selected year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the new selected hour(0 - 23), minute(1 - 12), second(0 - 59). Please ignore $7 if secondEnabled is false
-///
-- (nonnull instancetype)initWithVisualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth visualDay:(NSInteger)visualDay secondEnabled:(BOOL)secondEnabled todayString:(NSString * _Nullable)todayString OKString:(NSString * _Nullable)OKString weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols shortcuts:(NSArray<PZMDateViewShortcut *> * _Nullable)shortcuts yearDidClick:(void (^ _Nullable)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidClick:(void (^ _Nullable)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger))monthDidClick dateTimeDidSelect:(void (^ _Nonnull)(PZMDayTimePickerView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))dateTimeDidSelect;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@protocol PZMDialPadDelegate;
-enum PZMDialPadSize : NSInteger;
-enum PZMDialPadMainAction : NSInteger;
-enum PZMDialPadKey : NSInteger;
-/// Prism’s Dial Pad component, used to represent a telephone dial pad.
-/// <code>DialPad</code> instances are arranged in a grid, similar to a phone dial pad, and include
-/// dial and delete buttons. To handle events from a <code>DialPad</code>, implement <code>DialPad/Delegate</code>
-/// and the relevant delegate methods.
-SWIFT_CLASS_NAMED("DialPad")
-@interface PZMDialPad : PZMInteractableView
-/// The dial pad’s delegate.
-@property (nonatomic, weak) id <PZMDialPadDelegate> _Nullable delegate;
-/// Creates a new dial pad.
-/// \param size The <code>Size</code> of the dial pad.
-///
-/// \param delegate An optional delegate to handle events.
-///
-- (nonnull instancetype)initWithSize:(enum PZMDialPadSize)size delegate:(id <PZMDialPadDelegate> _Nullable)delegate OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder SWIFT_UNAVAILABLE;
-@property (nonatomic) enum PZMDialPadMainAction mainAction;
-/// The size of the dial pad.
-@property (nonatomic) enum PZMDialPadSize size;
-/// <code>true</code> if one or more buttons in the dial pad are enabled; false otherwise.
-/// Setting this property to <code>true</code> will enable all buttons; setting it to false
-/// will disable all buttons.
-/// <ul>
-///   <li>
-///     See also: <code>isButtonEnabled(key:)</code>, <code>setButtonEnabled(_:key:)</code>
-///   </li>
-/// </ul>
-@property (nonatomic) BOOL enabled;
-/// Whether the button for a given <code>Key</code> is currently enabled.
-- (BOOL)isButtonEnabledForKey:(enum PZMDialPadKey)key SWIFT_WARN_UNUSED_RESULT;
-/// Sets <code>enabled</code> for the corresponding button for a <code>Key</code>.
-- (void)setButtonEnabled:(BOOL)enabled forKey:(enum PZMDialPadKey)key;
-@property (nonatomic) BOOL showDeleteButton;
-/// Highlights a button for a <code>Key</code> for a short period of time.
-/// This function may be used to highlight the button when e.g. there is specific
-/// keyboard input.
-- (void)highlightButtonForKey:(enum PZMDialPadKey)key;
-- (void)updateConstraints;
-- (void)updateMoreButtonVisibility;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)setAccessibilityTitle:(NSString * _Nullable)title forButtonWithKey:(enum PZMDialPadKey)key;
-- (NSString * _Nullable)accessibilityTitleForButtonWithKey:(enum PZMDialPadKey)key SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) BOOL canBecomeKeyView;
-- (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityRoleDescription SWIFT_WARN_UNUSED_RESULT;
-- (void)setAccessibilityIdentifier:(NSString * _Nullable)accessibilityIdentifier;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-SWIFT_PROTOCOL_NAMED("Delegate")
-@protocol PZMDialPadDelegate
-@optional
-/// Invoked when a dial pad inputs a character.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-/// \param string The string corresponding to the user input.
-///
-- (void)dialPad:(PZMDialPad * _Nonnull)dialPad didInputString:(NSString * _Nonnull)string;
-/// Invoked when a dial pad registers a short click on the delete button.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-- (void)dialPadDidDeleteCharacter:(PZMDialPad * _Nonnull)dialPad;
-/// Invoked when a dial pad registers a long click on the delete button.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-- (void)dialPadDidClearCharacters:(PZMDialPad * _Nonnull)dialPad;
-/// Invoked when a dial pad’s main action button is clicked.
-/// Typically, this is the dial button.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-/// \param didPerformMainAction the <code>DialPad/MainAction</code> which was displayed when the button was clicked.
-///
-- (void)dialPad:(PZMDialPad * _Nonnull)dialPad didPerformMainAction:(enum PZMDialPadMainAction)mainAction;
-/// Determines whether a dial pad should show a more button in the bottom-left.
-/// \param dialPad the <code>DialPad</code> instance to display/not display a button.
-///
-///
-/// returns:
-/// whether the dial pad should show the more button.
-- (BOOL)dialPadShouldShowMoreButton:(PZMDialPad * _Nonnull)dialPad SWIFT_WARN_UNUSED_RESULT;
-/// Invoked when a dial pad’s “more” button is pressed.
-/// note:
-/// if the “more” button is long pressed and
-/// <code>dialPad(_:didLongPressMoreButton:)</code> is not implemented, this method
-/// is invoked instead.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-/// \param button The dial pad’s “more” button.
-///
-- (void)dialPad:(PZMDialPad * _Nonnull)dialPad didPressMoreButton:(id <PZMBaseButton> _Nonnull)button;
-/// Invoked when a dial pad’s “more” button is long pressed.
-/// \param dialPad The <code>DialPad</code> which sent the event.
-///
-/// \param button The dial pad’s “more” button.
-///
-- (void)dialPad:(PZMDialPad * _Nonnull)dialPad didLongPressMoreButton:(id <PZMBaseButton> _Nonnull)button;
-@end
-
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMDialPadSize, "Size", open) {
-  PZMDialPadSizeMedium = 0,
-  PZMDialPadSizeLarge = 1,
-};
-
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMDialPadMainAction, "MainAction", open) {
-  PZMDialPadMainActionDial = 0,
-  PZMDialPadMainActionTransfer = 1,
-  PZMDialPadMainActionHangUp = 2,
-};
-
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMDialPadKey, "Key", open) {
-  PZMDialPadKeyZero = 0,
-  PZMDialPadKeyOne = 1,
-  PZMDialPadKeyTwo = 2,
-  PZMDialPadKeyThree = 3,
-  PZMDialPadKeyFour = 4,
-  PZMDialPadKeyFive = 5,
-  PZMDialPadKeySix = 6,
-  PZMDialPadKeySeven = 7,
-  PZMDialPadKeyEight = 8,
-  PZMDialPadKeyNine = 9,
-  PZMDialPadKeyAsterisk = 10,
-  PZMDialPadKeyPound = 11,
-  PZMDialPadKeyMainAction = 12,
-  PZMDialPadKeyDelete = 13,
-  PZMDialPadKeyMore = 14,
-};
-
-enum PZMDialogSize : NSInteger;
-@class PZMDialogAction;
-/// Prism’s dialog model.
-/// <code>Dialog</code> instances are used to contain all the information that a dialog displays,
-/// including its actions.
-/// For more details on the dialog implementation, see <code>DialogViewController</code>.
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=683-8"><em>Figma</em>: Dialog Design Specification</a>
-SWIFT_CLASS("_TtC5Prism6Dialog")
-@interface Dialog : NSObject
-/// The <code>Dialog/Size-swift.enum</code> of the dialog.
-@property (nonatomic) enum PZMDialogSize size;
-/// The title to be shown at the top of the dialog, if any.
-/// <ul>
-///   <li>
-///     See also: <code>text</code>
-///   </li>
-/// </ul>
-@property (nonatomic, copy) NSString * _Nullable title;
-/// The text to be shown below the title, if any.
-/// <ul>
-///   <li>
-///     See also: <code>title</code>
-///   </li>
-/// </ul>
-@property (nonatomic, copy) NSString * _Nullable text;
-/// An optional view to be displayed within the Dialog.
-/// important:
-/// <code>contentView</code> <em>must</em> return a nonzero <code>intrinsicContentSize</code> for
-/// the Dialog to be laid out correctly. When implementing
-/// <code>intrinsicContentSize</code>, do not include the spacing between the edge
-/// of your view and the edges of the Dialog, since that space is already
-/// part of the Dialog layout.
-@property (nonatomic, strong) NSView * _Nullable contentView;
-/// An action to be run when the <code>Dialog</code>’s primary <code>Button</code> is clicked.
-/// To display the primary button in a <code>Dialog</code>, use <code>primaryAction</code> <code>!= nil</code>.
-@property (nonatomic, strong) PZMDialogAction * _Nullable primaryAction;
-/// An action to be run when the <code>Dialog</code>’s secondary <code>Button</code> is clicked.
-/// To display the secondary button in a <code>Dialog</code>, use <code>secondaryAction</code> <code>!= nil</code>.
-@property (nonatomic, strong) PZMDialogAction * _Nullable secondaryAction;
-/// An action to be run when the <code>Dialog</code>’s tertiary <code>Button</code> is clicked.
-/// To display the tertiary button in a <code>Dialog</code>, use <code>tertiaryAction</code> <code>!= nil</code>.
-@property (nonatomic, strong) PZMDialogAction * _Nullable tertiaryAction;
-/// An action to be run when the <code>Dialog</code>’s <code>Link</code> is clicked.
-/// To display the link in a <code>Dialog</code>, use <code>linkAction</code> <code>!= nil</code>.
-@property (nonatomic, strong) PZMDialogAction * _Nullable linkAction;
-/// An action to be run when the <code>Dialog</code>’s <code>CheckboxView</code> is toggled.
-/// To display the checkbox in a <code>Dialog</code>, use <code>checkboxAction</code> <code>!= nil</code>.
-@property (nonatomic, strong) PZMDialogAction * _Nullable checkboxAction;
-/// The state of the <code>Dialog</code>’s <code>CheckboxView</code>, if any.
-/// note:
-/// This value is unused when <code>checkboxAction</code> is <code>nil</code>.
-@property (nonatomic) enum PZMCheckboxViewState checkboxState;
-/// A function to be invoked when the <code>Dialog</code>’s “close” <code>IconButton</code> is
-/// clicked.
-/// To display a “close” button in the dialog, set <code>onClose != nil</code>.
-@property (nonatomic, copy) void (^ _Nullable onClose)(void);
-/// An optional number of steps to display in the <code>Dialog</code>.
-/// To display a number of steps, use <code>stepLimit</code> <code>> 0</code> and <code>currentStep</code> <code>> 0</code>.
-/// note:
-/// This value is unused if <code>currentStep</code> <code><= 0</code>.
-@property (nonatomic) NSInteger stepLimit;
-/// The current step to be displayed in the step counter.
-/// To display a number of steps, use <code>stepLimit</code> <code>> 0</code> and <code>currentStep</code> <code>> 0</code>.
-/// note:
-/// This value is unused if <code>stepLimit</code> <code><= 0</code>.
-@property (nonatomic) NSInteger currentStep;
-/// Some optional, additional text to be displayed next to the title.
-/// note:
-/// if <code>title</code> is not set, this value is unused.
-@property (nonatomic, copy) NSString * _Nullable additionalText;
-/// An optional image to be displayed next to <code>additionalText</code>.
-/// note:
-/// if <code>additionalText</code> is not displayed, this value is unused.
-@property (nonatomic, strong) NSImage * _Nullable additionalTextIcon;
-/// An optional <code>Popover</code> to be displayed from a <code>HelpButton</code> instance next to <code>additionalText</code>.
-/// note:
-/// if <code>title</code> is not set, this value is unused.
-@property (nonatomic, strong) PZMPopover * _Nullable informationIconPopover;
-/// A function to be invoked when the “back” <code>IconButton</code> is clicked.
-/// To display a “back” button in the dialog, set <code>onBack != nil</code>.
-/// note:
-/// A <code>title</code> is required for the back button to be displayed.
-@property (nonatomic, copy) void (^ _Nullable onBack)(void);
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-/// The available dialog sizes.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMDialogSize, "Size", open) {
-  PZMDialogSizeSmall = 0,
-  PZMDialogSizeMedium = 1,
-  PZMDialogSizeLarge = 2,
-};
-
-SWIFT_CLASS_NAMED("Action")
-@interface PZMDialogAction : NSObject
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-SWIFT_CLASS("_TtC5Prism10DialogView")
-@interface DialogView : PZMView
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-- (void)viewDidChangeEffectiveAppearance;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder SWIFT_UNAVAILABLE;
-- (void)updateConstraints;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// Prism’s dialog view controller; used to display a dialog on screen.
-/// <code>DialogViewController</code> instances own a dialog, and are displayed in a <code>Window</code> instance.
-SWIFT_CLASS("_TtC5Prism20DialogViewController")
-@interface DialogViewController : NSViewController
-@property (nonatomic, readonly, copy) NSNibName _Nullable nibName;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil SWIFT_UNAVAILABLE;
-- (void)loadView;
-- (void)viewDidLoad;
-- (void)viewWillAppear;
-@end
-
 /// Value representing a direction in an x,y coordinate system.
 typedef SWIFT_ENUM_NAMED(NSInteger, PZMDirection, "Direction", open) {
   PZMDirectionDown = 0,
@@ -3395,6 +2169,7 @@ SWIFT_CLASS_NAMED("InputField")
 @property (nonatomic, readonly) NSSize intrinsicContentSize;
 - (void)setElementAccessibilityIdentifier:(NSString * _Nullable)accessibilityIdentifier;
 @property (nonatomic, copy) NSString * _Nullable accessibilityLabelOverride;
+@property (nonatomic) NSAccessibilityRole _Nullable accessibilityRoleOverride;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
@@ -3404,6 +2179,7 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMInputFieldSize, "Size", open) {
   PZMInputFieldSizeLarge = 2,
 };
 
+@class NSURL;
 /// A backwards-compatible bridge to Objective-C for <code>InputField/Decoration</code>.
 /// <code>PZMInputFieldDecoration</code> instances map 1:1 to <code>InputField/Decoration</code>.
 /// note:
@@ -3581,9 +2357,6 @@ SWIFT_CLASS_NAMED("TextInputField")
 ///   </li>
 /// </ul>
 @property (nonatomic) BOOL snf_forbidEditing;
-- (void)setBubbleViewBorderWidth:(CGFloat)borderWidth SWIFT_DEPRECATED_MSG("Custom bubble view border width is no longer supported.");
-- (void)setBubbleViewBackgroundColor:(PrismColor * _Nonnull)backgroundColor SWIFT_DEPRECATED_MSG("Custom bubble view background color is no longer supported.");
-- (void)setBubbleViewHoverBackgroundColor:(PrismColor * _Nonnull)hoveredBackgroundColor SWIFT_DEPRECATED_MSG("Custom bubble view hover background color is no longer supported.");
 - (CGFloat)getBasicTextFieldFitHeight SWIFT_WARN_UNUSED_RESULT;
 @end
 
@@ -3654,6 +2427,25 @@ SWIFT_CLASS_NAMED("ComboOption")
 /// If the menu items are not emptyl, the menu is poped when the TextInputField gets focus
 SWIFT_CLASS_NAMED("DropdownFilter")
 @interface PZMDropdownFilter : PZMTextInputField
+/// Text displayed when the field is empty. Callers can update this to reflect the current selection.
+@property (nonatomic, copy) NSString * _Nullable placeholder;
+/// Shows a disclosure chevron. It points down while unfocused and up while focused. Defaults to <code>false</code>.
+@property (nonatomic) BOOL showsDisclosureIndicator;
+/// With VoiceOver, opens the menu only on explicit interaction and lets arrow keys focus its rows.
+@property (nonatomic) BOOL suppressesMenuOpenOnVoiceOverFocus;
+/// The maximum height of the dropdown menu. Defaults to 200 points.
+@property (nonatomic) CGFloat maximumMenuHeight;
+/// Limits the initial and refreshed viewport to complete menu rows. Defaults to <code>false</code>.
+@property (nonatomic) BOOL alignsMenuHeightToWholeRows;
+/// An optional hard width limit, including the scrollbar. Zero keeps the menu’s default sizing.
+@property (nonatomic) CGFloat maximumMenuWidth;
+/// A preferred menu width. Zero preserves the existing control/content-based sizing.
+@property (nonatomic) CGFloat desiredMenuWidth;
+/// Sizes the menu exactly to the control’s current width, overriding the other width settings.
+@property (nonatomic) BOOL matchesMenuWidthToControl;
+/// Keeps item names on one line and gives trailing descriptions their intrinsic width.
+/// Defaults to <code>false</code>, preserving the standard wrapping menu presentation.
+@property (nonatomic) BOOL usesSingleLineMenuItems;
 @property (nonatomic) NSInteger selectedIndex;
 /// The action of menu items
 @property (nonatomic, copy) void (^ _Nullable menuItemDidClick)(PZMDropdownFilter * _Nonnull, NSInteger, NSObject * _Nullable, NSString * _Nonnull, NSString * _Nullable, BOOL);
@@ -3666,6 +2458,7 @@ SWIFT_CLASS_NAMED("DropdownFilter")
 - (void)keepMenuOpen;
 /// Dismiss the menu if items exist
 - (void)dismissMenu;
+- (void)updateLayer;
 /// Update the items of the dropmenu
 @property (nonatomic, copy) NSArray<PZMMenuItem *> * _Nullable menuItems;
 /// A helper function to create some menu items from some item of parameters
@@ -3994,15 +2787,6 @@ SWIFT_CLASS("_TtC5Prism10EffectView")
 - (void)viewWillMoveToWindow:(NSWindow * _Nullable)newWindow;
 - (void)viewDidMoveToWindow;
 - (void)updateLayer;
-@property (nonatomic, readonly, copy) NSString * _Nonnull debugDescription;
-@end
-
-SWIFT_CLASS_NAMED("ErrorView")
-@interface ZMErrorView : ZMBaseView
-- (nonnull instancetype)initWithTarget:(id _Nonnull)target andAction:(SEL _Nonnull)refreshAction;
-- (nonnull instancetype)initWithFrame:(NSRect)frame OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (void)configImage:(NSImage * _Nullable)image infoText:(NSString * _Nullable)infoText actionTitle:(NSString * _Nullable)actionTitle;
 @end
 
 @class PZMFileUploaderInfo;
@@ -4211,36 +2995,6 @@ SWIFT_CLASS_NAMED("FloatingActionButton")
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
-/// A compact, borderless dropdown input with transparent background, optional
-/// leading icon, and placeholder text when no item is selected.
-/// <code>GhostDropdownInputField</code> supports Small and Medium sizes only.
-/// It has no header, no decorations, and no visible border (focus ring only).
-SWIFT_CLASS_NAMED("GhostDropdownInputField")
-@interface PZMGhostDropdownInputField : PZMDropdownInputField
-/// Text shown when no item is selected.
-@property (nonatomic, copy) NSString * _Nullable placeholder;
-/// Optional icon displayed before the text in the bubble.
-@property (nonatomic, strong) NSImage * _Nullable leadingIcon;
-/// The maximum width for the dropdown bubble. The intrinsic content size
-/// will not exceed this value. Defaults to <code>180.0</code>.
-@property (nonatomic) CGFloat maximumBubbleWidth;
-@property (nonatomic) BOOL enabled;
-@property (nonatomic) BOOL readOnly;
-/// Whether the dropdown is currently displaying the placeholder text
-/// rather than a selected item’s label.
-@property (nonatomic, readonly) BOOL isShowingPlaceholder;
-/// The string currently displayed in the text field.
-/// When <code>isShowingPlaceholder</code> is <code>true</code>, returns the <code>placeholder</code>
-/// (or a default localized string). Otherwise returns the selected item’s
-/// <code>selectedLabel</code> or <code>label</code>.
-@property (nonatomic, readonly, copy) NSString * _Nonnull effectiveStringValue;
-/// The currently selected index. <code>-1</code> when no item is selected.
-@property (nonatomic) NSInteger selectedIndex;
-- (void)selectWithIndex:(NSInteger)index;
-- (void)viewDidChangeEffectiveAppearance;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@end
-
 @class PZMGradientStyle;
 /// A declarative gradient configuration that maps to <code>CAGradientLayer</code>.
 /// Gradients can be assigned to any <code>BaseView</code> via the <code>backgroundGradient</code>,
@@ -4286,6 +3040,7 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMGravity, "Gravity", open) {
 enum PZMIconButtonStyle : NSInteger;
 @class PZMIconButtonAccessory;
 enum PZMIconDotStyle : NSInteger;
+enum PZMIconButtonSize : NSInteger;
 /// Prism’s implementation of an icon-only button, useful for contextual menus and other actions.
 /// This view manages its own size and style. Do <em>not</em> attempt to manually change the size or style of a <code>IconButton</code>
 /// instance.
@@ -4336,7 +3091,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) enum PZMIconButtonSt
 /// returns:
 /// A new <code>IconButton</code> instance with the given options.
 - (nonnull instancetype)initWithImage:(NSImage * _Nullable)image style:(enum PZMIconButtonStyle)style size:(enum PZMIconButtonSize)size action:(void (^ _Nonnull)(id <PZMBaseButton> _Nonnull))action;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 - (nonnull instancetype)initWithFrame:(NSRect)_ SWIFT_UNAVAILABLE;
 - (void)updateConstraints;
 - (void)showProgressIndicator;
@@ -4434,196 +3189,18 @@ SWIFT_CLASS_NAMED("HelpButton")
 @property (nonatomic) BOOL stackViewEscape;
 @property (nonatomic) SEL _Nullable buttonAction;
 - (nonnull instancetype)initWithImage:(NSImage * _Nonnull)image helpString:(NSString * _Nonnull)helpString OBJC_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (void)drawFocusRingMask;
 @end
 
-@class PZMHeroActionButtonAccessory;
-enum PZMHeroActionButtonSize : NSInteger;
-/// A hero action button used to present prominent, contextual actions.
-/// This button displays a text label with an optional leading icon, using a neutral
-/// background that responds to hover, press, and disabled states.
-/// important:
-/// This view manages its own style. Do <em>not</em> attempt to manually change the style of a
-/// <code>HeroActionButton</code> instance.
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/design/OWKBE2BJBBanezKhapWx2Y/Prism-Desktop---Web-2.5?node-id=169297-12474&m=dev"><em>Figma</em>: Hero Action Button Design Specification</a>
-SWIFT_CLASS_NAMED("HeroActionButton")
-@interface PZMHeroActionButton : PZMInteractableView
-/// An optional accessory displayed on the button, such as a <code>TextBadge</code>.
-@property (nonatomic, strong) PZMHeroActionButtonAccessory * _Nullable accessory;
-@property (nonatomic, readonly) NSEdgeInsets alignmentRectInsets;
-@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-@property (nonatomic) BOOL runActionOnMouseDown;
-@property (nonatomic, copy) NSString * _Nullable label;
-@property (nonatomic, strong) NSImage * _Nullable image;
-@property (nonatomic) BOOL tintImage;
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-@property (nonatomic) BOOL wantsLayer;
-- (void)updateLayer;
-@property (nonatomic) BOOL enabled;
-@property (nonatomic, strong) PrismColor * _Nullable borderColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBorderColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBorderColor;
-@property (nonatomic, readonly) CGFloat focusRingSpacing;
-@property (nonatomic) BOOL showDot;
-@property (nonatomic) NSInteger buttonTag;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder OBJC_DESIGNATED_INITIALIZER;
-- (nonnull instancetype)initWithFrame:(NSRect)_ SWIFT_UNAVAILABLE;
-/// Creates a hero action button with the given parameters.
-- (nonnull instancetype)initWithLabel:(NSString * _Nullable)_ocLabel size:(enum PZMHeroActionButtonSize)size image:(NSImage * _Nullable)_ocImage action:(void (^ _Nonnull)(id <PZMBaseButton> _Nonnull))action;
-- (void)showProgressIndicator;
-- (void)hideProgressIndicator;
-- (void)mouseDown:(NSEvent * _Nonnull)event;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-@property (nonatomic) BOOL updatesCursorOnHover;
-@property (nonatomic, strong) NSCursor * _Nullable cursor;
-@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
-- (NSView * _Nullable)hitTest:(NSPoint)point SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)viewDidChangeEffectiveAppearance;
-@property (nonatomic, readonly) BOOL wantsUpdateLayer;
-- (void)updateConstraints;
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, copy) NSString * _Nullable accessibilityTitleOverride;
-- (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)accessibilityPerformPress SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
-@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
-- (BOOL)performKeyEquivalent:(NSEvent * _Nonnull)event SWIFT_WARN_UNUSED_RESULT;
-@end
-
-/// The available sizes for a hero action button.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMHeroActionButtonSize, "Size", open) {
-/// The small hero action button size.
-  PZMHeroActionButtonSizeSmall = 0,
-/// The medium hero action button size.
-  PZMHeroActionButtonSizeMedium = 1,
-};
-
-enum PZMTextBadgeStyle : NSInteger;
-SWIFT_CLASS_NAMED("Accessory")
-@interface PZMHeroActionButtonAccessory : NSObject
-/// Creates an accessory that displays a <code>TextBadge</code> on the button.
-/// \param text The text to display in the badge.
-///
-/// \param style The badge style.
-///
-+ (PZMHeroActionButtonAccessory * _Nonnull)textBadgeWithText:(NSString * _Nonnull)text style:(enum PZMTextBadgeStyle)style SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-enum PZMHomeButtonStyle : NSInteger;
-/// Prism’s implementation of the home buttons, to be displayed on a home screen or similar primary display.
-SWIFT_CLASS_NAMED("HomeButton")
-@interface PZMHomeButton : PZMInteractableView <PZMBaseButton>
-@property (nonatomic, copy) NSString * _Nonnull keyEquivalent;
-@property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
-@property (nonatomic) BOOL tintImage;
-@property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-@property (nonatomic) BOOL runActionOnMouseDown;
-@property (nonatomic) BOOL updatesCursorOnHover;
-@property (nonatomic, strong) NSCursor * _Nullable cursor;
-@property (nonatomic, readonly, strong) NSCursor * _Nonnull defaultCursor;
-/// An optional action invoked when the dropdown chevron is clicked.
-/// When set, a dropdown chevron button is displayed alongside the main button.
-/// Setting this to <code>nil</code> hides the dropdown button.
-@property (nonatomic, copy) void (^ _Nullable dropdownAction)(id <PZMBaseButton> _Nonnull);
-@property (nonatomic) BOOL forbidTracking;
-@property (nonatomic, readonly) BOOL canBecomeKeyView;
-@property (nonatomic, readonly) BOOL acceptsFirstResponder;
-@property (nonatomic) BOOL enabled;
-@property (nonatomic) BOOL showDot;
-@property (nonatomic) NSInteger buttonTag;
-/// The preferred maximum width for the button’s text label before it wraps or truncates.
-/// Defaults to <code>84.0</code>.
-@property (nonatomic) CGFloat labelPreferredMaxLayoutWidth;
-/// Initializes a new <code>HomeButton</code> instance.
-/// \param label The label to be shown under the button.
-///
-/// \param style The style for the button.
-///
-/// \param image The icon to be shown in the button.
-///
-/// \param action The action to be taken when the button is clicked.
-///
-///
-/// returns:
-/// A new <code>HomeButton</code> instance with the given options.
-- (nonnull instancetype)initWithLabel:(NSString * _Nullable)_ocLabel style:(enum PZMHomeButtonStyle)style image:(NSImage * _Nullable)_ocImage action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocAction;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-- (void)showProgressIndicator;
-- (void)hideProgressIndicator;
-- (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)isAccessibilityEnabled SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// The available button styles.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMHomeButtonStyle, "Style", open) {
-  PZMHomeButtonStylePrimary = 0,
-  PZMHomeButtonStyleSecondary = 1,
-  PZMHomeButtonStyleDestructive = 2,
-};
-
-enum PZMIconTextButtonStyle : NSInteger;
-enum PZMIconTextButtonSize : NSInteger;
 /// Prism’s implementation of an icon with text button, useful for tab bars and navigation.
 /// This view manages its own size and style. The button displays an icon above a text label in a vertical layout.
 /// <h2>Reference</h2>
 /// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=3-1"><em>Figma</em>: Button Design Specification</a>
-SWIFT_CLASS_NAMED("IconTextButton") SWIFT_DEPRECATED_MSG("Use CustomButton instead.")
-@interface PZMIconTextButton : PZMInteractableView <PZMInvertible>
+SWIFT_CLASS("_TtC5Prism14IconTextButton") SWIFT_DEPRECATED_MSG("Use CustomButton instead.")
+@interface IconTextButton : PZMInteractableView <PZMInvertible>
 - (void)showProgressIndicator;
 - (void)hideProgressIndicator;
-/// The inset (margin) from the top and trailing edges for NEW/BETA/TRIAL badges.
-/// Default is -3 for NEW/BETA/TRIAL badges.
-/// If set to a negative value, it will be clamped to 0.
-/// note:
-/// This property only affects NEW/BETA/TRIAL badges.
-/// For notification dot, use <code>dotInset</code>, <code>dotTopInset</code>, or <code>dotTrailingInset</code>.
-/// For counter badge, use <code>counterInset</code>, <code>counterTopInset</code>, or <code>counterTrailingInset</code>.
-@property (nonatomic) CGFloat badgeInset;
-/// Convenience inset from the top and trailing edges for counter badge.
-/// Default is 0 (aligned with button’s top and trailing edges).
-/// If set to a negative value, it will be clamped to 0.
-/// Setting this will update both <code>counterTopInset</code> and <code>counterTrailingInset</code>.
-/// Getting returns the value when both insets are equal; otherwise, the max of the two.
-@property (nonatomic) CGFloat counterInset;
-/// The inset (margin) from the top edge for counter badge.
-/// Default is 0 (aligned with button’s top edge).
-/// If set to a negative value, it will be clamped to 0.
-@property (nonatomic) CGFloat counterTopInset;
-/// The inset (margin) from the trailing edge for counter badge.
-/// Default is 10.
-/// If set to a negative value, it will be clamped to 0.
-@property (nonatomic) CGFloat counterTrailingInset;
-/// Convenience inset from the top and trailing edges for notification dot.
-/// Default is 6.
-/// If set to a negative value, it will be clamped to 0.
-/// Setting this will update both <code>dotTopInset</code> and <code>dotTrailingInset</code>.
-/// Getting returns the value when both insets are equal; otherwise, the max of the two.
-@property (nonatomic) CGFloat dotInset;
-/// The inset (margin) from the top edge for notification dot.
-/// Default is 6.
-/// If set to a negative value, it will be clamped to 0.
-@property (nonatomic) CGFloat dotTopInset;
-/// The inset (margin) from the trailing edge for notification dot.
-/// Default is 6.
-/// If set to a negative value, it will be clamped to 0.
-@property (nonatomic) CGFloat dotTrailingInset;
-/// Whether to show a “NEW” badge in the top-right corner of the button.
-@property (nonatomic) BOOL showNew;
-/// Whether to show a “BETA” badge in the top-right corner of the button.
-@property (nonatomic) BOOL showBeta;
-/// Whether to show a “TRIAL” badge in the top-right corner of the button.
-@property (nonatomic) BOOL showTrial;
 /// Whether to show a notification dot in the top-right corner of the button.
 @property (nonatomic) BOOL showDot;
 /// The number to display in a badge in the top-right corner. Set to 0 to hide.
@@ -4632,30 +3209,6 @@ SWIFT_CLASS_NAMED("IconTextButton") SWIFT_DEPRECATED_MSG("Use CustomButton inste
 @property (nonatomic) BOOL tintImage;
 /// The button’s action, to be invoked when the user interacts with the button.
 @property (nonatomic, copy) void (^ _Nonnull action)(id <PZMBaseButton> _Nonnull);
-/// The button’s style.
-@property (nonatomic) enum PZMIconTextButtonStyle style;
-/// Horizontal inset for text content (left and right padding). Default is 1.
-@property (nonatomic) CGFloat textHorizontalInset;
-/// Custom width override. If set to a value greater than 0, this value will be used instead of the default minimum width.
-/// Set to 0 or negative value to use the default width based on size.
-/// The minimum allowed width is 48.
-@property (nonatomic) CGFloat customWidth;
-/// The icon shown in the button.
-@property (nonatomic, strong) NSImage * _Nullable image;
-/// Whether the button will draw its image in the color specified by the design system.
-@property (nonatomic) BOOL isImageTinted;
-/// Updates the button’s icon.
-/// \param newImage The new icon image to display.
-///
-/// \param animated Whether to animate the transition. Default is false.
-///
-- (void)updateIcon:(NSImage * _Nonnull)newImage animated:(BOOL)animated;
-/// Updates the button’s icon without animation.
-/// \param newImage The new icon image to display.
-///
-- (void)updateIcon:(NSImage * _Nullable)newImage;
-/// The text label shown in the button.
-@property (nonatomic, copy) NSString * _Nonnull label;
 @property (nonatomic) BOOL enabled;
 @property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
 @property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
@@ -4664,21 +3217,6 @@ SWIFT_CLASS_NAMED("IconTextButton") SWIFT_DEPRECATED_MSG("Use CustomButton inste
 @property (nonatomic) CGFloat borderWidth;
 @property (nonatomic) CGFloat cornerRadius;
 - (void)layout;
-/// Initializes a new <code>IconTextButton</code> instance.
-/// \param image The icon to be shown in the button.
-///
-/// \param label The text label to be shown below the icon.
-///
-/// \param style The style for the button.
-///
-/// \param size The size of the button.
-///
-/// \param action The action to be taken when the button is clicked.
-///
-///
-/// returns:
-/// A new <code>IconTextButton</code> instance with the given options.
-- (nonnull instancetype)initWithImage:(NSImage * _Nullable)image label:(NSString * _Nonnull)label style:(enum PZMIconTextButtonStyle)style size:(enum PZMIconTextButtonSize)size action:(void (^ _Nonnull)(id <PZMBaseButton> _Nonnull))action;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (nonnull instancetype)initWithFrame:(NSRect)_ SWIFT_UNAVAILABLE;
 @property (nonatomic) BOOL inverted;
@@ -4705,90 +3243,6 @@ SWIFT_CLASS_NAMED("IconTextButton") SWIFT_DEPRECATED_MSG("Use CustomButton inste
 @property (nonatomic) NSEventModifierFlags keyEquivalentModifierMask;
 - (BOOL)performKeyEquivalent:(NSEvent * _Nonnull)event SWIFT_WARN_UNUSED_RESULT;
 @end
-
-/// The possible icon text button styles.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMIconTextButtonStyle, "Style", open) {
-/// The regular button styles.
-  PZMIconTextButtonStylePrimary = 0,
-/// The regular button styles.
-  PZMIconTextButtonStyleSecondary = 1,
-/// The regular button styles.
-  PZMIconTextButtonStyleTertiary = 2,
-/// The danger button styles.
-  PZMIconTextButtonStyleDangerPrimary = 3,
-/// The danger button styles.
-  PZMIconTextButtonStyleDangerSecondary = 4,
-/// The danger button styles.
-  PZMIconTextButtonStyleDangerTertiary = 5,
-};
-
-/// The possible icon text button sizes.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMIconTextButtonSize, "Size", open) {
-/// The small button size.
-  PZMIconTextButtonSizeSmall = 0,
-/// The medium button size.
-  PZMIconTextButtonSizeMedium = 1,
-/// The large button size.
-  PZMIconTextButtonSizeLarge = 2,
-};
-
-enum PZMInfoButtonSize : NSInteger;
-/// An information button that displays an ⓘ icon, typically used to present
-/// additional context through a <code>Popover</code>.
-/// <code>InfoButton</code> uses a <em>no-action interaction model</em>: clicking or pressing the
-/// button does not invoke an action closure. Instead, the button shows a <code>Popover</code>
-/// configured at initialization time.
-/// <h2>Sizes</h2>
-/// Three sizes are available via <code>Size</code>:
-/// | Size   | Button | Icon |
-/// |––––|––––|——|
-/// | Small  | 16 pt  | 12 pt|
-/// | Medium | 18 pt  | 14 pt|
-/// | Large  | 20 pt  | 16 pt|
-/// <h2>Usage</h2>
-/// \code
-/// // From a string:
-/// let infoButton = InfoButton("Helpful details here.")
-///
-/// // From a Popover:
-/// let popover = Popover(body: "Rich content", arrowStyle: .bottom)
-/// let infoButton = InfoButton(popover: popover, size: .large)
-///
-/// \endcode<h2>Reference</h2>
-/// <a href="https://www.figma.com/design/OWKBE2BJBBanezKhapWx2Y/Prism-Desktop---Web-2.5?node-id=182540-277795&m=dev"><em>Figma</em>: Info Button Properties</a>
-/// <a href="https://www.figma.com/design/OWKBE2BJBBanezKhapWx2Y/Prism-Desktop---Web-2.5?node-id=182545-48144&m=dev"><em>Figma</em>: Info Button Behaviors</a>
-SWIFT_CLASS_NAMED("InfoButton")
-@interface PZMInfoButton : PZMCustomButton
-/// Creates a new info button from a plain-text string.
-/// A <code>Popover</code> is created automatically with the given string as its body.
-/// \param body The text to display in the popover.
-///
-/// \param size The button size. Defaults to <code>Size/medium</code>.
-///
-- (nonnull instancetype)init:(NSString * _Nonnull)body size:(enum PZMInfoButtonSize)size;
-/// Creates a new info button with an existing <code>Popover</code>.
-/// \param popover The popover to display when the user hovers over the button.
-///
-/// \param size The button size. Defaults to <code>Size/medium</code>.
-///
-- (nonnull instancetype)initWithPopover:(PZMPopover * _Nonnull)popover size:(enum PZMInfoButtonSize)size OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-- (BOOL)becomeFirstResponder SWIFT_WARN_UNUSED_RESULT;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithLabel:(NSString * _Nullable)label image:(NSImage * _Nullable)image action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))action SWIFT_UNAVAILABLE;
-@end
-
-/// The possible info button sizes.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMInfoButtonSize, "Size", open) {
-  PZMInfoButtonSizeSmall = 0,
-  PZMInfoButtonSizeMedium = 1,
-  PZMInfoButtonSizeLarge = 2,
-};
 
 enum PZMLinkTriggerType : NSInteger;
 @class NSValue;
@@ -4971,11 +3425,6 @@ SWIFT_CLASS("_TtC5Prism16LayoutConstraint")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
-typedef SWIFT_ENUM_NAMED(NSInteger, PZSegmentLayoutMode, "LayoutMode", open) {
-  PZSegmentLayoutModeAutoFit = 0,
-  PZSegmentLayoutModeFixedWidth = 1,
-};
-
 SWIFT_CLASS_NAMED("Line")
 @interface PZMLine : PZMDivider
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
@@ -5093,6 +3542,7 @@ SWIFT_CLASS_NAMED("TableCellView")
 @property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
 /// The view’s background color, while the mouse is held down during a click event.
 @property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
+@property (nonatomic, strong) CAGradientLayer * _Nullable backgroundGradientLayer;
 @property (nonatomic, readonly, strong) PZMGradient * _Nullable effectiveBackgroundGradient;
 @property (nonatomic, strong) PZMGradient * _Nullable backgroundGradient;
 @property (nonatomic, strong) PZMGradient * _Nullable hoveredBackgroundGradient;
@@ -5118,7 +3568,7 @@ SWIFT_CLASS_NAMED("TableCellView")
 /// This value can be safely set to <code>nil</code> if there is no popover to display.
 @property (nonatomic, strong) PZMPopover * _Nullable popoverModel;
 /// The panel that contains the popover.
-@property (nonatomic, readonly, strong) PZMPanel * _Nullable popoverPanel;
+@property (nonatomic, strong) PZMPanel * _Nullable popoverPanel;
 @property (nonatomic, readonly) BOOL canShowPopover;
 @property (nonatomic, readonly) BOOL isPopoverVisible;
 @property (nonatomic) BOOL requiresTracking;
@@ -5190,7 +3640,7 @@ SWIFT_CLASS_NAMED("TableCellView")
 @property (nonatomic, readonly) BOOL useLayerCompatibilityMode;
 - (void)viewDidChangeBackingProperties;
 @property (nonatomic, readonly, strong) CALayer * _Nonnull backgroundLayer;
-@property (nonatomic, readonly, strong) CALayer * _Nullable backgroundShadowLayer;
+@property (nonatomic, strong) CALayer * _Nullable backgroundShadowLayer;
 @property (nonatomic, readonly, strong) CAShapeLayer * _Nonnull borderLayer;
 - (void)updateTrackingAreas;
 /// Returns <code>nil</code> whenever <code>forbidInteraction</code> <code>== true</code>; otherwise, it is equal to <code>super.hitTest</code>.
@@ -5293,7 +3743,7 @@ SWIFT_CLASS_NAMED("TableCellView")
 @property (nonatomic) BOOL usesOffsetFocusRing;
 - (BOOL)acceptsFirstMouse:(NSEvent * _Nullable)event SWIFT_WARN_UNUSED_RESULT;
 @property (nonatomic, strong) PZMToolTip * _Nullable toolTipModel;
-@property (nonatomic, readonly, strong) PZMPanel * _Nullable toolTipPanel;
+@property (nonatomic, strong) PZMPanel * _Nullable toolTipPanel;
 - (void)showToolTip;
 - (void)dismissToolTip;
 @property (nonatomic, readonly) NSPoint centerPoint;
@@ -5318,8 +3768,8 @@ enum PZMListboxStyle : NSInteger;
 /// <code>Listbox</code> instances are arranged as stack views. Just like <code>NSStackView</code>, views can be
 /// added in <code>.leading</code>, <code>.trailing</code>, and <code>.center</code>. Views in <code>.leading</code> and <code>.center</code> are left-aligned,
 /// but views in <code>.trailing</code> are right-aligned.
-SWIFT_CLASS_NAMED("Listbox")
-@interface PZMListbox : PZMTableCellView <PZMSelectable>
+SWIFT_CLASS("_TtC5Prism7Listbox")
+@interface Listbox : PZMTableCellView <PZMSelectable>
 /// The horizontal internal spacing between each subview.
 @property (nonatomic, readonly) CGFloat internalSpacing;
 /// The vertical spacing between each view and the top and bottom edges of the Listbox.
@@ -5512,30 +3962,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PrismColor *
 ///
 /// \param verticalOffset A vertical offset for the menu’s starting position.
 ///
-- (void)appearWithAdjacentTo:(enum PZMRectEdge)edge ofView:(PZMView * _Nonnull)view pinnedBy:(enum PZMRectEdge)pinnedBy inDirection:(enum PZMDirection)inDirection horizontalOffset:(double)horizontalOffset verticalOffset:(double)verticalOffset SWIFT_DEPRECATED_MSG("", "appearAdjacentToEdge:ofView:pinnedBy:inDirection:horizontalOffset:verticalOffset:");
-/// Displays the menu with its current items on the screen, positioned relative to a view.
-/// The menu’s position on the screen is determined by a reference point in screen space, an anchor point in the
-/// menu’s coordinate space, and a direction.
-/// The reference point is calculated using a combination of a <code>View</code> and a <code>RectEdge</code> (e.g.,
-/// some <code>Button</code>‘s  <code>RectEdge/bottomLeft</code> edge).
-/// The anchor point is determined by <code>pinnedBy</code> (e.g., the menu’s <code>RectEdge/topRight</code>), and is placed at the same
-/// point on the screen as the reference point.
-/// Once the reference point and anchor point are the same point on the screen, the menu is drawn in the given
-/// direction. If <code>Direction/up</code> is given, for example, the menu is drawn entirely <em>above</em> the anchor point (if
-/// possible, within screen bounds). Conversely, if <code>Direction/down</code> is given, then the menu is drawn entirely
-/// <em>below</em> the anchor point (again, if possible).
-/// \param edge The corner of the view to be used as a reference point.
-///
-/// \param view The view whose corner will be used as a reference point.
-///
-/// \param pinnedBy The edge of <em>the menu</em> to be placed at the reference point.
-///
-/// \param inDirection The direction that the menu should be displayed in, in relation to the reference point.
-///
-/// \param horizontalOffset A horizontal offset for the menu’s starting position.
-///
-/// \param verticalOffset A vertical offset for the menu’s starting position.
-///
 - (void)appearAdjacentToEdge:(enum PZMRectEdge)edge ofView:(NSView * _Nonnull)view pinnedBy:(enum PZMRectEdge)pinnedBy inDirection:(enum PZMDirection)inDirection horizontalOffset:(double)horizontalOffset verticalOffset:(double)verticalOffset;
 /// Updates a visible menu’s content and anchor without dismissing and reopening its panel.
 /// Use this when the view that anchors the menu has moved or resized while the menu stays open,
@@ -5627,7 +4053,6 @@ SWIFT_CLASS_NAMED("Event")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@protocol PZMMenuItemSubpanelProvider;
 /// An object representing one menu item.
 SWIFT_CLASS_NAMED("MenuItem")
 @interface PZMMenuItem : NSObject
@@ -5677,7 +4102,6 @@ SWIFT_CLASS_NAMED("MenuItem")
 + (PZMMenuItem * _Nonnull)toggleItemWithLabel:(NSString * _Nullable)_ocLabel direction:(enum PZMDirection)direction boolValue:(BOOL)boolValue decorations:(NSDictionary<PZMMenuItemDecorationGravity *, NSArray<PZMMenuDecoration *> *> * _Nullable)_ocDecorations action:(void (^ _Nullable)(PZMMenuEvent * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
 + (PZMMenuItem * _Nonnull)radioButtonItemWithLabel:(NSString * _Nullable)_ocLabel direction:(enum PZMDirection)direction boolValue:(BOOL)boolValue decorations:(NSDictionary<PZMMenuItemDecorationGravity *, NSArray<PZMMenuDecoration *> *> * _Nullable)_ocDecorations action:(void (^ _Nullable)(PZMMenuEvent * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
 + (PZMMenuItem * _Nonnull)parentItemWithLabel:(NSString * _Nullable)_ocLabel children:(NSArray<PZMMenuItem *> * _Nullable)_ocChildren decorations:(NSDictionary<PZMMenuItemDecorationGravity *, NSArray<PZMMenuDecoration *> *> * _Nullable)_ocDecorations SWIFT_WARN_UNUSED_RESULT;
-+ (PZMMenuItem * _Nullable)parentItemWithLabel:(NSString * _Nullable)_ocLabel subpanelProvider:(id <PZMMenuItemSubpanelProvider> _Nullable)_ocSubpanelProvider decorations:(NSDictionary<PZMMenuItemDecorationGravity *, NSArray<PZMMenuDecoration *> *> * _Nullable)_ocDecorations SWIFT_WARN_UNUSED_RESULT;
 /// An item that displays a custom view.
 /// Use this item to insert a custom view within a menu item in
 /// place of its regular stack layout. To customize the layout
@@ -5722,37 +4146,6 @@ SWIFT_CLASS_NAMED("MenuItem")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-SWIFT_PROTOCOL_NAMED("CursorStateListener")
-@protocol PZMMenuItemCursorStateListener
-- (void)menuItemCursorStateDidChangeTo:(enum PZMCursorState)state;
-@end
-
-@interface PZMMenuItem (SWIFT_EXTENSION(Prism))
-@end
-
-/// An object that provides a subpanel for a <code>Menu/Item</code>.
-SWIFT_PROTOCOL_NAMED("SubpanelProvider")
-@protocol PZMMenuItemSubpanelProvider
-/// Displays the panel next to the parent menu.
-/// \param anchorView The view next to which the menu should be displayed.
-///
-/// \param parentMenu The <code>Menu</code> object whose view is displaying this provider’s subpanel.
-///
-///
-/// returns:
-/// <code>true</code> if the subpanel was successfully opened; <code>false</code> otherwise.
-- (BOOL)showPanelWithAnchorView:(NSView * _Nonnull)anchorView parentMenu:(PZMMenu * _Nonnull)parentMenu SWIFT_WARN_UNUSED_RESULT;
-/// Closes the provider’s panel, if any.
-- (void)closePanel;
-/// The provider’s parent menu, if any.
-@property (nonatomic, strong) PZMMenu * _Nullable parentMenu;
-/// The provider’s current panel, if any.
-@property (nonatomic, readonly, strong) PZMPanel * _Nullable panel;
-/// Whether or not the provider’s item should display in the enabled or disabled state.
-@property (nonatomic, readonly) BOOL enabled;
-@property (nonatomic, readonly) CGSize intrinsicContentSize;
-@end
-
 /// Prism’s model object for modal UI elements, such as popovers and toasts.
 /// <code>Modal</code> instances contain all the information, including actions, that make up a
 /// modal. Specific types of modal objects may contain additional information, such as an image or a sentiment.
@@ -5770,58 +4163,6 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMModifierKey, "ModifierKey", open) {
   PZMModifierKeyCommand = 0b100,
   PZMModifierKeyControl = 0b1000,
 };
-
-/// Prism’s implementation of a <code>MonthPickerView</code>, useful as an entry point for month selection.
-/// There is 1 editable component: month.
-/// The supported year is from 1970 to 2069
-/// The supported month is from 1 to 12
-/// Do <em>not</em> attempt to manually change the size of a <code>MonthPickerView</code>
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("MonthPickerView")
-@interface PZMMonthPickerView : PZMView
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)drawRect:(NSRect)dirtyRect;
-/// Initializes a <code>MonthPickerView</code> with a selected year and month.
-/// selectedYear and visualYear must be between 1970 and 2069
-/// selectedMonth must be between 1 and 12
-/// A blank view is created if the year or the month is not in the supported range
-/// \param selectedYear The selected year.
-///
-/// \param selectedMonth The selected month.
-///
-/// \param visualYear The year for previewing.
-///
-/// \param yearDidClick The action to be taken when the user clicks the button. Called when the year button is clicked.
-/// $1 the YearPickerView self
-/// $2 the selected year(1970 - 2069)  -1 of Selected Year stands for no year is selected
-/// $3 the selected month(1 - 12)  -1 of Selected Month stands for no month is selected
-///
-/// \param monthDidSelect Called when a month is selected. Even when the initial month is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the MonthPickerView self
-/// $2 the new selected year(1970 - 2069)
-/// $3 the new selected month(1 - 12).
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedMonth:(NSInteger)selectedMonth visualYear:(NSInteger)visualYear yearDidClick:(void (^ _Nullable)(PZMMonthPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidSelect:(void (^ _Nullable)(PZMMonthPickerView * _Nonnull, NSInteger, NSInteger))monthDidSelect;
-/// Initializes a <code>MonthPickerView</code> without a selected year or month.
-/// visualYear must be between 1970 and 2069
-/// A blank view is created if the visualYear is not in the supported range
-/// \param visualYear The year for previewing.
-///
-/// \param yearDidClick The action to be taken when the user clicks the button. Called when the year button is clicked.
-/// $1 the YearPickerView self
-/// $2 the selected year(1970 - 2069)  -1 of Selected Year stands for no year is selected
-/// $3 the selected month(1 - 12)  -1 of Selected Month stands for no month is selected
-///
-/// \param monthDidSelect Called when a month is selected. Even when the initial month is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the MonthPickerView self
-/// $2 the new selected year(1970 - 2069)
-/// $3 the new selected month(1 - 12).
-///
-- (nonnull instancetype)initWithVisualYear:(NSInteger)visualYear yearDidClick:(void (^ _Nullable)(PZMMonthPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick monthDidSelect:(void (^ _Nullable)(PZMMonthPickerView * _Nonnull, NSInteger, NSInteger))monthDidSelect;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
 
 @interface NSColor (SWIFT_EXTENSION(Prism))
 + (NSColor * _Nonnull)colorFromHexvalue:(NSInteger)value alpha:(CGFloat)alpha SWIFT_WARN_UNUSED_RESULT;
@@ -5851,6 +4192,7 @@ SWIFT_CLASS_NAMED("MonthPickerView")
 /// returns:
 /// The dark color variant.
 @property (nonatomic, readonly, strong) NSColor * _Nonnull darkColor;
+@property (nonatomic, readonly, strong) NSColor * _Nonnull effectiveColor;
 @end
 
 @interface NSColor (SWIFT_EXTENSION(Prism))
@@ -6020,7 +4362,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NSColor * _N
 + (NSFont * _Nonnull)interFontWithSize:(CGFloat)size weight:(NSFontWeight)weight italic:(BOOL)italic SWIFT_WARN_UNUSED_RESULT;
 + (NSFont * _Nonnull)PZMFontOfSize:(CGFloat)size SWIFT_WARN_UNUSED_RESULT;
 + (NSFont * _Nonnull)PZMBoldFontOfSize:(CGFloat)size SWIFT_WARN_UNUSED_RESULT;
-+ (NSFont * _Nonnull)PZMFontOfSize:(CGFloat)size weight:(NSFontWeight)weight italic:(BOOL)italic SWIFT_WARN_UNUSED_RESULT;
++ (NSFont * _Nonnull)PZMFontOfSize:(CGFloat)size italic:(BOOL)italic weight:(NSFontWeight)weight SWIFT_WARN_UNUSED_RESULT;
 + (NSFont * _Nonnull)PZMFontOfSize:(CGFloat)size italic:(BOOL)italic bold:(BOOL)bold SWIFT_WARN_UNUSED_RESULT;
 @end
 
@@ -6324,16 +4666,6 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMTabType, "OCTabType", open) {
   PZMTabTypeNew = 3,
   PZMTabTypeIcon = 4,
   PZMTabTypeCustomView = 5,
-};
-
-/// The description of unit
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMOffsetUnit, "OffsetUnit", closed) {
-///
-  PZMOffsetUnitDay = 0,
-///
-  PZMOffsetUnitMonth = 1,
-///
-  PZMOffsetUnitYear = 2,
 };
 
 /// Value representing an orientation in an x,y coordinate system.
@@ -6673,14 +5005,8 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMPresence, "Presence", open) {
 /// <code>PresenceIconView</code> instances are always the same size. Do <em>not</em> attempt to resize a <code>PresenceIconView</code> instance.
 /// <h2>Reference</h2>
 /// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=40902-110467&mode=dev"><em>Figma</em>: Presence Indicator Design Specification</a>
-SWIFT_CLASS_NAMED("PresenceIconView")
-@interface PZMPresenceIconView : PZMView
-/// The current presence being displayed.
-@property (nonatomic) enum PZMPresence presence;
-/// Initializes a <code>PresenceIconView</code> with the given presence.
-/// \param presence The starting presence of the view.
-///
-- (nonnull instancetype)initWithPresence:(enum PZMPresence)presence;
+SWIFT_CLASS("_TtC5Prism16PresenceIconView")
+@interface PresenceIconView : PZMView
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (void)updateConstraints;
 @property (nonatomic, readonly) NSSize intrinsicContentSize;
@@ -6689,16 +5015,6 @@ SWIFT_CLASS_NAMED("PresenceIconView")
 - (NSString * _Nullable)accessibilityRoleDescription SWIFT_WARN_UNUSED_RESULT;
 - (NSString * _Nullable)accessibilityTitle SWIFT_WARN_UNUSED_RESULT;
 - (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-SWIFT_CLASS_NAMED("PresenceView")
-@interface PZMPresenceView : PZMView
-/// The current presence being displayed.
-@property (nonatomic) enum PZMPresence presence;
-- (nonnull instancetype)initWithPresence:(enum PZMPresence)presence OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
@@ -6820,91 +5136,6 @@ SWIFT_CLASS_NAMED("ProgressIndicatorSegment")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
-/// Prism’s implementation of a <code>QuarterPickerView</code>, useful as an entry point for quarter selection.
-/// There are 2 components shown and editable: year and quarter.
-/// The supported quarter is from 1970.Q1 to 2069.Q4
-/// Do <em>not</em> attempt to manually change the size of a <code>QuarterPickerView</code>
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("QuarterPickerView")
-@interface PZMQuarterPickerView : PZMView
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)drawRect:(NSRect)dirtyRect;
-/// Initializes a <code>QuarterPickerView</code> with a selected year and quarter.
-/// \param selectedYear The selected year
-///
-/// \param selectedQuarter The selected quarter
-///
-/// \param visualYear The year to preview, can not be nil, must be assigned
-///
-/// \param yearDidClick Called when the year button is clicked, the parameters are Selected Year , Visual Year , Selected Quarter, -1 of Selected Year or  Selected Quarter stands for no Year or Quarter is selected
-///
-/// \param quarterDidSelect Called when a quarter is selected. Even when the initial year and quarter are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the QuarterPickerView self
-/// $2 $3  the new selected year(1970 - 2069), quarter(1 - 4)
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedQuarter:(NSInteger)selectedQuarter visualYear:(NSInteger)visualYear yearDidClick:(void (^ _Nullable)(PZMQuarterPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick quarterDidSelect:(void (^ _Nullable)(PZMQuarterPickerView * _Nonnull, NSInteger, NSInteger))quarterDidSelect;
-/// Initializes a <code>QuarterPickerView</code> without a selected year or quarter.
-/// \param visualYear The year to preview, can not be nil, must be assigned
-///
-/// \param yearDidClick Called when the year button is clicked, the parameters are Selected Year , Visual Year , Selected Quarter, -1 of Selected Year or  Selected Quarter stands for no Year or Quarter is selected
-///
-/// \param quarterDidSelect Called when a quarter is selected. Even when the initial year and quarter are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the QuarterPickerView self
-/// $2 $3  the new selected year(1970 - 2069), quarter(1 - 4)
-///
-- (nonnull instancetype)initWithVisualYear:(NSInteger)visualYear yearDidClick:(void (^ _Nullable)(PZMQuarterPickerView * _Nonnull, NSInteger, NSInteger, NSInteger))yearDidClick quarterDidSelect:(void (^ _Nullable)(PZMQuarterPickerView * _Nonnull, NSInteger, NSInteger))quarterDidSelect;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// Prism’s implementation of a <code>QuarterView</code>, useful for showing a selected quarter and presenting quarter selection.
-/// There are 2 components shown and editable: year and quarter.
-/// It looks like a text field, but it is not editable and only supports year-quarter picking.
-/// The supported quarter is from 1970.Q1 to 2069.Q4
-/// Do <em>not</em> attempt to manually change the height of a <code>QuarterView</code>, but the width can be resized.
-/// The intrinsic height is 32.0
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("QuarterView")
-@interface PZMQuarterView : PZMInteractableView
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// Initializes a <code>QuarterView</code> with a placeholder and no selected year-quarter.
-/// If the placeholder is nil or empty, a blank view is created.
-/// \param placeholder A string shown on the <code>QuarterView</code> when no year-quarter is selected.
-///
-/// \param quarterDidSelect Called when a year-quarter is selected. Even when the initial year and quarter are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the QuarterView self
-/// $2 $3  the new selected year(1970 - 2069), quarter(1 - 4)
-///
-- (nonnull instancetype)initWithPlaceholder:(NSString * _Nullable)placeholder quarterDidSelect:(void (^ _Nullable)(PZMQuarterView * _Nonnull, NSInteger, NSInteger))quarterDidSelect;
-/// Initializes a <code>QuarterView</code> with a selected year and quarter.
-/// \param selectedYear The selected year
-///
-/// \param selectedQuarter The selected quarter
-///
-/// \param quarterDidSelect Called when a year-quarter is selected. Even when the initial year and quarter are selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the QuarterView self
-/// $2 $3  the new selected year(1970 - 2069), quarter(1 - 4)
-///
-- (nonnull instancetype)initWithSelectedYear:(NSInteger)selectedYear selectedQuarter:(NSInteger)selectedQuarter quarterDidSelect:(void (^ _Nullable)(PZMQuarterView * _Nonnull, NSInteger, NSInteger))quarterDidSelect;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (void)drawRect:(NSRect)dirtyRect;
-- (void)mouseEntered:(NSEvent * _Nonnull)event;
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, copy) NSString * _Nullable AXBusinessPrefix;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@interface PZMQuarterView (SWIFT_EXTENSION(Prism))
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-@end
-
 @class PZMRadioButtonItem;
 /// Prism’s radio button component, typically used as part of a group.
 /// This is a simple view that is responsible for drawing the radio circle and a label attached to it. In most
@@ -6980,7 +5211,7 @@ SWIFT_CLASS_NAMED("RadioButton")
 - (nonnull instancetype)initWithItem:(PZMRadioButtonItem * _Nonnull)item isSelected:(BOOL)isSelected OBJC_DESIGNATED_INITIALIZER;
 @property (nonatomic) BOOL shouldUpdateConstraint;
 - (void)setFrameSize:(NSSize)newSize;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder SWIFT_UNAVAILABLE;
+- (nullable instancetype)initWithCoder:(NSCoder * _Nullable)coder OBJC_DESIGNATED_INITIALIZER;
 @property (nonatomic) BOOL enabled;
 - (void)mouseDown:(NSEvent * _Nonnull)event;
 - (void)keyDown:(NSEvent * _Nonnull)event;
@@ -7036,59 +5267,6 @@ SWIFT_CLASS_NAMED("Item")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-/// Prism’s radio button group component, containing of one or more <code>RadioButton</code> instances.
-/// This view handles its subviews’ selection and mouse states.
-/// <ul>
-///   <li>
-///     See Also: <code>RadioButton</code> for creating single radio buttons outside of a group.
-///   </li>
-/// </ul>
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=683-10"><em>Figma</em>: Radio Button Design Specification</a>
-SWIFT_CLASS_NAMED("RadioGroupView")
-@interface PZMRadioGroupView : PZMInteractableView
-/// An optional closure to be invoked when the selection changes.
-@property (nonatomic, copy) void (^ _Nullable onSelectionChange)(PZMRadioGroupView * _Nonnull, NSInteger);
-/// The currently selected index.
-@property (nonatomic) NSInteger currentSelection;
-/// Whether the <code>RadioButton</code> instances in the group view are enabled.
-@property (nonatomic) BOOL enabled;
-/// Creates a view with the given items and the selected index.
-/// \param stringItems The labels for each item in the group, in order.
-///
-/// \param title The title for the section; optional.
-///
-/// \param selectedIndex The index for the selected item; optional, defaults to <code>0</code>.
-///
-/// \param onSelectionChange An optional closure to be invoked when the selection changes.
-///
-///
-/// returns:
-/// A new <code>RadioGroupView</code> instance.
-- (nonnull instancetype)initWithStringItems:(NSArray<NSString *> * _Nonnull)items title:(NSString * _Nullable)title selectedIndex:(NSInteger)selectedIndex alignment:(NSLayoutAttribute)alignment onSelectionChange:(void (^ _Nullable)(PZMRadioGroupView * _Nonnull, NSInteger))onSelectionChange;
-/// Creates a view with the given items and the selected index.
-/// \param items The items in the group, in order.
-///
-/// \param title The title for the section; optional.
-///
-/// \param selectedIndex The index for the selected item.
-///
-/// \param onSelectionChange An optional closure to be invoked when the selection changes.
-///
-///
-/// returns:
-/// A new <code>RadioGroupView</code> instance.
-- (nonnull instancetype)initWithItems:(NSArray<PZMRadioButtonItem *> * _Nonnull)items title:(NSString * _Nullable)title selectedIndex:(NSInteger)selectedIndex alignment:(NSLayoutAttribute)alignment onSelectionChange:(void (^ _Nullable)(PZMRadioGroupView * _Nonnull, NSInteger))onSelectionChange OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)isAccessibilityEnabled SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)becomeFirstResponder SWIFT_WARN_UNUSED_RESULT;
-- (void)setAccessibilityIdentifier:(NSString * _Nullable)identifier forItemAtIndex:(NSInteger)index;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
 typedef SWIFT_ENUM_NAMED(NSInteger, PZMRectCorners, "RectCorners", open) {
   PZMRectCornersNotSpecified = 0,
   PZMRectCornersTopLeft = 1,
@@ -7111,118 +5289,6 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMRectEdge, "RectEdge", open) {
   PZMRectEdgeBottomRight = 8,
 };
 
-@protocol PZMSegmentedControlDelegate;
-@class PZMSegmentedControlItem;
-/// Prism’s segmented control component; acts as a filter and allows the user to choose one out of a handful of options.
-/// <code>SegmentedControl</code> instances draw a list of items horizontally on screen, and allow the user to select
-/// one of those options. They are useful as filters, such as for when we want to allow the user to choose between
-/// a number of different filters for the data, or when we want to allow for the user to choose between 2 or more
-/// display modes (e.g., list vs. grid).
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=40970-109354"><em>Figma</em>: Segmented Control Design Specification</a>
-SWIFT_CLASS_NAMED("SegmentedControl")
-@interface PZMSegmentedControl : PZMInteractableView
-/// The segmented control’s delegate.
-/// The delegate is notified whenever the segmented control selection changes.
-@property (nonatomic, strong) id <PZMSegmentedControlDelegate> _Nullable delegate;
-/// The currently selected item.
-@property (nonatomic, readonly, strong) PZMSegmentedControlItem * _Nonnull currentSelection;
-/// The index for the currently selected item.
-@property (nonatomic, readonly) NSInteger currentSelectionIndex;
-@property (nonatomic, readonly) NSInteger currentSelectionTag;
-@property (nonatomic, readonly, copy) NSString * _Nullable currentSelectionIdentifier;
-@property (nonatomic) BOOL boldSelectedStyle;
-- (void)forbidInteractionInSubtree;
-- (void)enableInteractionInSubtree;
-@property (nonatomic) CGFloat cornerRadius;
-/// Creates a segmented control with a given list of items.
-/// \param items The array of items to be shown.
-///
-///
-/// returns:
-/// A new instance of <code>SegmentedControl</code>.
-- (nullable instancetype)initWithItems:(NSArray<PZMSegmentedControlItem *> * _Nonnull)items selectIndex:(NSInteger)selectIndex layoutMode:(enum PZSegmentLayoutMode)layoutMode OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-/// The size that fits this view’s contents, including spacing and all items.
-/// complexity:
-/// This implementation runs in <code>O(n)</code>, where <code>n</code> is the number of subviews.
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-- (void)updateLayer;
-- (void)layout;
-- (BOOL)selectWithTag:(NSInteger)tag error:(NSError * _Nullable * _Nullable)error;
-- (BOOL)selectWithItemIdentifier:(NSString * _Nonnull)itemIdentifier error:(NSError * _Nullable * _Nullable)error;
-/// Selects the item at an index.
-/// \param index The index for the view to be selected.
-///
-/// \param force Forces an update regardless of whether <code>index</code> is currently selected.
-///
-- (BOOL)selectWithIndex:(NSInteger)index force:(BOOL)force error:(NSError * _Nullable * _Nullable)error;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (void)setBadgeCountWithCount:(NSUInteger)count index:(NSInteger)index;
-- (void)setBadgeCountWithCount:(NSUInteger)count itemIdentifier:(NSString * _Nonnull)itemIdentifier;
-- (void)setBadgeCountWithCount:(NSUInteger)count tag:(NSInteger)tag;
-- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge index:(NSInteger)index;
-- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge itemIdentifier:(NSString * _Nonnull)itemIdentifier;
-- (void)setShowRedBadgeWithShowBadge:(BOOL)showBadge tag:(NSInteger)tag;
-- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip index:(NSInteger)index;
-- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip itemIdentifier:(NSString * _Nonnull)itemIdentifier;
-- (void)setToolTipWithToolTip:(NSString * _Nonnull)toolTip tag:(NSInteger)tag;
-- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value index:(NSInteger)index;
-- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value itemIdentifier:(NSString * _Nonnull)itemIdentifier;
-- (void)setSegmentAccessibilityValueWithValue:(NSString * _Nonnull)value tag:(NSInteger)tag;
-- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription index:(NSInteger)index;
-- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription itemIdentifier:(NSString * _Nonnull)itemIdentifier;
-- (void)setSegmentAccessibilityRoleDescriptionWithRoleDescription:(NSString * _Nonnull)roleDescription tag:(NSInteger)tag;
-- (void)updateSegmentWithItems:(NSArray<PZMSegmentedControlItem *> * _Nonnull)items;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
-@end
-
-/// Prism’s object for a segmented control item.
-/// These items are merely a model for an item to be displayed in <code>SegmentedControl</code> instances. Each
-/// item is displayed by a separate instance of <code>SegmentedControlItemView</code>.
-SWIFT_CLASS_NAMED("Item")
-@interface PZMSegmentedControlItem : NSObject
-/// The item’s label.
-@property (nonatomic, copy) NSString * _Nullable label;
-/// The item’s trailing icon.
-@property (nonatomic, strong) NSImage * _Nullable icon;
-@property (nonatomic, copy) NSString * _Nullable itemIdentifier;
-@property (nonatomic) NSUInteger count;
-@property (nonatomic) NSInteger tag;
-@property (nonatomic) BOOL showBadge;
-@property (nonatomic, copy) void (^ _Nullable action)(PZMSegmentedControl * _Nonnull);
-+ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label tag:(NSInteger)tag count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
-+ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label tag:(NSInteger)tag icon:(NSImage * _Nullable)icon count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
-+ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label itemIdentifier:(NSString * _Nullable)itemIdentifier icon:(NSImage * _Nullable)icon count:(NSUInteger)count action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
-+ (PZMSegmentedControlItem * _Nonnull)itemWithLabel:(NSString * _Nullable)label itemIdentifier:(NSString * _Nullable)itemIdentifier tag:(NSInteger)tag icon:(NSImage * _Nullable)icon count:(NSUInteger)count showBadge:(BOOL)showBadge action:(void (^ _Nullable)(PZMSegmentedControl * _Nonnull))action SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-SWIFT_PROTOCOL_NAMED("SegmentedControlDelegate")
-@protocol PZMSegmentedControlDelegate
-@optional
-/// Invoked <em>after</em> the segmented control is done updating its UI to reflect a new selection.
-/// \param control The control that received the click event.
-///
-/// \param item The newly selected item.
-///
-- (void)segmentedControl:(PZMSegmentedControl * _Nonnull)control didSelect:(PZMSegmentedControlItem * _Nonnull)item;
-/// Invoked <em>before</em> the segmented control updates its UI, immediately after it receives an event to select
-/// a different item.
-/// important:
-/// This function is invoked <em>before</em> <code>SegmentedControl/currentSelection</code> and
-/// <code>SegmentedControl/currentSelectionIndex</code> are updated. To get the new selection index or item,
-/// use the arguments passed into the delegate function call.
-/// \param control The control that received the event.
-///
-/// \param item The item that will be selected after this delegate method returns.
-///
-/// \param newIndex The index of <code>item</code>.
-///
-- (void)segmentedControl:(PZMSegmentedControl * _Nonnull)control willSelect:(PZMSegmentedControlItem * _Nonnull)item newIndex:(NSInteger)newIndex;
-@end
-
 /// Prism’s implementation of an icon-only button, useful for contextual menus and other actions.
 /// This view manages its own size and style. Do <em>not</em> attempt to manually change the size or style of a <code>SelectiveCard</code>
 /// instance.
@@ -7237,6 +5303,7 @@ SWIFT_CLASS_NAMED("SelectiveCard")
 @property (nonatomic) CGFloat cornerRadius;
 @property (nonatomic) CGFloat contentCornerRadius;
 @property (nonatomic) CGFloat gap;
+@property (nonatomic, strong) PrismColor * _Nullable selectedFrameColor;
 @property (nonatomic) CGFloat borderWidth;
 @property (nonatomic, strong) NSColor * _Nullable fillColor;
 @property (nonatomic, strong) NSImage * _Nullable fillIcon;
@@ -7257,16 +5324,10 @@ SWIFT_CLASS_NAMED("SelectiveCard")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
 
-SWIFT_CLASS_NAMED("SelectiveCardGroup")
-@interface PZMSelectiveCardGroup : PZMView
-- (nonnull instancetype)initWithCount:(NSInteger)count;
-- (nonnull instancetype)initWithCount:(NSInteger)count cornerRadius:(CGFloat)cornerRadius contentCornerRadius:(CGFloat)contentCornerRadius bordWidth:(CGFloat)bordWidth gap:(CGFloat)gap;
+SWIFT_CLASS("_TtC5Prism18SelectiveCardGroup")
+@interface SelectiveCardGroup : PZMView
 @property (nonatomic) NSRect frame;
-@property (nonatomic, readonly, copy) NSArray<PZMSelectiveCard *> * _Nonnull selectiveCards;
-- (void)enumerateSelectiveCards:(SWIFT_NOESCAPE BOOL (^ _Nonnull)(PZMSelectiveCard * _Nonnull))handler;
 @property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, copy) void (^ _Nullable aSelectiveCardDidClick)(PZMSelectiveCard * _Nonnull, NSInteger);
-@property (nonatomic) NSInteger selectedIndex;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 @end
@@ -7403,183 +5464,6 @@ SWIFT_CLASS_NAMED("_PrismOCBridge_Decoration")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-SWIFT_PROTOCOL_NAMED("SliderViewDelegate")
-@protocol PZMSliderViewDelegate <NSObject>
-@optional
-- (NSString * _Nullable)accessibilityValueDescriptionForSliderView:(PZMSliderView * _Nonnull)sliderView SWIFT_WARN_UNUSED_RESULT;
-@end
-
-/// Prism’s implementation of a <code>SpanPickerView</code>, useful for showing a selected date span and presenting date span selection.
-/// There are 6 components shown and editable: the starting year, month, day, and the ending year, month, day.
-/// It looks like combined calendars and supports date span picking.
-/// The supported dates are from 1970.1.1 to 2069.12.31
-/// The first selected date is not always the starting date
-/// Instead, the earlier date is the starting date
-/// Do <em>not</em> attempt to manually change the size of a <code>SpanPickerView</code>
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("SpanPickerView")
-@interface PZMSpanPickerView : PZMView
-/// The default intrinsic size of <code>SpanPickerView</code>.
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-- (void)drawRect:(NSRect)dirtyRect;
-/// Initializes a <code>SpanPickerView</code> with no starting date and no ending date.
-/// \param visualYear The year component used for previewing rather than selected.
-///
-/// \param visualMonth The month component used for previewing rather than selected.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param spanDidSelect Called when a date span is selected. Even when the initial date span is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the SpanPickerView self
-/// $2 $3 $4 the starting year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the ending year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// The ending date must not be earlier than the starting date
-///
-- (nonnull instancetype)initWithVisualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols spanDidSelect:(void (^ _Nonnull)(PZMSpanPickerView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))spanDidSelect;
-/// Initializes a <code>SpanPickerView</code> with starting and ending date components.
-/// If the date calculated from selected components is not valid, or not in the range of 1970.1.1 to 2069.12.31, a blank view is created.
-/// \param selectedYearStart The year component for the starting date span.
-///
-/// \param selectedMonthStart The month component for the starting date span.
-///
-/// \param selectedDayStart The day component for the starting date span.
-///
-/// \param selectedYearEnd The year component for the ending date span.
-///
-/// \param selectedMonthEnd The month component for the ending date span.
-///
-/// \param selectedDayEnd The day component for the ending date span.
-///
-/// \param visualYear The year component used for previewing rather than selected.
-///
-/// \param visualMonth The month component used for previewing rather than selected.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param spanDidSelect Called when a date span is selected. Even when the initial date span is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the SpanPickerView self
-/// $2 $3 $4 the starting year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the ending year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// The ending date must not be earlier than the starting date
-///
-- (nonnull instancetype)initWithSelectedYearStart:(NSInteger)selectedYearStart selectedMonthStart:(NSInteger)selectedMonthStart selectedDayStart:(NSInteger)selectedDayStart selectedYearEnd:(NSInteger)selectedYearEnd selectedMonthEnd:(NSInteger)selectedMonthEnd selectedDayEnd:(NSInteger)selectedDayEnd visualYear:(NSInteger)visualYear visualMonth:(NSInteger)visualMonth weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols spanDidSelect:(void (^ _Nonnull)(PZMSpanPickerView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))spanDidSelect;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// Prism’s implementation of a <code>SpanView</code>, useful for showing a selected date span and presenting a date span picker.
-/// There are 6 components shown and editable: the starting year, month, day, and the ending year, month, day.
-/// It looks like a text field, but it is not editable and only supports date span picking.
-/// The supported dates are from 1970.1.1 to 2069.12.31
-/// The first selected date is not always the starting date
-/// Instead, the earlier date is the starting date
-/// Do <em>not</em> attempt to manually change the height of a <code>SpanView</code>, but the width can be resized.
-/// The intrinsic height is 32.0
-/// <h2>Reference</h2>
-/// <a href="https://vueui.zoomdev.us/vue3/en-US/components/date-picker.html"><em>Figma</em>: Design Specification</a>
-SWIFT_CLASS_NAMED("SpanView")
-@interface PZMSpanView : PZMInteractableView
-@property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
-/// Initializes a <code>SpanView</code> with placeholders and no selected date span.
-/// If either placeholder is nil or empty, a blank view is created.
-/// \param placeholderStart The leading placeholder string shown when no date span is selected.
-///
-/// \param placeholderEnd The trailing placeholder string shown when no date span is selected.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param spanDidSelect Called when a date span is selected. Even when the initial date span is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the SpanView self
-/// $2 $3 $4 the starting year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the ending year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// The ending date must not be earlier than the starting date
-///
-- (nonnull instancetype)initWithPlaceholderStart:(NSString * _Nullable)placeholderStart placeholderEnd:(NSString * _Nullable)placeholderEnd weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols spanDidSelect:(void (^ _Nullable)(PZMSpanView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))spanDidSelect;
-/// Initializes a <code>SpanView</code> with starting and ending date components.
-/// The selected date span is shown on the view instead of placeholders.
-/// If the date calculated from selected components is not valid, or not in the range of 1970.1.1 to 2069.12.31, a blank view is created.
-/// \param selectedYearStart The year component for the starting date span.
-///
-/// \param selectedMonthStart The month component for the starting date span.
-///
-/// \param selectedDayStart The day component for the starting date span.
-///
-/// \param selectedYearEnd The year component for the ending date span.
-///
-/// \param selectedMonthEnd The month component for the ending date span.
-///
-/// \param selectedDayEnd The day component for the ending date span.
-///
-/// \param weekdaySymbols An array with 7 or 14 localized strings. It cannot be nil, and must contain exactly 7 or 14 elements, or a blank view is created.
-/// Index 0 represents Sunday
-/// Index 1 represents Monday
-/// Index 6 represents Saturday
-/// Index 7 represents the short name of Sunday, typically “S”
-/// Index 8 represents the short name of Monday, typically “M”
-/// Index 13 represents the short name of Saturday, typically “S”
-///
-/// \param monthSymbols An array with 12 localized strings. It cannot be nil, and must contain exactly 12 elements, or a blank view is created.
-/// Index 0 represents January
-/// Index 11 represents December
-///
-/// \param spanDidSelect Called when a date span is selected. Even when the initial date span is selected, this closure is also called. It can be nil if no callback is needed.
-/// $1 the SpanView self
-/// $2 $3 $4 the starting year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// $5 $6 $7 the ending year(1970 - 2069), month(1 - 12), day(1 - 31)
-/// The ending date must not be earlier than the starting date
-///
-- (nonnull instancetype)initWithSelectedYearStart:(NSInteger)selectedYearStart selectedMonthStart:(NSInteger)selectedMonthStart selectedDayStart:(NSInteger)selectedDayStart selectedYearEnd:(NSInteger)selectedYearEnd selectedMonthEnd:(NSInteger)selectedMonthEnd selectedDayEnd:(NSInteger)selectedDayEnd weekdaySymbols:(NSArray<NSString *> * _Nullable)weekdaySymbols monthSymbols:(NSArray<NSString *> * _Nullable)monthSymbols spanDidSelect:(void (^ _Nullable)(PZMSpanView * _Nonnull, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger, NSInteger))spanDidSelect;
-- (void)keyDown:(NSEvent * _Nonnull)event;
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-- (void)drawRect:(NSRect)dirtyRect;
-- (void)mouseEntered:(NSEvent * _Nonnull)event;
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-/// The default intrinsic size of <code>SpanView</code>.
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-/// Optional accessibility label prefix for business-specific context.
-@property (nonatomic, copy) NSString * _Nullable AXBusinessPrefix;
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@interface PZMSpanView (SWIFT_EXTENSION(Prism))
-- (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
-- (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-@end
-
 enum PZMSplitButtonStyle : NSInteger;
 enum ZMSplitButtonPrimaryLabelOverflow : NSInteger;
 enum PZMSplitButtonSize : NSInteger;
@@ -7621,11 +5505,11 @@ SWIFT_CLASS_NAMED("SplitButton")
 /// The main action area. The split button retains ownership of this view;
 /// callers may configure its public <code>CustomButton</code> properties but must not
 /// replace it.
-@property (nonatomic, readonly, strong) PZMCustomButton * _Nonnull primaryButton;
+@property (nonatomic, readonly, strong) CustomButton * _Nonnull primaryButton;
 /// The secondary action area. The split button retains ownership of this
 /// view; callers may configure its public <code>CustomButton</code> properties but
 /// must not replace it.
-@property (nonatomic, readonly, strong) PZMCustomButton * _Nonnull secondaryButton;
+@property (nonatomic, readonly, strong) CustomButton * _Nonnull secondaryButton;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (nonnull instancetype)initWithLabel:(NSString * _Nullable)_ocLabel style:(enum PZMSplitButtonStyle)style size:(enum PZMSplitButtonSize)size secondaryIcon:(NSImage * _Nullable)_ocSecondaryIcon action:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocAction secondaryAction:(void (^ _Nullable)(id <PZMBaseButton> _Nonnull))_ocSecondaryAction;
 @property (nonatomic) BOOL enabled;
@@ -7675,211 +5559,6 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMSplitButtonSize, "Size", open) {
 /// The large button size.
   PZMSplitButtonSizeLarge = 2,
 };
-
-SWIFT_CLASS_NAMED("SplitView")
-@interface PZMSplitView : NSSplitView <CursorStateBindable>
-@property (nonatomic, readonly, strong) NSColor * _Nonnull dividerColor;
-@property (nonatomic) BOOL suppressNextLayerAnimation;
-/// Determines whether to enable animation in the view’s own updates (such as a fade-in/out or sliding text).
-/// Declared in <code>AnimatedView</code>; defaults to <code>true</code>.
-@property (nonatomic) BOOL enableAnimation;
-@property (nonatomic, readonly) BOOL propagatesKeyEvents;
-/// Determines whether the view ignores any mouse or keyboard events sent to it. Useful for making a view
-/// “unclickable”, without modifying its appearance.
-@property (nonatomic) BOOL forbidInteraction;
-/// Recursively sets <code>forbidInteraction</code> <code>= true</code> for <code>View</code> instances in the view’s subtree.
-/// attention:
-/// This does <em>not</em> propagate through view instances that do not inherit from <code>View</code>, but
-/// this behavior may change in the future.
-- (void)forbidInteractionInSubtree;
-/// Recursively sets <code>forbidInteraction</code> <code>= false</code> for <code>View</code> instances in the view’s subtree.
-/// attention:
-/// this does <em>not</em> propagate through view instances that do not inherit from <code>View</code>, but
-/// this behavior may change in the future.
-- (void)enableInteractionInSubtree;
-@property (nonatomic, strong) PZMVisualEffect * _Nullable backgroundVisualEffect;
-/// The view’s default background color.
-@property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
-/// The view’s background color, when it is hovered.
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
-/// The view’s background color, while the mouse is held down during a click event.
-@property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
-@property (nonatomic, readonly, strong) PZMGradient * _Nullable effectiveBackgroundGradient;
-@property (nonatomic, strong) PZMGradient * _Nullable backgroundGradient;
-@property (nonatomic, strong) PZMGradient * _Nullable hoveredBackgroundGradient;
-@property (nonatomic, strong) PZMGradient * _Nullable clickedBackgroundGradient;
-@property (nonatomic, readonly, strong) PZMShadow * _Nullable effectiveBackgroundShadow;
-@property (nonatomic, strong) PZMShadow * _Nullable backgroundShadow;
-@property (nonatomic, strong) PZMShadow * _Nullable hoveredBackgroundShadow;
-@property (nonatomic, strong) PZMShadow * _Nullable clickedBackgroundShadow;
-/// The radius of the view’s corners; higher values mean rounder corners.
-/// Setting <code>cornerRadius</code> to be greater than <code>min(view.height, view.width)</code> may cause it to draw
-/// unexpectedly.
-@property (nonatomic) CGFloat cornerRadius;
-@property (nonatomic) CACornerMask maskedCorners;
-/// The width of the view’s border, drawn around the same path as its background.
-@property (nonatomic) CGFloat borderWidth;
-/// The color of the view’s border.
-@property (nonatomic, strong) PrismColor * _Nullable borderColor;
-/// The color of the view’s border, when the view is hovered.
-@property (nonatomic, strong) PrismColor * _Nullable hoveredBorderColor;
-/// The color of the view’s border, while the mouse is held down during a click event.
-@property (nonatomic, strong) PrismColor * _Nullable clickedBorderColor;
-/// An optional closure to be invoked when the view’s first responder state is changed.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-/// \param $1 <code>true</code> if the view is becoming first responder; <code>false</code> otherwise.
-///
-@property (nonatomic, copy) void (^ _Nullable onFirstResponderStateChange)(id <PZMBaseView> _Nonnull, BOOL);
-/// An optional closure to be invoked when the popover is about to be shown.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverWillShow)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the popover has been shown.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverDidShow)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the popover is about to be dismissed.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverWillDismiss)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the popover has been dismissed.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverDidDismiss)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the mouse enters the popover.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverMouseEnter)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the mouse exits the popover.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable onPopoverMouseExit)(id <PZMBaseView> _Nonnull);
-/// An optional closure to be invoked when the view’s cursor state changes.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-/// \param $1 The old <code>CursorState</code> value.
-///
-/// \param $2 The new <code>CursorState</code> value.
-///
-@property (nonatomic, copy) void (^ _Nullable cursorStateDidChange)(id <PZMBaseView> _Nonnull, enum PZMCursorState, enum PZMCursorState);
-/// An optional closure to be invoked when the view receives a key down event.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-/// \param $1 The <code>NSEvent</code> for the key down event.
-///
-@property (nonatomic, copy) void (^ _Nullable onKeyDown)(id <PZMBaseView> _Nonnull, NSEvent * _Nonnull);
-/// An optional closure to be invoked when the view receives a key up event.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-/// \param $1 The <code>NSEvent</code> for the key up event.
-///
-@property (nonatomic, copy) void (^ _Nullable onKeyUp)(id <PZMBaseView> _Nonnull, NSEvent * _Nonnull);
-/// An optional closure to be invoked when the view’s enclosing scroll view’s content bounds change.
-/// \param $0 The <code>BaseView</code>-conforming instance which sent the event.
-///
-@property (nonatomic, copy) void (^ _Nullable scrollContentViewBoundsDidChange)(id <PZMBaseView> _Nonnull);
-/// An optional closure invoked when the view’s effective frame changes (own or ancestor frame).
-@property (nonatomic, copy) void (^ _Nullable effectiveFrameDidChange)(id <PZMBaseView> _Nonnull);
-/// The popover model for the view; used to display a popover when the view is hovered.
-/// This value can be safely set to <code>nil</code> if there is no popover to display.
-@property (nonatomic, strong) PZMPopover * _Nullable popoverModel;
-@property (nonatomic, readonly) BOOL canShowPopover;
-@property (nonatomic, readonly) BOOL isPopoverVisible;
-@property (nonatomic) BOOL requiresTracking;
-/// Determines whether the view should never instantiate and maintain a tracking area <em>regardless</em> of its other set
-/// properties.
-/// Normally, <code>View</code> instances will always instantiate a <code>NSTrackingArea</code> if they have to (such as if hover and
-/// clicked states exist). However, in cases such as where the view is merely used as a subview for drawing and is
-/// managed by a superview that owns it and manages its subviews’ hover states, this may be used to forbid a view
-/// from ever instantiating a tracking area for itself.
-/// If there is a tracking area when this variable is set to false, it will be destroyed.
-/// This variable can be safely set, or overriden as a calculated property.
-/// important:
-/// The view’s behavior after setting <code>forbidTracking</code> <code>= true</code> <em>and</em> <code>requiresTracking</code> <code>= true</code> is
-/// undefined.
-@property (nonatomic) BOOL forbidTracking;
-@property (nonatomic, strong) PZMCursorStateBinding * _Nullable cursorStateBinding;
-- (PZMCursorStateBinding * _Nullable)makeCursorStateBinding SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) BOOL mouseDownCanMoveWindow;
-/// The view’s intrinsic content size will always return its overridden value (see <code>setIntrinsicContentSize(_:)</code>);
-/// otherwise, it is always equal to <code>super.intrinsicContentSize</code>.
-@property (nonatomic, readonly) NSSize intrinsicContentSize;
-/// The view’s current cursor state.
-@property (nonatomic, readonly) enum PZMCursorState cursorState;
-/// Initializes an empty <code>View</code> instance with the given frame.
-/// \param frame The <code>NSRect</code> for the frame.
-///
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-/// Invoked when the mouse enters the view - see <code>NSView.mouseEntered</code>.
-/// This forwards the mouse event to <code>super</code> if <a href="doc:/documentation/Prism/View/forbidInteraction">doc:/documentation/Prism/View/forbidInteraction</a> is set.
-/// important:
-/// <code>View</code> subclasses <em>must</em> call <code>super.mouseEntered</code> for cursor states to
-/// be properly set by this implementation. If <code>super.mouseEntered</code> is not invoked, the cursor
-/// states must be managed manually.
-/// \param event The mouse event.
-///
-- (void)mouseEntered:(NSEvent * _Nonnull)event;
-/// Invoked when the mouse exits the view - see <code>NSView.mouseExited</code>.
-/// This forwards the mouse event to <code>super</code> if <code>.forbidInteraction</code> is set.
-/// important:
-/// <code>View</code> subclasses <em>must</em> call <code>super.mouseExited</code> for cursor states to
-/// be properly set. If <code>super.mouseExited</code> is not invoked, the cursor states must be managed
-/// manually.
-/// \param event The mouse event.
-///
-- (void)mouseExited:(NSEvent * _Nonnull)event;
-/// Invoked when the view is clicked - see <code>NSView.mouseDown</code>.
-/// This forwards the mouse event to <code>super</code> if <code>.forbidInteraction</code> is set.
-/// important:
-/// <code>View</code> subclasses <em>must</em> call <code>super.mouseDown</code> for cursor states to be
-/// properly set. If <code>super.mouseDown</code> is not invoked, the cursor states must be managed manually.
-/// \param event The mouse event.
-///
-- (void)mouseDown:(NSEvent * _Nonnull)event;
-/// Invoked when a click on the view is released - see <code>NView.mouseUp</code>.
-/// This forwards the mouse event to <code>super</code> if <code>.forbidInteraction</code> is set.
-/// important:
-/// <code>View</code> subclasses <em>must</em> call <code>super.mouseUp</code> for cursor states to be properly set. If
-/// <code>super.mouseUp</code> is not invoked, the cursor states must be managed manually.
-/// \param event The mouse event.
-///
-- (void)mouseUp:(NSEvent * _Nonnull)event;
-/// Updates the view’s root layer, with its calculated background and border color and width.
-/// attention:
-/// when overriding this, <code>super.updateLayer()</code> <em>must</em> be called.
-- (void)updateLayer;
-@property (nonatomic, readonly) BOOL useLayerCompatibilityMode;
-- (void)viewDidChangeBackingProperties;
-@property (nonatomic, readonly, strong) CALayer * _Nonnull backgroundLayer;
-@property (nonatomic, readonly, strong) CALayer * _Nullable backgroundShadowLayer;
-@property (nonatomic, readonly, strong) CAShapeLayer * _Nonnull borderLayer;
-- (void)updateTrackingAreas;
-/// Returns <code>nil</code> whenever <code>forbidInteraction</code> <code>== true</code>; otherwise, it is equal to <code>super.hitTest</code>.
-- (NSView * _Nullable)hitTest:(NSPoint)point SWIFT_WARN_UNUSED_RESULT;
-/// Highlights the background or border of a view for a short duration.
-/// This is useful to display a transient state, such as when you want to bring attention
-/// to a specific <code>View</code>.
-/// \param backgroundColor The color that the background will be highlighted as.
-///
-/// \param borderColor The color that the border will be highlighted as.
-///
-/// \param for duration The duration, in seconds, of the highlighting effect.
-///
-- (void)highlightWithBackgroundColor:(PrismColor * _Nullable)backgroundColor borderColor:(PrismColor * _Nullable)borderColor for:(double)duration;
-@property (nonatomic, readonly) NSPoint centerPoint;
-@property (nonatomic, readonly) BOOL isVisible;
-- (NSImage * _Nonnull)imageRepresentation SWIFT_WARN_UNUSED_RESULT;
-- (void)didAddSubview:(NSView * _Nonnull)subview;
-- (void)viewDidHide;
-- (void)viewDidUnhide;
-- (void)viewWillMoveToWindow:(NSWindow * _Nullable)newWindow;
-- (void)viewDidMoveToWindow;
-- (void)viewWillMoveToSuperview:(NSView * _Nullable)newSuperview;
-- (void)viewDidMoveToSuperview;
-- (void)viewDidChangeEffectiveAppearance;
-@end
 
 enum PZMSteppedProgressIndicatorStepState : NSInteger;
 @class PZMSteppedProgressIndicatorItem;
@@ -8119,8 +5798,8 @@ SWIFT_PROTOCOL_NAMED("TabViewDelegate")
 - (void)tabButtonCursorStateDidChangeWithTabView:(PZMTabView * _Nonnull)tabView index:(NSInteger)index cursorState:(enum PZMCursorState)cursorState tabButton:(PZMView * _Nonnull)tabButton;
 @end
 
-SWIFT_CLASS_NAMED("TableView")
-@interface PZMTableView : NSTableView
+SWIFT_CLASS("_TtC5Prism9TableView")
+@interface TableView : NSTableView
 - (void)keyDown:(NSEvent * _Nonnull)event;
 /// Selects the first interactable row, if one exists.
 - (void)selectFirstRow;
@@ -8133,7 +5812,7 @@ SWIFT_CLASS_NAMED("TableView")
 enum PZMTagViewSentiment : NSInteger;
 enum PZMTagViewSize : NSInteger;
 SWIFT_CLASS_NAMED("TagView")
-@interface PZMTagView : PZMInteractableView <PZMBaselineOffsetProvider>
+@interface PZMTagView : PZMInteractableView
 @property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
 @property (nonatomic, strong) PrismColor * _Nullable hoveredBackgroundColor;
 @property (nonatomic, strong) PrismColor * _Nullable clickedBackgroundColor;
@@ -8167,7 +5846,6 @@ SWIFT_CLASS_NAMED("TagView")
 - (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
 - (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
 - (NSArray<id <NSAccessibilityElement>> * _Nullable)accessibilityChildrenInNavigationOrder SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic, readonly) NSPoint baselineOffset;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect SWIFT_UNAVAILABLE;
 @end
 
@@ -8182,18 +5860,7 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMTagViewSize, "Size", open) {
   PZMTagViewSizeLarge = 2,
 };
 
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMTextAlignment, "TextAlignment", open) {
-  PZMTextAlignmentLeft = 0,
-  PZMTextAlignmentRight = 1,
-  PZMTextAlignmentTop = 2,
-  PZMTextAlignmentBottom = 3,
-  PZMTextAlignmentCenter = 4,
-  PZMTextAlignmentTopLeft = 5,
-  PZMTextAlignmentTopRight = 6,
-  PZMTextAlignmentBottomLeft = 7,
-  PZMTextAlignmentBottomRight = 8,
-};
-
+enum PZMTextBadgeStyle : NSInteger;
 enum PZMTextBadgeSize : NSInteger;
 /// Prism’s text Badge component, commonly used for “beta” and “new” labels.
 /// <code>TextBadge</code> instances resize themselves to fit their content. Do not manually
@@ -8338,119 +6005,6 @@ typedef SWIFT_ENUM_NAMED(NSUInteger, ZMThemeName, "ThemeName", open) {
   ZMThemeNameBackstage = 8,
 };
 
-/// Prism’s definitions for the time picker components. Similar to Cocoa time component specifiers, but
-/// accommodates for 12-hour clocks (with <code>ampm</code>) for UI operations.
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMTimePickerComponent, "TimePickerComponent", open) {
-  PZMTimePickerComponentHour = 0,
-  PZMTimePickerComponentMinute = 1,
-  PZMTimePickerComponentSecond = 2,
-  PZMTimePickerComponentAmpm = 3,
-};
-
-@class NSDate;
-/// Prism’s time picker view type, used to allow the user to select a time of the day.
-/// <code>TimePickerView</code> instances display a <code>Panel</code> instance with a view that allows users to select a time. This
-/// implementation can display discrete options for the user to select from a list (e.g., every 15 minutes from a
-/// set starting time) or individual fields for each applicable time component.
-/// note:
-/// When displaying individual values for hour and minute, and optionally seconds, the view also displays an
-/// “AM/PM” selector if the device’s locale is set to display a 12-hour clock; this makes the dropdown panel wider.
-/// <h2>Reference</h2>
-/// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=42475-267474"><em>Figma</em>: Time Picker Design Specification</a>
-SWIFT_CLASS_NAMED("TimePickerView")
-@interface PZMTimePickerView : PZMInputField <PZMMenuDelegate>
-/// The earliest legal selectable time.
-/// important:
-/// The date, year, era, and any date components other than hours, minutes, and seconds are
-/// ignored by this implementation.
-@property (nonatomic, copy) NSDate * _Nullable minimumTime;
-/// The latest legal selectable time.
-/// important:
-/// The date, year, era, and any date components other than hours, minutes, and seconds are
-/// ignored by this implementation.
-@property (nonatomic, copy) NSDate * _Nullable maximumTime;
-/// The currently selected time.
-/// important:
-/// The date, year, era, and any date components other than hours, minutes, and seconds, are
-/// ignored and are <em>not</em> populated in this field.
-@property (nonatomic, copy) NSDate * _Nonnull currentSelection;
-/// The currently selected hour.
-@property (nonatomic, readonly) NSInteger currentHourSelection;
-/// The currently selected minute.
-@property (nonatomic, readonly) NSInteger currentMinuteSelection;
-/// The currently selected second.
-/// This field is not updated if the view is set not to show seconds.
-@property (nonatomic, readonly) NSInteger currentSecondSelection;
-/// Whether the currently selected time is in the afternoon.
-/// This is used for compatibility with 12-hour clocks.
-@property (nonatomic, readonly) BOOL isAfternoonSelected;
-@property (nonatomic, copy) void (^ _Nullable didUpdateTime)(PZMTimePickerView * _Nonnull);
-/// Creates a new discrete value time picker view with the given interval.
-/// note:
-/// Time components other than hour, minute, and second are <em>ignored</em> in <code>minimumTime</code> and
-/// <code>maximumTime</code>.
-/// \param interval The interval between two immediately adjacent generated time values.
-///
-/// \param minimumTime The earliest legal <em>time</em>.
-///
-/// \param maximumTime The latest legal <em>time</em>.
-///
-///
-/// returns:
-/// A new <code>TimePickerView</code> instance.
-- (nonnull instancetype)initWithInterval:(NSInteger)interval minimumTime:(NSDate * _Nullable)minimumTime maximumTime:(NSDate * _Nullable)maximumTime OBJC_DESIGNATED_INITIALIZER;
-/// Creates a new component-based time picker view.
-/// note:
-/// Time components other than hour, minute, and second are <em>ignored</em> in <code>minimumTime</code> and
-/// <code>maximumTime</code>.
-/// \param minimumTime The earliest legal <em>time</em>.
-///
-/// \param maximumTime The latest legal <em>time</em>.
-///
-/// \param showSeconds Whether the view should show seconds.
-///
-///
-/// returns:
-/// A new <code>TimePickerView</code> instance.
-- (nonnull instancetype)initWithMinimumTime:(NSDate * _Nullable)minimumTime maximumTime:(NSDate * _Nullable)maximumTime showSeconds:(BOOL)showSeconds OBJC_DESIGNATED_INITIALIZER;
-/// Creates a new discrete value time picker view with the given interval.
-/// note:
-/// Time components other than hour, minute, and second are <em>ignored</em> in <code>minimumTime</code> and
-/// <code>maximumTime</code>.
-/// \param interval The interval between two immediately adjacent generated time values.
-///
-/// \param minimumTime The earliest legal <em>time</em>.
-///
-/// \param maximumTime The latest legal <em>time</em>.
-///
-///
-/// returns:
-/// A new <code>TimePickerView</code> instance.
-- (PZMTimePickerView * _Nonnull)timePickerWithInterval:(NSInteger)interval minimumTime:(NSDate * _Nullable)minimumTime maximumTime:(NSDate * _Nullable)maximumTime SWIFT_WARN_UNUSED_RESULT;
-/// Creates a new component-based time picker view.
-/// note:
-/// Time components other than hour, minute, and second are <em>ignored</em> in <code>minimumTime</code> and
-/// <code>maximumTime</code>.
-/// \param minimumTime The earliest legal <em>time</em>.
-///
-/// \param maximumTime The latest legal <em>time</em>.
-///
-/// \param showSeconds Whether the view should show seconds.
-///
-///
-/// returns:
-/// A new <code>TimePickerView</code> instance.
-- (PZMTimePickerView * _Nonnull)timePickerWithMinimumTime:(NSDate * _Nullable)minimumTime maximumTime:(NSDate * _Nullable)maximumTime showSeconds:(BOOL)showSeconds SWIFT_WARN_UNUSED_RESULT;
-- (void)viewDidChangeEffectiveAppearance;
-- (NSArray * _Nullable)accessibilityChildren SWIFT_WARN_UNUSED_RESULT;
-- (void)dropdownMenuDidDismiss:(PZMMenu * _Nonnull)sender;
-@end
-
-typedef SWIFT_ENUM_NAMED(NSInteger, PZMToastButtonAligned, "ToastButtonAligned", open) {
-  PZMToastButtonAlignedLetf = 0,
-  PZMToastButtonAlignedRight = 1,
-};
-
 typedef SWIFT_ENUM_NAMED(NSInteger, PZMToastButtonType, "ToastButtonType", open) {
 /// toast button primary type.
   PZMToastButtonTypePrimary = 0,
@@ -8517,8 +6071,6 @@ SWIFT_CLASS_NAMED("ToastCoordinator")
 - (NSArray<PZMToastPanel *> * _Nonnull)dismissPanels SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)pauseToastCountdown:(ZMToast * _Nullable)toast SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)resumeToastCountdown:(ZMToast * _Nullable)toast SWIFT_WARN_UNUSED_RESULT;
-- (void)pauseAllToastsCountdown;
-- (void)resumeAllToastsCountdown;
 @end
 
 @interface PZMToastCoordinator (SWIFT_EXTENSION(Prism))
@@ -8539,11 +6091,11 @@ SWIFT_CLASS_NAMED("ToastCoordinator")
 - (ZMToast * _Nullable)fetchBussniessToastWithBlock:(BOOL (^ _Nonnull)(ZMToast * _Nonnull))block SWIFT_WARN_UNUSED_RESULT;
 @end
 
-@class PZMUserNotification;
+@class UserNotification;
 SWIFT_CLASS_NAMED("ToastPanel")
 @interface PZMToastPanel : ZMUnsharablePanel
 @property (nonatomic, strong) ZMToast * _Nonnull toast;
-@property (nonatomic, strong) PZMUserNotification * _Nonnull prismToast;
+@property (nonatomic, strong) UserNotification * _Nonnull prismToast;
 - (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
 - (NSAccessibilityRole _Nullable)accessibilityRole SWIFT_WARN_UNUSED_RESULT;
 - (NSString * _Nullable)accessibilityLabel SWIFT_WARN_UNUSED_RESULT;
@@ -8562,7 +6114,7 @@ SWIFT_CLASS_NAMED("ToastPanel")
 - (void)appear;
 - (void)disappear;
 - (void)checkAutoDisappear;
-- (void)updateToast:(PZMUserNotification * _Nullable)prismToast;
+- (void)updateToast:(UserNotification * _Nullable)prismToast;
 - (void)relayoutToastAfterAddAnimation;
 - (void)pauseCountdown;
 - (void)resumeCountdown;
@@ -8603,16 +6155,12 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMToastType, "ToastType", open) {
 /// a <code>UserNotification</code> instance.
 /// <h2>Reference</h2>
 /// <a href="https://www.figma.com/file/fLGhhzkzA1tlvZOg00to2L/Prism-Component-Library-(MVP)?type=design&node-id=683-8"><em>Figma</em>: Notification Design Specification</a>
-SWIFT_CLASS_NAMED("ToastView")
-@interface PZMToastView : PZMInteractableView
+SWIFT_CLASS("_TtC5Prism9ToastView")
+@interface ToastView : PZMInteractableView
 @property (nonatomic, readonly, strong) CALayer * _Nonnull backgroundLayer;
 @property (nonatomic, strong) PrismColor * _Nullable backgroundColor;
 @property (nonatomic, strong) PrismColor * _Nullable borderColor;
 @property (nonatomic) CGFloat borderWidth;
-/// Initializes a toast view with a given model.
-/// \param toast the model for the toast.
-///
-- (nonnull instancetype)initWithToast:(PZMUserNotification * _Nonnull)toast closeButtonDidClick:(void (^ _Nullable)(void))closeButtonDidClick linkButtonDidClicked:(void (^ _Nullable)(void))linkButtonDidClicked primaryButtonAction:(void (^ _Nullable)(void))primaryButtonAction secondaryButtonAction:(void (^ _Nullable)(void))secondaryButtonAction OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 - (BOOL)isAccessibilityElement SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)isAccessibilityEnabled SWIFT_WARN_UNUSED_RESULT;
@@ -8721,6 +6269,9 @@ SWIFT_CLASS_NAMED("ToolTip")
 /// <code>NSNumber</code> so it can be configured from Objective-C.
 /// The override is applied after the panel is attached to its super window.
 @property (nonatomic, strong) NSNumber * _Nullable windowLevel;
+/// Outsets applied to the trigger view’s screen-space bounds for positioning.
+/// This does not change the area that triggers the tooltip.
+@property (nonatomic) NSEdgeInsets positioningInsets;
 @property (nonatomic, strong) NSAppearance * _Nullable appearance;
 @property (nonatomic, strong) ZMAppearance * _Nullable zmAppearance;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) CGFloat preferredTextFieldLayoutWidth;)
@@ -8757,22 +6308,22 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) CGFloat textFieldFon
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-SWIFT_CLASS_NAMED("ToolTipManager")
-@interface PZMToolTipManager : NSObject
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) PZMToolTipManager * _Nonnull sharedMgr;)
-+ (PZMToolTipManager * _Nonnull)sharedMgr SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS("_TtC5Prism14ToolTipManager")
+@interface ToolTipManager : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ToolTipManager * _Nonnull sharedMgr;)
++ (ToolTipManager * _Nonnull)sharedMgr SWIFT_WARN_UNUSED_RESULT;
 @property (nonatomic, strong) NSPanel * _Nullable toolTipPanel;
 @property (nonatomic) NSRect effectRect;
 @property (nonatomic, strong) NSView * _Nullable positioningView;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@interface PZMToolTipManager (SWIFT_EXTENSION(Prism))
+@interface ToolTipManager (SWIFT_EXTENSION(Prism))
 - (void)createTooltipPanel:(NSString * _Nonnull)inString;
 - (void)scheduleToCloseToolTip;
 @end
 
-@interface PZMToolTipManager (SWIFT_EXTENSION(Prism))
+@interface ToolTipManager (SWIFT_EXTENSION(Prism))
 - (void)showTooltipWithString:(NSString * _Nonnull)string location:(NSPoint)location;
 - (void)showTooltipWithString:(NSString * _Nonnull)string location:(NSPoint)location effectRect:(NSRect)rect inWindow:(NSWindow * _Nonnull)window;
 - (void)showTooltipWithString:(NSString * _Nonnull)string location:(NSPoint)location ofView:(NSView * _Nonnull)positioningView relativeRect:(NSRect)relativeRect;
@@ -8811,103 +6362,12 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMTypograph, "Typograph", open) {
   PZMTypographLabelP2 = 26,
 };
 
-@class PZMUserNotificationDecoration;
 /// Prism’s notification model object.
 /// <code>UserNotification</code> instances are <code>Modal</code> instances that contain an additional <code>sentiment</code> field.
 /// Typical use cases include toasts and banners.
-SWIFT_CLASS_NAMED("UserNotification")
-@interface PZMUserNotification : PZMModal
-/// The notification sentiment.
-@property (nonatomic) enum PZMSentiment sentiment;
-/// The notification title.
-@property (nonatomic, copy) NSString * _Nonnull title;
-/// The notification body.
-@property (nonatomic, copy) NSString * _Nonnull body;
-/// The notification body.
-@property (nonatomic, strong) NSAttributedString * _Nonnull attributeBody;
-/// The autoDisappear
-@property (nonatomic) BOOL autoDisappear;
-/// The alwaysShowCloseButton
-@property (nonatomic) BOOL alwaysShowCloseButton;
-/// The hideCloseButton
-@property (nonatomic) BOOL hideCloseButton;
-/// The view of old style toast
-@property (nonatomic, strong) NSView * _Nullable view;
-/// The actionShowPanel of old style toast
-@property (nonatomic) BOOL actionShowPanel;
-/// The target of old style toast
-@property (nonatomic, weak) id _Nullable target;
-/// The action of old style toast
-@property (nonatomic) SEL _Nullable action;
-/// The closeAction of old style toast
-@property (nonatomic) SEL _Nullable closeAction;
-/// The clickAction of old style toast
-@property (nonatomic) SEL _Nullable clickAction;
-/// The open link title
-@property (nonatomic, copy) NSString * _Nonnull openLinkTitle;
-/// The primary button title
-@property (nonatomic, copy) NSString * _Nonnull primaryButtonTitle;
-/// The secondary button title
-@property (nonatomic, copy) NSString * _Nonnull secondaryButtonTitle;
-/// The flag of primary button right aligned
-@property (nonatomic) BOOL linkButtonDisplayInPrimary;
-/// The remain duration
-@property (nonatomic) NSTimeInterval remainDuration;
-/// The checkbox Label
-@property (nonatomic, copy) NSString * _Nullable checkboxLabel;
-/// The appearance
-@property (nonatomic, strong) NSAppearance * _Nullable appearance;
-/// The Prism appearance customization.
-@property (nonatomic, strong) ZMAppearance * _Nullable zmAppearance;
-/// checkbox  status callback
-@property (nonatomic, copy) void (^ _Nullable onCheckBoxStateChange)(PZMCheckboxView * _Nullable, BOOL);
-/// checkbox  checked status
-@property (nonatomic) BOOL checkBoxChecked;
-/// The selector sender for old toast
-@property (nonatomic, weak) id _Nullable zmToast;
-/// The accessibility label sender for toast
-@property (nonatomic, copy) NSString * _Nonnull panelAccessibilityLabel;
-/// The closeButtonDidClick
-@property (nonatomic, copy) void (^ _Nullable closeButtonDidClick)(void);
-/// The linkButtonDidClicked
-@property (nonatomic, copy) void (^ _Nullable linkButtonDidClicked)(void);
-/// The contentLinkDidClicked
-@property (nonatomic, copy) void (^ _Nullable contentLinkDidClicked)(void);
-/// The toast did clicked
-@property (nonatomic, copy) void (^ _Nullable toastDidClicked)(void);
-/// The primaryButtonAction
-@property (nonatomic) SEL _Nullable primaryButtonAction;
-/// The secondaryButtonAction
-@property (nonatomic) SEL _Nullable secondaryButtonAction;
-/// The secondory custom style
-@property (nonatomic) enum PZMButtonStyle secondaryButtonStyle;
-/// informationTiming
-@property (nonatomic, copy) NSString * _Nullable (^ _Nullable informationTiming)(void);
-/// showLoading
-@property (nonatomic) BOOL showLoading;
-/// Whether to show the auto-disappear progress bar.
-@property (nonatomic) BOOL showAutoDisappearProgress;
-/// The content image displayed on the left side of the toast (default size: 100x60)
-@property (nonatomic, strong) NSImage * _Nullable image;
-/// The size of the content image (default: 100x60)
-@property (nonatomic) NSSize imageSize;
-/// The custom leading icon for standard toast style (20x20 points)
-@property (nonatomic, strong) NSImage * _Nullable leadingIcon;
-/// The custom icon for system notification style (24x24 points)
-@property (nonatomic, strong) NSImage * _Nullable customIcon;
-/// The system notification buttons array (Objective-C compatible, max 2 buttons)
-@property (nonatomic, copy) NSArray<PZMSystemNotificationButton *> * _Nullable systemNotificationButtonsOC;
-+ (PZMUserNotification * _Nonnull)instanceWithTitle:(NSString * _Nonnull)title body:(NSString * _Nonnull)body attributeBody:(NSAttributedString * _Nonnull)attributeBody openLinkTitle:(NSString * _Nonnull)openLinkTitle primaryButtonTitle:(NSString * _Nonnull)primaryButtonTitle secondaryButtonTitle:(NSString * _Nonnull)secondaryButtonTitle sentiment:(enum PZMSentiment)sentiment autoDisappear:(BOOL)autoDisappear alwaysShowCloseButton:(BOOL)alwaysShowCloseButton closeButtonDidClicked:(void (^ _Nullable)(void))closeButtonDidClicked linkButtonDidClicked:(void (^ _Nullable)(void))linkButtonDidClicked primaryButtonClicked:(void (^ _Nullable)(void))primaryButtonClicked secondaryButtonClicked:(void (^ _Nullable)(void))secondaryButtonClicked toastDidClicked:(void (^ _Nullable)(void))toastDidClicked SWIFT_WARN_UNUSED_RESULT;
-/// Initializes a new notification.
-/// \param body The body of the notification.
-///
-/// \param sentiment The notification’s <code>Sentiment</code>.
-///
-/// \param decorations The decorations to be displayed in the notification (see <code>Modal/Decoration</code>).
-///
-/// \param context An optional context to be passed to a primary or secondary button displayed in the modal.
-///
-- (nonnull instancetype)initWithBody:(NSString * _Nonnull)body sentiment:(enum PZMSentiment)sentiment autoDisappear:(BOOL)autoDisappear decorations:(NSArray<PZMUserNotificationDecoration *> * _Nonnull)decorations context:(id _Nullable)context;
+SWIFT_CLASS("_TtC5Prism16UserNotification")
+@interface UserNotification : PZMModal
++ (UserNotification * _Nonnull)instanceWithTitle:(NSString * _Nonnull)title body:(NSString * _Nonnull)body attributeBody:(NSAttributedString * _Nonnull)attributeBody openLinkTitle:(NSString * _Nonnull)openLinkTitle primaryButtonTitle:(NSString * _Nonnull)primaryButtonTitle secondaryButtonTitle:(NSString * _Nonnull)secondaryButtonTitle sentiment:(enum PZMSentiment)sentiment autoDisappear:(BOOL)autoDisappear alwaysShowCloseButton:(BOOL)alwaysShowCloseButton closeButtonDidClicked:(void (^ _Nullable)(void))closeButtonDidClicked linkButtonDidClicked:(void (^ _Nullable)(void))linkButtonDidClicked primaryButtonClicked:(void (^ _Nullable)(void))primaryButtonClicked secondaryButtonClicked:(void (^ _Nullable)(void))secondaryButtonClicked toastDidClicked:(void (^ _Nullable)(void))toastDidClicked SWIFT_WARN_UNUSED_RESULT;
 /// Creates a UserNotification with system notification style.
 /// \param title The notification title.
 ///
@@ -8924,28 +6384,7 @@ SWIFT_CLASS_NAMED("UserNotification")
 ///
 /// returns:
 /// A configured UserNotification instance.
-+ (PZMUserNotification * _Nonnull)systemNotificationStyleWithTitle:(NSString * _Nonnull)title body:(NSString * _Nonnull)body customIcon:(NSImage * _Nullable)customIcon buttons:(NSArray<PZMSystemNotificationButton *> * _Nonnull)buttons sentiment:(enum PZMSentiment)sentiment closeButtonDidClicked:(void (^ _Nullable)(void))closeButtonDidClicked SWIFT_WARN_UNUSED_RESULT;
-- (nonnull instancetype)init SWIFT_UNAVAILABLE;
-+ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
-@end
-
-/// A backwards-compatible bridge to Objective-C for <code>UserNotification/Decoration</code>.
-/// <code>PZMUserNotificationDecoration</code> instances map 1:1 to <code>UserNotification/Decoration</code>.
-/// note:
-/// You should not instantiate this class directly; instead, use one of the provided static methods
-/// that return instances with their corresponding <code>UserNotification/Decoration</code>.
-SWIFT_CLASS_NAMED("_PrismOCBridge_Decoration")
-@interface PZMUserNotificationDecoration : NSObject
-/// A title for the notification.
-+ (PZMUserNotificationDecoration * _Nonnull)title:(NSString * _Nonnull)label SWIFT_WARN_UNUSED_RESULT;
-/// A link for the notification; shown in the bottom left.
-+ (PZMUserNotificationDecoration * _Nonnull)linkWithLabel:(NSString * _Nonnull)label :(NSURL * _Nonnull)url SWIFT_WARN_UNUSED_RESULT;
-/// A close button for the notification.
-+ (PZMUserNotificationDecoration * _Nonnull)closeButton SWIFT_WARN_UNUSED_RESULT;
-/// A primary button, with a given label and action.
-+ (PZMUserNotificationDecoration * _Nonnull)primaryButtonWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(id _Nullable))action SWIFT_WARN_UNUSED_RESULT;
-/// A secondary button, with a given label and action.
-+ (PZMUserNotificationDecoration * _Nonnull)secondaryButtonWithLabel:(NSString * _Nonnull)label :(void (^ _Nonnull)(id _Nullable))action SWIFT_WARN_UNUSED_RESULT;
++ (UserNotification * _Nonnull)systemNotificationStyleWithTitle:(NSString * _Nonnull)title body:(NSString * _Nonnull)body customIcon:(NSImage * _Nullable)customIcon buttons:(NSArray<PZMSystemNotificationButton *> * _Nonnull)buttons sentiment:(enum PZMSentiment)sentiment closeButtonDidClicked:(void (^ _Nullable)(void))closeButtonDidClicked SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -8996,9 +6435,13 @@ SWIFT_PROTOCOL("_TtP5Prism32VerificationCodeInputBoxDelegate_")
 - (void)enterKeyPressedWith:(NSString * _Nonnull)StringValue;
 @end
 
-SWIFT_CLASS_NAMED("ViewTextAttachmentCell")
-@interface PZMViewTextAttachmentCell : NSTextAttachmentCell
-- (nonnull instancetype)initWithView:(NSView * _Nonnull)view OBJC_DESIGNATED_INITIALIZER;
+@class NSGestureRecognizer;
+@interface PZMView (SWIFT_EXTENSION(Prism)) <NSGestureRecognizerDelegate>
+- (BOOL)gestureRecognizer:(NSGestureRecognizer * _Nonnull)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(NSGestureRecognizer * _Nonnull)otherGestureRecognizer SWIFT_WARN_UNUSED_RESULT;
+@end
+
+SWIFT_CLASS("_TtC5Prism22ViewTextAttachmentCell")
+@interface ViewTextAttachmentCell : NSTextAttachmentCell
 - (nonnull instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
 - (void)drawWithFrame:(NSRect)cellFrame inView:(NSView * _Nullable)controlView;
 - (NSSize)cellSize SWIFT_WARN_UNUSED_RESULT;
@@ -9083,24 +6526,6 @@ SWIFT_CLASS_NAMED("VolumeBarSegment")
 @property (nonatomic, strong) PrismColor * _Nonnull highlightedFillColor;
 @property (nonatomic, strong) PrismColor * _Nonnull highlightedStrokeColor;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-/// Prism’s window type.
-/// <code>Window</code> offers utilities such as the ability to display an alert that blocks interaction
-/// with the window contents, but mostly behaves like an <code>NSWindow</code> instance.
-SWIFT_CLASS_NAMED("Window")
-@interface PZMWindow : NSWindow
-@property (nonatomic) BOOL canBecomeKeyWindow;
-- (nonnull instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag SWIFT_UNAVAILABLE;
-/// Displays a <code>UserNotification</code> object as a toast on the window.
-/// \param notification The notification to be shown as a toast.
-///
-- (void)showToastForNotification:(PZMUserNotification * _Nonnull)notification;
-/// Displays a <code>UserNotification</code> object as a banner on the window.
-/// \param notification The notification to be shown as a banner.
-///
-- (void)showBannerForNotification:(PZMUserNotification * _Nonnull)notification;
-@property (nonatomic) BOOL autorecalculatesKeyViewLoop;
 @end
 
 SWIFT_CLASS("_TtC5Prism17ZMAlertScrollView")
@@ -9212,6 +6637,7 @@ SWIFT_CLASS("_TtC5Prism7ZMHLine")
 
 @protocol ZMPlaybarViewControllerDelegate;
 enum PZMPlaybarItemType : NSInteger;
+@class NSBundle;
 SWIFT_CLASS("_TtC5Prism23ZMPlaybarViewController")
 @interface ZMPlaybarViewController : NSViewController
 @property (nonatomic, weak) id <ZMPlaybarViewControllerDelegate> _Nullable delegate;
@@ -9241,10 +6667,6 @@ typedef SWIFT_ENUM_NAMED(NSInteger, PZMPlaybarItemType, "PlaybarItemType", open)
   PZMPlaybarItemTypeClosedCaption = 5,
   PZMPlaybarItemTypeSliderView = 6,
 };
-
-@interface ZMPlaybarViewController (SWIFT_EXTENSION(Prism)) <PZMSliderViewDelegate>
-- (NSString * _Nullable)accessibilityValueDescriptionForSliderView:(PZMSliderView * _Nonnull)sliderView SWIFT_WARN_UNUSED_RESULT;
-@end
 
 SWIFT_PROTOCOL("_TtP5Prism27ZMPlaybarVolumeViewDelegate_")
 @protocol ZMPlaybarVolumeViewDelegate <NSObject>
@@ -9280,7 +6702,7 @@ typedef SWIFT_ENUM_NAMED(NSInteger, ZMSplitButtonPrimaryLabelOverflow, "ZMSplitB
 /// most component default is unspecified(==nil)
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMTheme * _Nullable unspecified;)
 + (ZMTheme * _Nullable)unspecified SWIFT_WARN_UNUSED_RESULT;
-/// If you set as .base, only return base light and dark source, so component default value is base, like: <code>Button</code>,<code>FloatingActionButton</code>
+/// If you set as .base, only return base light and dark source, so component default value is base, like: <code>Button</code>
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) ZMTheme * _Nonnull base;)
 + (ZMTheme * _Nonnull)base SWIFT_WARN_UNUSED_RESULT;
 + (void)setBase:(ZMTheme * _Nonnull)value;
@@ -9377,26 +6799,12 @@ SWIFT_PROTOCOL("_TtP5Prism26ZMToastCoordinatorProvider_")
 @property (nonatomic, readonly, strong) id <ZMToastCoordinatorProtocol> _Nullable toastCoordinator;
 @end
 
-@class NSMutableAttributedString;
-@interface ZMUtil (SWIFT_EXTENSION(Prism))
-+ (NSInteger)getNormalWindowLevel SWIFT_WARN_UNUSED_RESULT;
-+ (NSInteger)getFloatingWindowLevel SWIFT_WARN_UNUSED_RESULT;
-+ (NSInteger)getModalPanelWindowLevel SWIFT_WARN_UNUSED_RESULT;
-+ (NSInteger)getWebViewWindowLevel SWIFT_WARN_UNUSED_RESULT;
-+ (NSInteger)getPopUpWindowLevel SWIFT_WARN_UNUSED_RESULT;
-+ (NSInteger)getPopUpMenuLevel SWIFT_WARN_UNUSED_RESULT;
-+ (BOOL)isValidEmail:(NSString * _Nullable)inEmail SWIFT_WARN_UNUSED_RESULT;
-+ (NSRect)getScreenCoordinatesRectForView:(NSView * _Nullable)inView SWIFT_WARN_UNUSED_RESULT;
-+ (BOOL)isContainEmail:(NSString * _Nullable)inEmail SWIFT_WARN_UNUSED_RESULT;
-+ (void)parseEmails:(NSMutableAttributedString * _Nonnull)textContent;
-+ (ID_CLIENT_LANGUAGE)getCurrentLaguageIdentifer SWIFT_WARN_UNUSED_RESULT;
-+ (void)cleanPasteboard;
-@end
-
 SWIFT_CLASS_NAMED("_PrismOCBridge_AssetStore")
 @interface PrismAssetStore : NSObject
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
++ (void)registerAICompanionImageBundle:(NSBundle * _Nonnull)bundle;
++ (void)registerCalendarImageBundle:(NSBundle * _Nonnull)bundle;
 + (NSImage * _Nullable)imageForIdentifier:(NSString * _Nonnull)identifier SWIFT_WARN_UNUSED_RESULT;
 + (NSImage * _Nullable)imageForIdentifier:(NSString * _Nonnull)identifier tinted:(NSColor * _Nullable)tinted SWIFT_WARN_UNUSED_RESULT;
 + (NSImage * _Nullable)iconForSentiment:(enum PZMSentiment)sentiment SWIFT_WARN_UNUSED_RESULT;

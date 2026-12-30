@@ -92,6 +92,9 @@ enum ZNSDKError
 	ZNSDKERR_MEETING_REMOTE_CONTROL_IS_OFF,
 	/** File transfer fail. */
 	ZNSDKERR_FILETRANSFER_ERROR,
+	ZNSDKERR_FIPS_INITIALIZATION_FAILED = 39,
+	ZNSDKERR_FIPS_RESTART_REQUIRED = 40,
+	ZNSDKERR_NEED_ENABLE_FIPS_FOR_GOV_DOMAIN = 41,
 };
 
 /**
@@ -339,6 +342,10 @@ typedef struct _ZNInitParam
 	ZoomSTRING domain;
 	/** Enable log feature. */
 	bool enable_log;
+	/** Enable FIPS during initialization. Default is false.
+	 *  Changing the selection after SDK cleanup requires restarting the process.
+	 *  This setting does not disable FIPS already enabled in the process. */
+	bool enableFips;
 	/** The ID of the SDK language. */
 	ZNSDK_LANGUAGE_ID langid;
 	/** Support URL. */
@@ -365,6 +372,7 @@ typedef struct _ZNInitParam
 	unsigned int wrapperType;
 	_ZNInitParam(){
 		enable_log = true;
+		enableFips = false;
 		langid = ZNLANGUAGE_Unknown;
 		locale = ZNSDK_APP_Locale_Default;
 		logFileSize = 5;
@@ -546,6 +554,8 @@ enum ZNMeetingFailCode
 	ZNMEETING_FAIL_ON_BEHALF_TOKEN_INVALID = 505,
 	/** On-behalf token meeting number not match. */
 	ZNMEETING_FAIL_ON_BEHALF_TOKEN_NOT_MATCH_MEETING = 506,
+	/** The SDK app is prohibited from joining the meeting with a ZAK. */
+	ZNMEETING_FAIL_APP_ZAK_JOIN_DISABLED = 507,
 	/** Jmak user email not match */
 	ZNMEETING_FAIL_JMAK_USER_EMAIL_NOT_MATCH = 1143,
 	ZNMEETING_FAIL_UNKNOWN = 0xffff,
@@ -2237,6 +2247,8 @@ typedef struct tagZoomSDKSharingSourceInfo
 	bool isCanBeRemoteControl;
 	/** Enable or disable the optimizing video. */
 	bool bEnableOptimizingVideoSharing;
+	/** Enable or disable audio sharing for this source. */
+	bool bEnableShareAudio;
 	/** Type of sharing.
 	 * @note In early share status callbacks, for example, ZN_Sharing_Self_Send_Begin or ZN_Sharing_Other_Share_Begin,
 	 *       this value can be ZNSHARE_TYPE_UNKNOWN temporarily. The finalized content type is available after
@@ -2265,6 +2277,7 @@ typedef struct tagZoomSDKSharingSourceInfo
 		isShowingInSecondView = false;
 		isCanBeRemoteControl = false;
 		bEnableOptimizingVideoSharing = false;
+		bEnableShareAudio = false;
 	}
 }ZNZoomSDKSharingSourceInfo;
 
@@ -2314,6 +2327,10 @@ enum ZNMeetingReminderType
 	ZNTYPE_CUSTOM_AI_COMPANION_DISCLAIMER,
 	/** Reminder type of AI Companion restrict notify disclaimer. */
 	ZNTYPE_AIC_RESTRICT_NOTIFY_DISCLAIMER,
+	/** Reminder type of transcript disclaimer. */
+	ZNTYPE_TRANSCRIPT_DISCLAIMER,
+	/** Reminder type of the consolidated custom disclaimer. */
+	ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER,
 };
 
 /**
@@ -2358,6 +2375,10 @@ typedef struct _ZNMeetingReminderContent
 	bool is_blocking;
 	/** The type of the action which user should take after receiving this reminder content */
 	ZNActionType actionType;
+	/** Included reminder types for multi and consolidated custom disclaimers. */
+	std::vector<ZNMeetingReminderType> multiReminderTypes;
+	/** Identifies the handler for this reminder callback. Zero means no handler. */
+	unsigned int handlerId = 0;
 }ZNMeetingReminderContent;
 
 /** 

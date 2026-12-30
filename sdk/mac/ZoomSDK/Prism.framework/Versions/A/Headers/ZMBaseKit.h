@@ -50,7 +50,7 @@
 #import <Prism/NSScreen+ZoomKit.h>
 #import <Prism/NSAppearance+ZoomKit.h>
 #import <Prism/NSLocale+ZoomKit.h>
-#import <Prism/NSResponder+Zoomkit.h>
+#import <Prism/NSResponder+ZoomKit.h>
 #import <Prism/NSTrackingArea+ZoomKit.h>
 #import <Prism/NSTextFieldCell+ZoomKit.h>
 #import <Prism/NSToolTipManager+ZoomKit.h>

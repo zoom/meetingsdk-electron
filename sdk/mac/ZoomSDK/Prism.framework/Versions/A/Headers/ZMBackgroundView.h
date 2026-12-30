@@ -8,49 +8,6 @@
 
 #import <Cocoa/Cocoa.h>
 
-enum _bgview_round_corner_type
-{
-    ROUND_CORNER_NONE,      //not use round corner
-    ROUND_CORNER_DEFAULT,   //four corners is round
-    ROUND_CORNER_TOPLEFT_TOPRIGHT,
-    ROUND_CORNER_BOTTOMLEFT_BOTTOMRIGHT,
-    ROUND_CORNER_BOTTOMLEFT,//ZOOM-5960
-    ROUND_CORNER_BOTTOMRIGHT,
-    ROUND_CORNER_LEFT,
-};
-
-enum _bgview_line_position
-{
-    LINE_POSITION_NONE,
-    LINE_POSITION_LEFT,
-    LINE_POSITION_RIGHT,
-    LINE_POSITION_TOP,
-    LINE_POSITION_BOTTOM,
-};
-
-@interface ZMBackgroundView : NSView
-{
-    NSColor*    _boardColor;//ZOOM-5960
-    NSColor*    _backgroundColor;
-    NSImage*    _backgroundImage;
-    int         _cornerType;
-    int         _radius;
-}
-@property(nonatomic, retain) NSColor* boardColor;//ZOOM-5960
-@property(nonatomic, retain) IBInspectable NSColor* backgroundColor;
-@property(nonatomic, retain) NSImage* backgroundImage;
-@property(nonatomic, assign) int cornerType;
-@property(nonatomic, assign) int radius;
-@end
-
-@interface ZMBackgroundWithLineView : ZMBackgroundView
-{
-    int _linePosition;
-    NSColor* _lineColor;
-}
-@property(nonatomic, assign) int linePosition;
-@property(nonatomic, retain) NSColor* lineColor;
-@end
 //backgroud view with title in central or left
 //ZOOM-5960
 @interface ZMBOWarningView : NSView <NSAccessibilityStaticText>//ZOOM-38370

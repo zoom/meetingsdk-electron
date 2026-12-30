@@ -81,43 +81,5 @@ namespace zui
 
 	};
 
-namespace p
-{
-
-  // Loading-specific pipe modifiers
-  class ZUI_API loadingSize : public PipeModifier
-  {
-  public:
-    explicit loadingSize(const Bind<Loading::Size>& size);
-    ~loadingSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API loadingIcon : public PipeModifier
-  {
-  public:
-    explicit loadingIcon(const Bind<std::string>& icon);
-    ~loadingIcon();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace loading {
-        using zui::p::loadingSize;
-        using zui::p::loadingIcon;
-      }
-    }
-  }
-
-} // namespace p
 
 }

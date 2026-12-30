@@ -15,7 +15,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class ZMBannerItem;
 @class ZMDynamicTabItemMgr;
-@protocol ZMUnifyWebViewProtocol;
 
 @protocol IZMMainTabsMgr <ZMPTRoutableObject, ZMViewProviding,ZMHTabViewDelegate>
 
@@ -29,7 +28,6 @@ NS_ASSUME_NONNULL_BEGIN
 //tabItems
 - (void)updateTabs;
 - (void)invalidateForVisibilityChange;
-- (void)forceUpdateUIImage;
 - (nullable ZMTabItem *)tabItemForAssociatedMgr:(__kindof ZMTabItemMgr *)itemMgr;
 - (BOOL)isTabDisplayed:(ZMTabItem *)tabItem;
 - (BOOL)availabilityOfItem:(ZMTabItem *)item;
@@ -40,7 +38,7 @@ NS_ASSUME_NONNULL_BEGIN
 //unread count
 - (void)onWebChatUnreadCountChanged:(NSInteger)count showDot:(BOOL)showDot;
 
-- (nullable id<ZMUnifyWebViewProtocol>)getWebViewOfTab:(NSString *)TabID;
+- (nullable id)getWebViewOfTab:(NSString *)TabID;
 - (NSString *)getWebviewIDOfTab:(NSString *)TabID;
 - (BOOL)isVisibleOfTab:(NSString *)TabID;
 
@@ -68,8 +66,7 @@ NS_ASSUME_NONNULL_BEGIN
 //Popout
 - (void)bringToFrontTabItem:(ZMTabItem *)tabItem;
 - (void)mergeBackTabItem:(ZMTabItem *)tabItem;
-- (void)popoutMail:(BOOL)isPop;
-- (void)popoutCalendar:(BOOL)isPop;
+- (void)popOutWindowDidCloseForTabType:(ZMMainTabsType)tabType identifier:(NSString *)identifier;
 - (BOOL)isTabCanPop:(ZMTabItem * )tabItem;
 - (BOOL)isTabPopped:(ZMTabItem *)tabItem;
 - (void)popOutTabItem:(ZMTabItem *)tabItem;

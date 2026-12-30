@@ -29,7 +29,5 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (assign) IBInspectable BOOL focusable;
 
-@property (readonly, copy) NSString *trimmedPlainString;//strim space and newline and replaced all newline in content
-
 @end
 NS_ASSUME_NONNULL_END

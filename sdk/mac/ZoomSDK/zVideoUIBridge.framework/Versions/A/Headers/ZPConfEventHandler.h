@@ -40,7 +40,6 @@ extern NSString* kNoti_User_ActiveAudio;
 extern NSString* kNoti_User_ActiveAudio_For_Wall;
 extern NSString* kNoti_User_Join;
 extern NSString* kNoti_User_Left;
-extern NSString* kNoti_User_Updated;
 extern NSString* kNoti_Video_Quality_Changed;
 extern NSString* kNoti_User_VideoSizeChanged;
 extern NSString* kNoti_User_HostChanged;

@@ -16,6 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @router ZMMTShared
  */
 @protocol IZMMTPlistMgr <ZMRoutableObject>
+- (void)userRecordStatusChangedWithUser:(nullable ZMUser *)user;
 - (void)onAllowPlistRenameStatusChanged;
 
 - (void)userInterpretStatusChangedWithUser:(ZMUser *)theUser;
@@ -35,6 +36,11 @@ NS_ASSUME_NONNULL_BEGIN
 //Invite
 - (BOOL)isSupportInvite;
 - (BOOL)isSupportInviteAPI;
+- (void)onShowInvite;
+- (void)openParticipantPanel;
+- (void)openPanelistPanel;
+- (void)closeParticipantPanel;
+- (BOOL)isPlistPanelShowing;
 
 - (void)attendeeGuestStatusChangedWithUser:(ZMUser *)theUser;
 
@@ -48,6 +54,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)userFeedbackChangedWithUser:(ZMUser *)theUser;
 
 - (void)onBotRelationChangedForUser:(ZMUser *)zmUser;
+
+- (void)showMuteAllStatusTip;
+@optional
+- (void)onGrantCohostWithUser:(ZMUser *)user;
+- (void)putAllUsersToGreenRoom:(NSUInteger)action includeMyself:(BOOL)includeMyself;
+- (void)onMakePanelistWithId:(ZMUserID)userId;
 
 @end
 

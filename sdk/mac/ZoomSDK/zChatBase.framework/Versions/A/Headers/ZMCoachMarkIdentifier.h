@@ -28,7 +28,6 @@ extern NSString *kCoachMark_Version_6_5_5;
 extern NSString *kCoachMark_Version_6_6_0;
 extern NSString *kCoachMark_Version_6_6_5;
 extern NSString *kCoachMark_Version_6_6_10;
-extern NSString *kCoachMark_Version_6_7_0;
 extern NSString *kCoachMark_Version_6_8_0;
 extern NSString *kCoachMark_Version_99_9_9;
 
@@ -56,6 +55,5 @@ extern NSString *kCocahMark_IASidebarAutoDisplayDraftsTip;
 extern NSString *kCoachMark_PairZR;
 extern NSString *kCoachMark_SchedulerFreeTrial;
 extern NSString *kCoachMark_CustomizeChannelIcon;
-extern NSString *kCoachMark_SmartRecognitionToast;
 extern NSString *kCoachMark_AutoUpdate;
 

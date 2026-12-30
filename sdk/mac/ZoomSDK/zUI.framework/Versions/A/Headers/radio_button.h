@@ -121,14 +121,13 @@ public:
    * @tparam Views Template parameter pack for View objects
    * @param views Variable number of View objects (typically RadioButton instances)
    */
-  template<typename... Views>
-  RadioButtonGroup(Views&&... views)
+  RadioButtonGroup(std::initializer_list<View> views = {})
   : View(View::Type::RadioButtonGroup, [this]() {
     return (this)->BuildRadioButtonGroup();
   })
   {
-    int dummy[] = { 0, (AddChildView(views.GetViewNode()), 0)... };
-    static_cast<void>(dummy); // Prevent unused variable warning
+    for (const auto& view : views)
+      AddChildView(view.GetViewNode());
   }
   
   /// @brief Virtual destructor
@@ -169,98 +168,5 @@ private:
   /// @brief Internal method to add child view nodes
   void AddChildView(std::shared_ptr<ViewNode> viewNode);
 };
-
-namespace p
-{
-
-  // RadioButtonGroup-specific pipe modifiers
-  class ZUI_API radioButtonGroupTextAutoAlignment : public PipeModifier
-  {
-  public:
-    explicit radioButtonGroupTextAutoAlignment(bool enabled);
-    ~radioButtonGroupTextAutoAlignment();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API radioButtonGroupPositionAnnouncement : public PipeModifier
-  {
-  public:
-    explicit radioButtonGroupPositionAnnouncement(bool enabled);
-    ~radioButtonGroupPositionAnnouncement();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API radioButtonGroupSiblingGroup : public PipeModifier
-  {
-  public:
-    explicit radioButtonGroupSiblingGroup(bool enabled);
-    ~radioButtonGroupSiblingGroup();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API radioButtonGroupValue : public PipeModifier
-  {
-  public:
-    explicit radioButtonGroupValue(const Bind<int>& groupValue);
-    ~radioButtonGroupValue();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API radioButtonGroupGroupValue : public PipeModifier
-  {
-  public:
-    explicit radioButtonGroupGroupValue(const Bind<int>& groupValue);
-    ~radioButtonGroupGroupValue();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API radioButtonLabel : public PipeModifier
-  {
-  public:
-    explicit radioButtonLabel(const Bind<std::string>& label);
-    ~radioButtonLabel();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace radio_button {
-        using zui::p::radioButtonLabel;
-      }
-      namespace radio_button_group {
-        using zui::p::radioButtonGroupTextAutoAlignment;
-        using zui::p::radioButtonGroupPositionAnnouncement;
-        using zui::p::radioButtonGroupSiblingGroup;
-        using zui::p::radioButtonGroupValue;
-        using zui::p::radioButtonGroupGroupValue;
-      }
-    }
-  }
-
-}
-}
+}
 #endif

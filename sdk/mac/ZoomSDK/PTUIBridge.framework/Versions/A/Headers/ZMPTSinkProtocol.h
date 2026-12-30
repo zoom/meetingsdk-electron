@@ -26,7 +26,6 @@
 - (void)onZpnsECMSNoticeReceived:(const std::vector<CmmECMSNoticeItem>&)ecms_notice_items;
 - (void)onZpnsCommandClearListReceived:(const std::map<CString, std::vector<CString>>&)clear_list;
 
-- (void)onZpnsAdsWidgetReceived:(const CmmAdsWidgetItem&)ads_widget_item;
 - (void)onZpnsCommonToastReceived:(const std::vector<CmmZpnsToast>&) toast_vec;
 - (void)onZpnsCommonCoachmarkReceived:(const std::vector<CmmZpnsCoachmark>&) vec_coachmarks;
 - (void)onZpnsCommonCoachmarkUpdated:(const CmmZpnsCoachmark&) coachmark;

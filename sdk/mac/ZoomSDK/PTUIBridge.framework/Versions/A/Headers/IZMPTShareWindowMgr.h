@@ -9,8 +9,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @class ZMTabItemMgr;
-@class ZMPopOutWindow;
-@protocol ZMUnifyWebViewProtocol;
+@protocol IZMPopOutWindow;
 
 /// Routes share-this-window actions from tab webview delegates (which live in
 /// PTUIBridge/ChatComponent) to ZMPTShareWindowMgr (ChatUI), avoiding
@@ -24,9 +23,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)registerTabMgr:(ZMTabItemMgr *)tabMgr;
 - (void)unregisterTab:(NSString *)identifier;
 
-- (void)attachWindow:(ZMPopOutWindow *)popoutWindow;
+- (void)attachWindow:(NSWindow<IZMPopOutWindow> *)window;
 - (void)detachWindow:(NSString *)identifier;
-- (void)handleFullscreenStateChanged:(id<ZMUnifyWebViewProtocol>)instance
+- (void)handleFullscreenStateChanged:(id)instance
                                 state:(NSInteger)state;
 
 - (BOOL)handleUIActionEvent:(ZMWebViewUIAction)type tabMgr:(ZMTabItemMgr *)tabMgr;

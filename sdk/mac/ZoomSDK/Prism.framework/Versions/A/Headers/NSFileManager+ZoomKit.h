@@ -19,9 +19,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)safeRemoveItemAtPath:(NSString *)path error:(NSError **)error;
 
-- (BOOL)hasInvalidItemsAtPaths:(NSArray<NSString *> *)paths
-                  invalidPaths:(NSArray<NSString *> * _Nonnull * _Nullable)outInvalidPaths;
-
 @end
 
 NS_ASSUME_NONNULL_END

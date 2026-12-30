@@ -25,6 +25,7 @@ message InitSDKParams {
 	optional string customLocalizationFilePath = 20;
 	optional bool useCustomUI = 21;
 	optional string strBrandingName = 22;
+	optional bool enableFips = 23;
 }
 
 message SDKAuthParams {

@@ -26,6 +26,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)isSmartSummaryFeatureOn;
 
+- (BOOL)isSmartSummaryFeatureOnExcludeWebFollowPolicy;
+
 - (BOOL)isSmartSummaryFreeTrial;
 
 - (BOOL)isFreeAccountAvailable;

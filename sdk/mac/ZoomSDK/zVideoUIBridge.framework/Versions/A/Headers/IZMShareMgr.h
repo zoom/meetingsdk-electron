@@ -12,6 +12,13 @@
 #import <zVideoUIBridge/ZMMTVideoViewController.h>
 #import <zVideoUIBridge/IZMMTSharingViewController.h>
 
+#ifdef __cplusplus
+class ICmmAnnotationAPI;
+#endif
+
+@class ZPShareSelectWindowModel;
+@class ZMUser, ZMConfSharingRecordingInfo;
+
 NS_ASSUME_NONNULL_BEGIN
 
 enum Support_Center_Share_Type
@@ -26,6 +33,13 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
     ZMSendingShareType_Slides,
     ZMSendingShareType_WhiteBoard,
     ZMSendingShareType_ZDoc,
+};
+
+typedef NS_ENUM(NSInteger,ZMShareErrorCode){
+    ZMShareAudioErrorCode_None,
+    ZMShareAudioErrorCode_OtherSS,//other is sending share
+    ZMShareScreenErrorCode_OtherSA,//other is sending computer share
+    ZMShareAudioErrorCode_OtherSCSS,//other is sending computer sound share
 };
 
 @protocol IZMSendShareCompatibleStreamMgr <NSObject>
@@ -189,7 +203,36 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 - (void)userLeftByUser:(ZMUser *)inUser;
 @end
 
+@class ZMShareSendingLayouts;
+
 @protocol IZMSharingSendingMgr <NSObject>
+- (void)sendShareLayouts:(ZMShareSendingLayouts *)layouts;
+- (ZMShareSendingLayouts *)getShareLayouts;
+- (BOOL)isSharingDesktopForRecording;
+- (NSArray<ZMConfSharingRecordingInfo *> *)getRecordingInfos;
+- (void)prepareForRecording:(BOOL)force;
+/// Current share-option capabilities. These preserve the UI decision points
+/// without exposing the mutable sharing parameter object across modules.
+- (BOOL)supportAudioShare;
+- (BOOL)supportVideoShare;
+- (BOOL)supportBoShare;
+- (BOOL)supportVideoShareHighFPS;
+- (BOOL)isVideoShareEnabled;
+- (BOOL)isAudioShareEnabled;
+- (BOOL)isBoShareEnabled;
+- (BOOL)isFullHDEnabled;
+- (BOOL)isHighFPSEnabled;
+- (BOOL)isVideoShare4KEnabled;
+- (BOOL)isBoShareAvailable;
+- (NSArray<NSNumber *> *)supportedVideoShareQualities;
+- (void)sendShareOptionsWithVideoShare:(BOOL)videoShare
+                            audioShare:(BOOL)audioShare
+                               boShare:(BOOL)boShare
+                            completion:(nullable void (^)(BOOL audioDeviceReady))completion;
+- (void)sendShareOptionsWithFullHD:(BOOL)fullHD
+                           highFPS:(BOOL)highFPS
+                      videoShare4K:(BOOL)videoShare4K;
+
 /// Whether private share is enabled
 @property (nonatomic, readonly) BOOL isPrivateShareEnabled;
 /// Window IDs currently being shared
@@ -200,6 +243,7 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 - (void)assignPrivateShareReceivers:(NSArray<ZMUser *> *)receivers;
 /// Check remote control privilege for private share
 - (void)checkRemoteControlPrivilegeForPrivateShare;
+- (nullable NSScreen *)getSharedScreen;
 @end
 
 /**
@@ -212,6 +256,9 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 @property (nonatomic, readonly, strong) id<IZMSharingSendingMgr> sharingSendingMgr;
 @property (nonatomic, readonly, assign) BOOL isEnableShareZoomWindows;
 
+- (void)onBOMasterInstCreated;
+- (void)onShareObjCreated:(ZMConfSession *)session;
+
 - (BOOL)isMainConfWindowNotVisibleWhileSharing;
 - (void)onRemoteForbidded;
 
@@ -220,6 +267,12 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 - (NSScreen*)getFITScreen;
 - (void)cleanZappShareInfo;
 - (void)showFitBarForNotifyWithDelay;
+- (void)showFitBarIfNeed;
+- (void)hideFitBar;
+- (BOOL)isSharingDesktop;
+- (BOOL)isEnabledShareZoomWindows;
+- (void)windowDidBecomeKey:(NSWindow *)inWindow;
+- (void)windowDidResignKey:(NSWindow *)inWindow;
 - (void)updateBadge;
 
 - (void)checkAndSetShareSettingType:(int)inType;
@@ -227,6 +280,13 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 
 - (void)showSelectShareWindow;
 - (void)closeSelectShareWindow;
+#ifdef __cplusplus
+- (nullable ICmmAnnotationAPI *)annotationAPIForCurrentShare;
+#endif
+- (void)prepareStartShareWithRequestUser:(ZMUser *)user type:(int)type;
+- (BOOL)isSelectShareWindowShowing;
+- (void)pauseShare;
+- (void)resumeShare;
 
 // Proctoring mode support
 - (void)showStartShareAlertInProctoringMode:(BOOL)fromToolbar;
@@ -238,9 +298,12 @@ typedef NS_ENUM(NSInteger, ZMSendingShareType){
 - (BOOL)startShareWindowWithWindowId:(NSNumber *)windowId;
 
 - (void)onWatermarkStatusChanged;
+- (void)onHighFrameRateContentSharingStatusChanged:(BOOL)shareEnable;
 
 - (BOOL)mainWindowVisible;
 - (BOOL)mainWindowVisibleInSendingShare;
+- (BOOL)hasShareSoundToBOFeature;
+- (void)showBoAlertIfNeed:(nullable dispatch_block_t)confirmBlock;
 - (BOOL)isEnableShareZoomWindows;
 
 - (NSScreen*)getSharedScreen;

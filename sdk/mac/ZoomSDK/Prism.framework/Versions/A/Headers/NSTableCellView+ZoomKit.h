@@ -20,7 +20,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable NSScrollView *)currentEnclosingScrollView;
 
-- (NSTableRowView* _Nullable)enclosingRowView;
 - (NSTableView* _Nullable)enclosingTableView;
 - (NSOutlineView* _Nullable)enclosingOutlineView;
 @end

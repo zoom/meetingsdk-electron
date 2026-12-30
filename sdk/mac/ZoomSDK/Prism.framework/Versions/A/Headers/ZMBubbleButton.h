@@ -91,6 +91,9 @@ typedef NS_OPTIONS(NSUInteger, ZMBubbleButtonEventMask){
 @property (readonly, assign) BOOL isBubbleShowing;
 
 @property (assign) CGFloat timerInterval;//default 0.1s
+// Enables touch-click hover handling. Defaults to NO.
+@property (nonatomic, assign) BOOL touchToHover;
+@property (nonatomic, assign) NSTimeInterval touchHoverResetDelay; //default 3s
 @property (weak) NSEvent* mouseEvent;
 @property (nonatomic, assign) ZMBubbleButtonEventMask eventMask;
 @property (copy) BOOL (^shouldShowBubble)(ZMBubbleButton* button, ZMBubbleButtonEvent event);

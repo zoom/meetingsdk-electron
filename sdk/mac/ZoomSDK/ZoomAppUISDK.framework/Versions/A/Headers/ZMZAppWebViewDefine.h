@@ -60,9 +60,6 @@ extern NSString *const kConfIdSchemePrefix;
 
 typedef NS_ENUM(NSInteger, ZMAppMessageFunction) {
     ZMAppMessageFunction_None = 0,
-    ZMAppMessageFunction_BulletReady = 4,
-    ZMAppMessageFunction_MousePenetrate = 5,
-    ZMAppMessageFunction_JumpMessage = 6,
     ZMAppMessageFunction_ViewApp = 7,
 };
 

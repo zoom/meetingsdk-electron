@@ -72,14 +72,12 @@ DEFINE_FUNC_0(getWhiteboardLegalNoticesExplained, const zchar_t*)
 DEFINE_FUNC_1(SetAudioShareMode, SDKError, AudioShareMode, mode)
 //virtual SDKError GetAudioShareMode(AudioShareMode& mode) = 0;
 DEFINE_FUNC_1(GetAudioShareMode, SDKError, AudioShareMode&, mode)
-#if defined(WIN32)
 //virtual bool CanSetVideoSharingQuality(ZoomSDKVideoSharingQuality quality, ShareType shareType) = 0;
 DEFINE_FUNC_2(CanSetVideoSharingQuality, bool, ZoomSDKVideoSharingQuality, quality, ShareType, shareType)
 //virtual SDKError SetVideoSharingQuality(ZoomSDKVideoSharingQuality quality) = 0;
 DEFINE_FUNC_1(SetVideoSharingQuality, SDKError, ZoomSDKVideoSharingQuality, quality)
 //virtual ZoomSDKVideoSharingQuality GetVideoSharingQuality() = 0;
 DEFINE_FUNC_0(GetVideoSharingQuality, ZoomSDKVideoSharingQuality)
-#endif
 
 //virtual void onSharingStatus(ZoomSDKSharingSourceInfo shareInfo) = 0;
 CallBack_FUNC_1(onSharingStatus, ZoomSDKSharingSourceInfo, shareInfo)
@@ -97,9 +95,12 @@ CallBack_FUNC_1(onVideoFileSharePlayError, ZoomSDKVideoFileSharePlayError, error
 CallBack_FUNC_0(onFailedToStartShare)
 //virtual void onOptimizingShareForVideoClipStatusChanged(ZoomSDKSharingSourceInfo shareInfo) = 0;
 CallBack_FUNC_1(onOptimizingShareForVideoClipStatusChanged, ZoomSDKSharingSourceInfo, shareInfo)
-#if defined(WIN32)
+//virtual void onAudioSharingStatusChanged(ZoomSDKSharingSourceInfo shareInfo) {}
+CallBack_FUNC_1(onAudioSharingStatusChanged, ZoomSDKSharingSourceInfo, shareInfo)
+//virtual void onFailedToShareAudio(ZoomSDKSharingSourceInfo shareInfo) {}
+CallBack_FUNC_1(onFailedToShareAudio, ZoomSDKSharingSourceInfo, shareInfo)
+
 //virtual void onVideoSharingQualityChanged(ZoomSDKVideoSharingQuality quality) = 0;
 CallBack_FUNC_1(onVideoSharingQualityChanged, ZoomSDKVideoSharingQuality, quality)
-#endif
 END_CLASS_DEFINE(IMeetingShareController)
 END_ZOOM_SDK_NAMESPACE

@@ -133,57 +133,5 @@ namespace zui
 		Link& standaloneLink();
 	};
 
-namespace p
-{
-
-  // Link-specific pipe modifiers
-  class ZUI_API linkDestination : public PipeModifier
-  {
-  public:
-    explicit linkDestination(Link::DestType type, const std::string& dest);
-    ~linkDestination();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-
-  class ZUI_API linkInline : public PipeModifier
-  {
-  public:
-    linkInline();
-    ~linkInline();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API linkStandalone : public PipeModifier
-  {
-  public:
-    linkStandalone();
-    ~linkStandalone();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace link {
-        using zui::p::linkDestination;
-        using zui::p::linkInline;
-        using zui::p::linkStandalone;
-      }
-    }
-  }
-
-} // namespace p
 
 }

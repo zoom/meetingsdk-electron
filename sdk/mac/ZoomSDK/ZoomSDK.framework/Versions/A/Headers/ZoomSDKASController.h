@@ -156,6 +156,10 @@ typedef NS_ENUM(NSUInteger, ZoomSDKVideoSharingQuality) {
  * @brief Determines if optimizing video sharing is enabled.
  */
 @property(nonatomic, assign, readonly) BOOL                      bEnableOptimizingVideoSharing;
+/**
+ * @brief Indicates whether this share source is currently sharing computer audio.
+ */
+@property(nonatomic, assign, readonly) BOOL                      bEnableShareAudio;
 
 /**
  * @brief Gets the window ID of the shared APP.
@@ -248,6 +252,18 @@ typedef NS_ENUM(NSUInteger, ZoomSDKVideoSharingQuality) {
  * @param shareInfo The share source information that has changed.
  */
 - (void)onOptimizingShareForVideoClipStatusChanged:(ZoomSDKSharingSourceInfo*)shareInfo;
+
+/**
+ * @brief Callback event when this share source's computer-sound sharing status changes.
+ * @param shareInfo The share source information that has changed.
+ */
+- (void)onAudioSharingStatusChanged:(ZoomSDKSharingSourceInfo*)shareInfo;
+
+/**
+ * @brief Failed to share computer sound because another share already occupies it.
+ * @param shareInfo The related share source, or nil if the source is already gone.
+ */
+- (void)onFailedToShareAudio:(ZoomSDKSharingSourceInfo* _Nullable)shareInfo;
 
 /**
  * @brief Notification when the video sharing quality has changed.
@@ -552,7 +568,7 @@ typedef NS_ENUM(NSUInteger, ZoomSDKVideoSharingQuality) {
 /**
  * @brief Determines if the specified share type supports sharing with computer sound.
  * @param type The type of shring content.
- * @return If supported, this return YES. Otherwise return NO.
+ * @return Returns YES if the share type supports sharing with computer sound. Otherwise, NO.
  */
 - (BOOL)isSupportShareWithComputerSound:(ZoomSDKShareContentType)type;
 

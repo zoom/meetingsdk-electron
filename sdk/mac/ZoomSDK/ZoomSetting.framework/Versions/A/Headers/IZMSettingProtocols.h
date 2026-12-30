@@ -13,14 +13,27 @@
 @class ZMSettingMgr;
 @class ZMSettingItemViewController;
 @class ZMSipCallOutInfo;
-@class ZMSipCountry;
+@protocol IZMSipCountry;
 @class ZMSettingBaseTab;
 @class ZMSettingTabInfo;
 @class ZPZAppHeader;
-
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol IZMSettingItemViewController <NSObject>
+
+@end
+
+@protocol IZMAIImageWebViewController <NSObject>
+@end
+
+@protocol IZMVideoRecognitionWebView <NSObject>
+
+@property (nonatomic, copy) void(^dismissBlock)(void);
+
+- (void)createImageRecognition;
+- (void)updateImageRecognition;
+- (void)deleteImageRecognition;
+- (void)dismiss;
 
 @end
 
@@ -99,6 +112,7 @@ class CSettingSearchDataInterface;
 - (void)showAvatar;
 - (void)showVirtualEffects;
 - (void)showWithOption:(NSString*)option;
+- (void)showWithAction:(NSString *)action;
 - (void)closeVideoTab;
 
 @end
@@ -203,7 +217,6 @@ class CSettingSearchDataInterface;
 @protocol IZMSettingStatisticTab <IZMSettingBaseTab>
 
 - (void)registerTab;
-- (void)eventBandWidthLimitChanged;
 
 @end
 
@@ -261,7 +274,7 @@ class CSettingSearchDataInterface;
 - (void)onCallOutInfoUpdate:(NSInteger)eventType callOutInfo:(ZMSipCallOutInfo *)callOutInfo;
 - (void)onCallOutCheckChanged;
 - (void)onVerificationRequestDone:(NSInteger)errCode;
-- (void)onResultForCountries:(NSArray<ZMSipCountry *> *)countries;
+- (void)onResultForCountries:(NSArray<id<IZMSipCountry>> *)countries;
 - (void)showVoicemailTopicsManage;
 - (void)onCallQueueSettingUpdated;
 - (void)onSMSDelegationStatusChanged;

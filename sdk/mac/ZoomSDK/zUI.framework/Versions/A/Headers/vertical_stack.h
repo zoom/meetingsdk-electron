@@ -20,13 +20,16 @@ namespace zui
 	class ZUI_API VerticalStack : public Container
 	{
 	public:
-		template <typename... Views>
-		VerticalStack(Views &&...views)
-			: Container(View::Type::VerticalStack, [this]() {
-        return (this)->BuildStack();
-    }, std::forward<Views>(views)...)
-		{
-		}
+		VerticalStack();
+		static VerticalStack FromViews(std::initializer_list<View> views);
+		VerticalStack(const View& view1);
+		VerticalStack(const View& view1, const View& view2);
+		VerticalStack(const View& view1, const View& view2, const View& view3);
+		VerticalStack(const View& view1, const View& view2, const View& view3, const View& view4);
+		VerticalStack(const View& view1, const View& view2, const View& view3, const View& view4, const View& view5);
+		VerticalStack(const View& view1, const View& view2, const View& view3, const View& view4, const View& view5, const View& view6);
+		VerticalStack(const View& view1, const View& view2, const View& view3, const View& view4, const View& view5, const View& view6, const View& view7);
+		VerticalStack(const View& view1, const View& view2, const View& view3, const View& view4, const View& view5, const View& view6, const View& view7, const View& view8);
 
 		virtual ~VerticalStack() = default;
 

@@ -32,8 +32,6 @@ extern NSString* const ZMActionAttributeName;
 
 - (NSUInteger)charIndexWithPoint:(NSPoint)point textContainer:(NSTextContainer *)textContainer;
 
-- (nullable NSImage *)asImage;
-
 /// Returns new string where all new-line style characters (e.g., CRLF, paragraph separator, etc.) are replaced
 /// with the given character replacement.
 ///
@@ -42,17 +40,6 @@ extern NSString* const ZMActionAttributeName;
 /// - Returns: A new attributed string with the newline characters replaced.
 - (NSAttributedString *)stringByReplacingNewlinesWithCharacter:(unichar)replacement;
 - (NSAttributedString *)stringByReplacingNewlinesWithString:(NSString *)replacement;
-
-/**
- Returns a new string where all new-line style characters (e.g. CRLF, paragraph separator, etc.) are replaced with the new line character
- */
-- (NSAttributedString*)stringBySimplifyingNewlines;
-
-/**
- Writes this string to the given pasteboard item for all the specified types.
- @return True if writing succeeded for all types, false if writing for any type failed
- */
-- (BOOL)writeToPasteboardItem:(NSPasteboardItem*)item forTypes:(NSArray<NSPasteboardType>*)types;
 
 - (CGFloat)getParagraphTailIndentInLocatioin:(NSInteger)location;
 
@@ -80,7 +67,6 @@ extern NSString* const ZMActionAttributeName;
                       numberOfLineFragments:(NSUInteger * _Nullable)outNumberOfLineFragments
                               textContainer:(NSTextContainer *)textContainer API_AVAILABLE(macos(10.11));
 
-- (NSAttributedString *)zm_attributedStringByAppendingString:(NSString *)string;
 
 - (BOOL)isEmptyOrSpacesOnly;
 

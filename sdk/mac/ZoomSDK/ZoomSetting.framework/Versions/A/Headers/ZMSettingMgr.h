@@ -34,8 +34,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)startUp;
 
-- (void)onDemandComponentsDidDownload:(NSString*)workPath;
-
 - (BOOL)reloadTabs;//Only reload if the window is visible
 - (void)show;//If the window is visible, only showWindow: is called, else the general page is showed
 - (void)showWithTabID:(ZMSettingTabID)tabID NS_SWIFT_NAME(show(tabID:));

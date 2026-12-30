@@ -32,22 +32,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ZMVirtualEffectsMgr (Avatar)
 
-- (void)run3DAvatar;
-
-@end
-
-
-@interface ZMVirtualEffectsMgr (VideoFilter)
-
-- (void)runMakeup:(NSView *)view;
-
-@end
-
-
-@interface ZMVirtualEffectsMgr (StudioEffects)
-
-- (void)runStudioEffects:(NSView *)view;
-
 @end
 
 

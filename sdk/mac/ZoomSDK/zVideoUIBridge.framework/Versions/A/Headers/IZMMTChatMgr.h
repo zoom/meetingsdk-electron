@@ -59,18 +59,16 @@ typedef NS_ENUM(NSUInteger, ZMMTChatShortcutType) {
 @property (nonatomic, readonly) NSString *chatTitle;
 @property (nonatomic, readonly) NSUInteger unread;
 @property (nonatomic, readonly) BOOL isChatOpening;
-@property (nonatomic, readonly) BOOL isChatShowing;
+@property (nonatomic, readonly) BOOL isChatOpened;
+@property (nonatomic, readonly) BOOL isChatVisible;
 @property (nonatomic, readonly) BOOL isChatPopout;
 @property (nonatomic, readonly) BOOL isChatRespondable; //for cmd -/+ shortcuts
-@property (nonatomic, readonly) BOOL isChatReady;
 
 - (void)closeChat;
 - (void)openChat;
 - (void)openChatAgain; // close + open
 - (void)openChatWithUser:(nullable ZMUser*)zmUser;
 - (void)openChatWithGroup:(int)type;
-- (void)openChatFromPreview;
-- (NSView *)chatPreviewView;
 
 - (void)jump2Message:(NSString*)messageID;
 - (BOOL)sendMessage:(NSString*)message msgType:(int)msgType userID:(uint32_t)userID;
@@ -80,11 +78,6 @@ typedef NS_ENUM(NSUInteger, ZMMTChatShortcutType) {
 - (void)markSessionCreated:(NSString*)sessionID;
 - (void)markSessionRemoved:(NSString*)sessionID;
 - (void)makeInputViewFirstResponder;
-
-/// Meeting-process query for the chat "selected emoji" restriction.
-/// Uses the in-process meeting messenger. Do not call
-/// `ZMShareMessageProtocol` from the meeting process (cross-process).
-- (BOOL)isEnableSelectedChatEmojiWithSessionId:(NSString *)sessionId;
 
 // Run a meeting-chat shortcut; returns NO when meeting chat is not respondable so the caller can fall back.
 - (BOOL)runChatShortcut:(ZMMTChatShortcutType)type;

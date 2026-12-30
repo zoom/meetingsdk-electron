@@ -21,6 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL alertAsSheet;
 @property (nonatomic, assign) BOOL responseESC;
 @property (nonatomic, assign) BOOL ignoreKey;
+@property (nonatomic, assign) BOOL ignoreWindowMenu;
 
 - (instancetype)initWithContentRect:(NSRect)rect;
 - (instancetype)initWithContentRect:(NSRect)rect radius:(ZMWindowRadius)radius;

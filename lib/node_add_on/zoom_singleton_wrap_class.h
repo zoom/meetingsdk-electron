@@ -136,6 +136,8 @@ public:
 	v8::Persistent<v8::Function> onSharingStatus;
 	v8::Persistent<v8::Function> onFailedToStartShare;
 	v8::Persistent<v8::Function> onOptimizingShareForVideoClipStatusChanged;
+	v8::Persistent<v8::Function> onAudioSharingStatusChanged;
+	v8::Persistent<v8::Function> onFailedToShareAudio;
 	v8::Persistent<v8::Function> onVideoSharingQualityChanged;
 
 	//meeting_annotation_controller_cb
@@ -380,6 +382,8 @@ public:
 		onSharingStatus.Reset();
 		onFailedToStartShare.Reset();
 		onOptimizingShareForVideoClipStatusChanged.Reset();
+		onAudioSharingStatusChanged.Reset();
+		onFailedToShareAudio.Reset();
 		onVideoSharingQualityChanged.Reset();
 
 		onSupportAnnotationStatus.Reset();

@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <stdint.h>
 #import <zVideoUIBridge/ZMUIConstants.h>
 #import <zVideoUIBridge/ZMBaseHelper.h>
 #import <zm_conf_universal_ui/zm_conf_universal_ui_api.h>
@@ -32,7 +33,6 @@
 #import <zm_conf_universal_ui/zm_conf_uui_meeting_info_interface.h>
 #import <zm_conf_universal_ui/zm_conf_uui_chat_interface.h>
 #import <zm_conf_universal_ui/zm_conf_uui_toolbar_interface.h>
-#import <zm_conf_universal_ui/zm_conf_uui_dyn_layout_algo_interface.h>
 #import <zm_conf_universal_ui/zm_conf_uui_best_layout_api.h>
 #import <zm_conf_universal_ui/zm_conf_uui_aic_interface.h>
 #import <zm_conf_universal_ui/zm_conf_uui_notes_interface.h>
@@ -54,6 +54,8 @@ using namespace CmmChat;
 @interface ZMConfHelper : ZMBaseHelper
 
 + (ICmmConfMgrAPI*)getConfApi;
++ (ICmmConfInst*)getCurrentMainConfInst;
++ (ICmmConfInst*)getMainConfInstWithConfInstId:(uint32_t)confInstId;
 + (ICmmConfContext*)getConfContext;
 + (ICmmConfStatus*)getConfStatusObject;
 + (BOOL)isParticipantListHoverProfileCardEnabled;
@@ -108,6 +110,7 @@ using namespace CmmChat;
 - (CmmUInt32)getConfInstId;
 - (ICmmVideoAPI*)getConfInstVideoApi;
 - (ICmmAudioAPI*)getConfInstAudioApi;
+- (ISBPTAppAPI*)getConfInstPtAppAPI;
 
 - (ICmmShareMgr *)getConfInstShareMgr;
 - (ICmmASShareMgr *)getConfInstASShareMgr;
@@ -163,7 +166,7 @@ using namespace CmmChat;
 #pragma mark - Transcript
 + (ZUUI::ITranscriptUniversalUi*)getTranscriptUniversalUI;
 #pragma mark - AI Interpretation
-+ (ZUUI::IAiInterpretationUi*)getAiInterpretationUniversalUI;
++ (ZUUI::IUuiVoiceTranslationApi*)getVoiceTranslationApi;
 #pragma mark - Share
 + (ZUUI::IShareUniversalUi*)getShareUniversalUI;
 #pragma mark - RaiseHand
@@ -181,6 +184,7 @@ using namespace CmmChat;
 + (ZUUI::IUuiConfUserActionLogic *)getPlistUserActionLogic;
 + (ZUUI::IUuiConfUserActionLogic *)getPlistActionLogicWithType:(UuiPlistItemType)type;
 + (ZUUI::PLIST::IUuiPlistItemLogic *)getPlistJoinedItemLogic;
++ (ZUUI::PLIST::IUuiPlistItemLogic *)getPlistAttendeeItemLogic;
 #pragma mark - OnlineBusiness
 + (ZUUI::IOnlineBusinessUniversalUi *)getOnlineBusinessUniversalUi;
 + (ZUUI::IWebinarFreetrialUniversalUi *)getWebinarFreetrialUniversalUi;
@@ -216,6 +220,7 @@ using namespace CmmChat;
 #pragma mark - Toolbar
 + (ZUUI::IToolbarUniversalUi *)getToolbarUUI;
 + (ZUUI::IMainToolbarLogic *)getMainToolbarLogic;
++ (ZUUI::IPresentToolbarLogic *)getPresentToolbarLogic;
 #pragma mark - Watermark
 + (ZUUI::IWatermarkUniversalUi *)getWatermarkUUI;
 #pragma mark - leaveMeeting
@@ -226,9 +231,9 @@ using namespace CmmChat;
 #pragma mark - AiFeature / Deepfake
 + (ZUUI::IUuiAiFeatureApi *)getAiFeatureApi;
 + (ZUUI::IUuiDeepfakeApi *)getDeepfakeApi;
-// YES when avatars / video filters / studio effects should be disabled,
+// YES when video filters / studio effects should be disabled,
 // i.e. deepfake gateway is running AND the disclaimer has been agreed.
-// Drives item-level `showDisable` for Avatar / VideoFilter / StudioEffect / ColorItem.
+// Drives item-level `showDisable` for VideoFilter / StudioEffect / ColorItem.
 - (BOOL)isDeepfakeEffectsDisabled;
 #pragma mark - Disclaimer
 + (ZUUI::IUuiDisclaimerApi *)getDisclaimerApi;

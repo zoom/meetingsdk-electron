@@ -1,7 +1,7 @@
 /**
  * @file view.h
  * @brief Base View class for all zUI components
- * 
+ *
  * The View class is the fundamental base class for all UI components
  * in the zUI framework. It provides common functionality for layout,
  * styling, and interaction.
@@ -28,13 +28,12 @@
 
 namespace zui
 {
-	class ViewNode;
-	class ModifierBundle;
-
+    class ViewNode;
   class Menu;
   class MenuDivider;
   class MenuItem;
   class MenuSection;
+  class MenuArg;
 
   template <typename T>
   using IsMenuArg = std::disjunction<
@@ -75,202 +74,224 @@ namespace zui
       kAuto,
       kHoverFirst,
     };
-	/**
-	 * @class View
-	 * @ingroup view_fundamentals
-	 * @brief Base class for all zUI view components
-	 * 
-	 * The View class is the fundamental base class for all UI components in the zUI framework.
-	 * It provides a comprehensive set of modifier methods for layout, styling, and behavior 
-	 * configuration that are inherited by all view components.
-	 * 
-	 * Key Responsibilities:
-	 * - Component Foundation: Serves as the base for all zUI components
-	 * - Layout Management: Provides size, padding, alignment, and other layout modifiers
-	 * - Styling Support: Offers background, border, accessibility, and visual styling
-	 * - Event Handling: Enables interaction through onClick, onHover, and other events
-	 * - Custom Views: Acts as the base class for user-defined custom view components
-	 * 
-	 * Virtual Methods for Custom Views:
-	 * When creating custom views, you must implement these virtual methods:
-	 * - Build(): Returns the view hierarchy that represents your custom component
-	 * - Clone(): Creates a copy of your view for the framework's reconciliation system
-	 * 
-	 * Common Modifier Methods:
-	 * All views inherit layout and styling modifier methods:
-	 * - Size Control: width(), height(), size(), minWidth(), maxHeight(), etc.
-	 * - Layout: padding(), alignment(), justifyContent(), wrap()
-	 * - Styling: background(), borderColor(), borderWidth(), cornerRadius()
-	 * - Interaction: onClick(), onHover(), enabled(), focusable()
-	 * - Accessibility: accessibilityLabel(), accessibilityHint(), accessibilityRole()
-	 * 
-	 * Usage Note:
-	 * View is an abstract base class - you don't instantiate it directly. Instead, you either:
-	 * 1. Use concrete view components (Text, BasicButton, VerticalStack, etc.)
-	 * 2. Create custom views by inheriting from View and implementing the required virtual methods
-	 */
-	class ZUI_API View
-	{
-	public:
-		/// @todo better place this in class View
-		enum class Type
-		{
-			Undefined,
-			BasicButton,
-			IconButton,
-			HorizontalStack,
-			VerticalStack,
-			ScrollView,
-			Spacer,
-			SelectiveCard,
-			RadioButton,
-			RadioButtonGroup,
-			Checkbox,
-			CheckboxGroup,
-			Dropdown,
-			MultiSelectDropdown,
-			Text,
-			Image,
-			Link,
-			Popover,
-			PopoverButton,
-			Accordion,
-			Avatar,
-			Toggle,
-			Independent,
-			Notifier,
-			Badge,
-			Slider,
-			InputField,
-			LoadingIndicator,
-			Divider,
-			Progress,
-			BlockProgress,
-			SplitButton,
-			Conditional,
-			MultiConditional,
-			Loop,
-			Custom,
-			External,
-			Toast,
-			List,
-			Cell,
-			TabView,
-			Tab,
-			TabBar,
-			Tag,
-			Icon,
-			DropdownButton,
-			Banner,
-			Caption,
+    /**
+     * @class View
+     * @ingroup view_fundamentals
+     * @brief Base class for all zUI view components
+     *
+     * The View class is the fundamental base class for all UI components in the zUI framework.
+     * It provides a comprehensive set of modifier methods for layout, styling, and behavior
+     * configuration that are inherited by all view components.
+     *
+     * Key Responsibilities:
+     * - Component Foundation: Serves as the base for all zUI components
+     * - Layout Management: Provides size, padding, alignment, and other layout modifiers
+     * - Styling Support: Offers background, border, accessibility, and visual styling
+     * - Event Handling: Enables interaction through onClick, onHover, and other events
+     * - Custom Views: Acts as the base class for user-defined custom view components
+     *
+     * Virtual Methods for Custom Views:
+     * When creating custom views, you must implement these virtual methods:
+     * - Build(): Returns the view hierarchy that represents your custom component
+     * - Clone(): Creates a copy of your view for the framework's reconciliation system
+     *
+     * Common Modifier Methods:
+     * All views inherit layout and styling modifier methods:
+     * - Size Control: width(), height(), size(), minWidth(), maxHeight(), etc.
+     * - Layout: padding(), alignment(), justifyContent(), wrap()
+     * - Styling: background(), borderColor(), borderWidth(), cornerRadius()
+     * - Interaction: onClick(), onHover(), enabled(), focusable()
+     * - Accessibility: accessibilityLabel(), accessibilityHint(), accessibilityRole()
+     *
+     * Usage Note:
+     * View is an abstract base class - you don't instantiate it directly. Instead, you either:
+     * 1. Use concrete view components (Text, BasicButton, VerticalStack, etc.)
+     * 2. Create custom views by inheriting from View and implementing the required virtual methods
+     */
+    class ZUI_API View
+    {
+    public:
+        /// @todo better place this in class View
+        enum class Type
+        {
+            Undefined,
+            BasicButton,
+            IconButton,
+            HorizontalStack,
+            VerticalStack,
+            ScrollView,
+            Spacer,
+            SelectiveCard,
+            RadioButton,
+            RadioButtonGroup,
+            Checkbox,
+            CheckboxGroup,
+            Dropdown,
+            MultiSelectDropdown,
+            Text,
+            Image,
+            Link,
+            Popover,
+            PopoverButton,
+            Accordion,
+            Avatar,
+            Toggle,
+            Independent,
+            Notifier,
+            Badge,
+            Slider,
+            InputField,
+            LoadingIndicator,
+            Divider,
+            Progress,
+            BlockProgress,
+            SplitButton,
+            Conditional,
+            MultiConditional,
+            Loop,
+            Custom,
+            External,
+            Toast,
+            List,
+            Cell,
+            TabView,
+            Tab,
+            TabBar,
+            Tag,
+            Icon,
+            DropdownButton,
+            Banner,
+            Caption,
       MenuItem,
       MenuDivider,
       MenuSection,
       Menu,
-			ThemeModeSelector,
+            ThemeModeSelector,
       AvatarGroup,
-			FileUploader,
-			Grid,
-			GridRow,
-			LayeredStack,
-			InteractiveContainer,
-		Pressable,
-		VideoPlayer,
-		AnimatedImage
+            FileUploader,
+            Grid,
+            GridRow,
+            LayeredStack,
+            InteractiveContainer,
+        Pressable,
+        VideoPlayer,
+        AnimatedImage,
+        ZoomkitText,
+        ZoomkitTextSpan,
+        ZoomkitTextLink,
+        ZoomkitIcon,
+        ZoomkitImage,
+        ZoomkitPath,
+    ZoomkitButton, ZoomkitButtonGroup, ZoomkitInlineButton, ZoomkitLinkButton,
+    ZoomkitKbd, ZoomkitKbdGroup, ZoomkitTooltip, ZoomkitBadge, ZoomkitNotifier, ZoomkitOverlayBadge,
+    ZoomkitBanner, ZoomkitFieldContent, ZoomkitFieldCounter, ZoomkitFieldDescription, ZoomkitFieldError, ZoomkitFieldLabel, ZoomkitProgress, ZoomkitSkeleton, ZoomkitSnackbar, ZoomkitSwitch,
+    ZoomkitRadioButton, ZoomkitToggleButton, ZoomkitToolbar, ZoomkitCheckbox,
+    ZoomkitTextInput, ZoomkitSecureInput, ZoomkitInputBox,
+    ZoomkitDivider, ZoomkitLoadingIndicator, ZoomkitNumberInput, ZoomkitTag, ZoomkitTagGroup,
+    ZoomkitSelectableChip, ZoomkitRemovableChip, ZoomkitChipGroup, ZoomkitSlider, ZoomkitRangeSlider,
+    ZoomkitLink, ZoomkitPinInput, ZoomkitCard, ZoomkitEmptyState, ZoomkitSearchInput,
+    ZoomkitSelect, ZoomkitMenuRadioButton, ZoomkitMenuItem,
+    ZoomkitInputSelect,
+    ZoomkitHorizontalStack,
+    ZoomkitVerticalStack
 	};
 
-		/// @todo delete this constructor
-		View(std::shared_ptr<ViewNode> viewNode);
+        /// @todo delete this constructor
+        View(std::shared_ptr<ViewNode> viewNode);
         
     View(View::Type viewType, std::function<std::shared_ptr<ViewNode>()> builder);
 
-		/// @brief Virtual destructor of the View class.
-		virtual ~View();
+        /// @brief Virtual destructor of the View class.
+        virtual ~View();
 
-		std::shared_ptr<ViewNode> GetViewNode();
+        std::shared_ptr<ViewNode> GetViewNode();
+    // Lazily builds the node as well. This overload is needed by APIs such as
+    // std::initializer_list, whose elements are const even when they are only
+    // being inspected to assemble a view tree.
+    std::shared_ptr<ViewNode> GetViewNode() const;
     std::shared_ptr<ViewNode> GetConstViewNode() const;
     View::Type GetViewType() const { return _type; }
     
-		virtual std::shared_ptr<View> Clone() const { return nullptr; }
+        virtual std::shared_ptr<View> Clone() const { return nullptr; }
 
-		/// @addtogroup modifier_layout
+        /// @addtogroup modifier_layout
     /// @{
     /// @name Size Modifiers
-		/// @{
-		
-		/**
-		 * @brief Sets the minimum size constraints for the view
-		 * @param minWidth Minimum width in pixels
-		 * @param minHeight Minimum height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& minSize(float minWidth, float minHeight);
-		/**
-		 * @brief Sets the minimum width constraint for the view
-		 * @param minWidth Minimum width in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& minWidth(float minWidth);
-		/**
-		 * @brief Sets the minimum height constraint for the view
-		 * @param minHeight Minimum height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& minHeight(float minHeight);
+        /// @{
+        
+        /**
+         * @brief Sets the minimum size constraints for the view
+         * @param minWidth Minimum width in pixels
+         * @param minHeight Minimum height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& minSize(float minWidth, float minHeight);
+        /**
+         * @brief Sets the minimum width constraint for the view
+         * @param minWidth Minimum width in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& minWidth(float minWidth);
+        /**
+         * @brief Sets the minimum height constraint for the view
+         * @param minHeight Minimum height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& minHeight(float minHeight);
 
-		/**
-		 * @brief Sets the maximum size constraints for the view
-		 * @param maxWidth Maximum width in pixels
-		 * @param maxHeight Maximum height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& maxSize(float maxWidth, float maxHeight);
-		/**
-		 * @brief Sets the maximum width constraint for the view
-		 * @param maxWidth Maximum width in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& maxWidth(float maxWidth);
-		/**
-		 * @brief Sets the maximum height constraint for the view
-		 * @param maxHeight Maximum height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& maxHeight(float maxHeight);
+        /**
+         * @brief Sets the maximum size constraints for the view
+         * @param maxWidth Maximum width in pixels
+         * @param maxHeight Maximum height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& maxSize(float maxWidth, float maxHeight);
+        /**
+         * @brief Sets the maximum width constraint for the view
+         * @param maxWidth Maximum width in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& maxWidth(float maxWidth);
+        /**
+         * @brief Sets the maximum height constraint for the view
+         * @param maxHeight Maximum height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& maxHeight(float maxHeight);
 
-		/**
-		 * @brief Sets the exact size of the view
-		 * @param width Width in pixels
-		 * @param height Height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& size(float width, float height);
-		/**
-		 * @brief Sets the exact width of the view
-		 * @param width Width in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& width(float width);
-		/**
-		 * @brief Sets the exact height of the view
-		 * @param height Height in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& height(float height);
+        /**
+         * @brief Sets the exact size of the view
+         * @param width Width in pixels
+         * @param height Height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& size(float width, float height);
+        /**
+         * @brief Sets the exact width of the view
+         * @param width Width in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& width(float width);
+        /**
+         * @brief Sets the exact height of the view
+         * @param height Height in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& height(float height);
 
     // [0, 1.f]
-		/**
-		 * @brief Sets the width as a percentage of the parent's width
-		 * @param percent Percentage value between 0.0 and 1.0
-		 * @return Reference to this view for method chaining
-		 */
-		View& percentWidth(float percent);
-		/**
-		 * @brief Sets the height as a percentage of the parent's height
-		 * @param percent Percentage value between 0.0 and 1.0
-		 * @return Reference to this view for method chaining
-		 */
-		View& percentHeight(float percent);
+        /**
+         * @brief Sets the width as a percentage of the parent's width
+         * @param percent Percentage value between 0.0 and 1.0
+         * @return Reference to this view for method chaining
+         */
+        View& percentWidth(float percent);
+        /**
+         * @brief Sets the height as a percentage of the parent's height
+         * @param percent Percentage value between 0.0 and 1.0
+         * @return Reference to this view for method chaining
+         */
+        View& percentHeight(float percent);
     /**
      * @brief Sets the minimum width as a percentage of the parent's width
      * @param percent Percentage value between 0.0 and 1.0
@@ -337,216 +358,216 @@ namespace zui
      */
     View& layoutPriority(float priority);
 
-		/// @}
+        /// @}
     /// @}
-		
-		/// @addtogroup modifier_layout
-		/// @{
-		/// @name Padding Modifiers
-		/// @{
+        
+        /// @addtogroup modifier_layout
+        /// @{
+        /// @name Padding Modifiers
+        /// @{
 
-		/**
-		 * @brief Sets padding using edge insets
-		 * @param insets Edge insets structure defining padding for all edges
-		 * @return Reference to this view for method chaining
-		 */
-		View& padding(const Layout::EdgeInsets& insets);
-		/**
-		 * @brief Sets padding for each edge individually
-		 * @param left Left padding in pixels
-		 * @param top Top padding in pixels
-		 * @param right Right padding in pixels
-		 * @param bottom Bottom padding in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& padding(float left, float top, float right, float bottom);
-		/**
-		 * @brief Sets padding for specific edges
-		 * @param edges Set of edges to apply padding to
-		 * @param length Padding amount in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& padding(const Layout::EdgeSet& edges, float length);
-		/**
-		 * @brief Sets uniform padding for all edges
-		 * @param length Padding amount in pixels for all edges
-		 * @return Reference to this view for method chaining
-		 */
-		View& padding(float length);
-		
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_layout
-		/// @{
-		/// @name Flex Layout Modifiers
-		/// @{
-		
-		/**
-		 * @brief Sets the alignment of child views within this container
-		 * @param alignment Alignment value (e.g., center, start, end)
-		 * @return Reference to this view for method chaining
-		 */
-		View& alignment(Layout::Alignment alignment);
-		/**
-		 * @brief Sets how child views are distributed along the main axis
-		 * @param justify Justification value (e.g., center, spaceBetween, spaceAround)
-		 * @return Reference to this view for method chaining
-		 */
-		View& justifyContent(Layout::JustifyContent justify);
+        /**
+         * @brief Sets padding using edge insets
+         * @param insets Edge insets structure defining padding for all edges
+         * @return Reference to this view for method chaining
+         */
+        View& padding(const Layout::EdgeInsets& insets);
+        /**
+         * @brief Sets padding for each edge individually
+         * @param left Left padding in pixels
+         * @param top Top padding in pixels
+         * @param right Right padding in pixels
+         * @param bottom Bottom padding in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& padding(float left, float top, float right, float bottom);
+        /**
+         * @brief Sets padding for specific edges
+         * @param edges Set of edges to apply padding to
+         * @param length Padding amount in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& padding(const Layout::EdgeSet& edges, float length);
+        /**
+         * @brief Sets uniform padding for all edges
+         * @param length Padding amount in pixels for all edges
+         * @return Reference to this view for method chaining
+         */
+        View& padding(float length);
+        
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_layout
+        /// @{
+        /// @name Flex Layout Modifiers
+        /// @{
+        
+        /**
+         * @brief Sets the alignment of child views within this container
+         * @param alignment Alignment value (e.g., center, start, end)
+         * @return Reference to this view for method chaining
+         */
+        View& alignment(Layout::Alignment alignment);
+        /**
+         * @brief Sets how child views are distributed along the main axis
+         * @param justify Justification value (e.g., center, spaceBetween, spaceAround)
+         * @return Reference to this view for method chaining
+         */
+        View& justifyContent(Layout::JustifyContent justify);
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_layout
-		/// @{
-		/// @name LayeredStack Offset Modifiers
-		/// @{
-		
-		/**
-		 * @brief Sets the offset position (translation) for this view
-		 * @param x Horizontal offset in pixels (positive = right, negative = left)
-		 * @param y Vertical offset in pixels (positive = down, negative = up)
-		 * @return Reference to this view for method chaining
-		 * @note Offset applies translation after layout calculation without affecting sibling positions
-		 */
-		View& offset(float x, float y);
-		
-		/**
-		 * @brief Sets the offset position (translation) for this view using a Position struct
-		 * @param position Position containing x and y offset values
-		 * @return Reference to this view for method chaining
-		 * @note Offset applies translation after layout calculation without affecting sibling positions
-		 */
-		View& offset(const Layout::Position& position);
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_layout
+        /// @{
+        /// @name LayeredStack Offset Modifiers
+        /// @{
+        
+        /**
+         * @brief Sets the offset position (translation) for this view
+         * @param x Horizontal offset in pixels (positive = right, negative = left)
+         * @param y Vertical offset in pixels (positive = down, negative = up)
+         * @return Reference to this view for method chaining
+         * @note Offset applies translation after layout calculation without affecting sibling positions
+         */
+        View& offset(float x, float y);
+        
+        /**
+         * @brief Sets the offset position (translation) for this view using a Position struct
+         * @param position Position containing x and y offset values
+         * @return Reference to this view for method chaining
+         * @note Offset applies translation after layout calculation without affecting sibling positions
+         */
+        View& offset(const Layout::Position& position);
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_visual
-		/// @{
-		/// @name Background Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_visual
+        /// @{
+        /// @name Background Modifiers
+        /// @{
 
-		/**
-		 * @brief Sets the background color with data binding support
-		 * @param color Bindable color value (hex string or color name)
-		 * @return Reference to this view for method chaining
-		 */
-		View& background(const Bind<std::string>& color);
-		/**
-		 * @brief Sets the background color
-		 * @param color Color value (hex string or color name)
-		 * @return Reference to this view for method chaining
-		 */
-		View& background(const char* color);
-		
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_visual
-		/// @{
-		/// @name Border Modifiers
-		/// @{
+        /**
+         * @brief Sets the background color with data binding support
+         * @param color Bindable color value (hex string or color name)
+         * @return Reference to this view for method chaining
+         */
+        View& background(const Bind<std::string>& color);
+        /**
+         * @brief Sets the background color
+         * @param color Color value (hex string or color name)
+         * @return Reference to this view for method chaining
+         */
+        View& background(const char* color);
+        
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_visual
+        /// @{
+        /// @name Border Modifiers
+        /// @{
 
-		/**
-		 * @brief Sets the border color with data binding support
-		 * @param color Bindable color value (hex string or color name)
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderColor(const Bind<std::string>& color);
-		/**
-		 * @brief Sets the border color
-		 * @param color Color value (hex string or color name)
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderColor(const char* color);
-		/**
-		 * @brief Sets the border gradient colors (4 colors for 4 corners)
-		 * @param colors A vector of 4 color strings (hex or color name), mapped to top-left, top-right, bottom-right, bottom-left
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderGradientColors(const std::vector<std::string>& colors);
-		/**
-		 * @brief Sets the corner radius for rounded borders
-		 * @param radius Bindable radius value in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderRadius(const Bind<float>& radius);
-		/**
-		 * @brief Sets the border width
-		 * @param size Bindable border width in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderSize(const Bind<float>& size);
-		/**
-		 * @brief Sets different border widths for horizontal and vertical edges
-		 * @param xWidth Bindable horizontal border width in pixels
-		 * @param yWidth Bindable vertical border width in pixels
-		 * @return Reference to this view for method chaining
-		 */
-		View& borderSize(const Bind<float>& xWidth, const Bind<float>& yWidth);
+        /**
+         * @brief Sets the border color with data binding support
+         * @param color Bindable color value (hex string or color name)
+         * @return Reference to this view for method chaining
+         */
+        View& borderColor(const Bind<std::string>& color);
+        /**
+         * @brief Sets the border color
+         * @param color Color value (hex string or color name)
+         * @return Reference to this view for method chaining
+         */
+        View& borderColor(const char* color);
+        /**
+         * @brief Sets the border gradient colors (4 colors for 4 corners)
+         * @param colors A vector of 4 color strings (hex or color name), mapped to top-left, top-right, bottom-right, bottom-left
+         * @return Reference to this view for method chaining
+         */
+        View& borderGradientColors(const std::vector<std::string>& colors);
+        /**
+         * @brief Sets the corner radius for rounded borders
+         * @param radius Bindable radius value in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& borderRadius(const Bind<float>& radius);
+        /**
+         * @brief Sets the border width
+         * @param size Bindable border width in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& borderSize(const Bind<float>& size);
+        /**
+         * @brief Sets different border widths for horizontal and vertical edges
+         * @param xWidth Bindable horizontal border width in pixels
+         * @param yWidth Bindable vertical border width in pixels
+         * @return Reference to this view for method chaining
+         */
+        View& borderSize(const Bind<float>& xWidth, const Bind<float>& yWidth);
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_visual
-		/// @{
-		/// @name Visibility Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_visual
+        /// @{
+        /// @name Visibility Modifiers
+        /// @{
 
-		/**
-		 * @brief Controls view visibility (hidden but takes up space)
-		 * @param hidden Bindable boolean - true to hide, false to show
-		 * @return Reference to this view for method chaining
-		 */
-		View& hidden(const Bind<bool>& hidden);
-		/**
-		 * @brief Controls view visibility (removed from layout when hidden)
-		 * @param visible Bindable boolean - true to show, false to hide
-		 * @return Reference to this view for method chaining
-		 */
-		View& visible(const Bind<bool>& visible);
+        /**
+         * @brief Controls view visibility (hidden but takes up space)
+         * @param hidden Bindable boolean - true to hide, false to show
+         * @return Reference to this view for method chaining
+         */
+        View& hidden(const Bind<bool>& hidden);
+        /**
+         * @brief Controls view visibility (removed from layout when hidden)
+         * @param visible Bindable boolean - true to show, false to hide
+         * @return Reference to this view for method chaining
+         */
+        View& visible(const Bind<bool>& visible);
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_event_handling
-		/// @{
-		/// @name Interactivity Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_event_handling
+        /// @{
+        /// @name Interactivity Modifiers
+        /// @{
 
-		/**
-		 * @brief Enables or disables user interaction with the view
-		 * @param enabled Bindable boolean - true to enable, false to disable
-		 * @return Reference to this view for method chaining
-		 */
-		View& enabled(const Bind<bool>& enabled);
-		/**
-		 * @brief Forces the view to be enabled regardless of parent state
-		 * @return Reference to this view for method chaining
-		 */
+        /**
+         * @brief Enables or disables user interaction with the view
+         * @param enabled Bindable boolean - true to enable, false to disable
+         * @return Reference to this view for method chaining
+         */
+        View& enabled(const Bind<bool>& enabled);
+        /**
+         * @brief Forces the view to be enabled regardless of parent state
+         * @return Reference to this view for method chaining
+         */
         View& forceEnabled();
-		/**
-		 * @brief Forces the view to be focusable for accessibility and focus traversal
-		 * @return Reference to this view for method chaining
-		 */
-		View& forceFocusable();
-		/**
-		 * @brief Controls keyboard focus state of the view
-		 * @param focused Bindable boolean - true to focus, false to unfocus
-		 * @return Reference to this view for method chaining
-		 */
-		View& focused(const Bind<bool>& focused);
+        /**
+         * @brief Forces the view to be focusable for accessibility and focus traversal
+         * @return Reference to this view for method chaining
+         */
+        View& forceFocusable();
+        /**
+         * @brief Controls keyboard focus state of the view
+         * @param focused Bindable boolean - true to focus, false to unfocus
+         * @return Reference to this view for method chaining
+         */
+        View& focused(const Bind<bool>& focused);
     
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_event_handling
-		/// @{
-		/// @name Input Event Modifiers
-		/// @{
-		
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_event_handling
+        /// @{
+        /// @name Input Event Modifiers
+        /// @{
+        
     /**
      * @brief Sets a callback for mouse hover events
      * @param callback Function called with true on hover enter, false on hover exit
@@ -560,47 +581,47 @@ namespace zui
          * @return Reference to this view for method chaining
          */
         View& onFocus(std::function<void(bool)> callback);
-		/**
-		 * @brief Sets a callback for click events
-		 * @param callback Function called when the view is clicked
-		 * @return Reference to this view for method chaining
-		 */
-		View& onClick(std::function<void()> callback);
-		/**
-		 * @brief Sets a callback for value change events
-		 * @param callback Function called when the view's value changes
-		 * @return Reference to this view for method chaining
-		 */
-		View& onChange(std::function<void()> callback);
-		
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_event_handling
-		/// @{
-		/// @name Lifecycle Event Modifiers
-		/// @{
-		
-		/**
-		 * @brief Sets a callback for when the view appears on screen
-		 * @param action Function called when the view becomes visible
-		 * @return Reference to this view for method chaining
-		 */
-		View& onAppear(const std::function<void()>& action);
-		/**
-		 * @brief Sets a callback for when the view disappears from screen
-		 * @param action Function called when the view is removed or hidden
-		 * @return Reference to this view for method chaining
-		 */
-		View& onDisappear(const std::function<void()>& action);
+        /**
+         * @brief Sets a callback for click events
+         * @param callback Function called when the view is clicked
+         * @return Reference to this view for method chaining
+         */
+        View& onClick(std::function<void()> callback);
+        /**
+         * @brief Sets a callback for value change events
+         * @param callback Function called when the view's value changes
+         * @return Reference to this view for method chaining
+         */
+        View& onChange(std::function<void()> callback);
+        
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_event_handling
+        /// @{
+        /// @name Lifecycle Event Modifiers
+        /// @{
+        
+        /**
+         * @brief Sets a callback for when the view appears on screen
+         * @param action Function called when the view becomes visible
+         * @return Reference to this view for method chaining
+         */
+        View& onAppear(const std::function<void()>& action);
+        /**
+         * @brief Sets a callback for when the view disappears from screen
+         * @param action Function called when the view is removed or hidden
+         * @return Reference to this view for method chaining
+         */
+        View& onDisappear(const std::function<void()>& action);
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_accessibility
-		/// @{
-		/// @name Accessibility Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_accessibility
+        /// @{
+        /// @name Accessibility Modifiers
+        /// @{
 
     // Accessibility
     /**
@@ -658,13 +679,13 @@ namespace zui
     */
     View& accessibilityCustomRole(AccessibilityRole roleValue) ;
 
-		/// @}
-		/// @}
-		
-		/// @addtogroup modifier_telemetry
-		/// @{
-		/// @name Telemetry Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @addtogroup modifier_telemetry
+        /// @{
+        /// @name Telemetry Modifiers
+        /// @{
 
     /**
      * @brief Sets the telemetry ID for the view_node (used by Inspector and telemetry reporting)
@@ -679,26 +700,18 @@ namespace zui
      */
     View& telemetryModule(TelemetryModule module);
 
-		/// @}
-		/// @}
-		
-		/// @name Auxiliary View Modifiers
-		/// @{
+        /// @}
+        /// @}
+        
+        /// @name Auxiliary View Modifiers
+        /// @{
     /**
      * @brief Attaches a menu to this view
      * @tparam Args Variadic template arguments for menu items
      * @param views Menu items to include in the menu
      * @return Reference to this view for method chaining
      */
-    template<typename... Args,
-      typename = typename std::enable_if<std::conjunction<IsMenuArg<Args>...>::value>::type>
-    View& menu(Args&&... views)
-    {
-      // use shared_ptr avoid build error
-      std::shared_ptr<Menu> view = std::make_shared<Menu>(std::forward<Args>(views)...);
-      AddMenu(*view, false);
-      return *this;
-    }
+    View& menu(std::initializer_list<MenuArg> views);
 
     /**
      * @brief Attaches a context menu to this view
@@ -706,23 +719,16 @@ namespace zui
      * @param views Menu items to include in the context menu
      * @return Reference to this view for method chaining
      */
-    template<typename... Args,
-      typename = typename std::enable_if<std::conjunction<IsMenuArg<Args>...>::value>::type>
-      View& contextMenu(Args&&... views)
-    {
-      std::shared_ptr<Menu> view = std::make_shared<Menu>(std::forward<Args>(views)...);
-      AddMenu(*view, false);
-      return *this;
-    }
+    View& contextMenu(std::initializer_list<MenuArg> views);
 
     /**
      * @brief Attaches a popup to this view (SwiftUI-style)
      * @param popupBuilder Function that builds and returns the popup content view
      * @return Reference to this view for method chaining
-     * 
+     *
      * When the view is clicked, the popupBuilder is called to create the popup content.
      * The popup closes automatically when clicking outside or selecting an item.
-     * 
+     *
      * Example:
      * @code
      * IconButton("more_icon")
@@ -740,10 +746,10 @@ namespace zui
      * @brief Attaches a popup with context for manual close control
      * @param popupBuilder Function that receives PopupContext and returns the popup view
      * @return Reference to this view for method chaining
-     * 
+     *
      * Use this overload when you need manual control over when the popup closes.
      * Call ctx.close() to close the popup programmatically.
-     * 
+     *
      * Example:
      * @code
      * Button("Show Options")
@@ -762,7 +768,7 @@ namespace zui
      * @brief Sets the close policy for the popup
      * @param policy How the popup should close
      * @return Reference to this view for method chaining
-     * 
+     *
      * Policies:
      * - CloseOnSelect (default): Closes when clicking any item
      * - CloseOnOutsideClick: Only closes when clicking outside (for multi-select)
@@ -770,51 +776,51 @@ namespace zui
      */
     View& popupClosePolicy(PopupClosePolicy policy);
 
-		/// @}
-		
-		/// @name Other Modifiers
-		/// @{
-		
-		/**
-		 * @brief Sets a unique identifier for the view
-		 * @param viewId Unique identifier string
-		 * @return Reference to this view for method chaining
-		 */
-		View& id(const std::string& viewId);
-		/**
-		 * @brief Sets an observer for the view's control id
-		 * @param observer Bindable string for the value
-		 * @return Reference to this view for method chaining
-		 */
+        /// @}
+        
+        /// @name Other Modifiers
+        /// @{
+        
+        /**
+         * @brief Sets a unique identifier for the view
+         * @param viewId Unique identifier string
+         * @return Reference to this view for method chaining
+         */
+        View& id(const std::string& viewId);
+        /**
+         * @brief Sets an observer for the view's control id
+         * @param observer Bindable string for the value
+         * @return Reference to this view for method chaining
+         */
     View& idObserver(const Bind<std::string>& observer);
-		/**
-		 * @brief Sets a test identifier for UI automation
-		 * @param id Test identifier string. On Linux this is applied as QQuickItem
-		 *        dynamic property "spixId" for Spix/AI tests.
-		 * @return Reference to this view for method chaining
-		 */
-		View& testId(const std::string& id);
-		/**
-		 * @brief Sets a custom attribute on the view
-		 * @param attribute Attribute string
-		 * @return Reference to this view for method chaining
-		 */
-		View& attribute(const std::string& attribute);
-		/**
-		 * @brief Sets an environment value for this view and its children
-		 * @param key Environment key
-		 * @param val Environment value
-		 * @return Reference to this view for method chaining
-		 */
-		View& environment(const std::string& key, const EnvironmentValue& val);
-		
-		/**
-		 * @brief Sets this view as LoopList container's item
-		 * @return Reference to this view for method chaining
-		 */
+        /**
+         * @brief Sets a test identifier for UI automation
+         * @param id Test identifier string. On Linux this is applied as QQuickItem
+         *        dynamic property "spixId" for Spix/AI tests.
+         * @return Reference to this view for method chaining
+         */
+        View& testId(const std::string& id);
+        /**
+         * @brief Sets a custom attribute on the view
+         * @param attribute Attribute string
+         * @return Reference to this view for method chaining
+         */
+        View& attribute(const std::string& attribute);
+        /**
+         * @brief Sets an environment value for this view and its children
+         * @param key Environment key
+         * @param val Environment value
+         * @return Reference to this view for method chaining
+         */
+        View& environment(const std::string& key, const EnvironmentValue& val);
+        
+        /**
+         * @brief Sets this view as LoopList container's item
+         * @return Reference to this view for method chaining
+         */
     View& loopListItem();
 
-		/**
+        /**
      * @brief Sets the dark mode state with data binding support
      * @param darkMode Bindable boolean - true for dark mode, false for light mode
      * @return Reference to this view for method chaining
@@ -824,9 +830,9 @@ namespace zui
     View& gridVerticalAlignment(Layout::Alignment alignment);
     View& gridHorizontalAlignment(Layout::Alignment alignment);
     View& gridColumnSpan(unsigned int span);
-		
-		/// @}
-		/// @}
+        
+        /// @}
+        /// @}
         
         /**
          * @brief Sets the text content of the tooltip, the keyboard input character for the shortcut and multiple keyboard modifier keys for the shortcut
@@ -952,20 +958,20 @@ namespace zui
          * @return Reference to this view for method chaining
          */
         View& onPopoverMouseExit(std::function<void()> callback);
-		
-		operator std::shared_ptr<ViewNode>() { return GetViewNode(); }
-		
-		virtual void SetHidden(bool hidden);
+        
+        operator std::shared_ptr<ViewNode>() { return GetViewNode(); }
+        
+        virtual void SetHidden(bool hidden);
 
   private:
     void AddMenu(Menu& menu, bool isContext);
         
         
     protected:
-		std::shared_ptr<ViewNode> _viewNode = nullptr;
+        mutable std::shared_ptr<ViewNode> _viewNode = nullptr;
         std::function<std::shared_ptr<ViewNode>()> _builder;
         View::Type _type;
-	};
+    };
 
     class ZUI_API CustomHelper
     {
@@ -974,52 +980,51 @@ namespace zui
         void FinalizeView(std::shared_ptr<ViewNode> viewNode, std::shared_ptr<View> view, std::function<std::shared_ptr<ViewNode>()> build);
     };
 
-    template<typename Derived>
-    class CustomView : public View, public CustomHelper {
+    // Keep the lifecycle builder out of the CRTP specialization. Each derived
+    // CustomView still supplies its typed clone, while all types share this
+    // non-template construction and finalization path.
+    class CustomViewBase : public View, public CustomHelper {
     public:
-        CustomView() : View(View::Type::Custom, GetCustomViewBuilder())
+        virtual std::shared_ptr<View> Clone() const override = 0;
+        virtual std::shared_ptr<ViewNode> Build() { return nullptr; }
+
+    protected:
+        CustomViewBase() : View(View::Type::Custom, GetCustomViewBuilder())
         {
         }
-        
+
+        ~CustomViewBase() = default;
+
+    private:
+        std::function<std::shared_ptr<ViewNode>()> GetCustomViewBuilder()
+        {
+            return [this]() {
+                _viewNode = InitView();
+                // Clone to allow independent lifecycle
+                std::shared_ptr<CustomViewBase> view =
+                    std::static_pointer_cast<CustomViewBase>(Clone());
+                FinalizeView(_viewNode, view, [view]() -> std::shared_ptr<ViewNode> {
+                    return view ? view->Build() : nullptr;
+                });
+                return _viewNode;
+            };
+        }
+    };
+
+    template<typename Derived>
+    class CustomView : public CustomViewBase {
+    public:
        std::shared_ptr<View> Clone() const override {
             static_assert(std::is_copy_constructible<Derived>::value,
                       "Type must be copy-constructible");
                       
            return std::make_shared<Derived>(static_cast<const Derived&>(*this));
        }
-        
-       virtual std::shared_ptr<ViewNode> Build() { return nullptr; }
-        
+
     private:
         ~CustomView() = default;
         friend Derived;
-      
-        std::function<std::shared_ptr<ViewNode>()> GetCustomViewBuilder()
-        {
-            return [&]() {
-                _viewNode = InitView();
-                // Clone to allow independent lifecycle
-                std::shared_ptr<Derived> view = std::static_pointer_cast<Derived>((this)->Clone());
-                FinalizeView(_viewNode, view, [this, view]() -> std::shared_ptr<ViewNode> {return (view ? view->Build() : nullptr);});
-                return _viewNode;
-            };
-        }
     };
-
-    namespace p
-    {
-      class ZUI_API PipeModifier {
-      public:
-        virtual ~PipeModifier() = default;
-
-        // Operator overloads for both lvalue and rvalue references
-        View& operator()(View& view) const { apply(view); return view; }
-        View& operator()(View&& view) const { apply(view); return view; }
-
-      protected:
-        virtual void apply(View& view) const = 0;
-      };
-    }
 
 } // namespace zui
 

@@ -4,3 +4,8 @@ framework module ZoomKit {
 
   module * { export * }
 }
+
+module ZoomKit.Swift {
+  header "ZoomKit-Swift.h"
+  requires objc
+}

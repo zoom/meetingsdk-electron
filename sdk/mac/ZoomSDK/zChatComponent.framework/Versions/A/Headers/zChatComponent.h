@@ -15,11 +15,24 @@ FOUNDATION_EXPORT const unsigned char zChatComponentVersionString[];
 
 // In this header, you should import all the public headers of your framework using statements like #import <zChatComponent/PublicHeader.h>
 
+#import <zChatComponent/ZMKFlexboxNode.h>
+#import <zChatComponent/NSView+ZMKFlexbox.h>
+#import <zChatComponent/ZMChatComponentZoomKitExtensions.h>
+
 //Base
+#import <zChatComponent/ZMChatResizeView.h>
+#import <zChatComponent/ZMGiftPanel.h>
+#import <zChatComponent/ZMGradientLabelView.h>
+#import <zChatComponent/ZMTableViewMenu.h>
+#import <zChatComponent/ZMGridAccessibilityView.h>
+#import <zChatComponent/ZMDropDownItem.h>
+#import <zChatComponent/ZMDropDownListView.h>
+#import <zChatComponent/ZMDropDownTextField.h>
 
 #import <ZoomUnit/ZMRoomCalloutDevice.h>
 #import <zChatComponent/ZMMentionGroupSingleton.h>
 #import <zChatComponent/ZMCommonUtil.h>
+#import <zChatComponent/ZMUtil+ChatComponent.h>
 #import <zChatComponent/ZMCommonAppData.h>
 #import <zChatComponent/ZMChatAppsEntity.h>
 #import <zChatComponent/NSString+ChatLocalized.h>
@@ -51,6 +64,10 @@ FOUNDATION_EXPORT const unsigned char zChatComponentVersionString[];
 
 // Buddy
 #import <zChatComponent/ZMBuddySwiftAdaptor.h>
+#import <zChatComponent/ZMZBuddyGroup.h>
+#import <zChatComponent/ZMChatButton.h>
+#import <zChatComponent/ZMProgressView.h>
+#import <zChatComponent/ZMMultiLineTextField.h>
 
 //ZMMessage
 #import <zChatComponent/ZMChatMsgItemInfo.h>
@@ -83,6 +100,7 @@ FOUNDATION_EXPORT const unsigned char zChatComponentVersionString[];
 #import <zChatComponent/ZMCodeMessageCellView.h>
 #import <zChatComponent/ZMMessageAccessoryView.h>
 #import <zChatComponent/ZMMessageBubbleView.h>
+#import <zChatComponent/ZMReactionContainarView.h>
 #import <zChatComponent/ZMMessageCellViewDelegate.h>
 #import <zChatComponent/ZMMessageCellViewFactory.h>
 #import <zChatComponent/ZMIMMessageLayoutManager.h>
@@ -157,6 +175,7 @@ FOUNDATION_EXPORT const unsigned char zChatComponentVersionString[];
 #import <zChatComponent/ZMUserModule.h>
 #import <zChatComponent/ZMSessionModule.h>
 #import <zChatComponent/ZMPhoneCallHelper.h>
+#import <zChatComponent/ZMAssignedGroupResult.h>
 #import <zChatComponent/ZMChatAppsEntity.h>
 #import <zChatComponent/ZMIMAvatarHelper.h>
 #import <zChatComponent/ZMGroupAvatarHelper.h>
@@ -178,9 +197,13 @@ FOUNDATION_EXPORT const unsigned char zChatComponentVersionString[];
 #import <zChatComponent/ZMTimeZonePicker.h>
 
 // webView
+#import <zChatComponent/ZMNWKWebView.h>
+#import <zChatComponent/ZMWebJsDispatchManager.h>
 #import <zChatComponent/ZMWebViewContainerView.h>
+#import <zChatComponent/ZMWebErrorView.h>
 
 //Other
+#import <zChatComponent/ZMGroupedAccessibilityView.h>
 #import <zChatComponent/ZMCSearchTextField.h>
 #import <zChatComponent/ZMDeviceHelperProtocol.h>
 #import <zChatComponent/ZMTimeZoneHelper.h>

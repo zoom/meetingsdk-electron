@@ -23,9 +23,11 @@
 #define HybridAppIndex_PhoneAICW       66
 #define HybridAppIndex_ActivityCenter  67
 #define HybridAppIndex_OfflineNotes    69
+#define HybridAppIndex_MyNotes         70
 #define HybridAppIndex_Contacts        73
 #define HybridAppIndex_ZoomRNBundleIOS     74
 #define HybridAppIndex_ZoomRNBundleAndroid 76
+#define HybridAppIndex_CalendarInMeeting   78
 
 
 #define HybridAppIndex_SearchApp_SubAppType    9999  // only for search app's sub app type, used for APM data collection
@@ -119,7 +121,7 @@
 #define FeatureName_ClipsCreateAvatar     _T("ClipsCreateAvatar")
 #define FeatureName_CallSummary           _T("CallSummary")
 #define FeatureName_FaxDocumentPreview    _T("FaxDocumentPreview")
-#define FeatureName_MyNotes               _T("MyNotes")
+#define FeatureName_MyNotesInHomePage     _T("MyNotes")
 #define FeatureName_PhoneAnalytics        _T("PhoneAnalytics")
 #define FeatureName_ActivityCenter        _T("ActivityCenter")
 #define FeatureName_PhoneOnboarding       _T("PhoneOnboarding")
@@ -144,6 +146,29 @@
 #define FeatureName_PreCreateWebview      _T("PreCreateWebview")
 #define FeatureName_ZRKiosk               _T("ZRKiosk")
 #define FeatureName_MeetingAIC3           _T("MeetingAIC3")
+#define FeatureName_DSPlus                _T("DSPlus")
+#define FeatureName_RTMP                  _T("RTMP")
+#define FeatureName_ZRThirdPartyMeeting   _T("ZRThirdPartyMeeting")
+#define FeatureName_ZRLiveStream          _T("ZRLiveStream")
+#define FeatureName_ZRDigitalSignage      _T("ZRDigitalSignage")
+#define FeatureName_ZRControlSystem       _T("ZRControlSystem")
+#define FeatureName_ZREmergency           _T("ZREmergency")
+#define FeatureName_ZRFTEPreload          _T("ZRFTEPreload")
+#define FeatureName_ZRWebLink             _T("ZRWebLink")
+#define FeatureName_ZREvents              _T("ZREvents")
+#define FeatureName_ZRWhiteboard          _T("ZRWhiteboard")
+#define FeatureName_ProfileCard           _T("ProfileCard")
+#define FeatureName_PBXAISalesAssist       _T("PBXAISalesAssist")
+#define FeatureName_PhoneConsentManagement _T("PhoneConsentManagement")
+#define FeatureName_VoiceCommand           _T("VoiceCommand")
+#define FeatureName_ZVAPA                  _T("PhonePersonalAssistant")
+#define FeatureName_ZRServices            _T("ZRServices")
+#define FeatureName_MultiChannelSupport   _T("MultiChannelSupport")
+#define FeatureName_PhoneAICW             _T("PhoneAICW")
+#define FeatureName_PaymentChildWnd       _T("PaymentChildWnd")
+#define FeatureName_PowerUserCCI          _T("PowerUserCCI")
+#define FeatureName_PhoneIncomingInfo     _T("PhoneIncomingInfo")
+#define FeatureName_ChromeDebugger        _T("ChromeDebugger")
 
 enum UnifyWebViewAppType
 {
@@ -244,6 +269,29 @@ enum UnifyWebViewAppType
     UnifyWebViewAppType_PreCreate = 95,
     UnifyWebViewAppType_ZRKiosk = 96,
     UnifyWebViewAppType_MeetingAIC3 = 97,
+    UnifyWebViewAppType_DSPlus = 98,
+    UnifyWebViewAppType_RTMP = 99,
+    UnifyWebViewAppType_ZRThirdPartyMeeting = 100,
+    UnifyWebViewAppType_ZRLiveStream = 101,
+    UnifyWebViewAppType_ZRDigitalSignage = 102,
+    UnifyWebViewAppType_ZRControlSystem = 103,
+    UnifyWebViewAppType_ZREmergency = 104,
+    UnifyWebViewAppType_ZRFTEPreload = 105,
+    UnifyWebViewAppType_ZRWebLink = 106,
+    UnifyWebViewAppType_ProfileCard = 107,
+    UnifyWebViewAppType_ZREvents = 108,
+    UnifyWebViewAppType_ZRWhiteboard = 109,
+    UnifyWebViewAppType_PBXAISalesAssist = 110,
+    UnifyWebViewAppType_PhoneConsentManagement = 111,
+    UnifyWebViewAppType_VoiceCommand = 112,
+    UnifyWebViewAppType_ZRServices = 113,
+    UnifyWebViewAppType_MultiChannelSupport = 114,
+    UnifyWebViewAppType_ZVAPA = 115,
+    UnifyWebViewAppType_PhoneAICW = 116,
+    UnifyWebViewAppType_PaymentChildWnd = 117,
+    UnifyWebViewAppType_PowerUserCCI = 118,
+    UnifyWebViewAppType_PhoneIncomingInfo = 119,
+    UnifyWebViewAppType_ChromeDebugger = 120,
     UnifyWebViewAppType_Max,  // sentinel: keep last, used for range validation
 };
 
@@ -371,6 +419,12 @@ enum UnifyWebViewError
     UnifyWebViewError_OpenAppFailed                     = 55,
     UnifyWebViewError_CreateBlockedByLoginGate          = 56,
     UnifyWebViewError_GpuProcessUnusable                = 57,
+    UnifyWebViewError_WebViewPackageInitFailed          = 58,
+    UnifyWebViewError_WebViewClientUnavailable          = 59,
+    UnifyWebViewError_WebView2LoaderLoadFailed          = 60,
+    UnifyWebViewError_WebView2EnvironmentCreateFailed   = 61,
+    UnifyWebViewError_WebView2ControllerCreateFailed    = 62,
+    UnifyWebViewError_WebView2CoreCreateFailed          = 63,
 };
 
 enum UnifyWebViewWarning
@@ -417,6 +471,8 @@ enum UnifyWebviewAPMError
     UnifyWebviewAPMError_NetConnectionError,
     UnifyWebviewAPMError_HighMemoryRecycle,
     UnifyWebviewAPMError_HybridAPIError,
+    UnifyWebviewAPMError_InputStallRecovery,
+    UnifyWebviewAPMError_PolicyWarning,
 };
 
 enum UnifyWebViewPermissionType
@@ -426,6 +482,7 @@ enum UnifyWebViewPermissionType
     UnifyWebViewPermissionType_Camera,
     UnifyWebViewPermissionType_Location,
     UnifyWebViewPermissionType_ShareScreen,
+    UnifyWebViewPermissionType_Notification,
 };
 
 enum UnifyWebViewPermissionState
@@ -467,6 +524,7 @@ enum UnifyWebViewProcessType
     WebViewProcessType_SandboxHelper = 6,
     WebViewProcessType_PPAPIPlugin = 7,
     WebViewProcessType_PPAPIBroker = 8,
+    WebViewProcessType_Network = 9,
 };
 
 // For iOS, default load type is REMOTE_CDN_URL
@@ -557,9 +615,11 @@ enum UnifyWebviewDownloadType {
     UnifyWebviewDownloadType_SystemDownloadPath = 3
 };
 
+// only support in Mac
 enum DialogWindowLevel {
     DialogWindowLevel_Default = 0,
     DialogWindowLevel_Floating,
+    DialogWindowLevel_SameAsParent,
 };
 
 enum UnifyWebViewEventBusTopic

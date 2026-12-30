@@ -67,29 +67,5 @@ namespace zui
 		Checkbox& status(const Bind<Checkbox::Status>& status);
 	};
 
-namespace p
-{
-
-  class ZUI_API checkboxStatus : public PipeModifier
-  {
-  public:
-    explicit checkboxStatus(const Bind<Checkbox::Status>& status);
-    ~checkboxStatus();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace checkbox {
-        using zui::p::checkboxStatus;
-      }
-    }
-  }
-
-} // namespace p
 
 }

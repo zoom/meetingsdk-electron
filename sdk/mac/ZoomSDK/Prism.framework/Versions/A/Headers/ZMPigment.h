@@ -51,12 +51,15 @@ NS_ASSUME_NONNULL_BEGIN
 @property(assign) CGFloat cornerRadiusRatio;
 @property(assign) NSRectCorner cornerMask;
 
+@property(assign) BOOL optimizeNonRetina;
+
 - (void)setPigment:(nullable ZMPigment*)pigment;
 
 @property(readonly) NSColor* appearanceColor;
 @property(readonly) NSImage* appearanceImage;
 
 - (CGFloat)effectiveCornerRadiusWithFrame:(NSRect)frame;
+- (CGFloat)effectiveBorderWidthWithScaleFactor:(CGFloat)scaleFactor;
 @end
 
 

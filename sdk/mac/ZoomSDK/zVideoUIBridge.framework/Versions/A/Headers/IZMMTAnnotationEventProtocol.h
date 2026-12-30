@@ -21,6 +21,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)imprintChanged:(nullable NSView *)renderView;
 - (void)showSavedInfo:(nullable NSView *)renderView data:(nullable NSValue *)data;
 - (void)startedUp:(nullable NSView *)renderView;
+/// Annotation module finished its on-demand download and has been loaded.
+- (void)annoModuleDownloaded;
 - (void)onToolbarClosed:(nullable NSView *)renderView;
 - (void)onEntryPointLocationChanged:(nullable NSView *)renderView;
 

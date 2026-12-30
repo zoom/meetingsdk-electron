@@ -18,11 +18,11 @@
 		</data>
 		<key>Resources/MainWindow.nib</key>
 		<data>
-		xzCV7xHrSSPQhmXMtPiV006Zh3M=
+		gBeQ7ohCY5lpYpMh4nQ2vHhtLO8=
 		</data>
 		<key>Resources/PassWindow.nib</key>
 		<data>
-		wjx5Vf7Su+F4FMITrd7v1yLQFP4=
+		zLjxnXx8lMT28pN1f3tPLGNyomE=
 		</data>
 		<key>Resources/Tap Screen Mirroring.png</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Resources/airhost-Info.plist</key>
 		<data>
-		h8vPcuK/E3XvZbosadMbD14JVc4=
+		30oh53Zi1HTFbm8LAY22Hvoeoyo=
 		</data>
 		<key>Resources/de.lproj/InfoPlist.strings</key>
 		<dict>
@@ -236,7 +236,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			NfJQrDHjjX/lk92aT1H4VASaWeQ=
+			88XyHe3Zide6i134ym9OaFkuCq8=
 			</data>
 			<key>requirement</key>
 			<string>identifier "libavcodec.61" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -245,7 +245,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			d4I4CVi9fG5hzr4yDTtbpRVZ/zw=
+			T9rJVd2+nxJ40JBINhajCbHwnkY=
 			</data>
 			<key>requirement</key>
 			<string>identifier "libavformat.61" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -254,7 +254,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			AlK3PEcE+a2xSk0uM+oNDbTgI8Y=
+			LKWOYWIw/ynLsX9vaDmGk9FgwHc=
 			</data>
 			<key>requirement</key>
 			<string>identifier "libavutil.59" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -263,7 +263,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			Zh3jab8wa9eft1Y9AqVC2TYxvZ4=
+			j/MC83TwJvX8iap6S55GsO2/22A=
 			</data>
 			<key>requirement</key>
 			<string>identifier "libswresample.5" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -272,7 +272,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			bhJ8mgcNFjCRbhLgwmgb4S8V4eU=
+			qzuDcQNgFBgURAs3nHznVnxXpdE=
 			</data>
 			<key>requirement</key>
 			<string>identifier "libswscale.8" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -281,7 +281,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			risoazR/tXgv3I4z4NPzM5jmv7s=
+			pY1FzL8cBPKNC8O0qmbc9WQJUoc=
 			</data>
 			<key>requirement</key>
 			<string>identifier libzContext and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = BJ4HAAB9B3</string>
@@ -311,14 +311,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			M7FjFBB3B67UFemtIwf7WnXqBuWNDgIJIaYecuVdNWM=
+			93lYhIPFI1Q+fMCIr2bUuaxrWB2RjAxINJNhBgrVaoM=
 			</data>
 		</dict>
 		<key>Resources/PassWindow.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Zx7cMZj5lcdX0v+AYPlUHZ/Au9MiSI1eO1p18JoMEhU=
+			QbZ8hN7y6PoLwa0+OSt/v8r0kZANa6cwOn2TnIpGJ4Y=
 			</data>
 		</dict>
 		<key>Resources/Tap Screen Mirroring.png</key>
@@ -339,7 +339,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fW4YULvx5ygjoOrotLab8qxPBUj40ReO7C5jirNaKNk=
+			S8VO7Rk7VpbBrXa66bp8dpSujT/dL/fDizRxusdi02E=
 			</data>
 		</dict>
 		<key>Resources/de.lproj/InfoPlist.strings</key>

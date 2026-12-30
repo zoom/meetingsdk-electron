@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-
+/*
 @interface ZMTrackingBaseView : NSView {
     NSTrackingRectTag               _trackingTag;
     BOOL                            _hovered;
@@ -23,3 +23,4 @@
 - (void)cleanup;
 
 @end
+*/

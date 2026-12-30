@@ -14,6 +14,7 @@
 extern NSString *const kWebKitDeveloperExtrasEnabled;
 extern NSString *const kWebKitCachePath;
 extern NSString *const kWebKitDataPath;
+extern NSString *const kUnifyWebViewCacheFolderName;
 extern NSString *const kBlobScheme;
 
 typedef NS_OPTIONS(NSUInteger, ZMWebCaptureDevices) {
@@ -37,6 +38,13 @@ typedef NS_ENUM(NSInteger, ZMWebProcessTerminationReason) {
     ZMWebProcessTerminationReasonExceededSharedProcessCrashLimit,
 
     ZMWebProcessTerminationReasonRenderProcessUnresponsive = 100,
+};
+
+typedef NS_ENUM(NSInteger, ZMUnifyWebViewPolicyUrlType) {
+    ZMUnifyWebViewPolicyUrlTypeNone = 0,
+    ZMUnifyWebViewPolicyUrlTypeMainFrame,
+    ZMUnifyWebViewPolicyUrlTypeSubFrame,
+    ZMUnifyWebViewPolicyUrlTypeWebMessage,
 };
 
 typedef NS_ENUM(NSInteger, ZMContextMenuItemTag) {
@@ -217,6 +225,13 @@ API_AVAILABLE(macos(10.11))
 @property (nonatomic, strong) NSString *featureName;
 
 /**
+*  CEF only. Guid of an existing webview whose CefRequestContext this instance
+*  shares. Used by Chrome Debugger so chrome:// pages observe the target profile.
+*  - Default Value: Empty string
+*/
+@property (nonatomic, copy) NSString *sharedRequestContextWebViewGuid;
+
+/**
 *  Define the backup WebView kernel type to use when the target WebView kernel download is not completed.
 *  - Possible Values: UnifyWebViewType_None, UnifyWebViewType_WKWebView, UnifyWebViewType_CEF
 *  - Default Value: UnifyWebViewType_None
@@ -362,7 +377,7 @@ API_AVAILABLE(macos(10.11))
 *  - Default Value: NO
 *  - Supported WebView Types: UnifyWebViewType_WKWebView
 */
-//@property (nonatomic, assign) BOOL isSpellCheckEnabled;
+@property (nonatomic, assign) BOOL isSpellCheckEnabled;
 
 /**
 *  Determines whether to keep the WebView background transparent
@@ -864,7 +879,7 @@ API_AVAILABLE(macos(10.11))
 /**
  *  Title text shown during loading state
  *  - Possible Values: Any title text to display during download/loading
- *  - Default Value: "Getting everything ready for the new Chat"
+ *  - Default Value: "Getting everything ready"
  *  - Supported WebView Types: UnifyWebViewType_CEF
  */
 @property (nonatomic, strong, nullable) NSString *loadingTitle;
@@ -872,7 +887,7 @@ API_AVAILABLE(macos(10.11))
 /**
  *  Subtitle text shown during loading state (simple mode)
  *  - Possible Values: Any subtitle/description text
- *  - Default Value: "Your chat messages and settings will stay the same after upgrading."
+ *  - Default Value: No subtitle
  *  - Supported WebView Types: UnifyWebViewType_CEF
  */
 @property (nonatomic, strong, nullable) NSString *loadingSubtitle;
@@ -1058,6 +1073,27 @@ API_AVAILABLE(macos(10.11))
 @property (nonatomic, copy, nullable) NSString *webviewGuid;
 @end
 
+/// Customizable window params for a new window request, filled by the delegate.
+/// Field set mirrors UnifyWebViewNewWindowCustomizeParam; value assignment is decided later.
+@interface ZMUnifyWebViewNewWindowCustomizeParam : NSObject
+
+@property (nonatomic, assign) NSPoint position;
+@property (nonatomic, assign) NSSize size;
+@property (nonatomic, assign) BOOL hasPosition;
+@property (nonatomic, assign) BOOL hasSize;
+
+@property (nonatomic, assign) BOOL isShowTitleBar;
+@property (nonatomic, assign) BOOL isShowStatusBar;
+@property (nonatomic, assign) BOOL isShowToolBars;
+@property (nonatomic, assign) BOOL isAllowResize;
+
+@property (nonatomic, copy) NSString* title;
+@property (nonatomic, assign) BOOL useDocumentTitle;
+@property (nonatomic, assign) NSSize minSize;
+@property (nonatomic, assign) enum DialogWindowLevel level;
+
+@end
+
 /// Parameters object for download before callback
 /// Contains the information about the file being downloaded
 @interface ZMUnifyWebViewDownloadParam : NSObject
@@ -1195,6 +1231,14 @@ API_AVAILABLE(macos(10.11))
 @property (nonatomic, strong, nullable) NSString *errorCodeMsg;
 
 /**
+ *  x-zm-trackingid in header
+ *  - Possible Values: Any string representing the trackingid in readable format
+ *  - Default Value: nil
+ *  - Supported WebView Types: UnifyWebViewType_WKWebView, UnifyWebViewType_CEF
+ */
+@property (nonatomic, strong, nullable) NSString *trackingID;
+
+/**
  *  Configuration for the top-left button in error page (typically a Back button)
  *  - Possible Values: ZMUnifyWebViewButtonPara instance with isEnabled, labelString, image
  *  - Default Value: nil (button unchanged)
@@ -1278,6 +1322,7 @@ typedef NS_ENUM(NSInteger, ZMHybridPackage) {
     ZMHybridPackage_Chat = 3,
     ZMHybridPackage_Phone = 4,
     ZMHybridPackage_Clips = 5,
+    ZMHybridPackage_Mail = 9,
 };
 
 /// Event object for hybrid communication between native and web layers

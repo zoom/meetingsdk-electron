@@ -24,7 +24,9 @@ public:
     virtual void OnBatchUserStatusChanged(USER_CMD cmd, CmmUserChangeStatus** list, CmmUInt32 num);
     virtual void OnMyRosterCompleted();
     virtual void OnConfStatusChanged(CONF_CMD cmd, CmmUInt32 ret); // Along with a status code for each status
-    virtual void OnConfStatusChanged(const CONF_STATUS eStatus); // Along with a status code for each status
+
+    virtual void OnConfInstStatusChanged(zm::ConfInstStatus old_status, zm::ConfInstStatus new_status) override;
+    virtual void OnConfMgrStatusChanged(zm::ConfMgrStatus old_status, zm::ConfMgrStatus new_status);
 
     virtual void OnVideoFECCCmd(SSB_MC_SESSION_COMMAND_TYPE command, void* p_data, int32_t size_of_data);
     virtual void OnPTEndSetting();
@@ -146,8 +148,6 @@ public:
     virtual void OnSetVideoSourceFailure();
   #endif
 
-    virtual void NotifyMeetingEndAndTermAudioComplete();
-
     virtual void OnRequestRealNameAuthSMS(const CString& request_id, RequestRealNameAuthSMSResult result);
 
     virtual void OnHostBindTelNotification(CmmUInt32 operator_user_id, CmmUInt32 bound_user_id, CmmBool is_bind);
@@ -185,8 +185,12 @@ public:
     virtual void OnShareObjCreated();
     virtual void OnRecordObjCreated();
     virtual void OnLTTObjCreated();
+    virtual void OnVideoAppChatObjCreated() override;
+    virtual void OnVideoAppChatObjDestroyed() override;
     virtual void OnVideoAppPollObjCreated() override;
     virtual void OnVideoAppPollObjDestroyed() override;
+    virtual void OnVideoAppWebinarQAObjCreated() override;
+    virtual void OnVideoAppWebinarQAObjDestroyed() override;
     
     //ZOOM-298093
     void OnUploadGalleryVideoOrderResult(CmmBool succ) override;
@@ -202,6 +206,7 @@ public:
     void OnRequestUserConfirm() override;
     void OnRequestWaitingForHost() override;
     void OnConnectingMMR() override;
+    void OnConfJoinerStatusChanged(zm::ConfJoinerStatus old_status, zm::ConfJoinerStatus new_status) override;
     void OnWaitingRoomPresetAudioStatusChanged() override;
     void OnWaitingRoomPresetVideoStatusChanged() override;
     
@@ -266,6 +271,13 @@ public:
 
     void RegisterDispatcherSink(const CmmConfInstType& conf_inst_type, const CmmUInt16& room_id);
     void UnRegisterDispatcherSink();
+
+    bool RegisterDispatcherSinkV2(const CmmConfInstType& conf_inst_type, const CmmUInt16& room_id, const CmmUInt32& conf_inst_id);
+    void UnRegisterDispatcherSinkV2();
+
+    CmmConfInstType GetConfInstType() const { return m_confInstType; }
+    CmmUInt16 GetRoomId() const { return m_roomID; }
+    CmmUInt32 GetConfInstId() const { return m_confInstId; }
     
     //MARK: media stream
     virtual void OnCommonDiclaimerReceived(const CString& notice_id, CmmInt32 notice_status, const CmmDisclaimerInfo& disclaimer) override;
@@ -293,7 +305,7 @@ public:
     virtual void OnDeepfakeSwitchChanged(CmmBool is_enabled) override;
     virtual void OnDeepfakeStatusChanged(const CmmGwInstInfo& deepfake_info) override;
     virtual void OnDeepfakeResultUpdated(CMM_USERID user_id, CMM_DEEPFAKE_RESULT result, CmmInt32 confidence) override;
-    // disabled == true means avatars / video filters / studio effects should be disabled,
+    // disabled == true means video filters / studio effects should be disabled,
     // i.e. deepfake gateway is running AND the disclaimer has been agreed.
     virtual void OnVideoEffectsDisabledForDeepfakeChanged(CmmBool disabled) override;
 
@@ -302,11 +314,6 @@ public:
     
     //MARK: live summary
     virtual void OnSmartAgendaDocIdReceived(const CString& doc_id) override;
-    virtual void OnLiveSummaryDocUpdated(const CString& docId) override;
-    virtual void OnSummaryShareLevelChanged(CmmInt32 new_level) override;
-    virtual void OnLiveSummarySettingChanged(CmmBool is_live_summary_enabled) override;
-    virtual void OnReceiveSwitchAICompanionWithLiveSummaryRequestMsg(const CString& req_id, CMM_USERID sender_id, CmmInt64 aic_option, SWITCH_AIC_ACTION switch_action) override;    
-    virtual void OnReceiveSwitchAICompanionWithLiveSummaryResponseMsg(CmmInt64 aic_option, CmmBool timeout, CmmBool agree, SWITCH_AIC_ACTION switch_action) override;
     
     //MARK: billing meeting
     virtual void OnRcvContactStatusCheckRes(CmmBool is_my_contact, const CString& jid, const CString& contact_name) override;
@@ -328,7 +335,9 @@ public:
     
     //MARK: Screen Resolution
     virtual void CanSupport4KDisplay(CmmBool& can_support) override;
+    virtual void OnHighFrameRateContentSharingStatusChanged(CmmBool share_enable) override;
     virtual void OnEnhancedMediaFeatureStatusChanged(CmmBool enable) override;
+    virtual void OnHighQualityVideoLayoutStatusChanged(CmmBool enable) override;
     
     //MARK: avatar
     virtual void OnAvatarDataUpdate(const CString& jid) override;
@@ -362,4 +371,5 @@ protected:
     
     CmmConfInstType         m_confInstType;
     CmmUInt16                     m_roomID;
+    CmmUInt32                     m_confInstId = 0;
 };

@@ -8,6 +8,7 @@
 #pragma once
 
 #include <memory>
+#include <initializer_list>
 #include "helper.h"
 #include "view.h"
 
@@ -41,13 +42,8 @@ namespace zui
 	class ZUI_API Container : public View
 	{
 	public:
-		template<typename... Views>
-		Container(View::Type viewType, std::function<std::shared_ptr<ViewNode>()> builder, Views&&... views)
-			: View(viewType, builder)
-		{
-			int dummy[] = { 0, (AddChildView(views.GetViewNode()), 0)... };
-			static_cast<void>(dummy); // Prevent unused variable warning
-		}
+		Container(View::Type viewType, std::function<std::shared_ptr<ViewNode>()> builder,
+			std::initializer_list<View> views = {});
 
 		~Container() = default;
 
@@ -92,47 +88,14 @@ namespace zui
 		 */
 		Container& shadow(const Bind<ShadowStyle>& style);
 
-	private:
+	protected:
+		// Shared non-template child-list path used by the stack size experiment.
+		void AddChildren(std::initializer_list<View> views);
 		void AddChildView(std::shared_ptr<ViewNode> viewNode);
+
+	private:
 	};
 
-namespace p
-{
-
-  class ZUI_API spacing : public PipeModifier
-  {
-  public:
-    explicit spacing(float spacing);
-    ~spacing();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API containerAlignItems : public PipeModifier
-  {
-  public:
-    explicit containerAlignItems(Layout::Alignment alignment);
-    ~containerAlignItems();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace container {
-        using zui::p::spacing;
-        using zui::p::containerAlignItems;
-      }
-    }
-  }
-
-} // namespace p
 
 }
 

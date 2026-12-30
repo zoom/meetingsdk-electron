@@ -20,10 +20,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable ObjectType)safeGetObjectAtIndex:(NSUInteger)index;
 
-- (nullable NSArray *)minusWithArray:(nullable NSArray *)array;
 
 - (void)makeObjectsPerformSelectorIfAvailable:(SEL)aSelector;
-- (void)makeObjectsPerformSelectorIfAvailable:(SEL)aSelector withObject:(nullable id)argument;
 
 - (BOOL)isRangeValid:(NSRange)range;
 

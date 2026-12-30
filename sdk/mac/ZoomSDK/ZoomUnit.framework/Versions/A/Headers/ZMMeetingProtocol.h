@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @optional
 
 - (void)onCallStatusChange:(NSInteger)callStatus;
+- (void)onCanStartMeetingStatusChange:(BOOL)canStartMeeting;
 - (void)didLeaveMeeting;
 - (BOOL)onConfStatusChanged:(int)cmd params:(int)ret;
 

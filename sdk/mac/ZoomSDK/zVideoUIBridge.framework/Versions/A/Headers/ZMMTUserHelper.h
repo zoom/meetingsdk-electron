@@ -191,8 +191,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)hasHostCoHostInMeeting:(BOOL)onlyInMainSession;
 - (BOOL)hasSpeechToBoUserInMeeting;
 - (BOOL)isSupportClinicalNote;
-- (BOOL)isSupportLiveSummary;
-- (BOOL)hasSupportLiveSummaryHostCoHost;
 - (BOOL)isWatchOnlyUser;
 - (BOOL)isAICWatchOnlyUser;
 - (BOOL)isAICRestrictedUser;

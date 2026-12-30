@@ -18,10 +18,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// May be empty; UI falls back to a Figma default.
 @property (nonatomic, copy, readonly) NSString *desc;
 @property (nonatomic, assign, readonly) ZMMTDocFileType type;
+@property (nonatomic, assign, readonly) ZMMTDocSubFileType subType;
 
 - (instancetype)initWithLabel:(nullable NSString *)label
                           desc:(nullable NSString *)desc
-                          type:(ZMMTDocFileType)type NS_DESIGNATED_INITIALIZER;
+                          type:(ZMMTDocFileType)type
+                       subType:(ZMMTDocSubFileType)subType NS_DESIGNATED_INITIALIZER;
 
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new  NS_UNAVAILABLE;

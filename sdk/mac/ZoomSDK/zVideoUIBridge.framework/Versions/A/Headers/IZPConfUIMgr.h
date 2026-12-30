@@ -25,10 +25,18 @@ typedef void (^ZMMTLeaveMeetingCompletion)(ZMMTLeaveMeetingAction action);
  */
 @protocol IZPConfUIMgr <ZMRoutableObject>
 @property (nonatomic, readonly, assign) BOOL isConfReady;
+@property (nonatomic, readonly, assign) BOOL isConfLeave;
 @property (nonatomic, readonly, assign) BOOL isDualMode;
 @property (nonatomic, readonly, assign) BOOL isMiniVideoMode;
+@property (nonatomic, readonly, strong) NSString* thumbnailTitle;
+
+- (void)shareClassicWhiteboard;
+
+- (BOOL)respondsMeetingUIEvents;
 
 - (void)startSendingShareForType:(NSInteger)type; //ZMSendingShareType
+
+- (void)onStopSharing:(BOOL)isLeavingConf leaveSharingOnly:(BOOL)isLeavingSharingOnly;
 
 - (void)askConfLeaveWithConfirm:(BOOL)confirm completion:(ZMMTLeaveMeetingCompletion)completion;
 
@@ -38,21 +46,28 @@ typedef void (^ZMMTLeaveMeetingCompletion)(ZMMTLeaveMeetingAction action);
 - (nullable ZMToast *)fetchToastWithIdentifier:(NSString *)identifier;
 
 - (__kindof NSWindow *)confWindow;
+- (void)minimizeConfWindow;
+- (void)updateMeetingDisplayStyle;
 
 - (BOOL)isDualMode;
 
-- (BOOL)isFloatingVideoVisible;
-- (BOOL)floatingVideoNeedShowUserInfo;
 - (BOOL)isInSilentMode;
+
+@optional
+- (BOOL)isJoiningFlow;
 
 @optional //ZPConfUIMgr(Window)
 // MinimalView support
+- (void)enterMinimalViewMode;
 - (void)exitMinimalViewMode;
 - (NSRect)getMainViewRectInScreen;
+- (void)updateWindowMode;
 
 #ifdef BUILD_FOR_CLIENT_SDK
-- (void)notifyConfUIEventToSDK:(int)type param1:(void*)param1 param2:(void*)param2;
+- (void)notifyConfUIEventToSDK:(int)type param1:(nullable void*)param1 param2:(nullable void*)param2;
+- (BOOL)shouldRedirectCustomLiveStreamMenuForChannelKey:(nullable NSString *)channelKey;
 - (nullable id<IZMMTSharingViewController>)newCustomSharePortControllerForSDK;
+- (BOOL)notifyBTNRedirectClickedEventToSDK:(int)type param1:(nullable void*)param1 param2:(nullable void*)param2;
 #endif
 
 @end

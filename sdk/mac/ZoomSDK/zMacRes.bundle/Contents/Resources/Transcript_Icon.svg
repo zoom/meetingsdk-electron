@@ -18,4 +18,8 @@
 <zoom style="9" value="|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D|:#F7F9FA4D"/>
 <zoom style="v2" value=":|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325"/>
 <zoom style="v2_dark" value=":|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA"/>
+<zoom style="Start" value=":|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA"/>
+<zoom style="Start_v2" value=":|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325"/>
+<zoom style="Start_v2_dark" value=":|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA|:#F7F9FA"/>
+<zoom style="Start_light" value=":|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325|:#222325"/>
 </svg>

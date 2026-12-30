@@ -36,6 +36,8 @@ typedef NS_OPTIONS(NSUInteger, ZMMTSpacesZRAction) {
     ZMMTSpacesZRActionJoinF2FMeetingFromRoomOnly,
 };
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol IZMMTZrcMgr <ZMRoutableObject>
 
 @property (assign, readonly) BOOL supportSwitchMeeting;
@@ -89,5 +91,7 @@ typedef NS_OPTIONS(NSUInteger, ZMMTSpacesZRAction) {
 - (void)onZRServiceMeetingTopRightPairItemAnimationBegin;
 - (void)onZRServiceMeetingTopRightPairItemAnimationEnd;
 @end
+
+NS_ASSUME_NONNULL_END
 
 #endif /* IZMMTZrcMgr_h */

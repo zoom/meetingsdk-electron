@@ -304,10 +304,14 @@ bool ZSettingAudioWrap::IsAlwaysMuteMicWhenJoinVoipEnabled()
 }
 
 ZNSDKError ZSettingAudioWrap::EnableSuppressAudioNotify(bool bEnable)
-{}
+{
+    return ZNSDKERR_NO_IMPL;
+}
 
 bool ZSettingAudioWrap::IsSuppressAudioNotifyEnabled()
-{}
+{
+    return false;
+}
 
 ZNSDKError ZSettingAudioWrap::SetMicVol(float& value)
 {

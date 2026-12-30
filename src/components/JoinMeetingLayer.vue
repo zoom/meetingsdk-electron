@@ -30,7 +30,6 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import type { ElForm } from 'element-plus'
 import { getResultDesc, toastResult } from '../assets/ts/util'
 const props = defineProps({
@@ -38,9 +37,8 @@ const props = defineProps({
     type: Boolean
   }
 })
-const router = useRouter()
 const remote = window.require('@electron/remote')
-const zoomMeeting = remote.app.zoomSdkModule.Meeting
+const zoomMeeting = remote.app.zoomSdk.GetMeeting()
 const dialogVisible = ref(false)
 const joinFormRef = ref<InstanceType<typeof ElForm>>()
 const joinForm = reactive({
@@ -79,10 +77,7 @@ const submitForm = (formEl: InstanceType<typeof ElForm> | undefined) => {
           toastResult('please call SetPipeName interface to set pipe name')
           return
         }
-        let routeData = router.resolve({ 
-          path: '/rawdata'
-        }); 
-        window.open(routeData.href, 'Rawdata', 'width=1000,height=900,nodeIntegration=yes,contextIsolation=no')
+        window.zoomElectronBridge.openRawDataWindow()
       }
     } else {
       console.log('error submit!')

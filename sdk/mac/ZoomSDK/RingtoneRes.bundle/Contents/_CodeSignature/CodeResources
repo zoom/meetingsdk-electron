@@ -61,10 +61,6 @@
 	<dict>
 		<key>Resources/G Arpeggio.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			D0uj9AF1dXN2aa3M6tpHzdsfksE=
-			</data>
 			<key>hash2</key>
 			<data>
 			fiS9PtjwO1oMCabmNkkVvd1L9IvOZLn6n/Mingfz6KE=
@@ -72,10 +68,6 @@
 		</dict>
 		<key>Resources/G Step.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			xZAH78uhw3m/NMyHWgdHdkjAAt4=
-			</data>
 			<key>hash2</key>
 			<data>
 			JiEPusWjFGCc/QS3f5GpESdpW8HqoCB0xXB5zYrMKOE=
@@ -83,10 +75,6 @@
 		</dict>
 		<key>Resources/Gamelan.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			/xnROSDKzmi1WZAZEUcqLt5t4tE=
-			</data>
 			<key>hash2</key>
 			<data>
 			QZ21c1OH54drGukl8K6LxHDxzj7LLP9WeI0K7tB6spI=
@@ -94,10 +82,6 @@
 		</dict>
 		<key>Resources/Pizzicato Strings.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			iApCvy+SatGn4jtBYQ9dASFAlkM=
-			</data>
 			<key>hash2</key>
 			<data>
 			xyS0rJPwJHT2sLGEm4ddRXaEbnlp1WxFGbDI53uOFPA=
@@ -105,10 +89,6 @@
 		</dict>
 		<key>Resources/Reed Organ.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			jVVa0xELosIlfMGFYr+lpFOsA9Q=
-			</data>
 			<key>hash2</key>
 			<data>
 			wyeb+9v1PzKHbKNKITsQLGS24DgM5Yl0ALym4XgmfDM=
@@ -116,10 +96,6 @@
 		</dict>
 		<key>Resources/Silent.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			+c0EZoAwcDtTBMR721ouZjiw34k=
-			</data>
 			<key>hash2</key>
 			<data>
 			sksOwVHWikDXyJ9+sdUqvOHrkRIEH3VfXgkkdOWqY4o=
@@ -127,10 +103,6 @@
 		</dict>
 		<key>Resources/Ukulele G.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			x0wdViJebXVmCN5XNw1BtLDBQmM=
-			</data>
 			<key>hash2</key>
 			<data>
 			dA9FfulbY3yViNjwmmGFqKCs3GnzIU/aGtejl7t58mw=
@@ -138,10 +110,6 @@
 		</dict>
 		<key>Resources/Ukulele.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			+6B/cEWt1tHwjl5Ahu8oONJiPzs=
-			</data>
 			<key>hash2</key>
 			<data>
 			QeXiCSlNptFG1THlaUNeXCllZ2pwrPfFoKJdkC1MZMA=
@@ -149,10 +117,6 @@
 		</dict>
 		<key>Resources/Vibraphone.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			NMHH/kTZfsqtDjyiIlA50wJZgM4=
-			</data>
 			<key>hash2</key>
 			<data>
 			7z/bxuK2R/nQYUaGcr3eCKz/WlnfCPkefdMVXta7DtE=
@@ -160,10 +124,6 @@
 		</dict>
 		<key>Resources/double_beep.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			KyAIwfH5sYA35MOnkxzFMV53mQQ=
-			</data>
 			<key>hash2</key>
 			<data>
 			OJlWbZote/EqISL8WaQnnZAYpAqhjJRq6FyiEyooth4=
@@ -171,10 +131,6 @@
 		</dict>
 		<key>Resources/localization.xml</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			R32euSIHSua+mLKXlOdkkXRPjl4=
-			</data>
 			<key>hash2</key>
 			<data>
 			x8tfgjus8I2+nhfHuZMzBv3/wWHpKntRVEIIP0aGxO8=
@@ -182,10 +138,6 @@
 		</dict>
 		<key>Resources/ring.pcm</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			kUe+rk6ROLpgn2fnX5y+p2Ucowc=
-			</data>
 			<key>hash2</key>
 			<data>
 			KXkqCJPtJFfDhyxEGL3XH15sG45YlMLJIfio+NeX1Nw=
@@ -193,10 +145,6 @@
 		</dict>
 		<key>Resources/ringtone.xml</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			1n97OqNhYQdMAK1ojvRMgsUTaCM=
-			</data>
 			<key>hash2</key>
 			<data>
 			bioLEsP0QanynSPQBWxNU4OjVGcJenyay9+dP/DMANs=

@@ -16,6 +16,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign, readonly, class, getter = isVisible) BOOL visible;
 
+- (void)showWithAction:(NSString *)action;
+
 - (void)showVB;
 
 - (void)showFilters;

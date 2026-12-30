@@ -17,6 +17,13 @@
   <div class="result">
     <div class="result-item">
       <span class="title">onReminderNotify <el-button size="small" @click="onReminderNotify_options=[]">Clear</el-button></span>
+      <el-input-number
+        v-model="handlerIdInput"
+        :step="1"
+        :precision="0"
+        clearable
+        placeholder="handlerId (blank = latest)"
+      />
       <el-button type="primary" size="small" round plain @click="ignore">Ignore</el-button>
       <el-button type="primary" size="small" round plain @click="accept">Accept</el-button>
       <el-button type="primary" size="small" round plain @click="decline">Decline</el-button>
@@ -35,10 +42,11 @@ const remote = window.require('@electron/remote')
 const desktopCapturer = remote.desktopCapturer
 const result = ref()
 const onReminderNotify_options = ref<any[]>([])
+const handlerIdInput = ref<number | null>(null)
 
 const onReminderNotify = (content: any) => {
   console.log('onReminderNotify', content)
-  onReminderNotify_options.value.push(JSON.stringify(content))
+  onReminderNotify_options.value.push(JSON.stringify(content, null, 2))
 }
 
 const zoomMeetingReminder = remote.app.zoomSdkModule.Meeting.GetMeetingReminder({onReminderNotify})
@@ -48,20 +56,28 @@ const setOnReminderNotifyCB = () => {
   result.value = getSDKResult('SetOnReminderNotifyCB', ret)
 }
 const ignore = () => {
-  let ret = zoomMeetingReminder.Ignore()
-  result.value = getSDKResult('Ignore', ret)
+  const handlerId = handlerIdInput.value
+  const opts = handlerId === null ? undefined : {handlerId}
+  const ret = zoomMeetingReminder.Ignore(opts)
+  result.value = getSDKResult('Ignore', ret, opts)
 }
 const accept = () => {
-  let ret = zoomMeetingReminder.Accept()
-  result.value = getSDKResult('Accept', ret)
+  const handlerId = handlerIdInput.value
+  const opts = handlerId === null ? undefined : {handlerId}
+  const ret = zoomMeetingReminder.Accept(opts)
+  result.value = getSDKResult('Accept', ret, opts)
 }
 const decline = () => {
-  let ret = zoomMeetingReminder.Decline()
-  result.value = getSDKResult('Decline', ret)
+  const handlerId = handlerIdInput.value
+  const opts = handlerId === null ? undefined : {handlerId}
+  const ret = zoomMeetingReminder.Decline(opts)
+  result.value = getSDKResult('Decline', ret, opts)
 }
 const setHideFeatureDisclaimers = () => {
-  let ret = zoomMeetingReminder.SetHideFeatureDisclaimers()
-  result.value = getSDKResult('SetHideFeatureDisclaimers', ret)
+  const handlerId = handlerIdInput.value
+  const opts = handlerId === null ? undefined : {handlerId}
+  const ret = zoomMeetingReminder.SetHideFeatureDisclaimers(opts)
+  result.value = getSDKResult('SetHideFeatureDisclaimers', ret, opts)
 }
 const config_left = ref(0)
 const config_top = ref(0)

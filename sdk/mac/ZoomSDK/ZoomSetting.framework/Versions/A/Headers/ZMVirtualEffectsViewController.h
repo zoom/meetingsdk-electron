@@ -29,6 +29,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)greenScreenStateChanged;
 
+- (void)showWithAction:(NSString *)action;
+
 - (void)showVB;
 
 - (void)showFilters;

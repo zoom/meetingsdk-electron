@@ -15,6 +15,7 @@ ZMeetingReminderWrap::ZMeetingReminderWrap()
 }
 ZMeetingReminderWrap::~ZMeetingReminderWrap()
 {
+    ClearHandlers();
     m_pSink = 0;
     [[[ZoomSDK sharedSDK] getReminderHelper] setDelegate:nil];
 }
@@ -23,9 +24,14 @@ void ZMeetingReminderWrap::Init()
 }
 void ZMeetingReminderWrap::Uninit()
 {
+    ClearHandlers();
     m_pSink = 0;
     [[[ZoomSDK sharedSDK] getReminderHelper] setDelegate:nil];
 
+}
+void ZMeetingReminderWrap::ClearHandlers()
+{
+    [[ZoomSDKRemindDelegate share] clearReminderHandlers];
 }
 void ZMeetingReminderWrap::SetSink(ZNativeSDKMeetingReminderWrapSink* pSink)
 {
@@ -33,9 +39,9 @@ void ZMeetingReminderWrap::SetSink(ZNativeSDKMeetingReminderWrapSink* pSink)
     [[[ZoomSDK sharedSDK] getReminderHelper] setDelegate:[ZoomSDKRemindDelegate share]];
 }
 
-ZNSDKError ZMeetingReminderWrap::Ignore()
+ZNSDKError ZMeetingReminderWrap::Ignore(unsigned int handlerId)
 {
-    ZoomSDKReminderHandler *handler = [ZoomSDKRemindDelegate share].reminderHandler;
+    ZoomSDKReminderHandler *handler = [[ZoomSDKRemindDelegate share] reminderHandlerForId:handlerId consume:YES];
     if (handler) {
         ZoomSDKError ret = [handler ignore];
         nativeErrorTypeHelp help_type;
@@ -43,9 +49,9 @@ ZNSDKError ZMeetingReminderWrap::Ignore()
     }
     return ZNSDKERR_WRONG_USAGE;
 }
-ZNSDKError ZMeetingReminderWrap::Accept()
+ZNSDKError ZMeetingReminderWrap::Accept(unsigned int handlerId)
 {
-    ZoomSDKReminderHandler *handler = [ZoomSDKRemindDelegate share].reminderHandler;
+    ZoomSDKReminderHandler *handler = [[ZoomSDKRemindDelegate share] reminderHandlerForId:handlerId consume:YES];
     if (handler) {
         ZoomSDKError ret = [handler accept];
         nativeErrorTypeHelp help_type;
@@ -53,9 +59,9 @@ ZNSDKError ZMeetingReminderWrap::Accept()
     }
     return ZNSDKERR_WRONG_USAGE;
 }
-ZNSDKError ZMeetingReminderWrap::Decline()
+ZNSDKError ZMeetingReminderWrap::Decline(unsigned int handlerId)
 {
-    ZoomSDKReminderHandler *handler = [ZoomSDKRemindDelegate share].reminderHandler;
+    ZoomSDKReminderHandler *handler = [[ZoomSDKRemindDelegate share] reminderHandlerForId:handlerId consume:YES];
     if (handler) {
         ZoomSDKError ret = [handler decline];
         nativeErrorTypeHelp help_type;
@@ -115,9 +121,9 @@ ZNSDKError ZMeetingReminderWrap::IgnoreEnable()
     }
     return ZNSDKERR_WRONG_USAGE;
 }
-ZNSDKError ZMeetingReminderWrap::SetHideFeatureDisclaimers()
+ZNSDKError ZMeetingReminderWrap::SetHideFeatureDisclaimers(unsigned int handlerId)
 {
-    ZoomSDKReminderHandler *handler = [ZoomSDKRemindDelegate share].reminderHandler;
+    ZoomSDKReminderHandler *handler = [[ZoomSDKRemindDelegate share] reminderHandlerForId:handlerId consume:NO];
     if (handler) {
         ZoomSDKError ret = [handler setHideFeatureDisclaimers];
         nativeErrorTypeHelp help_type;

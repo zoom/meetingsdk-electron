@@ -286,8 +286,6 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 @import Foundation;
 @import ObjectiveC;
 @import Prism;
-@import ZoomUnit;
-@import zUnifyWebViewApp;
 #endif
 
 #import <ZoomSetting/ZoomSetting.h>
@@ -322,50 +320,6 @@ SWIFT_CLASS_NAMED("BioInfoVerifyStatus")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@protocol ZMClipsWebViewControllerDelegate;
-@class ZMBaseView;
-@class NSBundle;
-@class NSCoder;
-SWIFT_CLASS_NAMED("ClipsWebViewController")
-@interface ZMClipsWebViewController : ZMBaseViewController
-@property (nonatomic, readonly, copy) NSNibName _Nullable nibName;
-@property (nonatomic, weak) id <ZMClipsWebViewControllerDelegate> _Nullable delegate;
-@property (nonatomic, readonly, copy) NSString * _Nullable currentURLStr;
-- (void)viewDidLoad;
-@property (nonatomic, strong) ZMBaseView * _Nonnull webViewContainer;
-- (void)responseWithJsCallID:(NSString * _Nullable)jsCallID resultDictionary:(NSDictionary<NSString *, id> * _Nullable)resultDictionary;
-- (void)evaluateWithJavaScriptString:(NSString * _Nullable)javaScriptString;
-@property (nonatomic, readonly, copy) NSString * _Nullable webViewID;
-- (BOOL)processJSBridgeMsgWithFunction:(NSString * _Nonnull)function jsCallID:(NSString * _Nullable)jsCallID params:(NSDictionary * _Nullable)params SWIFT_WARN_UNUSED_RESULT;
-- (void)startLoadWithUrl:(NSString * _Nullable)url;
-- (void)resetAll;
-- (nonnull instancetype)initWithNibName:(NSNibName _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@protocol ZMUnifyWebViewProtocol;
-@class ZMUnifyWebViewDownloadParam;
-@class ZMUnifyWebViewDownloadDecision;
-@class ZMUnifyWebViewContextMenu;
-@interface ZMClipsWebViewController (SWIFT_EXTENSION(ZoomSetting)) <ZMUnifyWebViewDelegate>
-- (BOOL)onNavigateStart:(id <ZMUnifyWebViewProtocol> _Nonnull)instance url:(NSString * _Nullable)url decisionHandler:(void (^ _Nullable)(enum UnifyWebViewOperateState))decisionHandler SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)onIframeNavigateStart:(id <ZMUnifyWebViewProtocol> _Nonnull)instance url:(NSString * _Nullable)url decisionHandler:(void (^ _Nullable)(enum UnifyWebViewOperateState))decisionHandler SWIFT_WARN_UNUSED_RESULT;
-- (BOOL)onRecvWebMessage:(id <ZMUnifyWebViewProtocol> _Nonnull)instance message:(NSString * _Nullable)message SWIFT_WARN_UNUSED_RESULT;
-- (ZMUnifyWebViewDownloadDecision * _Nullable)onBeforeDownload:(id <ZMUnifyWebViewProtocol> _Nonnull)instance downloadParam:(ZMUnifyWebViewDownloadParam * _Nullable)downloadParam SWIFT_WARN_UNUSED_RESULT;
-- (ZMUnifyWebViewContextMenu * _Nullable)onBeforeContextMenu:(id <ZMUnifyWebViewProtocol> _Nonnull)instance menu:(ZMUnifyWebViewContextMenu * _Nullable)menu SWIFT_WARN_UNUSED_RESULT;
-@end
-
-@class NSColor;
-SWIFT_PROTOCOL_NAMED("ClipsWebViewControllerDelegate")
-@protocol ZMClipsWebViewControllerDelegate <NSObject>
-@optional
-@property (nonatomic, readonly, strong) NSColor * _Nonnull clipsWebVCBackgroundColor;
-@required
-@property (nonatomic, readonly, copy) NSString * _Nonnull clipsWebVCProcessDisplayname;
-- (BOOL)clipsWebVCProcessJSBridgeMsgWithFunction:(NSString * _Nonnull)function jsCallID:(NSString * _Nullable)jsCallID params:(NSDictionary * _Nullable)params SWIFT_WARN_UNUSED_RESULT;
-- (void)clipsWebVCErrorViewReloadWithoutURL;
-@end
-
 SWIFT_CLASS_NAMED("RecordingStatistics")
 @interface ZMPSRecordingStatistics : NSObject
 - (nonnull instancetype)initWithRecordedFragmentsCount:(uint32_t)recordedFragmentsCount recordedDataSize:(uint64_t)recordedDataSize recordedDuration:(uint64_t)recordedDuration uploadedFragmentsCount:(uint32_t)uploadedFragmentsCount uploadedDataSize:(uint64_t)uploadedDataSize uploadedDuration:(uint64_t)uploadedDuration OBJC_DESIGNATED_INITIALIZER;
@@ -381,6 +335,7 @@ SWIFT_CLASS("_TtC11ZoomSetting18ZMEncryptStoreData")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+@class NSCoder;
 SWIFT_CLASS("_TtC11ZoomSetting19ZMEscrowLoadingView")
 @interface ZMEscrowLoadingView : ZMBaseView
 @property (nonatomic, copy) void (^ _Nullable onClose)(void);
@@ -388,52 +343,6 @@ SWIFT_CLASS("_TtC11ZoomSetting19ZMEscrowLoadingView")
 - (void)viewDidMoveToSuperview;
 - (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class ZMPigment;
-SWIFT_CLASS("_TtC11ZoomSetting15ZMMTPopoutTheme")
-@interface ZMMTPopoutTheme : NSObject
-@property (nonatomic, strong) ZMPigment * _Nullable title;
-@property (nonatomic, strong) ZMPigment * _Nullable banner;
-- (void)setTheme:(ZMMTPopoutTheme * _Nonnull)theme;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-@end
-
-@class ZMNetworkDiagnosticViewController;
-@class NSNotification;
-SWIFT_CLASS("_TtC11ZoomSetting26ZMNetworkDiagnosticManager")
-@interface ZMNetworkDiagnosticManager : NSObject <NSWindowDelegate>
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) ZMNetworkDiagnosticManager * _Nonnull sharedInstance;)
-+ (ZMNetworkDiagnosticManager * _Nonnull)sharedInstance SWIFT_WARN_UNUSED_RESULT;
-@property (nonatomic) BOOL isShowCertViewerHandle;
-@property (nonatomic) BOOL trustAnyway;
-@property (nonatomic) BOOL startDiagnoseMeeting;
-@property (nonatomic) BOOL needRunTestMeeting;
-@property (nonatomic) BOOL webviewDidLoad;
-@property (nonatomic) BOOL dataViewerTabOpened;
-@property (nonatomic) BOOL installed;
-@property (nonatomic, strong) ZMNetworkDiagnosticViewController * _Nonnull vc;
-@property (nonatomic) BOOL show;
-@property (nonatomic) BOOL alreadyCertTestAction;
-@property (nonatomic, copy) NSString * _Nullable requestUrl;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
-- (void)windowWillClose:(NSNotification * _Nonnull)notification;
-@end
-
-@interface ZMNetworkDiagnosticManager (SWIFT_EXTENSION(ZoomSetting)) <ZMOndemandStatusProtocol>
-- (void)setUp;
-- (void)downloadFinishedWithType:(ZMDownloadType)type result:(ZMDownloadResult)result reason:(ZMDownloadResultReason)reason error:(NSError * _Nullable)error;
-- (void)judgeFunctionHandles:(NSString * _Nullable)messageStr;
-- (void)hiddenDiagnosticVC;
-- (void)showDiagnosticVC:(BOOL)refresh isFromHotKey:(BOOL)isFromHotKey;
-- (void)runTestMeeting;
-- (void)handleMeetingTest:(NSString * _Nonnull)functionName;
-- (void)openDataViewerTab;
-- (void)handleWhetherCertTest;
-- (void)handleRunTestMeeting;
-- (void)handleOpenDataViewerTab;
-- (void)macNotifyTestCert:(NSString * _Nullable)requestUrl;
-- (NSString * _Nonnull)titleSelectStr SWIFT_WARN_UNUSED_RESULT;
 @end
 
 @interface ZMPSActionToken (SWIFT_EXTENSION(ZoomSetting))
@@ -602,12 +511,6 @@ SWIFT_PROTOCOL("_TtP11ZoomSetting27ZMSDeviceManagementDelegate_")
 - (void)deviceManagementEncryptButtonClick;
 @end
 
-SWIFT_CLASS("_TtC11ZoomSetting20ZMSWhereSignCellView")
-@interface ZMSWhereSignCellView : NSTableCellView
-- (nonnull instancetype)initWithFrame:(NSRect)frameRect OBJC_DESIGNATED_INITIALIZER;
-- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
-@end
-
 SWIFT_CLASS("_TtC11ZoomSetting21ZMSWhereSignViewModel")
 @interface ZMSWhereSignViewModel : NSObject
 @property (nonatomic, readonly, strong) NSImage * _Nonnull image;
@@ -627,6 +530,7 @@ SWIFT_CLASS("_TtC11ZoomSetting21ZMSWhereSignViewModel")
 
 @class ZMButton;
 @class NSFont;
+@class NSColor;
 @class NSTextField;
 @interface ZMSettingAccountViewController (SWIFT_EXTENSION(ZoomSetting))
 - (void)toggleUIWithAllowMultiLogin:(BOOL)allowMultiLogin;

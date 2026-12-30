@@ -76,6 +76,7 @@ extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomClosedCaptionAlwaysShowCaptio
 
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomShowIconInMenuBar;//[Zoom-21620]
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomWillReopenTheApplication;//ZOOM-24821
+extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZMFIPSRestartLoadingRequested;
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomParam_EventTrack_ClientType;//[Zoom-46054]
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomParam_EventTrack_Location;//[Zoom-46054]
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*    kZoomParam_EventTrack_Event;//[Zoom-46054]
@@ -148,12 +149,6 @@ extern _ZP_MODULE_EXPORT_SYMBOL_ NSString *const kAppLoadCompletedNotification;
 
 //Zoomphone
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString*  kNoti_ConfMcmWillTerm;
-
-extern _ZP_MODULE_EXPORT_SYMBOL_ NSString *kIM_JSHuddleViewHandle;
-
-extern _ZP_MODULE_EXPORT_SYMBOL_ NSString* kIM_JSWebVcardFrameChanged;
-extern _ZP_MODULE_EXPORT_SYMBOL_ NSString* kIM_JSCloseWebVcard;
-extern _ZP_MODULE_EXPORT_SYMBOL_ NSString* kIM_JSWebResourceReady;
 
 //Business UI
 extern _ZP_MODULE_EXPORT_SYMBOL_ NSString* kSetting_ClosedCaptionFontSizeChanged;

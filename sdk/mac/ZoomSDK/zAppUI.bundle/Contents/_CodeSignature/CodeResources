@@ -56,6 +56,14 @@
 		<data>
 		DfAfdrJV04SfQB0klT3u6I+1RXo=
 		</data>
+		<key>Resources/topbar_red_dot.svg</key>
+		<data>
+		7fNyVv+Lybsiq6/Apjl55DdEyUk=
+		</data>
+		<key>Resources/topbar_red_dot@2x.png</key>
+		<data>
+		rEfiiOq+AK5iThWXZmNdy9jtCoM=
+		</data>
 		<key>Resources/topbar_red_dot_shiny@2x.png</key>
 		<data>
 		WMbnfWHxRFcydaGRTEW+UBOjmVA=
@@ -472,6 +480,20 @@
 			<key>hash2</key>
 			<data>
 			K2LC5/zWLwJ0YPr1kl1GFmRD5/Tst3ZFTS3VhRlVtZs=
+			</data>
+		</dict>
+		<key>Resources/topbar_red_dot.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gxelgL8FQkAU8MR0tjbNWcjHTq98RZCxxfGAkEQUvBI=
+			</data>
+		</dict>
+		<key>Resources/topbar_red_dot@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GAgnXZXTOmFd+vLs5Y5SNqr/sQjIJaDuovj7Qr5pmNI=
 			</data>
 		</dict>
 		<key>Resources/topbar_red_dot_shiny@2x.png</key>

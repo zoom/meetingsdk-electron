@@ -52,10 +52,12 @@ public:
 	 * @param sample_rate The audio data's sampling rate.
 	 * @param channel The channel type.
 	 *  Supported audio data properties:
-	 *  Channels: mono and stereo
-	 *  When the channel is mono, supported sample rates: 8000/11025/16000/32000/44100/48000/50000/50400/96000/192000
-	 *  When the channel is stereo, supported sample rates: 8000/16000/32000/44100/48000/50000/50400/96000
-	 *  resolution: little-endian, 16bit
+	 *  Channels: mono and stereo.
+	 *  Supported sample rates (Hz):
+	 *  Windows mono: 8000/11025/16000/32000/44100/48000/50000/50400/96000/192000.
+	 *  Windows stereo: 8000/16000/32000/44100/48000/50000/50400/96000.
+	 *  Linux mono and stereo: 8000/16000/32000/44100/48000.
+	 *  Resolution: little-endian, 16-bit PCM.
 	 * @note
 	 * 1. The size of a single input must not exceed the number of bytes corresponding to 100 ms of audio. Exceeding this limit returns SDKERR_SEND_TOO_MUCH_DATA_IN_SINGLE_TIME.
 	 * 2. Variable-length input is supported; it is recommended to send audio data in 10 ms, 20 ms, or 30 ms chunks (not exceeding 100 ms).

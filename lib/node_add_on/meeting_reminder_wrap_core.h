@@ -9,18 +9,19 @@ public:
 	virtual ~ZMeetingReminderWrap();
 	void Init();
 	void Uninit();
+	void ClearHandlers();
 	void SetSink(ZNativeSDKMeetingReminderWrapSink* pSink);
 
-	ZNSDKError Ignore();
-	ZNSDKError Accept();
-	ZNSDKError Decline();
+	ZNSDKError Ignore(unsigned int handlerId = 0);
+	ZNSDKError Accept(unsigned int handlerId = 0);
+	ZNSDKError Decline(unsigned int handlerId = 0);
 
 	ZNSDKError SetEnableOption(ZNFeatureEnableOption option);
 	ZNSDKError StartEnable();
 	ZNSDKError DeclineEnable(bool bDeclineAll);
 	ZNSDKError IgnoreEnable();
 
-	ZNSDKError SetHideFeatureDisclaimers();
+	ZNSDKError SetHideFeatureDisclaimers(unsigned int handlerId = 0);
 	ZNSDKError SetMultiReminderDisclaimerUIConfig(int left, int top, ZoomSTRING parentWindowHandle, unsigned long backgroundColor);
 	ZNSDKError UpdateMultiReminderDisclaimerUI();
 

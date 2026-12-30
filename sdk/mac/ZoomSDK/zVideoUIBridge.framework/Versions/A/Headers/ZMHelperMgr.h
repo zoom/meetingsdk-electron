@@ -19,6 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (nullable id)helperWithClass:(Class)cls identifier:(NSString *)identifier;
 - (nullable id)helperWithProtocol:(Protocol *)protocol identifier:(NSString *)identifier;
 - (void)destroyHelperWithIdentifier:(NSString *)identifier;
+- (void)destroyConfSessionWithID:(NSString *)identifier;
 
 - (nullable ZMConfSession *)zmConfSessionWithID:(NSString *)identifier;
 @end

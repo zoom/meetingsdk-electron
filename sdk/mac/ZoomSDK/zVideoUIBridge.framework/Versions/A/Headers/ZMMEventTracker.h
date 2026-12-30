@@ -25,6 +25,21 @@ NS_ASSUME_NONNULL_BEGIN
 #define eEventName(value)       meetings_MeetingInteractV2_event_name_##value
 #define eEventStatus(value)     meetings_MeetingInteractV2_event_status_##value
 
+typedef NS_ENUM(NSUInteger, ZMMEventTrackerFeature) {
+    ZMMEventTrackerFeatureToolbar,
+    ZMMEventTrackerFeatureMicrophone,
+    ZMMEventTrackerFeatureSpeaker,
+    ZMMEventTrackerFeatureAudio,
+    ZMMEventTrackerFeatureVideo,
+    ZMMEventTrackerFeatureParticipants,
+    ZMMEventTrackerFeatureChat,
+    ZMMEventTrackerFeatureShareScreen,
+    ZMMEventTrackerFeatureCaptions,
+    ZMMEventTrackerFeatureReations,
+    ZMMEventTrackerFeatureWhiteboards,
+    ZMMEventTrackerFeatureMore,
+};
+
 @interface ZMMTTelemetry : NSObject
 @property(nonatomic, assign) e_meetings_MeetingInteractV2_feature_name featureName;
 @property(nonatomic, assign) e_meetings_MeetingInteractV2_event_trace_source traceSource;
@@ -46,6 +61,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ZMMEventTracker : NSObject
 
++ (void)trackMenuTitles:(NSArray<NSString *> *)titles forFeature:(ZMMEventTrackerFeature)feature inShareScreen:(BOOL)inShareScreen;
 + (void)trackMeetingEvent:(ZMMTTelemetry *)meetingEvent;
 
 + (void)trackMeetingInteractionWithSource:(e_meetings_MeetingInteractV2_event_source)eventSource

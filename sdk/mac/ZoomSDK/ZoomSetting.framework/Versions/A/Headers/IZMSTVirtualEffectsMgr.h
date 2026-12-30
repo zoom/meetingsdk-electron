@@ -28,14 +28,11 @@ typedef NS_ENUM(NSInteger, ZMSTVirtualEffectsScene) {
 @optional
 
 - (ZMSTVirtualEffectsViewController *)newViewControllerWithScene:(ZMSTVirtualEffectsScene)scene;
-- (void)showVirtualEffectsWindow;
+- (nullable ZMSTVirtualEffectsViewController *)viewControllerWithScene:(ZMSTVirtualEffectsScene)scene;
 - (void)closeVirtualEffectsWindow;
-- (void)showVB;
-- (void)showFilters;
-- (void)showAvatar;
-- (void)showVirtualEffects;
 
 - (void)reloadDataIfNeed;
+- (void)reloadDataIfNeedLater;
 
 - (NSMutableArray<ZMSTVirtualEffectsCollectionItemVBModel *> *)vbItems;
 
@@ -49,11 +46,6 @@ typedef NS_ENUM(NSInteger, ZMSTVirtualEffectsScene) {
 - (void)onNeedPromptBiometricDisclaimer;
 
 - (void)greenScreenStateChanged;
-
-- (BOOL)enableGreenVB:(BOOL)enable forView:(NSView *)view;
-- (BOOL)enableSmartVB:(BOOL)enable forView:(NSView *)view;
-
-- (void)invalidateAllMakeup:(NSView *)view;
 
 - (void)closeAvatarLegalAlertIfNeed;
 
@@ -71,17 +63,11 @@ typedef NS_ENUM(NSInteger, ZMSTVirtualEffectsScene) {
 
 - (void)myselfMergedStatusChangedWhenSharingDoc;
 
-- (void)tmpCancelVB;
-
-- (void)reflectAllVirtualEffects;
-
 - (void)onImmersiveVideoUpdated;
 
 - (BOOL)canAutoApplyAvatarButNotAgreeLegal;
 
 - (BOOL)isHumanAvatarWindowShowing;
-
-- (void)onCustom3DAvatarDataUpdated;
 
 - (void)saveVBSettingForIsUseSmartVB:(BOOL)isUseSmartVB;
 
@@ -100,8 +86,6 @@ typedef NS_ENUM(NSInteger, ZMSTVirtualEffectsScene) {
 - (void)resetStudioEffectSetting;
 
 - (void)resetAvatarSetting;
-
-- (void)refreshEffects;
 
 - (void)closeColorPanelIfNeed;
 
@@ -141,6 +125,10 @@ typedef NS_ENUM(NSInteger, ZMSTVirtualEffectsScene) {
 - (BOOL)isAnimal3DAvatarEnabled;
 
 - (BOOL)isCustom3DAvatarEnabled;
+
+- (BOOL)canShowCreateAvatarWindow;
+- (BOOL)canCreateAIAvatar;
+- (BOOL)canCreateAIVirtualBackground;
 
 - (BOOL)canSupport3DAvatarEffect;
 

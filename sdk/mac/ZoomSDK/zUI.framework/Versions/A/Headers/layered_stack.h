@@ -38,11 +38,10 @@ namespace zui
 		 * @tparam Views Variadic template for child views.
 		 * @param views Child views to be stacked.
 		 */
-		template <typename... Views>
-		LayeredStack(Views &&...views)
+		LayeredStack(std::initializer_list<View> views = {})
 			: Container(View::Type::LayeredStack, [this]() {
         return (this)->BuildStack();
-    }, std::forward<Views>(views)...)
+    }, views)
 		{
 		}
 

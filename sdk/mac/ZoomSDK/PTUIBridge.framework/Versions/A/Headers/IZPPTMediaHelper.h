@@ -12,5 +12,7 @@
 - (void)stopRinging;
 @end
 @protocol IZPPTMediaHelper <ZPPTAudioRingProtocol>
+- (BOOL)startAutoCallRinging;
+- (void)stopAutoCallRinging;
 @property (readonly) id<IZPPTBaseRingHelperProtocol> cciRingHelper;
 @end

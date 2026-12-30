@@ -71,14 +71,11 @@ FOUNDATION_EXPORT const unsigned char ZoomSettingVersionString[];
 #import <ZoomSetting/ZMSettingAccountTab.h>
 #import <ZoomSetting/ZMSettingVirtualViewController.h>
 #import <ZoomSetting/ZMTableScrollView.h>
-#import <ZoomSetting/ZMNetworkDiagnosticAdapter.h>
-#import <ZoomSetting/ZMNetworkDiagnosticViewController.h>
 #import <ZoomSetting/ZMSettingConstants.h>
 #import <ZoomSetting/IZMSettingMgr.h>
 #import <ZoomSetting/ZMSettingMgr.h>
 #import <ZoomSetting/IZMSettingProtocols.h>
 #import <ZoomSetting/IZMZUISettingMgr.h>
-#import <ZoomSetting/ZMMTTheme.h>
 
 #pragma mark - Wizard
 #import <ZoomSetting/ZMWizardProtocol.h>

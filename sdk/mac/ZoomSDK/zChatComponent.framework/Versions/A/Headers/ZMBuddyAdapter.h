@@ -164,6 +164,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy) NSString *sessionId;
 
+@property (nonatomic, strong, nullable) NSArray *emails;
+
 + (instancetype)myself;
 
 - (BOOL)isMyself;

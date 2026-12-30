@@ -29,6 +29,7 @@ typedef NS_ENUM(NSUInteger, ZMClinicalNoteStopReason) {
 @interface ZMMTClinicalNoteHelper : ZMBaseHelper
 - (BOOL)canSeeEntryButton;
 - (BOOL)changeClinicalNoteStatus:(ZMClinicalNoteStatus)newStatus withInstanceId:(NSUInteger)instanceId stopReason:(ZMClinicalNoteStopReason)stopReason;
+- (BOOL)changeClinicalNoteStatus:(ZMClinicalNoteStatus)newStatus withInstanceId:(NSUInteger)instanceId stopReason:(ZMClinicalNoteStopReason)stopReason langCodes:(nullable NSString *)langCodes;
 - (BOOL)requestToSwitchClinicalNote:(NSInteger)switchAction;
 - (BOOL)respondToSwitchClinicalNote:(NSString *)req_id requestUserId:(ZMUserID)req_user_id switchAction:(NSInteger)switchAction isDecline:(BOOL)is_decline;
 - (BOOL)isClinicalNoteStarted;
@@ -39,6 +40,7 @@ typedef NS_ENUM(NSUInteger, ZMClinicalNoteStopReason) {
 - (BOOL)isClinicalNoteTimeout;
 - (BOOL)needShowOptionMenu;
 - (ZMClinicalNoteStatus)getClinicalNoteStatus:(NSUInteger)instanceId;
+- (ZMClinicalNoteStopReason)getClinicalNoteStopReason;
 - (NSUInteger)getClinicalNoteInstanceId;
 - (NSString*)getClinicalNoteSessionId;
 - (NSString*)getPatientDataBoardUrl;

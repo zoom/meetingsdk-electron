@@ -92,6 +92,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// Used when presenting modal panels, see NSWindow+ZoomKit::setAlertWindow
 @property (nonatomic,assign)   BOOL zmIgnoreEvent;
 @property (nonatomic,assign)   BOOL zmCanBecomeKeyViewWhenHidden;
+/// When YES, key-view navigation treats this view's subviews as siblings of this view, and this view itself is skipped.
+@property (nonatomic,assign)   BOOL zmFlattensSubviews;
 /// Sets zmIgnoreEvent = YES for self, but still allows events for the specified subviews.
 /// @discussion The views in @c subviews do not need to be direct children of self. They can be any descendant.
 - (void)setZmIgnoreEventButStillAllowingSubviews:(NSArray*)subviews;
@@ -133,6 +135,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (assign, readonly) BOOL isFirstResponderOrDescendant;//self or descendant is first responder
 - (BOOL)makeFirstResponderIfPossible;
 - (NSPoint)locationInView;//should named "currentMouseLocation"
+/// Converts a mouse event into this view's coordinates; nil uses the current cursor location.
+- (NSPoint)locationInViewWithEvent:(nullable NSEvent *)event;
 
 - (NSPoint)boundsCorner:(NSRectCorner)corner;
 
@@ -152,6 +156,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(assign) NSInteger navagationPriority;
 - (nullable NSArray <NSView *> *)getSubKeyViews;
+- (NSArray <NSView *> *)getFlattenedSubviews;
 - (nullable NSArray <NSView *> *)getSubTextView:(BOOL)selectable;
 
 - (void)addFullSizeSubView:(NSView *)view animate:(BOOL)bAnimate;
@@ -177,7 +182,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (NSLayoutConstraint *)addHeightConstraint:(CGFloat)height;
 - (NSLayoutConstraint *)addWidthConstraint:(CGFloat)height;
-- (void)addFixedConstraintWithSize:(NSSize)size;
 
 - (BOOL)checkSubviewIsFirstResponseWithPoint:(NSPoint)point;
 
@@ -191,8 +195,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSRect)rectInScreen;
 - (CGRect)cgRectInScreen;
 - (NSString *)getSubViewsInfo;
-- (nullable NSView *)firstSuperViewWithClass:(Class)aClass;
-
 - (void)scrollToVisableIfNeed;
 
 /**
@@ -217,11 +219,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - tooltip
 @property (nonatomic, assign) BOOL showTooltipReplaceExpansion;//default is YES, and only work for NSTextField
-@end
-
-//ZOOM-71195
-@interface NSView (ZoomKit_ForceUIUpdateImage)
-- (void)forceUpdateUIImageRecursively;
 @end
 
 @interface NSView (ZMPrivate)

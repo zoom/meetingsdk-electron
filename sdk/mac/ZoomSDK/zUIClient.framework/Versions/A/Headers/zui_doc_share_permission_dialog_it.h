@@ -9,6 +9,7 @@
 //   macOS:   host embeds GetContentView(); Show/Hide are no-ops there.
 
 #include <memory>
+#include "cmmlib/CmmString.h"
 
 namespace zui { class View; }
 
@@ -18,6 +19,7 @@ enum class DocShareDocType {
   kNone,
   kSlides,
   kCanvasDoc,
+  kDataTable,
   kPaper,
   kSheets,
   kWhiteboard,
@@ -44,6 +46,7 @@ enum class DocSharePermissionLevel {
 struct DocSharePermissionConfig {
   DocShareDocType doc_type = DocShareDocType::kNone;
   DocSharePermissionLevel max_level = DocSharePermissionLevel::kEdit;
+  Cmm::CString imported_file_name;
   bool persistent_access_enabled = true;
 };
 

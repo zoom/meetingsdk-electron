@@ -1,11 +1,8 @@
-import { ref, onMounted } from 'vue'
-import { getSDKResult } from '../util'
-const remote = window.require('@electron/remote')
-const zoomMeetingParticipants = remote.app.zoomSdkModule.Meeting.GetMeetingParticipantsCtrl()
+import type { Ref } from 'vue'
 
-export default function () {
-  const active_user = ref()
-  const userList = ref<any[]>([])
+export default function (active_user: Ref<any>, userList: Ref<any[]>) {
+  const remote = window.require('@electron/remote')
+  const zoomMeetingParticipants = remote.app.zoomSdkModule.Meeting.GetMeetingParticipantsCtrl()
   
   const getParticipantsList = async() => {
     userList.value = []
@@ -16,25 +13,21 @@ export default function () {
         value: userObj.userID,
         label: `${userObj.userName} - ${userObj.isVideoOn ? 'video on': 'video off'}`
       }
-      await userList.value.push(obj)
+      userList.value.push(obj)
     }
     if (!active_user.value && userList.value.length > 0) {
       active_user.value = userList.value[0].value
     }
-    return userList
   }
   
   const onHostChangeNotification = (userid: number) => {
     console.log('onHostChangeNotification', userid);
   }
   
-  onMounted(() => {
-    zoomMeetingParticipants.SetMeetingHostChangeCB(onHostChangeNotification)
-  })
+  const setMeetingHostChangeCB = () => zoomMeetingParticipants.SetMeetingHostChangeCB(onHostChangeNotification)
 
   return {
-    active_user,
-    userList,
-    getParticipantsList
+    getParticipantsList,
+    setMeetingHostChangeCB
   }
 }

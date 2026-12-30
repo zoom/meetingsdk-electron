@@ -16,6 +16,10 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol IZPConfLayoutMgr <ZMRoutableObject>
 - (CGFloat)getToolBarViewHeight;
 - (CGFloat)getTitleBarViewHeight;
+- (NSPoint)calcWindowPoint:(NSWindow *)window baseWindow:(nullable NSWindow *)baseWindow baseScreen:(nullable NSScreen *)screen;
+- (NSSize)getWallViewLeftRightMargin;
+- (NSSize)getWallViewResizingTopBottomMargin:(NSWindow *)window;
+- (NSRect)getSharingViewVideoRectInSharingView:(NSRect)sharingViewRect withWindow:(NSWindow *)window;
 @end
 
 NS_ASSUME_NONNULL_END

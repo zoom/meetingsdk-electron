@@ -95,6 +95,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)handlePresenceExpired:(NSArray<NSString *> *)expiredJids;
 - (BOOL)subscribeHostPresence;
 
+// Passthrough bag for 3P reminder fields (eventId, calendarId, etc.)
+@property (nonatomic, strong, readonly, nullable) NSDictionary *representObject;
 @end
 
 @protocol IZMMeetingListHelper <NSObject>

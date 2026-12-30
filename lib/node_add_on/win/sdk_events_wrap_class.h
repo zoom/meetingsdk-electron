@@ -1,5 +1,7 @@
 #ifndef _sdk_events_wrap_class_h_
 #define _sdk_events_wrap_class_h_
+#include <climits>
+#include <map>
 #include "sdk_wrap.h"
 #include "zoom_native_to_wrap.h"
 #include "zoom_native_sdk_wrap_core_def.h"
@@ -763,14 +765,24 @@ public:
 			owner_->onOptimizingShareForVideoClipStatusChanged(zn_shareInfo);
 		}
 	}
-#if defined(WIN32)
+	virtual void onAudioSharingStatusChanged(ZOOM_SDK_NAMESPACE::ZoomSDKSharingSourceInfo shareInfo)
+	{
+		if (owner_) {
+			owner_->onAudioSharingStatusChanged(ConvertSDKSharingSourceInfoToZNSharingSourceInfo(shareInfo));
+		}
+	}
+	virtual void onFailedToShareAudio(ZOOM_SDK_NAMESPACE::ZoomSDKSharingSourceInfo shareInfo)
+	{
+		if (owner_) {
+			owner_->onFailedToShareAudio(ConvertSDKSharingSourceInfoToZNSharingSourceInfo(shareInfo));
+		}
+	}
 	virtual void onVideoSharingQualityChanged(ZOOM_SDK_NAMESPACE::ZoomSDKVideoSharingQuality quality)
 	{
 		if (owner_) {
 			owner_->onVideoSharingQualityChanged(Map2WrapDefine(quality));
 		}
 	}
-#endif
 private:
 	ZMeetingShareWrap* owner_;
 };
@@ -1375,59 +1387,84 @@ public:
 		static ZMeetingReminderHandler inst;
 		return inst;
 	}
-	void SetHandler(ZOOM_SDK_NAMESPACE::IMeetingReminderHandler *handler)
+	unsigned int SetHandler(ZOOM_SDK_NAMESPACE::IMeetingReminderHandler* handler, ZNMeetingReminderType type)
 	{
-		m_pHandler = handler;
+		// Only the newest callback of a given type may be answered.
+		for (auto iter = m_handlers.begin(); iter != m_handlers.end(); )
+		{
+			if (iter->second.type == type)
+				iter = m_handlers.erase(iter);
+			else
+				++iter;
+		}
+		m_latestHandlerId = 0;
+		if (!handler || m_nextHandlerId == UINT_MAX)
+			return 0;
+		const unsigned int id = ++m_nextHandlerId;
+		m_handlers.emplace(id, HandlerEntry{handler, type});
+		m_latestHandlerId = id;
+		return id;
 	}
 
-	ZNSDKError Ignore()
+	void Clear()
 	{
-		ZOOM_SDK_NAMESPACE::SDKError err = ZOOM_SDK_NAMESPACE::SDKERR_WRONG_USAGE;
-		if (m_pHandler)
-		{
-			m_pHandler->Ignore();
-			err = ZOOM_SDK_NAMESPACE::SDKERR_SUCCESS;
-		}
-		m_pHandler = NULL;
-		return Map2WrapDefine(err);
+		m_handlers.clear();
+		m_latestHandlerId = 0;
+		// Do not reuse IDs held by JavaScript after leaving or reinitializing.
 	}
 
-	ZNSDKError Accept()
+	ZNSDKError Ignore(unsigned int handlerId)
 	{
-		ZOOM_SDK_NAMESPACE::SDKError err = ZOOM_SDK_NAMESPACE::SDKERR_WRONG_USAGE;
-		if (m_pHandler)
-		{
-			m_pHandler->Accept();
-			err = ZOOM_SDK_NAMESPACE::SDKERR_SUCCESS;
-		}
-		m_pHandler = NULL;
-		return Map2WrapDefine(err);
+		auto* handler = GetHandler(handlerId, true);
+		return handler ? Map2WrapDefine(handler->Ignore()) : ZNSDKERR_WRONG_USAGE;
 	}
 
-	ZNSDKError Decline()
+	ZNSDKError Accept(unsigned int handlerId)
 	{
-		ZOOM_SDK_NAMESPACE::SDKError err = ZOOM_SDK_NAMESPACE::SDKERR_WRONG_USAGE;
-		if (m_pHandler)
-		{
-			m_pHandler->Decline();
-			err = ZOOM_SDK_NAMESPACE::SDKERR_SUCCESS;
-		}
-		m_pHandler = NULL;
-		return Map2WrapDefine(err);
+		auto* handler = GetHandler(handlerId, true);
+		return handler ? Map2WrapDefine(handler->Accept()) : ZNSDKERR_WRONG_USAGE;
 	}
 
-	ZNSDKError SetHideFeatureDisclaimers()
+	ZNSDKError Decline(unsigned int handlerId)
 	{
-		ZOOM_SDK_NAMESPACE::SDKError err = ZOOM_SDK_NAMESPACE::SDKERR_WRONG_USAGE;
-		if (m_pHandler)
-		{
-			err = m_pHandler->SetHideFeatureDisclaimers();
-		}
-		return Map2WrapDefine(err);
+		auto* handler = GetHandler(handlerId, true);
+		return handler ? Map2WrapDefine(handler->Decline()) : ZNSDKERR_WRONG_USAGE;
+	}
+
+	ZNSDKError SetHideFeatureDisclaimers(unsigned int handlerId)
+	{
+		auto* handler = GetHandler(handlerId, false);
+		return handler ? Map2WrapDefine(handler->SetHideFeatureDisclaimers()) : ZNSDKERR_WRONG_USAGE;
 	}
 private:
-	ZMeetingReminderHandler() :m_pHandler(NULL) {}
-	ZOOM_SDK_NAMESPACE::IMeetingReminderHandler* m_pHandler;
+	struct HandlerEntry
+	{
+		ZOOM_SDK_NAMESPACE::IMeetingReminderHandler* handler;
+		ZNMeetingReminderType type;
+	};
+
+	ZOOM_SDK_NAMESPACE::IMeetingReminderHandler* GetHandler(unsigned int handlerId, bool consume)
+	{
+		const unsigned int id = handlerId ? handlerId : m_latestHandlerId;
+		auto iter = m_handlers.find(id);
+		if (iter == m_handlers.end())
+			return nullptr;
+		auto* handler = iter->second.handler;
+		if (consume)
+		{
+			// Native actions may synchronously deliver another callback or leave.
+			m_handlers.erase(iter);
+			if (m_latestHandlerId == id)
+				m_latestHandlerId = 0;
+		}
+		return handler;
+	}
+
+	ZMeetingReminderHandler() : m_nextHandlerId(0), m_latestHandlerId(0) {}
+	// Non-owning: the SDK releases handlers on response or conference teardown.
+	std::map<unsigned int, HandlerEntry> m_handlers;
+	unsigned int m_nextHandlerId;
+	unsigned int m_latestHandlerId;
 };
 
 class ZMeetingEnableReminderHandler
@@ -1498,14 +1535,23 @@ public:
 	{
 		if (owner_ && reminder)
 		{
-			ZMeetingReminderHandler::GetInst().SetHandler(handle);
-
-			ZNMeetingReminderContent zn_meeting_reminder;
+			ZNMeetingReminderContent zn_meeting_reminder{};
 			zn_meeting_reminder.title = reminder->GetTitle();
 			zn_meeting_reminder.content = reminder->GetContent();
 			zn_meeting_reminder.is_blocking = reminder->IsBlocking();
 			zn_meeting_reminder.type = Map2WrapDefine(reminder->GetType());
+			zn_meeting_reminder.handlerId = ZMeetingReminderHandler::GetInst().SetHandler(handle, zn_meeting_reminder.type);
 			zn_meeting_reminder.actionType = Map2WrapDefine(reminder->GetActionType());
+			if (zn_meeting_reminder.type == ZNTYPE_MULTI_DISCLAIMER ||
+				zn_meeting_reminder.type == ZNTYPE_CONSOLIDATED_CUSTOM_DISCLAIMER)
+			{
+				auto* types = reminder->GetMultiReminderTypes();
+				if (types)
+				{
+					for (int i = 0; i < types->GetCount(); ++i)
+						zn_meeting_reminder.multiReminderTypes.push_back(Map2WrapDefine(types->GetItem(i)));
+				}
+			}
 			owner_->onReminderNotify(zn_meeting_reminder);
 		}
 	}

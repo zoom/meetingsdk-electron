@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ZMMTBOBroadcastVioceButton : ZMBackgroundView
+@interface ZMMTBOBroadcastVioceButton : ZMBaseView
 
 @property (nonatomic, strong) ZMButton *voiceActionButton;
 

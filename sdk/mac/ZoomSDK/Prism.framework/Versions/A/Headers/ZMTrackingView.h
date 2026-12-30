@@ -24,6 +24,11 @@
 }
 
 @property(nonatomic, assign) BOOL hovered;
+/// Enables touch-click hover handling. Defaults to NO.
+@property(nonatomic, assign) BOOL touchToHover;
+/// Seconds before resetting hover after a touch click. Defaults to 3; <= 0 disables reset.
+/// Changes apply to the next touch click.
+@property(nonatomic, assign) NSTimeInterval touchHoverResetDelay;
 @property(nullable, nonatomic, retain) NSTrackingArea* trackingArea;
 @property(nullable, nonatomic, weak) id<ZMTrackingViewDelegate> delegate;
 

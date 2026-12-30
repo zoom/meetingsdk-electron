@@ -14,6 +14,7 @@
 @protocol IZMRingtoneHelper <NSObject>
 
 - (NSString*)getMeetingRingtonePath:(NSString*)jid;
+- (NSString*)getAutoCallRingtonePath;
 - (float)getRingtoneVolume;
 - (NSString*)getCCIRingtonePath;
 #ifdef __cplusplus

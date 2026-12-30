@@ -26,8 +26,7 @@ namespace zui
 	public:
 
 
-		template <typename... Views>
-		Navigation(Views &&...views)
+		Navigation(std::initializer_list<View> = {})
     :View(View::Type::Undefined, [this]() {
       return (this)->BuildNavigation();
   });

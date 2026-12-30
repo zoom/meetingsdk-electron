@@ -7,6 +7,8 @@
 
 #import <Foundation/Foundation.h>
 
+@class NSView, NSViewController;
+
 typedef NS_ENUM(NSInteger, ZMUpdateMethodType) {
     ZMUpdateMethodTypeAuto = 0,
     ZMUpdateMethodTypeBackground,
@@ -149,7 +151,6 @@ typedef NS_ENUM(NSInteger, ZMUserUpdateCheckResult) {
 - (void)setAU2UpdatingChannel:(NSString *)channel forDogfood:(BOOL)isDogfood;
 
 // Release notes management
-- (void)showReleaseNotesWindow:(ZMReleaseNotesEventSource)eventSource;
 - (void)openReleaseNotes:(ZMReleaseNotesEventSource)eventSource;
 
 // Force update handling

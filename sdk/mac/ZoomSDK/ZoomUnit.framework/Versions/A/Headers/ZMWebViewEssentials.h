@@ -6,7 +6,17 @@
 //  Copyright © 2021 us.zoom. All rights reserved.
 //
 
-#import <ZoomKit/ZoomKit.h>
+#import <ZoomUnit/zoom_client_conf.h>
+#import <Prism/Prism.h>
+#import <ZoomUnit/ZPBundleHelper.h>
+#import <ZoomUnit/ZMProductBuildMgr.h>
+#import <ZoomUnit/ZMAppProtocol.h>
+#import <ZoomUnit/ZMPkgAuthHelper.h>
+#import <ZoomUnit/ZMMessagePort.h>
+#import <ZoomUnit/ZPLogHelper.h>
+#import <ZoomUnit/NSView+ZoomUnit.h>
+#import <ZoomUnit/NSBundle+ZoomUnit.h>
+#import <WebKit/WebKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -26,28 +36,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ZMWebLoadingView : ZMBaseView
 - (instancetype)initWithTitle:(NSString*)title;
-@end
-
-
-@interface ZMWebErrorView : ZMBaseView
-
-- (instancetype)initWithTarget:(id)target
-                         title:(NSString*)title
-                 refreshAction:(SEL)refreshAction
-                  reportAction:(nullable SEL)reportAction;
-
-- (instancetype)initWithTarget:(id)target
-                         title:(NSString*)title
-                  refreshTitle:(nullable NSString*)refreshTitle
-                 refreshAction:(SEL)refreshAction
-                  reportAction:(nullable SEL)reportAction;
-
-@property (nonatomic, assign) NSInteger errorCode;
-
-@property (nonatomic, assign) NSString* stringInformation;
-
-@property (nonatomic, strong, readonly, nullable) ZMButton *refreshButton;
-
 @end
 
 NS_ASSUME_NONNULL_END

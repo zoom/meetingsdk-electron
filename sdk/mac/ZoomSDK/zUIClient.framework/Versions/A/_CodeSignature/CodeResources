@@ -4,57 +4,17 @@
 <dict>
 	<key>files</key>
 	<dict>
-		<key>Resources/IconAlertFillRed.svg</key>
-		<data>
-		fBvbNJcnG27o4tFNu+E8uvEJCRk=
-		</data>
-		<key>Resources/IconBluePlayCircle.svg</key>
-		<data>
-		tR7XV703TPhTc/UIMBDUB/shWLM=
-		</data>
-		<key>Resources/IconBluePlus.svg</key>
-		<data>
-		5vd6IkcG6IzI29tTUSaoQI4oi7c=
-		</data>
-		<key>Resources/IconBlueRingPause.svg</key>
-		<data>
-		158GjtYRihqXuEJm6O9u5ITIlwc=
-		</data>
 		<key>Resources/IconBtnContact.svg</key>
 		<data>
 		1XKP1WKy2afcCBpMmuiwXsyagUM=
 		</data>
+		<key>Resources/IconChevronSmallDown.svg</key>
+		<data>
+		G2SgnawE/9baL46fK8XwZ2FwXSM=
+		</data>
 		<key>Resources/IconInfoFillBlue.svg</key>
 		<data>
 		vjFtJ0ya6mKsWU4drUwqkeZ6ofo=
-		</data>
-		<key>Resources/IconMP3.svg</key>
-		<data>
-		2TB/wCFYILbY09s90cZgcp3NYzs=
-		</data>
-		<key>Resources/IconNumber0.png</key>
-		<data>
-		EIrEeyXTDB0AlfZmaxzq4NF1oQg=
-		</data>
-		<key>Resources/IconNumber1.png</key>
-		<data>
-		dfVgOtf2w29Kk/8Ac9jI9eib0/k=
-		</data>
-		<key>Resources/IconNumber2.png</key>
-		<data>
-		kdBq7RBv4l35cSEljidVByhtef8=
-		</data>
-		<key>Resources/IconRecordingPause.svg</key>
-		<data>
-		m6t2nGixsb65awj9ZXJCpTB7/Ko=
-		</data>
-		<key>Resources/IconRedRecording.svg</key>
-		<data>
-		o7k8rtqQkB3CecvfoceuSWPLIv4=
-		</data>
-		<key>Resources/IconRepeat.svg</key>
-		<data>
-		xRfXPDWhrM/3Z445LizvRlcNcyI=
 		</data>
 		<key>Resources/IconRepeatGray.svg</key>
 		<data>
@@ -68,29 +28,13 @@
 		<data>
 		m0Kl1ewRsHrVkt6OZ6zt+2NxtIA=
 		</data>
-		<key>Resources/IconWAV.svg</key>
-		<data>
-		uewqIutJCCfuncT3zVOYhqFXRWI=
-		</data>
 		<key>Resources/IconWarningFillV2.svg</key>
 		<data>
 		Mj4IN7mch6cLy+Pv4HDgsPuEiXw=
 		</data>
 		<key>Resources/Info.plist</key>
 		<data>
-		C6TdQxhvtZhSMX/C7B8j6YxRpU4=
-		</data>
-		<key>Resources/UploadFailed.svg</key>
-		<data>
-		mN/8NZphlGtlMQXrUij8TC1S5HA=
-		</data>
-		<key>Resources/UploadSuccess.svg</key>
-		<data>
-		BVhSrLIJRVlVXd509MpD+rbmoMQ=
-		</data>
-		<key>Resources/UploadingRecord.svg</key>
-		<data>
-		7piDxRUVFRWBiJ2SdXEFn66jNoU=
+		mFVmOaVisW3dLTceog22zN+D46A=
 		</data>
 		<key>Resources/ai-in-zoom-workplace.png</key>
 		<data>
@@ -104,57 +48,13 @@
 		<data>
 		o5nyRhGXb2H1G0DnbxX8EDJksIw=
 		</data>
-		<key>Resources/aic_gradient_button_276x40@2x.png</key>
+		<key>Resources/arrow_down.svg</key>
 		<data>
-		SJ/kT4EArcpnJ1kahuOiy0tP9Nw=
-		</data>
-		<key>Resources/aic_gradient_button_276x40_hover@2x.png</key>
-		<data>
-		93DXeSNLp0c0Z0lKhZuUa66gmYU=
-		</data>
-		<key>Resources/aic_gradient_button_276x40_pressed@2x.png</key>
-		<data>
-		EWvI2C2PVPooZ/Ay+MJSm1E3EEA=
-		</data>
-		<key>Resources/aic_gradient_button_light_276x40@2x.png</key>
-		<data>
-		C/uJ5WK/EXdD7R2DPy9++R9sowk=
-		</data>
-		<key>Resources/aic_gradient_button_light_276x40_hover@2x.png</key>
-		<data>
-		MvPeE924fBbNDjpTM30vWftSNtc=
-		</data>
-		<key>Resources/aic_gradient_button_light_276x40_pressed@2x.png</key>
-		<data>
-		jGj8czzAK/HZU57H3pwFDMtWGmQ=
-		</data>
-		<key>Resources/apps_bg.png</key>
-		<data>
-		vP2wvGoKP6EDlmk6WpNKlGyx74g=
-		</data>
-		<key>Resources/apps_bg_dark.png</key>
-		<data>
-		jbxIVq9PtyDRsj+JL5fCcLJHBqY=
-		</data>
-		<key>Resources/apps_icon.png</key>
-		<data>
-		apHedjlmbPGpSle3P+Zd1F5J3yE=
+		rnTgMomZ0++axTNdGRzpqwxJvNo=
 		</data>
 		<key>Resources/back_zoomkit.svg</key>
 		<data>
 		XbucQYnR6bKQXGUQ9pgKMGyd4Kw=
-		</data>
-		<key>Resources/calendar_bg.png</key>
-		<data>
-		sYYfiIyt+ZcDdVjgv9XZObiEfUg=
-		</data>
-		<key>Resources/calendar_bg_dark.png</key>
-		<data>
-		668PL/w6HaCUOcZzjbBRhoIX+ro=
-		</data>
-		<key>Resources/calendar_icon.png</key>
-		<data>
-		a0RqJrCpXA/8wM8+LASUTnGcDo4=
 		</data>
 		<key>Resources/caption_color1.svg</key>
 		<data>
@@ -188,17 +88,9 @@
 		<data>
 		43IGibay6aI6wyPd4S1wGxaLmVM=
 		</data>
-		<key>Resources/clips_bg.png</key>
+		<key>Resources/checkmark.svg</key>
 		<data>
-		Q/OhO041Tup/SMe+kS91l56WPKI=
-		</data>
-		<key>Resources/clips_bg_dark.png</key>
-		<data>
-		j8CH3scQKfZ/xhRJVKdvAAeimUo=
-		</data>
-		<key>Resources/clips_icon.png</key>
-		<data>
-		jSB09T65EmsSKvl843AR3bpqUHc=
+		NPTl2Wz1pDOv/uqYaFQCCyZ6IxI=
 		</data>
 		<key>Resources/clips_icon.svg</key>
 		<data>
@@ -208,76 +100,89 @@
 		<data>
 		DgewlYtJcogygntoqzBufZA89r0=
 		</data>
-		<key>Resources/contact_center_bg.png</key>
-		<data>
-		6RKMDypd1bND9BQ9I+KqnJiB95A=
-		</data>
-		<key>Resources/contact_center_bg_dark.png</key>
-		<data>
-		RX66oHzqlmLHTA7Z6/zf2THORRc=
-		</data>
-		<key>Resources/contact_center_icon.png</key>
-		<data>
-		6chtwmWhz5IUfukVe7QeepLNDe0=
-		</data>
-		<key>Resources/contacts_bg.png</key>
-		<data>
-		fXvQ3lXjSBTko/8FgMEAJsmRXxo=
-		</data>
-		<key>Resources/contacts_bg_dark.png</key>
-		<data>
-		TQ6uZQCYqy/n2TMIiBJD1xeL6v8=
-		</data>
-		<key>Resources/contacts_icon.png</key>
-		<data>
-		0B5PzrLg+I2vdsaRlr6EAjm7Kqc=
-		</data>
-		<key>Resources/de.lproj/Localizable.strings</key>
+		<key>Resources/da.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			kyZixo6eNCVsSthHvAaNPMYAxMY=
+			+uGr4HCbYpcIylf8ZjvosaFyKT8=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/de.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			rbsdng4IlhduRM53EO2OL7mmUkA=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/deepfake_alert_error.svg</key>
+		<data>
+		QyuWWd7TSbsVsC1mzx3vBHIYCas=
+		</data>
+		<key>Resources/deepfake_alert_neutral.svg</key>
+		<data>
+		E/p1qlXZfioRrBoTmxAeWBA6qk4=
+		</data>
+		<key>Resources/deepfake_alert_warning.svg</key>
+		<data>
+		xpj7nF8ZbwnRzGwQQaGlLxaW9sg=
+		</data>
+		<key>Resources/deepfake_alert_warning_fill.svg</key>
+		<data>
+		EjHJDQbSMi5wfDNHB0NocbkhzwA=
+		</data>
+		<key>Resources/deepfake_audio.svg</key>
+		<data>
+		bv68rFxDnAkQFohtKWyB09gqOdE=
+		</data>
+		<key>Resources/deepfake_banner_success.svg</key>
+		<data>
+		j/HcN35DaKeyfSIFXF+5b85vXB4=
+		</data>
+		<key>Resources/deepfake_check_failed.svg</key>
+		<data>
+		NsvhNbt3SHi8zrMeCZi9GReraY4=
+		</data>
+		<key>Resources/deepfake_declined_consent.svg</key>
+		<data>
+		8Ml/toHJxsWPl//6ANt1aVwb/aE=
+		</data>
+		<key>Resources/deepfake_deepfake_detection.svg</key>
+		<data>
+		S003dNH/gQjF51lnWyvgBexaWkw=
+		</data>
+		<key>Resources/deepfake_notification.svg</key>
+		<data>
+		X6c0NI6eLrMlZiiVnerA2Gfl9pM=
+		</data>
+		<key>Resources/deepfake_profile.svg</key>
+		<data>
+		gk4yI72LIrP01FwqgIOl3EgQ248=
+		</data>
+		<key>Resources/deepfake_scan.svg</key>
+		<data>
+		bHU1K3tb3TRsXhWJpz1Mg1Lz4iY=
+		</data>
+		<key>Resources/deepfake_video.svg</key>
+		<data>
+		rSsjgV23R0lBfpxvpZGg4zF4NK8=
+		</data>
 		<key>Resources/disclaimer_consolidated_icon.svg</key>
 		<data>
 		SdmfJr6hp7Lh+USX3ldkP07QjV4=
-		</data>
-		<key>Resources/docs_bg.png</key>
-		<data>
-		Cyugw+o/3UZKtWQcdGuZN27muWw=
-		</data>
-		<key>Resources/docs_bg_dark.png</key>
-		<data>
-		1Is7kjCLXX0QYqOsKZm8jGWddes=
-		</data>
-		<key>Resources/docs_icon.png</key>
-		<data>
-		6WcxKYzVfhZTxbfXftgjYnKye+o=
 		</data>
 		<key>Resources/downvote_icon_14x14.svg</key>
 		<data>
 		WCfeEtiuJyEbN3w98m0sI3ew6s8=
 		</data>
-		<key>Resources/email_bg.png</key>
-		<data>
-		nvy+YKniAgwieiI5YPcGXzl2KHg=
-		</data>
-		<key>Resources/email_bg_dark.png</key>
-		<data>
-		AnMdSZpa2Mse/EGY3nDbCQ+mhoo=
-		</data>
-		<key>Resources/email_icon.png</key>
-		<data>
-		UWOHvlxQlIFfH/HwUoNgGPFKeC0=
-		</data>
 		<key>Resources/en.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			3yJcGO9Z2rPsthCCKkB+xUyEx6U=
+			TNWENOiYSk/rGrE00lturp4aRjE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -286,24 +191,16 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Cin2ShjhqNa+/n7UhUlcbLw1wUA=
+			vz4bkHvzE0VACXlxe7MUiIBVH1o=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
-		<key>Resources/events_bg.png</key>
-		<data>
-		e4iJo+5PYhkdgPMDTb/0rxpX2Gs=
-		</data>
-		<key>Resources/events_icon.png</key>
-		<data>
-		YAJ7kCsW9teqi2A1ACvh/upF6nc=
-		</data>
 		<key>Resources/fr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			2a1GAyz5ojR2MOLFLoGiMVSRWis=
+			qTyKdRoPRGfY3Ckt4mRa49UKNI0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -346,11 +243,11 @@
 		</data>
 		<key>Resources/host_tool_start_video.svg</key>
 		<data>
-		ke07g6MOOYYVKrucLAioCCOqzNo=
+		TYBQxvvLFp9vl0hYHI8cZ6u1Mzo=
 		</data>
 		<key>Resources/host_tool_unmute_self.svg</key>
 		<data>
-		keosUZHmiGmpSdJlaK/YOvDc8GQ=
+		LzjhR18u8VKLTLdRMOq3hPmIyR0=
 		</data>
 		<key>Resources/host_tool_zoom_ai.svg</key>
 		<data>
@@ -412,17 +309,9 @@
 		<data>
 		NMiLrw9aNEl3tOemDFZLzlHn988=
 		</data>
-		<key>Resources/icon_app_store.png</key>
-		<data>
-		f6mUpvTyiqhtCwqiHwBb+NaA9EA=
-		</data>
 		<key>Resources/icon_exclamation_gray.svg</key>
 		<data>
 		ENod9XT8X526/f6FwG1Q2XJjiu4=
-		</data>
-		<key>Resources/icon_google_play.png</key>
-		<data>
-		v24b2zqCcEn0rKZm/8oGsuUQC4g=
 		</data>
 		<key>Resources/icon_meetinginfo_edit@2x.png</key>
 		<data>
@@ -444,7 +333,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			50Dj206WUXeo5XhknPPIJMorX3Q=
+			hphMjUqr0XvtyOiOU4uvCvZtpic=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -453,7 +342,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			qDlOPtThq5nawml+RDkLHjF4BjA=
+			3T5vwCTlHMWIUK3kgzCuIAuCDBQ=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -462,7 +351,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			BBBhSvwyGUs+IcNy7gqiPG1WxAw=
+			MXh8zpMb7TSC80iviIXwWQuEZR8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -471,7 +360,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			i9szX4sDtlyzFJnwk2F+AEKV818=
+			YLkWBw1efR0x2tgacQtRy7IZnu8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -484,6 +373,10 @@
 		<data>
 		bs9cBsS3eCM75+Mvn2tV1pYLpPE=
 		</data>
+		<key>Resources/meeting_info_sensitivity_border.svg</key>
+		<data>
+		RdKW4sE45jab+EVsumC8rOKKv80=
+		</data>
 		<key>Resources/meetinginfo_copy_success.svg</key>
 		<data>
 		opCs1SZl/Ln17C7YA2Ntx7ozblA=
@@ -491,10 +384,6 @@
 		<key>Resources/meetinginfo_zoom_logo.svg</key>
 		<data>
 		SizMzGxQAVLfgspgFUdNupJULhw=
-		</data>
-		<key>Resources/mobile_app_qr_code.png</key>
-		<data>
-		U8GczzLM1zoR1qLACfSvRrldd2g=
 		</data>
 		<key>Resources/new_setting_copy_press.svg</key>
 		<data>
@@ -504,28 +393,16 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Tm6xJRylPUwqsHCL93sMkGX5OYQ=
+			jWqqktgDqPC0FPNT4EnYlLu/qYw=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
-		<key>Resources/phone_bg.png</key>
-		<data>
-		4XCsaXowHsevguwdN4kZ25oMaec=
-		</data>
-		<key>Resources/phone_bg_dark.png</key>
-		<data>
-		EXe+PsKX2lPlsiwfO4mLy1yVUYo=
-		</data>
-		<key>Resources/phone_icon.png</key>
-		<data>
-		Q6d3Sg13aro8nKcVbSREl9CCUUc=
-		</data>
 		<key>Resources/pl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			ZzIwYJhLVGdd0LzRLqEiTI2tJX0=
+			SSKzdWj1lRNSEXclrldqNqP7awk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -550,7 +427,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WxZGYCTymZUrio7YRRYMGh7Tcnk=
+			iY3sxdSVYihHCAn0cDDSmkVmG7M=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -587,23 +464,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			ttgApjpGA0sfO7EzAMvptPFYmEE=
+			uIyrdsykb/mp0h7v78jCLR4kSDo=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
-		<key>Resources/scheduler_bg.png</key>
-		<data>
-		ASD8mY5KVy7+E4VSgAnmOaX7bAg=
-		</data>
-		<key>Resources/scheduler_bg_dark.png</key>
-		<data>
-		QB9FJPwyow3Iz30FYWuOPdG9kI0=
-		</data>
-		<key>Resources/scheduler_icon.png</key>
-		<data>
-		Y9ufAkNjTXU0MxHQY8tr/yl97lk=
-		</data>
 		<key>Resources/setting_arrow_right.svg</key>
 		<data>
 		wZLZwn8cMMlKQs1+R1apYNVoqLg=
@@ -652,39 +517,15 @@
 		<data>
 		W6zRaJoYqsetgivyAYstp/Rpdbo=
 		</data>
-		<key>Resources/surveys_bg.png</key>
-		<data>
-		Qhz/fduj0nwZ8AU++lvLii7GZAA=
-		</data>
-		<key>Resources/surveys_bg_dark.png</key>
-		<data>
-		4C+jprRbLmzCPUnq9z11SYODSdQ=
-		</data>
-		<key>Resources/surveys_icon.png</key>
-		<data>
-		CfR8LcvBKhFcbalRZ1iBlFAbRxc=
-		</data>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			ZlwFZw9x+MnQPdi23T7nZxLfqyY=
+			inCtZcO5YYJu7pEFIwlVqEB1vXU=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
-		<key>Resources/team_chat_bg.png</key>
-		<data>
-		D3F26bwQrhjjhOOrTej+NsYBN58=
-		</data>
-		<key>Resources/team_chat_bg_dark.png</key>
-		<data>
-		4Ut2CH55muV/oICPmYsiFsML7Ts=
-		</data>
-		<key>Resources/team_chat_icon.png</key>
-		<data>
-		+QFmYwrcK58GelSR+lByo0Xfco4=
-		</data>
 		<key>Resources/team_chat_left_side_bar_color_black.svg</key>
 		<data>
 		8guevVJ9H4hp/beDF9vSHgdpuoc=
@@ -717,7 +558,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			faR7KmhgSyQBuuUMLP/zpY/DwQQ=
+			yF/KqThjRYEF8qxvkBkHlM/dAgo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -730,56 +571,28 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			HR1ohvQq65zkgJfG5csbSqCZjUg=
+			KU/7rEEwLBg35MmaOgmtLU980ps=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
-		<key>Resources/whiteboard_bg.png</key>
-		<data>
-		yChFZXBhMOz0UxrCoQhBbtUsxks=
-		</data>
 		<key>Resources/whiteboard_close.svg</key>
 		<data>
 		liVvfct44jfA3oVbGmm18EE9Ps8=
-		</data>
-		<key>Resources/whiteboard_icon.png</key>
-		<data>
-		c+B51jTVto9mQuYB/HuM6txIrSs=
 		</data>
 		<key>Resources/whiteboard_setting_info.svg</key>
 		<data>
 		jLk8nuhSlYWQOTOJMBVFaGlRdBA=
 		</data>
-		<key>Resources/work_vivo_bg.png</key>
-		<data>
-		ZDaqwO9vmwRneLXEi3x0LCpE66E=
-		</data>
-		<key>Resources/work_vivo_icon.png</key>
-		<data>
-		+6byzxS1SWp4NGDvf+cnBG9aTCo=
-		</data>
 		<key>Resources/workflow_bk.svg</key>
 		<data>
 		Wdd8+f6BPfYwrKsQcP/zeO3++t0=
-		</data>
-		<key>Resources/workspace_bg.png</key>
-		<data>
-		HYFkbsH6X5gHu5Y+2g8gyDt3VII=
-		</data>
-		<key>Resources/workspace_bg_dark.png</key>
-		<data>
-		cmBv1CSG25eBqFPyQo6INAIzGYU=
-		</data>
-		<key>Resources/workspace_icon.png</key>
-		<data>
-		UyaKdzMyZZ4Rls2EQI8ZKI4z2Zo=
 		</data>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			JoFArEyrdGMhwfJsR6f1jzKO20I=
+			8bPSuFTxpEvCwAmWniqbB16MQWo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -788,7 +601,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			l3LDE6c4bkEwG6yZZKkI5PwF7Qg=
+			y3qhc1TiSwynM2s1ORhqZmhzfbg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -800,18 +613,6 @@
 		<key>Resources/zr_controller_icon.svg</key>
 		<data>
 		uQLLmRA9gchfcF0aoGHHXVln0sw=
-		</data>
-		<key>Resources/zra_bg.png</key>
-		<data>
-		Z9VU7pxHLS4RWfMphIIIfA4ABDM=
-		</data>
-		<key>Resources/zra_bg_dark.png</key>
-		<data>
-		trHs0Epp/zGvHQf6O1CTSy5kPSc=
-		</data>
-		<key>Resources/zra_icon.png</key>
-		<data>
-		GZH/Pwa4xzUEzw6oyaHbHNNX+Zw=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -827,7 +628,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			+CKmi0jA53vsnsvq3UDPaBva8iAV4jSNZTa6gS8RFEA=
+			PowfYDmmsO/nfN16Ye8w64yHEKNM66d8rl7TOd3emdM=
 			</data>
 		</dict>
 		<key>Headers/far_end_audio_control.h</key>
@@ -855,7 +656,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hK1oR9KMWZiq+V3VJIIIeKNtrXPDFy4KR1PBpMt7YqU=
+			2miYSt4rSIbicJilk1zUHQz1OxqAx7HHbPMTFM3Q3K8=
 			</data>
 		</dict>
 		<key>Headers/i_leave_meeting_mgr_hub.h</key>
@@ -921,11 +722,18 @@
 			5WbdQlGAdYlNc7aFAmrSwWuYItD8zvO6RdpdPelmI24=
 			</data>
 		</dict>
+		<key>Headers/ifeedback_center_controller.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+/46EFrynUGaoArRnWYMkHu3hI9nBptnheOHZ2hEUCY=
+			</data>
+		</dict>
 		<key>Headers/ipt_dialog_hub.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			y6ojKoPkmQ+S2iSGKVyrUBuLK9IoalDc7ezc2R/eKd4=
+			xDSQplJ3KcxO0A2Hs56+LXZBxQKC2eaoqWrloK47rt8=
 			</data>
 		</dict>
 		<key>Headers/ipt_mgr_hub.h</key>
@@ -949,11 +757,25 @@
 			3m9ejZJiDcv94NRNTGhZhSoPrsf3WN6JvxgeQ1+GCzA=
 			</data>
 		</dict>
+		<key>Headers/json_dialog.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			omo+FHhIqcJXJNjqARLuFXzBT1h4JHc27oirzGRdg8k=
+			</data>
+		</dict>
 		<key>Headers/marketing_notice_types.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			X4OV6UU0OqROfbZwXv3rlGCqE/qtf/kt70EBDgsDCNU=
+			</data>
+		</dict>
+		<key>Headers/phone_setting_data.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cKs9N9yRBonIP0O3kxhyZZiS/pn1K4LRbEvd419ML9o=
 			</data>
 		</dict>
 		<key>Headers/post_meeting_param.h</key>
@@ -981,14 +803,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HNt2r6MsNGr/krdhY3PcsJM6lGTEE9sFo5coJPh5HAE=
+			q13GNjE2b35AjTmkG6ufNQe9d5CE2/ix0z/IF0vAAhY=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_audio.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			OfSzrNLhphpukBboxUof0bTRl7FpB7xPy6Xt53fbv1s=
+			OCTUvpPkvhhQCnBLO4plCzbquBd9Z3u86hRB2hEAQKY=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_audio_define.h</key>
@@ -1002,77 +824,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jodTt0Rd7iFZokzTemWE/YMSzMZqlJ0cXEn1A3Eo+s4=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_language.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			MRXMdNqg56Wt2eviQUMcuoS8o+c8mGWlJHnQ7YMHFWQ=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_language_advanced.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			B8a+ATtdVhIqZnZpVFSgXK0Reyvr6fnZhO6YH7sc48s=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_language_selector.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JnfUkLqhqMn3u0yDaQ3ruaHim4WW+ZemZILh2YM8V+M=
+			/uO4kHIdQ8ZX2/TH35ZVQa5y5rVg22RPxSvFSBQfD9g=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_meeting.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YWSWo6vurrM/n4H+aFRVRZDLS+BxLtIRGDGzBYz3Rak=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_my_account.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			tooAwA/bzXbFdLbcXTTFLM+MvU/Nu23Ycozb0f6MUNg=
+			v3jNaQ8i6CSPJx6+xzcb19QQCU84cAaR4CqV9YVPXzo=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_notifications_sounds.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			19cxzIMLQkaaO7aiXzbNbUPIRqKhj7jjZRhHhr0/Eeg=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_phone.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			S4Pi6MDBLfdat4JqT0/MGye6SWggoKTsdC+AdBp941w=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_phone_audio_player.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			QzoW4ywxWpvw4wM3zIiBasOkE6WOFqo2vCkHXUiqNOw=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_phone_dialog.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			iQdmWpW4N+Z0xh4GqRSu+qU81eCB6M7TGFzL6/kKXGQ=
+			h5omANjraW19tn9WihIHy718u+j3Hq9rQjF4feAtWbY=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_recordings.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			C+rxMlgHRsZ6EmuPXcJVi6v35cv2cOzzZjYFEBnSIog=
+			+9PqqsGkpDz76UOqL58ECtsw/mOJIm4sZznI5XRly18=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_rooms.h</key>
@@ -1093,21 +866,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rsmQpxsqjWYPLL86boXIoAVAAVmk4Hj26OepA6sODdQ=
-			</data>
-		</dict>
-		<key>Headers/setting_panel_sipphone.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Jhp894BqpWP5ludsMNh/fPG4oeHDIJYFsQni0lM8wko=
+			7JoCpKjMzL6igTKt0diviZlwJaLRXLcyPPVM3fjCisI=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_statistics.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KM67lEyHsk1GrlXIVC/w+T5YRjGZ3oZaIIU78d7J7+w=
+			+NVp2qXadRaJzJAKNLPTOr2ZOdVxgjH38NufxJ3pvSE=
 			</data>
 		</dict>
 		<key>Headers/setting_panel_team_chat.h</key>
@@ -1115,13 +881,6 @@
 			<key>hash2</key>
 			<data>
 			30oVWoS7wRSl8yps8LhpJBSBO8n5ylXIn+NmREJSeGg=
-			</data>
-		</dict>
-		<key>Headers/share_whiteboard_setting.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			x7zpZSK127vZtnswSJxZZph94U9Vj3nCWfyXJanwx38=
 			</data>
 		</dict>
 		<key>Headers/upload_recording.h</key>
@@ -1135,21 +894,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Sa8u2kmEVLK9Q49iMT4itJVaiL0HbMVRYyxmY+TI0c4=
+			s6ZBvQUSOBYtVtLrguLqTFRhGIT3Uvv1CSZJDqRhyYI=
 			</data>
 		</dict>
 		<key>Headers/zUI_stdafx.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			IfXAhjpGo/BMIYRpcx2oXwC+qX8NNu5o1b+XoOCBV4Y=
+			DPRmbtMxOBt41rWxOT0Yx9LyUlzxC/oQC0zhNYRCRA0=
 			</data>
 		</dict>
 		<key>Headers/zui_client_data_define.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			h5YUl45W6bc+3zYYcVWSIx/OXSAK4AmoUsYMZzGgW6k=
+			rWIZ7MWE1nLxIDA8puvgPsXax+TkL3mIlEhcEiuAeyU=
+			</data>
+		</dict>
+		<key>Headers/zui_client_ex_ready.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/zK+fY+iCejITGYDBPDowKvQogHNFyHM8+w/R9UmEkI=
 			</data>
 		</dict>
 		<key>Headers/zui_client_include.h</key>
@@ -1159,6 +925,13 @@
 			3Z4eihbahg+P/L+30XkJyi09uz45CsJphV5WzSrRWDc=
 			</data>
 		</dict>
+		<key>Headers/zui_deepfake_detection_it.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LbRkpmen1+5xbPr+LZKipxXFw7zZcR2dx0xhHuUQIso=
+			</data>
+		</dict>
 		<key>Headers/zui_dialog_interface.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1166,11 +939,18 @@
 			TEW5OOvh/prWvn7cMGqipHR6WhOi6GGTQUdZ/xDN4QE=
 			</data>
 		</dict>
+		<key>Headers/zui_disclaimer_it.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YtjfZGcvexlxYc6aoo9EYVEZA/s+i1L1ESOnAgwGa9g=
+			</data>
+		</dict>
 		<key>Headers/zui_doc_share_permission_dialog_it.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JrF7/aFckBFWnQDFi0F7rsZmkbOfFjg+X5DIBpPlCrU=
+			FFh0JrNlcgC4OwNWzCxPPbCbU9RRLBUdzHNfx3Yw4Tk=
 			</data>
 		</dict>
 		<key>Headers/zui_json_page_renderer_it.h</key>
@@ -1191,7 +971,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			28hIj/jhB2lMQwkWhvZyZGA9xXkor/59IOSckNCUR+c=
+			UzdwiGHnOm/lfXSy7nxo3u0LCV0HSJRpy1g7m85J/EY=
 			</data>
 		</dict>
 		<key>Headers/zui_meeting_ai_features_it.h</key>
@@ -1219,28 +999,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			taQfcLSVw1XywpQp+0kthta4JDODLpuxsM3O+X/tNVk=
+			cBsN4YeTN02TeR/FsTxuNIjdHSW3Zo9zqf7RhxqqZ2o=
 			</data>
 		</dict>
 		<key>Headers/zui_meeting_info_it.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			IH04EHP55GDX0LY6QeuUiLPlC31KjrjBFei/FBlS+8Y=
+			JqtnuFq0nbJunt304dVdLJAjLi5yAf2r8ZSO6w+6uto=
 			</data>
 		</dict>
 		<key>Headers/zui_meeting_language_it.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			80YcxUbza2PkmRDMA5M12o/oL4ALpvUjsbrOVEdLdmE=
+			pg3uK1+kc/NA9qNWDHKL52+ZMdgEFcs8pzKtU1X9oKY=
 			</data>
 		</dict>
 		<key>Headers/zui_meeting_setting_it.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5xOHJrOD64rk2e8s1VRbnvHqePE/K9Ewx/R083kYbgE=
+			TFSPrbOXCiGF+caZew43QjwgQh7m/ojhdo+lOq+MRvs=
 			</data>
 		</dict>
 		<key>Headers/zui_meeting_status_data.h</key>
@@ -1261,28 +1041,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OrifKmuU2WWEq2J4eriBfCU1hu2/T2H2uZthhM/N3+Y=
-			</data>
-		</dict>
-		<key>Headers/zui_phone_network_statistics_it.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			HgdAIua8LOSu6bjJsVGQ9oqAdyreggNStpM9S0G257M=
+			pItQsvCxBt/ga/DXgYTB4mljMqMSFol3MlathKcfouw=
 			</data>
 		</dict>
 		<key>Headers/zui_popup_dialog_it.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aHP6kC1fGjF4kQdKIJSnx3fZI5IgSw2O3gwi8dQ89ps=
+			0CoSzEaOrRnN2dD5RkqCFC41jYSrwCsKsLKAR7Qy9bc=
+			</data>
+		</dict>
+		<key>Headers/zui_top_right_card_it.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			aR/XJKM6Bx2hfjnWuQkcMFCv+lJQLMRBOjg8iCyhIC4=
 			</data>
 		</dict>
 		<key>Headers/zui_video_mgr_hub_interface.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bM4l0DgoJPZb6n9aYyH51EWfAiqlDJJ8VkAigMtDNks=
+			4YOO8H0jZAU5VytqSJ93CNEbRZW6NI8h4zQdsxBaiz0=
 			</data>
 		</dict>
 		<key>Headers/zui_voice_translation_it.h</key>
@@ -1299,34 +1079,6 @@
 			AbWEZOOp6iDO0yNeHfuFOdms+7UxE+b8dfwge3tzfPI=
 			</data>
 		</dict>
-		<key>Resources/IconAlertFillRed.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			GliW+4MFZdu9kIUDRvWQWj/0l1j406jRXDlSt9/WhSo=
-			</data>
-		</dict>
-		<key>Resources/IconBluePlayCircle.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			HoUT4CQfpV4EPqc+1RqkqdwiLbeBiyHxYw5c8bUS5Tc=
-			</data>
-		</dict>
-		<key>Resources/IconBluePlus.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			jEvG+bpk4vl+M0CmS7l687A61JgmX1Hd+Px5QBWXVkM=
-			</data>
-		</dict>
-		<key>Resources/IconBlueRingPause.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			uDQj8ZfL1DA7AbS7UeGuTYa8N3YKOpYTuEZJyT0mN5o=
-			</data>
-		</dict>
 		<key>Resources/IconBtnContact.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1334,60 +1086,18 @@
 			JC77S9jkWkXSQfG/xCueigxGw/2JDr9fDDUkpZ2N/3I=
 			</data>
 		</dict>
+		<key>Resources/IconChevronSmallDown.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1N9DcLwtzLoAnFSwCJA1unie0MMIkmSw/sD21sAIccE=
+			</data>
+		</dict>
 		<key>Resources/IconInfoFillBlue.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			1MdS0j0ld8qRbaRP9VoRiU3P3DoSPWqqdiPM3I1/u80=
-			</data>
-		</dict>
-		<key>Resources/IconMP3.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wDInEHEPVI6kfJAnE8ihsoTzTvcmAi02u9SPpxxKfmw=
-			</data>
-		</dict>
-		<key>Resources/IconNumber0.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			7DF6mYdKTFzRIHZYbmf87shI48CmvvRHjJJFXmrTUYg=
-			</data>
-		</dict>
-		<key>Resources/IconNumber1.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			UyADR1+qShI+8/b0vUd1wTxufcBUzePD/6BMSTscs9k=
-			</data>
-		</dict>
-		<key>Resources/IconNumber2.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			WGuY2MuiNgITdg4773WvthynaCPj2OU3NAzGt3QK8Zg=
-			</data>
-		</dict>
-		<key>Resources/IconRecordingPause.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			NP/7oQPW2gKaU8kx6uDavaX7Uq4Sp5hfR7b1azf4rws=
-			</data>
-		</dict>
-		<key>Resources/IconRedRecording.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			gtA+LRu3kAsMa70bxlW94GC0x/+8dUaGT4mKzIGAKF8=
-			</data>
-		</dict>
-		<key>Resources/IconRepeat.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			bKhvLIfJrDC11t4B7T6tyNPQDqDY473rrw9slYJE0KA=
 			</data>
 		</dict>
 		<key>Resources/IconRepeatGray.svg</key>
@@ -1411,13 +1121,6 @@
 			7xUzCKw9gegHVUyhSfpDElnx0MSu3e1cpFOoSqv993U=
 			</data>
 		</dict>
-		<key>Resources/IconWAV.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			vHJKMkCCVyvtAIY7ssTnry+vOqFpxYuYmdTqQcASgbc=
-			</data>
-		</dict>
 		<key>Resources/IconWarningFillV2.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1429,28 +1132,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			cV82JgvhOonkGY7I5zi+PUtq255ZWreZSa1QpWZKS8Q=
-			</data>
-		</dict>
-		<key>Resources/UploadFailed.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			f8Hf3Iw7ArPCJ2YJcnFyp1/ItPS36jKZ9NGUoNmDTrM=
-			</data>
-		</dict>
-		<key>Resources/UploadSuccess.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			TLwo+nuquGS424ZpDOinO8WFABWvylD8rp9QFpr43L0=
-			</data>
-		</dict>
-		<key>Resources/UploadingRecord.svg</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			l3qErjyI45wTIgNgyjVjFY574WYI5hSJoY+hG2qNz/4=
+			fEDWi0mv7mIA9IpWk/+VFZ83Ix2zzC0ORz4VN3yaiQQ=
 			</data>
 		</dict>
 		<key>Resources/ai-in-zoom-workplace.png</key>
@@ -1474,67 +1156,11 @@
 			4OUnpgEilSADoCe54ELAx9f3WTppuMEAk95qsUFapTs=
 			</data>
 		</dict>
-		<key>Resources/aic_gradient_button_276x40@2x.png</key>
+		<key>Resources/arrow_down.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Dswpgnbs/wGgbBmvyTR+aov3WsTec2vYMlV2dO8yKOQ=
-			</data>
-		</dict>
-		<key>Resources/aic_gradient_button_276x40_hover@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hw0kgQ2Pd9qElajHZOGxl2YGu48qQQomwtNLNwkzl3A=
-			</data>
-		</dict>
-		<key>Resources/aic_gradient_button_276x40_pressed@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			QOtVlDbQm9veQIkKwGYDeVWm/QNbDT42SOHvhyF4RaI=
-			</data>
-		</dict>
-		<key>Resources/aic_gradient_button_light_276x40@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			vqNwPiGK8h7gNeA6MKI2dwWFu42I95DD9hS39kcP2Ik=
-			</data>
-		</dict>
-		<key>Resources/aic_gradient_button_light_276x40_hover@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			oAp97mPepfsz0K2MUJ7rmMSGd9V9Sc+izvSxxTzj818=
-			</data>
-		</dict>
-		<key>Resources/aic_gradient_button_light_276x40_pressed@2x.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			L5c+AOsq/o3OcbmQOAYqi4l9lJbaxWsj55U45FITCuo=
-			</data>
-		</dict>
-		<key>Resources/apps_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			F7dhAWqHDpxcNSQOO4yvAaBfdRCtH4fF1xqU2JvTlZk=
-			</data>
-		</dict>
-		<key>Resources/apps_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			4gwLOZ2lbUcFnUzYd4kg8QwuA97wuOVOESj4+0StFlc=
-			</data>
-		</dict>
-		<key>Resources/apps_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			1JhylTogsWFSJjcWZIM3oirD+TA2hSJCStkdZblmYns=
+			eUbPsAwg+LA2S/nSRqwosipnG3zzPdfjVfESukyiS5M=
 			</data>
 		</dict>
 		<key>Resources/back_zoomkit.svg</key>
@@ -1542,27 +1168,6 @@
 			<key>hash2</key>
 			<data>
 			NhxqvlS/M51ZidKOJrV7BmE2KnO4kZzGA6Kgo9MYFc4=
-			</data>
-		</dict>
-		<key>Resources/calendar_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			8eQzz8ki2eQ0wb1HJhcOsuLDi+R2GL9ov2TyaVGQG2U=
-			</data>
-		</dict>
-		<key>Resources/calendar_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			2lJgmENYDsMaaJ3tC21eKrNS2Mt0oUWZusbhl2M7Adk=
-			</data>
-		</dict>
-		<key>Resources/calendar_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ydWJse6s3xEUxrEAUTCR9Pbl3slNiir0753ctlJvYGQ=
 			</data>
 		</dict>
 		<key>Resources/caption_color1.svg</key>
@@ -1621,25 +1226,11 @@
 			+jl4Tok5OLncUvJ20E90kC4RGUP7VOkCQyuqfZg2HBo=
 			</data>
 		</dict>
-		<key>Resources/clips_bg.png</key>
+		<key>Resources/checkmark.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YT1Vqly+Dq4WhWaxQEteKk0QSNHtG8Yc+vNbx/9wAh4=
-			</data>
-		</dict>
-		<key>Resources/clips_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			3sgXoshuo7u+uxWky9+HhAITnZ1HM1Axn+VIajbQ8ro=
-			</data>
-		</dict>
-		<key>Resources/clips_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			d1bZaPiQKrmV88rDVu3O0VEi3aiFdjr3aTuYkkUq+Is=
+			lpemhJ5P66S1r5u4ylmfyOud5oKRVMQ9PyGOQCJsetU=
 			</data>
 		</dict>
 		<key>Resources/clips_icon.svg</key>
@@ -1656,83 +1247,120 @@
 			Npe69cRIQvopfCdg0h8Zz3QeHcpEo0E3jN9x93VulQw=
 			</data>
 		</dict>
-		<key>Resources/contact_center_bg.png</key>
+		<key>Resources/da.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qa4BU29wxs2504iD8z9Cwrs5pUIOHPVsmksDioQT8sE=
+			2FdaSqwj1/84VOetjRPNED8Slf6ojaVr0qZW3GENGzU=
 			</data>
-		</dict>
-		<key>Resources/contact_center_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			/Vx2mftWKgGZ/s9KQM3PnXvx119f2LlHxEuk4Z+U/pA=
-			</data>
-		</dict>
-		<key>Resources/contact_center_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hjwi/jS+rRbR4B+qebkr4KSvQHjsws92VIH7+QsverY=
-			</data>
-		</dict>
-		<key>Resources/contacts_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			b04aJXezpH9zL5OANxLMq3DkQsHjrqI8FT7O3nDN4og=
-			</data>
-		</dict>
-		<key>Resources/contacts_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			zP5RyLQtd98yxrz0rLFhCEyK8VY0bHFMqWOTYSND8Ko=
-			</data>
-		</dict>
-		<key>Resources/contacts_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			DAr2QGFiaWTokG9/v6pDqnSM5XH5LGVtsTtehL9ByIg=
-			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>Resources/de.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5UBDOa63ET5dFjeR2VWwJkQRvSgMjqt3huSm9qVW2Uk=
+			jIJwmDHS4QzM3WuUQrLRjUTR5+94MenR1iSs5mAyzVg=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/deepfake_alert_error.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GoEFlJQWUyT/MupRZEo6sM81QkQjz5CJP5TGGgGL9zY=
+			</data>
+		</dict>
+		<key>Resources/deepfake_alert_neutral.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lIvsVRa1CXDUwLTIH/xKScXHv/SA3kL125Pq5N1iCQo=
+			</data>
+		</dict>
+		<key>Resources/deepfake_alert_warning.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jR55Ni+FAegGNwgWRf+5/kx4iTUohEq16Ux7dLZiFuk=
+			</data>
+		</dict>
+		<key>Resources/deepfake_alert_warning_fill.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZSE+e2CI0HzmEnCeJreuO25FpIXA8obNy/DBMIR7n4Y=
+			</data>
+		</dict>
+		<key>Resources/deepfake_audio.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HhsZwPB4lnlBPsXxf1lTrdPVaBMtaD3ygT8PEmSthMc=
+			</data>
+		</dict>
+		<key>Resources/deepfake_banner_success.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			M8K7haclRw0OoPHXOMgPbnSJdZFZa4+HVxCu3ycAaA8=
+			</data>
+		</dict>
+		<key>Resources/deepfake_check_failed.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gfg7gbkhDyeQa3tI4hiaBR9jEnmFm//6yIPwafp8rfE=
+			</data>
+		</dict>
+		<key>Resources/deepfake_declined_consent.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			x3jVhiI9YxLGmwbSf6Mw7pg1u89NZKEjM0SWSgvvXxk=
+			</data>
+		</dict>
+		<key>Resources/deepfake_deepfake_detection.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pFODwodr1akTViLjo1TH0m2aGsS62rX7GUNE6qT7VFw=
+			</data>
+		</dict>
+		<key>Resources/deepfake_notification.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dRv61hx6CU0J9hrzrvWL0rYs9K1X5xkHw0x3vRZY0j8=
+			</data>
+		</dict>
+		<key>Resources/deepfake_profile.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6Vkk0CON3v25AzfhBs8jbyLROgOy/PgSuf7B/KFCsPM=
+			</data>
+		</dict>
+		<key>Resources/deepfake_scan.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			f3eRA55y80xEpCMY0wZqHq8KRR0eZISnqAiaiwM2Udo=
+			</data>
+		</dict>
+		<key>Resources/deepfake_video.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hi6RMoUsEDjmVHA7/m5Nj+B3ZoauX9umijl9RjG24QM=
+			</data>
 		</dict>
 		<key>Resources/disclaimer_consolidated_icon.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			o5cVcJlFpWqvBlbZCEwi9Sc6dJeMgUwJhBUqNSOIOjQ=
-			</data>
-		</dict>
-		<key>Resources/docs_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			RYzS+WxuqxiClIHxbJ1c9ytQlPNZE4IdQuKIOqIK6YM=
-			</data>
-		</dict>
-		<key>Resources/docs_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			G9SXNwGHnnhoQKLyDGgtP1o+5oy36LG0RgdaL7E7GYw=
-			</data>
-		</dict>
-		<key>Resources/docs_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			t+x6bLCq5b0/VOyaXmU5H06CBFth1wh347Y+N7SeI2Q=
 			</data>
 		</dict>
 		<key>Resources/downvote_icon_14x14.svg</key>
@@ -1742,32 +1370,11 @@
 			lgqCLjlvpNLg3cIv0Est5mkIVbBYcEAzWKhzrYbWnM0=
 			</data>
 		</dict>
-		<key>Resources/email_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			vDTEXufNcp+nwxwFX2qy+9HuXu/3d7q8Hu8A0JOqAT0=
-			</data>
-		</dict>
-		<key>Resources/email_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Xmh3JCSHdAwCY6cH1MgWOPm/SPnXHesuOBwJnK8vYU8=
-			</data>
-		</dict>
-		<key>Resources/email_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hxjvqFw+sVnr5F0+u9OREcF8asdZSO8d21jdB5WCIjQ=
-			</data>
-		</dict>
 		<key>Resources/en.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nSOJCTkN/gckeP+go161xg5QfpcgY6wPAWb+wXImsFA=
+			TCmU6F2nwkHel2zcFBYa0WXzRkye6LpgrkGvaT3/P+s=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1776,30 +1383,16 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			EVkZsnX969ikNsIqEflRod5Z2Obu75aGl6qnpw27kSc=
+			RSvXSpF8uoQ1Ij+G2cdEfzAmp5/OS851Eyi0Ph1bQp4=
 			</data>
 			<key>optional</key>
 			<true/>
-		</dict>
-		<key>Resources/events_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			asq7t1EUaKAHG1RN4cOzmXmjYMSderrZbNaUhQ81RFU=
-			</data>
-		</dict>
-		<key>Resources/events_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			z4HD2kojZabZlSBlQaYppYqmoIjTA1ZIsJILZCTARKc=
-			</data>
 		</dict>
 		<key>Resources/fr.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			87XnX+1BPj0HN46qY3DB1vqO6f9wbe6wFlYxTvbuEeU=
+			OEl44gnFSdXDXzyp/Ip7gVyIkjEwvtTLdZ2uzrOrHqM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1871,14 +1464,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			DZ0fPt3kgNIC3cvDh6MWHQmZjh8pV3AtVyiUFkuFYB0=
+			jMOg0Yum6p/F7mZwSNs+Y0jJ2yADveMwwlGam1xQOwk=
 			</data>
 		</dict>
 		<key>Resources/host_tool_unmute_self.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2u+wVioWEgN/yLtLohN3C78ukeYMorJD2zcKwkjm2b8=
+			uEOMklrqQpQGzF6XJsRL34Qk7wf7AYrr4gUzIFne34g=
 			</data>
 		</dict>
 		<key>Resources/host_tool_zoom_ai.svg</key>
@@ -1986,25 +1579,11 @@
 			vHztBzq/Q64OvM0fIdpddPv1XHiEdiuLhAknhcq5DX0=
 			</data>
 		</dict>
-		<key>Resources/icon_app_store.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			6WCXSyAIL67Cb9cto23090i2btKKTFwrbk0harY1dxA=
-			</data>
-		</dict>
 		<key>Resources/icon_exclamation_gray.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			N3P5eIEuSxhv6dNP2ahfLXp6AUppp69KmYKEtzg0pzI=
-			</data>
-		</dict>
-		<key>Resources/icon_google_play.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			OfzdeFu1wy5BCOeLc+ingfCmMBsUgv4fBErOS0WmfEU=
 			</data>
 		</dict>
 		<key>Resources/icon_meetinginfo_edit@2x.png</key>
@@ -2039,7 +1618,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			f6ftQEYmm1OLmYXpfR9xCrXhnCOpSEBe0HTgKy/OTiA=
+			2zBltnZy6cEeBZ61q3yQDjyqhONtMPXomrxbXckNIo4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2048,7 +1627,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			zqqk72rPZAy5WAKj+Ssr8bHQbNtiEHS8YQoeqCRVh1s=
+			/QciDzaNLv0mHTFV31mOjoyriEC7hjNkuOEAu+hyDko=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2057,7 +1636,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			a5mdGLaVuHxekqSBqdPrdnLtjGAGA6j772bkosXi4v0=
+			IXdnT+fUFzgFDLlO5teFN3qZrMNMAvXuUx68/8qyslc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2066,7 +1645,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			QVEBOZTFOnZx4VF5z0nmqGB4JJJiB2owmfXRs1IHh3E=
+			6J4s8AC98jH3yTFzxiV/F7AsYhdq6ychIDxQlO2NJnM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2085,6 +1664,13 @@
 			L/xwrPDCbsg1ldp5XzU23+0PAcGvUO9PSExMPopbtLA=
 			</data>
 		</dict>
+		<key>Resources/meeting_info_sensitivity_border.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KZMSuCCx7kf9Yx/U7ATjQJUXEtjd0bfBelTWz5+UEf8=
+			</data>
+		</dict>
 		<key>Resources/meetinginfo_copy_success.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2099,13 +1685,6 @@
 			K91XHlrSy3J2krVJflbk/Tse+96zA5rtLyx9j12wPTQ=
 			</data>
 		</dict>
-		<key>Resources/mobile_app_qr_code.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			o2hDRy9qZ5CTKAFkuVAq9bsY5GN/B+zDTH5uespwnKk=
-			</data>
-		</dict>
 		<key>Resources/new_setting_copy_press.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2117,37 +1696,16 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			XMrqqY/kmPKiau+rbx8JkIcwbY8r6zBHGAF4C3VpbMU=
+			Jnf1cwEIlVrhgwJ5PGSfcg4yUtdGikNsY5pGDvOz400=
 			</data>
 			<key>optional</key>
 			<true/>
-		</dict>
-		<key>Resources/phone_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			x8VfvzU9741048OJtBStqYgDEk5kGUxKKDbVCmt0tQc=
-			</data>
-		</dict>
-		<key>Resources/phone_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			gQKX72GAuamKlmNWqfVfCcVNvlURU3jCfxs0fhFPHMY=
-			</data>
-		</dict>
-		<key>Resources/phone_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			yaeMGndg0RvSC9R+9IT9e5uJgzGuFzeCMp3UztOfFNY=
-			</data>
 		</dict>
 		<key>Resources/pl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Cuxx/bWVO75Sb94Q3IinCNzzZzrUz5EZuK+dju6/CvA=
+			ERLJXBy14c4GkuqryFTXspUgIPCyRk0/+Wpz++/jsWc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2184,7 +1742,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jTjo7+X7HafFrdZM5FwEvilNfy5s058s3HcMVTUxrS8=
+			NGLwlTVP/Tz2vzIRdHaR+HQlI64zXr7+PpGMKkicniY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2242,31 +1800,10 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			pxedcB0vbXtVp9BKTEPJ9zTMVRUG+M6Q97ISU9Tjl6U=
+			9jUgIfzGvlBhMiYXbvjVWr9sNhjwjd6LKksHQD0xvrI=
 			</data>
 			<key>optional</key>
 			<true/>
-		</dict>
-		<key>Resources/scheduler_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			fNBEald+V12JqY0XVM02FwZJ5iaWkgV8YyeiqtPLgJ4=
-			</data>
-		</dict>
-		<key>Resources/scheduler_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			FJQjon1ZnpaDgHSdyQwNTgLOsd4x2TkmcTL05VKcSIk=
-			</data>
-		</dict>
-		<key>Resources/scheduler_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JwrcO8ETaFXwTsiDjJLQXT0zVNRy1faJNOfNc70rnr4=
-			</data>
 		</dict>
 		<key>Resources/setting_arrow_right.svg</key>
 		<dict>
@@ -2352,56 +1889,14 @@
 			IvE2HXHOHRKqv2ku+THZHQ0IQMoTypNA2qBfRMLtbh4=
 			</data>
 		</dict>
-		<key>Resources/surveys_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			bJVlcKmdjAQakxXeZlaNK9HPESbFc/Q2bwyu2Qst6iM=
-			</data>
-		</dict>
-		<key>Resources/surveys_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			1YFRKWmrUwp1RlBgzzYVfxQyJthA7+kTbCMhy7G6/bM=
-			</data>
-		</dict>
-		<key>Resources/surveys_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			6R24OGg12UMRH5Ns9hCiHoGaIKS3S2YcivzrUxX+XeU=
-			</data>
-		</dict>
 		<key>Resources/sv.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iH8LeIACFlCwc6uEvVk7ln81JXdgxVqvWa1lSRAsoto=
+			G6Y6DB13KAPtVqEvlDTJe5gOA4I4eGoMYQaM/1KH+mc=
 			</data>
 			<key>optional</key>
 			<true/>
-		</dict>
-		<key>Resources/team_chat_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ZntXzP90O778nbwV14P2a5lBEflQFC5i81VXRY2KHhY=
-			</data>
-		</dict>
-		<key>Resources/team_chat_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			32U8lAA2k8aNJU9c275nL3kSlG8rtywoeiNY/mNXwcs=
-			</data>
-		</dict>
-		<key>Resources/team_chat_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			WdBdWE/IohQv1K6RfLFbaYz35YDrYH4iLO+tbkWlRn8=
-			</data>
 		</dict>
 		<key>Resources/team_chat_left_side_bar_color_black.svg</key>
 		<dict>
@@ -2456,7 +1951,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rjFJAk61sNKfRVf4url1ZsoGFYR6B1F4jfYnxTdUO9o=
+			Kh2jUwUvXMK1++9MVQE1CcI0sRNS+Z7vbzP+2ht4e44=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2472,30 +1967,16 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0HxhbgI4rZAnu2+L83NMVdhm3eAUcEH3OsHXGscITIQ=
+			4uqPGR79IMOKwiuBA6hRMHew7FVlqzux2tsvrsJdMOc=
 			</data>
 			<key>optional</key>
 			<true/>
-		</dict>
-		<key>Resources/whiteboard_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Knh9CErdQTIvb3XE+YC24oCKek7sHErzwF2azQFJqOo=
-			</data>
 		</dict>
 		<key>Resources/whiteboard_close.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			INevZlkbQmqL31k00VH92Sx40XVmrIEjBFrVZhYvGw4=
-			</data>
-		</dict>
-		<key>Resources/whiteboard_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			2sL1u4KSk9w9aeqPjrXM0YTJJyZjm6opYUdyj1opImY=
 			</data>
 		</dict>
 		<key>Resources/whiteboard_setting_info.svg</key>
@@ -2505,20 +1986,6 @@
 			b58KlGWUSIF8gse84pfOc3soxHPGFDHKby3VpeymqCA=
 			</data>
 		</dict>
-		<key>Resources/work_vivo_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			4Y+NGzyBop8tqI45PjDYh7y+4itB9UimFpMNFJy9nRE=
-			</data>
-		</dict>
-		<key>Resources/work_vivo_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			eoxk2wEvXxHmQiJ+9F3SLjVWsVgGVrQr03Wm1/quNiQ=
-			</data>
-		</dict>
 		<key>Resources/workflow_bk.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -2526,32 +1993,11 @@
 			d3uv1YOJP3s76DxyfIoDqf1yuc8R/uDQJRC9tQiPfJs=
 			</data>
 		</dict>
-		<key>Resources/workspace_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			rJmuXrbbVeQ4+2wem6/QQzX9QU6tSGiJdIhXLqKN/3U=
-			</data>
-		</dict>
-		<key>Resources/workspace_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			te/MRuWmtm1VicjS179KgZgZJPmwWpxsu+Y74zGGlEE=
-			</data>
-		</dict>
-		<key>Resources/workspace_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Hbph7jvM/D5ziKES0+qHVcaEzRr1ttqflzdno+Xs6R8=
-			</data>
-		</dict>
 		<key>Resources/zh-Hans.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jLfQO1XfudFCW1FoDR5+dlnvwGhBkGwmd4WhWHJJ0Uk=
+			sWJMdByP9yRmLT1Xj/gLjTi0HxyaEEirrikeVA257BE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2560,7 +2006,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mtN+VFTE5mbQ5VSw1clr5fvqLwW+ItTojNW2JSnGbJo=
+			62HcepOkhhkreCjaZ55kbsoJvg4cbtlywGVxkvRMQU0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2577,27 +2023,6 @@
 			<key>hash2</key>
 			<data>
 			TninL7731Q+Pz/T8O2vZPVxoBtC8b6iwA0L39qw7cxI=
-			</data>
-		</dict>
-		<key>Resources/zra_bg.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			a9BW2KePWupcmHjSt1Zsl/f/DVO3epJJhLueVuaokEw=
-			</data>
-		</dict>
-		<key>Resources/zra_bg_dark.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			+yi8QQTPUw39hMx18Ra1p4IQ8Jl2KFGsv40L/D5ehQk=
-			</data>
-		</dict>
-		<key>Resources/zra_icon.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			X40c7MjsN0vuxYfOizt6K9MaD3GAN0z1K7LX9fUjyHM=
 			</data>
 		</dict>
 	</dict>

@@ -46,6 +46,18 @@ bool ZMeetingWaitingRoomWrap::IsSupportWaitingRoom()
     return [waitingRoomController isSupportWaitingRoom];
 }
 
+bool ZMeetingWaitingRoomWrap::IsHideMeetingTitleForWaitingRoomParticipantsEnabled()
+{
+    ZoomSDKMeetingService *service = [[ZoomSDK sharedSDK] getMeetingService];
+    if (!service)
+        return false;
+    ZoomSDKWaitingRoomController *waitingRoomController = [service getWaitingRoomController];
+    if (!waitingRoomController)
+        return false;
+
+    return [waitingRoomController isHideMeetingTitleForWaitingRoomParticipantsEnabled];
+}
+
 bool ZMeetingWaitingRoomWrap::IsWaitingRoomOnEntryFlagOn()
 {
     ZoomSDKMeetingService *service = [[ZoomSDK sharedSDK] getMeetingService];

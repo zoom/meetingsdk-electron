@@ -49,6 +49,16 @@ extern NSString *const KZMJoinMeetingFlowAnchor;
 @property (readonly) NSPoint boundsCenter;
 @property (readonly, getter=isFullScreen) BOOL fullScreen;
 
+@property (nonatomic, readonly, class) BOOL zmIgnoreFocusManage;
++ (void)zmBeginIgnoreFocusManage;
++ (void)zmEndIgnoreFocusManage;
+
+@property (nonatomic, assign) BOOL zmFocusManaged; //!< default is NO
+
+//MARK: typing
+@property (nonatomic, readonly) BOOL inTyping;
+@property (nonatomic, assign) BOOL protectsTypingFocus; //!< default is NO
+
 //MARK: framw adjust
 @property (readonly) NSRectCorner preferredAnchorConner;//default is NSRectCornerBottomLeft;
 - (void)setFrameSize:(NSSize)size animate:(BOOL)animate;
@@ -60,7 +70,6 @@ extern NSString *const KZMJoinMeetingFlowAnchor;
 - (void)setPosition:(NSPoint)position forCorner:(NSRectCorner)corner animate:(BOOL)animate;
 - (NSPoint)positionAtCorner:(NSRectCorner)corner;
 
-+ (BOOL)isSafeFrame:(NSRect)frame inBoundary:(NSRect)boundary safeDistance:(ZMDistance)distance;
 + (NSRect)adjustedFrame:(NSRect)frame inBoundary:(NSRect)boundary safeDistance:(ZMDistance)distance;
 
 //MARK: anchor
@@ -135,7 +144,6 @@ APPKIT_EXTERN NSString * const kNSWindowAlertViewWillBeReplace;
 
 @end
 
-// only for ZMBaseWindow and ZMBasePanel
 @interface NSWindow (ZMBaseWindow)
 
 @property (assign, nonatomic) CGFloat zmWidgetMinX; //default value 13

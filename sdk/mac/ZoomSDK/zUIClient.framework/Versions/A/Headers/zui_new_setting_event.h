@@ -310,6 +310,14 @@ enum class ZUINewSettingEvent
     // enum value shifts (ABI-safe). Falls OUTSIDE the kEventPhonePageBegin..kEventPhonePageEnd
     // range, so ZMSettingEventHandler routes it to the phone tab via an explicit case.
     kEventCopyPhoneWebVersionClicked, // copy the phone web version to the clipboard
+
+    // Personal Assistant window actions are outside the PhonePage range and are
+    // handled explicitly by NewSettingPhonePanelController.
+    kEventPersonalAssistantManageClicked, // wParam: PersonalAssistantWindowType
+    kEventPersonalAssistantEnabledChanged, // wParam: bool
+    kEventPersonalAssistantAutoScreenTypeChanged, // wParam: CmmInt32 (0: off, 1: unknown numbers, 2: everyone)
+    kEventPersonalAssistantAutoScreenWhenBusyChanged, // wParam: bool
+    kEventPersonalAssistantNotificationChanged, // wParam: bool
 };
 struct ZUIClientSettingEventParam {
   ZUINewSettingEvent messageType;

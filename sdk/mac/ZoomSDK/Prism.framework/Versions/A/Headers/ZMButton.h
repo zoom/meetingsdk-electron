@@ -32,6 +32,11 @@ typedef NS_ENUM(NSUInteger, ZMButtonColorStyle) {
     ZMButtonColorStyleText,
 };
 
+typedef NS_ENUM(NSUInteger, ZMButtonCenteredTitleLayoutMode) {
+    ZMButtonCenteredTitleLayoutModeDefault = 0,
+    ZMButtonCenteredTitleLayoutModeRespectHorizontalMargins,
+};
+
 enum _zoomButtonTriangleDirection
 {
     Button_Trangle_Left,
@@ -211,6 +216,7 @@ typedef void(^ZMBackgroundDrawer)(NSRect bounds);
 @property(nonatomic, assign) IBInspectable int      buttonStyle;
 @property(nonatomic, assign) IBInspectable ZMButtonColorStyle colorStyle;
 @property(nonatomic, assign) IBInspectable int      textAlignment;
+@property(nonatomic, assign) ZMButtonCenteredTitleLayoutMode centeredTitleLayoutMode;
 @property(nonatomic, assign) IBInspectable int      radius;
 @property(nonatomic, assign) IBInspectable float    borderWidth;
 @property NSLineBreakMode lineBreakMode API_AVAILABLE(macos(10.9));
@@ -353,15 +359,6 @@ typedef enum {
 @interface ZPTrackingButton (ZMAccessibility)
 @property(copy)NSString* (^accessibilityDescriptionBlock)(__kindof ZPTrackingButton* mySelf);
 @property(copy)NSString* (^accessibilityRoleDescriptionBlock)(__kindof ZPTrackingButton* mySelf);
-@end
-
-@interface ZMSampleButton : ZMButton
-{
-    NSColor *_enterKeyColor;
-}
-
-@property (copy) IBInspectable NSColor *enterKeyColor;
-
 @end
 
 NS_ASSUME_NONNULL_END

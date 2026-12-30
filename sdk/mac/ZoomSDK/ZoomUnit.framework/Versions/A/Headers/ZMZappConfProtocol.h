@@ -32,6 +32,7 @@
 // modes. This does not imply that meeting-scoped UI capabilities are ready.
 - (BOOL)isZappModuleLoaded;
 - (BOOL)isConfZappServiceReady;
+- (void)doSystemBrowserCollaborateShare:(BOOL)isContinue model:(ZPShareSelectWindowModel *)model;
 
 @optional
 - (BOOL)isAllowUseZapp;
@@ -60,6 +61,7 @@
 - (BOOL)isConfWindowVisible;
 - (BOOL)isSendingShare;
 - (BOOL)isFullScreen;
+- (BOOL)canMergeZappSidePanel;
 - (BOOL)isInSilentMode;
 - (BOOL)isShareEnable;
 - (BOOL)isShareDisabledByExternalLimit;
@@ -140,12 +142,6 @@
 - (BOOL)isInGalleryView;
 - (void)closeZappShareViewIfNeed:(NSString *)appId;
 - (void)rtmsStatusChange;
-
-#pragma mark - Bullet
-- (void)openBulletApp:(NSViewController *)appViewCtrl;
-- (void)closeBulletApp;
-- (void)onHandleBulletEnableArea:(NSArray<NSValue *> *)array;
-- (void)jumpToMsg:(NSString *)msgId;
 
 #pragma mark - Collaborate
 - (void)showChange2ShareFromCollaborateAlert:(NSDictionary *)extendShareParam;
@@ -393,7 +389,6 @@
 
 - (NSWindow *)getConfMainWindow;
 - (BOOL)isE2EEncMeeting;
-- (BOOL)willAutoFullScreenAfterConfReady;
 - (void)rtmsButtonClicked:(NSButton *)sender;
 - (void)rtmsButtonHoverExited;
 - (void)scheduleCloseRTMSPanel;
@@ -441,7 +436,6 @@
 - (void)onSwitchMinimalVideoMode:(BOOL)toMinimal;
 - (BOOL)isZappNewDockShowing;
 - (void)windowWillEnterFullScreen;
-- (void)setShouldPersistApp:(BOOL)persist;
 - (void)setMainWindowWidth:(CGFloat)width;
 - (void)OnToggleZappFeature:(NSInteger)state;
 - (void)onConfReady;
@@ -467,15 +461,11 @@
 - (void)exitCollaborateModeOfAppId:(nullable NSString *)appId
                            options:(ZMZappExitCollaborateModeOptions)options
                           isFromJs:(BOOL)isFromJs;
-- (void)chatMessageReceived:(NSString *)jsonMsg;
-- (BOOL)isBulletAppOpened;
-- (BOOL)isBulletEnable;
-- (void)openBullet;
-- (void)closeBullet;
 - (NSUInteger)getOpenedAppsCount;
 - (BOOL)needShowErrorWebView;
 - (void)triggerJSEventOnMeetingViewChanged:(ZAppMeetingViewType)viewType;
 - (void)triggerJSEventOnGalleryPageChange:(NSUInteger)newPage totalPage:(NSUInteger)totalPage;
+- (void)triggerJSEventOnGalleryUserChange;
 - (void)onStartSendPureComputerAudio:(BOOL)start;
 
 - (BOOL)iszAppSharingByShareAppId;
@@ -496,16 +486,14 @@
 - (void)onExpandModeChanged:(BOOL)isExpand;
 - (void)onZappViewRemoved;
 - (void)setMTPopOut:(BOOL)popOut;
-- (void)setNeedPopupAfterExitFullScreen:(BOOL)popOut;
 - (void)setMTRestoreZapp:(BOOL)restoreZapp;
 - (void)notifyWindowPopoutWithAppId:(NSString *)appId isPopout:(BOOL)isPopout height:(NSInteger)height width:(NSInteger)width;
 - (void)onAppWindowRemoved;
 - (NSString *)getAppInvitationInfoUrl:(NSString *)appId type:(NSUInteger)linkType;
 - (NSImage *)getZappImageByName:(NSString *)name;
 - (BOOL)checkAppInstalled:(NSString *)appId completion:(ZMCallbackBlock)completion;
-- (void)setBulletChecked:(BOOL)checked;
-- (void)closeBulletApp:(BOOL)needClean;
 - (BOOL)getTimerData:(NSMutableDictionary<NSString *, ZMZAppDynamicIndicatorInfo *> *)timerData;
+- (BOOL)isAppTimerSelected;
 - (void)requestPlayTimerAudioFileInPT:(NSUInteger)index;
 - (void)showTimerIsUpToastInConf:(NSString *)appId iconPath:(NSString *)iconPath;
 - (void)updateTimerIsUpToastInConf:(NSString *)appId iconPath:(NSString *)iconPath;
@@ -517,6 +505,13 @@
 - (NSInteger)getRTMSRequestingCount;
 - (BOOL)isAnyoneRTMSActive;
 - (void)showRTMSAllAppsDisabledAlert;
+- (void)showRTMSCustomAlert:(NSString *)title
+                       desc:(NSString *)desc
+                  agreeText:(NSString *)agreeText
+                  leaveText:(NSString *)leaveText
+                      appID:(NSString *)appID
+               disclaimerID:(NSString *)disclaimerID
+                actionBlock:(void (^)(BOOL agree))blockAction;
 - (BOOL)hasPSDKInMeeting;
 - (BOOL)canUserOperateRtmsAANState;
 - (void)showRTMSAANPanelAndScrollToItemWithAppID:(NSString *)appID ownerIndex:(NSUInteger)ownerIndex;

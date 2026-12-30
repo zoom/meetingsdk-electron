@@ -98,6 +98,9 @@ NS_ASSUME_NONNULL_BEGIN
                          message:(NSString *)message
                             type:(ZMToastType)type;
 
+/// Returns the preferred top-right origin point for positioning toast notifications within the main meeting window
+- (NSPoint)toastPreferredOrigin;
+
 @end
 
 NS_ASSUME_NONNULL_END

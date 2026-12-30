@@ -56,6 +56,16 @@ enum MeetingReminderType
 	TYPE_CUSTOM_AI_COMPANION_DISCLAIMER,
 	/** Reminder type of AI Companion restrict notify disclaimer. */
 	TYPE_AIC_RESTRICT_NOTIFY_DISCLAIMER,
+	/** Meeting transcript disclaimer. Accept acknowledges it; decline leaves the meeting. */
+	TYPE_TRANSCRIPT_DISCLAIMER,
+	/** Reminder type of the consolidated custom disclaimer.
+	 * GetMultiReminderTypes() lists the disclaimer types it contains.
+	 * Accept agrees (or acknowledges "Got it"); Decline leaves the meeting.
+	 * The reminder is sent again when the content is updated.
+	 * Call on the SDK main thread. Accept/Decline release the handler and content;
+	 * do not reuse either pointer. SetHideFeatureDisclaimers is not supported for this type.
+	 */
+	TYPE_CONSOLIDATED_CUSTOM_DISCLAIMER,
 };
 
 /**
@@ -165,7 +175,7 @@ public:
 	virtual SDKError  Decline() = 0;
 	
 	/**
-	 * @brief Sets not show the disclaimer in subsequent meetings.
+	 * @brief Sets not show the disclaimer in subsequent meetings. For a standalone custom disclaimer, checks its do-not-show-again checkbox. Call before Accept.
 	 */
 	virtual SDKError  SetHideFeatureDisclaimers() = 0;
 	

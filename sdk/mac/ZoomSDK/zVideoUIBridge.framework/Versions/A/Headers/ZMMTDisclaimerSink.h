@@ -18,6 +18,10 @@ public:
 
 public:
     // IUuiDisclaimerApiSink
+    virtual void ShowStatusToast(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId& id, NS_ZM_CONF_UNIVERSAL_UI::StatusToastType type) override;
+    virtual void CloseStatusToast(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId& id, NS_ZM_CONF_UNIVERSAL_UI::StatusToastType type) override;
+    virtual void ShowUncustomizedDisclaimer(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId& id) override;
+    virtual void CloseUncustomizedDisclaimer(const NS_ZM_CONF_UNIVERSAL_UI::UuiCustomDisclaimerId& id) override;
     virtual NS_ZM_CONF_UNIVERSAL_UI::IUuiCustomDisclaimerApiSink* GetCustomDisclaimerSink() override { return this; }
 
     // IUuiCustomDisclaimerApiSink

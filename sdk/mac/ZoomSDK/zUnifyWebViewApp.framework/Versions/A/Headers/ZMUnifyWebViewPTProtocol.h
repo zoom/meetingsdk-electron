@@ -5,6 +5,9 @@
 //  Created by Ethan Wu on 2025/1/4.
 //
 
+/// Posted in the current process after the UnifyWebView module is ready.
+#define ZMUnifyWebViewModuleReadyNotification @"ZMUnifyWebViewModuleReadyNotification"
+
 typedef void (^ZMCefDownloadCompletion)(BOOL);
 typedef void (^ZMCefDownloadProgress)(NSNumber *);
 
@@ -28,9 +31,6 @@ typedef void (^ZMPTCefDownloadCompletion)(BOOL, BOOL, NSString *);
 
 // Screenshot host hooks used by the shared screenshot coordinator.
 - (NSView *)captureScreenSender;
-- (BOOL)isMeetingSession;
-- (void)meetingChatStartScreenshot:(BOOL)needHideWindow;
-- (void)meetingChatScreenshotCompleted:(BOOL)successed;
 
 // Check if user is currently in a meeting or connecting to a meeting   
 - (BOOL)isConnectingOrInMeeting;
@@ -42,7 +42,12 @@ typedef void (^ZMPTCefDownloadCompletion)(BOOL, BOOL, NSString *);
  *  @param productType The product type tag (NSNotFound to not pre-select)
  *  @param issueType The issue type tag (NSNotFound to not pre-select)
  */
-- (void)showReportProblemWindowWithDisplayMode:(NSInteger)displayMode productType:(NSInteger)productType issueType:(NSInteger)issueType;
+- (void)showReportProblemWindowWithDisplayMode:(NSInteger)displayMode
+                                   productType:(NSInteger)productType
+                                     issueType:(NSInteger)issueType
+                                    description:(nullable NSString *)description
+                               applyIncludeLog:(BOOL)applyIncludeLog
+                                    includeLog:(BOOL)includeLog;
 - (void)showFeedbackWindowWithProduct:(NSString*)product featureName:(NSString*)featureName;
 
 // Meeting action methods - called from webview to trigger PT UI actions
@@ -69,10 +74,11 @@ typedef void (^ZMPTCefDownloadCompletion)(BOOL, BOOL, NSString *);
 @protocol ZMUnifyWebViewHelperProtocol <NSObject>
 
 @optional
+/// Whether the UnifyWebView module initialization has completed in this process.
+- (BOOL)isModuleReady;
 - (BOOL)onHotkeyClicked:(NSString*)name;
 - (void)onHotkeyChanged:(NSDictionary*)hotkeyInfo;
 - (BOOL)shouldUseActiveWindowLocalHotkeyDispatch:(NSString*)name;
-- (void)bringPTMainWindowToFront:(NSWindow *)window;
 - (void)onLocalAddressChanged:(NSString*)oldIP newIP:(NSString*)newIP;
 - (void)onConfReady;
 

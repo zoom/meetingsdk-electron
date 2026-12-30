@@ -10,7 +10,7 @@
 
 #import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>
-#import <ZoomKit/ZoomKit.h>
+#import <ZoomUnit/ZoomUnit.h>
 #import <zVideoUIBridge/ZMUIConstants.h>
 
 NS_ASSUME_NONNULL_BEGIN

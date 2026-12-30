@@ -161,7 +161,6 @@
 
 @end
 
-@protocol ZMUnifyScheduleProtocol;
 @protocol ZMChatUIScheduernterfaceProtocol <NSObject>
 
 @required
@@ -175,7 +174,6 @@
 - (void)closeUnifyScheduler;
 - (void)schedulerOptionsHaveChanged;
 - (void)showScheduler:(bool)show;
-- (id<ZMUnifyScheduleProtocol>)unifyScheduler;
 - (NSWindow *)getUnifySchedulerWnd;
 
 @optional

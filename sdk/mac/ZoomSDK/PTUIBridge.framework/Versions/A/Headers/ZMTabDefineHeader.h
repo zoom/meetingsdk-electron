@@ -37,7 +37,6 @@ typedef NS_OPTIONS(NSUInteger, ZMMainTabsType) {
     ZMMainTabsChatPWA = 1 << 22,
     ZMMainTabsTasks = 1 << 23,
     ZMMainTabsSurveys = 1 << 24,
-    ZMMainTabsEvents = 1 << 25,
     ZMMainTabsClinicalNote = 1 << 26,
     ZMMainTabsVod = 1 << 27,
     ZMMainTabsUnifyWebView = 1 << 28,

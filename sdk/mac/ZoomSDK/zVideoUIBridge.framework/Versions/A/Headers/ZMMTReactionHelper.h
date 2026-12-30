@@ -46,6 +46,8 @@ typedef NS_OPTIONS(NSUInteger, ZMSessionOptions){
 
 - (BOOL)isWebinarEmojiReactionEnabled;
 
+- (BOOL)isWebinarAttendeeOnlySupportViewReactions;
+
 - (void)SetAllowWebinarEmojiReaction:(BOOL)allow;
 
 - (BOOL)isAllowWebinarEmojiReactionEnabled;
@@ -84,6 +86,8 @@ typedef NS_OPTIONS(NSUInteger, ZMSessionOptions){
 #endif
 
 - (void)toggleSelfHand;
+
+- (BOOL)shouldShowRaiseHandConfirmation;
 
 - (BOOL)raiseMySelfHand;
 

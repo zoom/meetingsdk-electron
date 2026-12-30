@@ -35,8 +35,13 @@ typedef NS_ENUM(NSInteger, ZMShareSelectOptionsDesign) {
 @property (nonatomic, readonly) BOOL canShowWatermarkOption;
 @property (nonatomic, readonly) BOOL canEditWatermarkOption;
 @property (nonatomic, readonly) BOOL isPreventCaptureZoomWindowEnabled;
+/// Only consulted when the window's supportFileDrop is YES.
+- (BOOL)canAcceptFileDrop;
+- (BOOL)performFileDrop:(id<NSDraggingInfo>)sender;
 //control action
 - (void)onSegmentSelected:(NSUInteger)selectedIndex;
+/// segmentIdentifier matches the expanded group's segmentIdentifier (e.g. @(Share_Select_Type_Windows)).
+- (void)onViewMoreClicked:(NSNumber *)segmentIdentifier;
 - (void)onStartShare:(NSArray<ZPShareSelectWindowModel *> * )selectedItems
              options:(ZMShareSelectOptions *)options;
 
@@ -122,6 +127,10 @@ typedef NS_ENUM(NSInteger, ZMShareSelectOptionsDesign) {
 @property (nonatomic, weak, nullable) NSView *expandedLayoutsView;
 @property (nonatomic, assign) BOOL sidePanelExpanded;
 @property (nonatomic, assign) BOOL supportLayoutsExpand;
+//file drop: opt-in, default NO; window-wide drop is refused while expandedLayouts, an alert or an attached overlay is active
+@property (nonatomic, assign) BOOL supportFileDrop;
+/// Passive full-window overlay shown while a supported file drag hovers; the host owns its content.
+@property (nonatomic, weak, nullable) NSView *fileDropOverlayView;
 
 
 - (instancetype)initWithLayoutsEditView:(NSView *)layoutsEditView;//new layouts UI
@@ -157,11 +166,15 @@ typedef NS_ENUM(NSInteger, ZMShareSelectOptionsDesign) {
 - (void)scrollToSection:(NSUInteger)sectionIndex;
 - (void)scrollToCurrentSegment;
 - (void)scrollToSelectedIndexPaths;
-- (void)recaptureDesktopThumbnails;
 
 - (void)updateCheckBox;
+
+/// Recapture thumbnails to follow the appearance. Pass NO when the change (e.g. meeting theme) precedes window redraw, so capture is delayed and coalesced.
+- (void)refreshThumbnailsImmediately:(BOOL)immediately;
+
 - (void)setCollectionViewSelectedIndexPathsSilently:(NSSet<NSIndexPath *> *)indexPaths;
 - (void)setCollectionViewSelectedIndexPaths:(NSSet<NSIndexPath *> *)indexPaths shouldAutoScroll:(BOOL)shouldAutoScroll;
+- (void)clearCollectionViewSelection;
 @end
 
 NS_ASSUME_NONNULL_END

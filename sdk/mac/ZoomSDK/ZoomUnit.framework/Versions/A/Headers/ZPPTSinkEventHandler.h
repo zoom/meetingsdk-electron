@@ -7,7 +7,7 @@
 //
 #pragma once
 #import <Foundation/Foundation.h>
-#import <ZoomKit/zoom_client_conf.h>
+#import <ZoomUnit/zoom_client_conf.h>
 extern NSString* kNoti_StartLogin;  //for show NotifyIcon animation
 extern NSString* kNoti_FB_RosterReady;
 

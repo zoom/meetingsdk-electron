@@ -8,38 +8,15 @@
 
 @protocol ZMPopOutWindowMgrProtocol <NSObject>
 
-- (BOOL)isLoaded;
+@property (nonatomic, readonly) BOOL isLoaded;
 
-@optional
-- (void)zmPopOutWindowWillPopOut;
+- (void)windowWillPopOut;
+- (void)windowDidPopOut;
 
-- (void)zmPopOutWindowDidPopOut;
+- (void)windowWillMergeBack;
+- (void)windowDidMergeBack;
 
-- (void)zmPopOutWindowWillMergeBack;
-
-- (void)zmPopOutWindowDidMergeBack;
-
-@end
-
-@protocol ZMPopOutMergeBackViewEvent <NSObject>
-
-- (void)onPopOutMergeBackButtonClick;
+// Called for auxiliary popouts after the window manager has completed cleanup.
+- (void)auxiliaryWindowDidClose:(NSString *)identifier;
 
 @end
-
-@protocol ZMPopOutMergeBackViewProtocol <NSObject>
-
-@property (nonatomic,weak) id<ZMPopOutMergeBackViewEvent> delegate;
-
-@end
-
-#define zmPopOutWindowCalendarHome @"zmPopOutWindowCalendarHome"
-#define zmPopOutWindowMailHome @"zmPopOutWindowMailHome"
-#define zmPopOutWindowPhoneHome @"zmPopOutWindowPhoneHome"
-#define zmPopOutWindowFaxHome @"zmPopOutWindowFaxHome"
-#define zmPopOutWindowCloseNotifacation @"zmPopOutWindowCloseNotifacation"
-
-#define zmPopOutParamModuleType @"zmPopOutParamModuleType"
-#define zmPopOutParamProcessName @"zmPopOutParamProcessName"
-#define zmPopOutParamUserAgent @"zmPopOutParamUserAgent"
-#define zmPopOutParamZoomControl @"zmPopOutParamZoomControl"

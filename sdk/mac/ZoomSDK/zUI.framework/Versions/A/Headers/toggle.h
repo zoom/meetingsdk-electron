@@ -101,43 +101,5 @@ namespace zui
 		Toggle& toggleSize(const Bind<Size>& size);
 
 	};
-
-namespace p
-{
-
-  class ZUI_API toggleOn : public PipeModifier
-  {
-  public:
-    explicit toggleOn(const Bind<bool>& on);
-    ~toggleOn();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API toggleSize : public PipeModifier
-  {
-  public:
-    explicit toggleSize(const Bind<Toggle::Size>& size);
-    ~toggleSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace toggle {
-        using zui::p::toggleOn;
-        using zui::p::toggleSize;
-      }
-    }
-  }
-
-}
-
+
 }

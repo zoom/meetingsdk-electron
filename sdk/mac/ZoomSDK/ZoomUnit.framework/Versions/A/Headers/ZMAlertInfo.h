@@ -72,6 +72,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic,strong) ZMAlertButtonInfo *primaryBtn;
 @property (nonatomic,strong) ZMAlertButtonInfo *secondaryBtn;
 @property (nonatomic,strong) ZMAlertButtonInfo *leftLinkBtn;
+@property (nonatomic,strong,nullable) ZMAlertButtonInfo *checkboxAction;
+@property (nonatomic,copy,nullable) NSString *checkboxTitle;
+@property (nonatomic,assign) BOOL checkboxChecked;
 
 @property (nonatomic,assign) BOOL isCoachmark;
 @property (nonatomic,copy) NSString *coachmarkID;

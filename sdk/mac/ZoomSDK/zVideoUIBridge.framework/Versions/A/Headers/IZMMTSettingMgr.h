@@ -18,6 +18,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) BOOL isSettingsPopout;
 @property (nonatomic, readonly) BOOL isAudioSettingsShowing;
 
+- (void)setShowAsPopupWindow:(BOOL)popup;
 - (void)openSettings;
 - (void)closeSettings; // needBackToMainPage=YES
 - (void)closeSettings:(BOOL)needBackToMainPage;
@@ -34,6 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)openSettingsForShareScreen;
 
 - (BOOL)canZoomDisplayFontSize;
+- (void)toggleAutoHideInterfaces;
 
 @end
 

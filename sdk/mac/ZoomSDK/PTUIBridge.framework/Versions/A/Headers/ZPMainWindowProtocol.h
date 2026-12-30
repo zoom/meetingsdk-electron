@@ -8,10 +8,17 @@
 #import <PTUIBridge/ZMPTRouterCenter.h>
 #import <PTUIBridge/ZMPTHeaderContainerProtocol.h>
 
-@class PZMToastCoordinator;
+@class PZMToastCoordinator, ZMToast;
+@protocol ZMMainWindowToastQueue <NSObject>
+- (void)addToast:(ZMToast *)toast;
+- (nullable ZMToast *)fetchToastWithIdentifier:(NSString *)identifier;
+- (void)removeToast:(ZMToast *)toast;
+- (BOOL)removeToastWithIdentifier:(NSString *)identifier;
+@end
 @protocol ZPMainWindowProtocol <ZMPTRoutableObject>
 @property (readonly) NSWindow *window;
 @property (readonly) PZMToastCoordinator *toastCoordinator;
+@property (readonly) id<ZMMainWindowToastQueue> managedToastQueue;
 @property (readonly) NSView *bannerView;
 @property (readonly) NSView *leftView;
 

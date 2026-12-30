@@ -10,20 +10,23 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @class ZMUser;
-@class ZMMTSimuliveViewController;
+
+@protocol IZMMTSimuliveViewController <NSObject>
+@property (nonatomic, assign) NSEdgeInsets paddingRatio;//0~1
+@end
 
 /**
  * @router ZMMTShared
  */
 @protocol IZMMTSimuliveViewMgr <ZMRoutableObject>
-- (ZMMTSimuliveViewController*)newViewControllerWithType:(ZMMTType)type;
+- (nullable ZMMTVideoViewController<IZMMTSimuliveViewController> *)newViewControllerWithType:(ZMMTType)type;
 
 @end
 
 /**
  * @poster ZMMTEventPoster
  */
-@protocol IZMMTSimuliveStatusSinkProtocol <NSObject>
+@protocol ZMMTSimuliveStatusSinkProtocol <NSObject>
 @optional
 - (void)onSimuliveWebinarAutoReplyStatusChanged:(BOOL)autoReply replyText:(NSString *)replyText;
 - (void)onSimuliveMasterVideoPlayerChanged:(uint32_t)originalUJID nowUJID:(uint32_t)nowUJID;

@@ -18,6 +18,18 @@ typedef NS_ENUM(NSInteger, ZMMTDocFileType) {
     ZMMTDocFileTypePresentation = 43,
 };
 
+/// Mirror of zm::docs::HubFileFilter — keep declaration order in lockstep with C++.
+/// Drives the Files Picker type-filter dropdown; selects which recent/search list is read.
+typedef NS_ENUM(NSInteger, ZMMTDocHubFileFilter) {
+    ZMMTDocHubFileFilterAllTypes      = 0,
+    ZMMTDocHubFileFilterDefaultCanvas,
+    ZMMTDocHubFileFilterPaper,
+    ZMMTDocHubFileFilterSpreadSheets,
+    ZMMTDocHubFileFilterPresentSlides,
+    ZMMTDocHubFileFilterWhiteboards,
+    ZMMTDocHubFileFilterDatabase,
+};
+
 /// Mirror of zm::docs::DocSubFileType.
 /// Summary/Agenda/Database are meaningful only when parent is kDefaultDoc.
 /// Import is meaningful only when parent is kPaper / kSpreadsheet / kPresentation —

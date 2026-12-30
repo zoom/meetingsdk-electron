@@ -9,14 +9,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class ZMMTZECompanionViewController;
+@class ZMMTBaseViewController;
 
 /**
  * @router ZMMTShared
  */
 @protocol IZMMTCompanionZEMgr <ZMRoutableObject>
 
-- (ZMMTZECompanionViewController *)newViewControllerWithType:(ZMMTType)type;
+- (ZMMTBaseViewController *)newViewControllerWithType:(ZMMTType)type;
 
 - (void)enterCompanionMode;
 

@@ -6,7 +6,27 @@
 	<dict>
 		<key>Resources/Info.plist</key>
 		<data>
-		19gG0+xG3TbNt/N7SH4HzOU5uVs=
+		6MvoFqNfuNpaTDfntvH6hwS83f8=
+		</data>
+		<key>Resources/NewUI_Device_PZR@2x.png</key>
+		<data>
+		3kquYhmMIHTpbz85eqMaOpxDXlw=
+		</data>
+		<key>Resources/NewUI_Settings_Hotkey_Clear@2x.png</key>
+		<data>
+		9czaM8UXVrCWK0GBzGXtPw+LZm8=
+		</data>
+		<key>Resources/NewUI_Settings_Hotkey_Clear_dark@2x.png</key>
+		<data>
+		kfP1JtK4rg61GAFP5OJgYeb5d50=
+		</data>
+		<key>Resources/Settings_Avatar_rabbit2@2x.png</key>
+		<data>
+		Vmv1ocNxzkTlmG3RIDKHVKFlpaY=
+		</data>
+		<key>Resources/human_avatar_guide@2x.png</key>
+		<data>
+		/NzwqszboIGhpLWjbzLYC7afXng=
 		</data>
 		<key>Resources/iconSettingsPhone.svg</key>
 		<data>
@@ -16,6 +36,10 @@
 		<data>
 		KIZmQZOgMRtIkEwE6r8YRSHYnw0=
 		</data>
+		<key>Resources/iconSettingsShortcuts.svg</key>
+		<data>
+		NycCcuqSzgUIBYapa1T4aFJBQmg=
+		</data>
 		<key>Resources/iconSettingsTeamChat.svg</key>
 		<data>
 		MDVBXQWYw/Y7xa0H4EGWuMqZ9Jw=
@@ -24,6 +48,26 @@
 		<data>
 		bgLYoNkOBjcH883klCNPi7K3CzM=
 		</data>
+		<key>Resources/icon_portrait_lighting_zi.svg</key>
+		<data>
+		SJU35YlFFHF9SA0xrd+fGTLp7Zo=
+		</data>
+		<key>Resources/setting_AI_avatar_person@2x.png</key>
+		<data>
+		mawCuxHBd3sNhvxEYXbV5wL8aq4=
+		</data>
+		<key>Resources/setting_realistic_avatar_loading@2x.png</key>
+		<data>
+		/LMhfbbHF5O8VvYPZ7kWUmC192s=
+		</data>
+		<key>Resources/setting_system_background.svg</key>
+		<data>
+		S4ia2+qaC+FT8Wx85ka+oEIURhw=
+		</data>
+		<key>Resources/vb_blur.svg</key>
+		<data>
+		BknjLctXscTr39epzPZkFRn8Msw=
+		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
@@ -31,7 +75,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			WcAAqDVJU7P9QjLz7bV02VfO++qSTKHj90DROY0gZ30=
+			1IFLM+TaNQLgSp9tc0FhqVEE8p63ULJtHbnO1JtwkPk=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Device_PZR@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QRQEc49xW8Jqt3irGRuMemrMGygtJhuEw0ov/eTUARc=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Settings_Hotkey_Clear@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YkWYD9VfUq7hoq3KpiXrH1ZSW6EldXbvOYg+MBXDE6I=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Settings_Hotkey_Clear_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/41VgEsiwZELAc2n2ty+J70/Iwsl14Fp8eJnsBbhBZ0=
+			</data>
+		</dict>
+		<key>Resources/Settings_Avatar_rabbit2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			dsJx3+26/DjEwWWrRmQcMkC7sXwgSrKUMluImMFJ9c4=
+			</data>
+		</dict>
+		<key>Resources/human_avatar_guide@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ETlqwgme4Bhl6Wt1ompw2x/2saOO6J/vvJZ9pSpN0x8=
 			</data>
 		</dict>
 		<key>Resources/iconSettingsPhone.svg</key>
@@ -48,6 +127,13 @@
 			P12dYD/8bs9N/mVoRpiSAHbhAuEcBmIMDy72rjBOSTo=
 			</data>
 		</dict>
+		<key>Resources/iconSettingsShortcuts.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			q/FweSe1fZL2Q3bGXQMS3pu2N25fS480v3PSOxW94EM=
+			</data>
+		</dict>
 		<key>Resources/iconSettingsTeamChat.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -60,6 +146,41 @@
 			<key>hash2</key>
 			<data>
 			o1b/yQkMomUu0sHHf+I2T7To2sOOmhDtNO7hKetr3lQ=
+			</data>
+		</dict>
+		<key>Resources/icon_portrait_lighting_zi.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Zbopc4nj0isvOw1zeNConG54vpN4ID4tdRr+l4iW9aE=
+			</data>
+		</dict>
+		<key>Resources/setting_AI_avatar_person@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RQS3zD+OvcWa29RecGqxvmc62kqMNzIyoIz5d8LaRRs=
+			</data>
+		</dict>
+		<key>Resources/setting_realistic_avatar_loading@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l3ZQyDcqFTzR434Z4fiwWZvOip/AKwcQf613pIImtME=
+			</data>
+		</dict>
+		<key>Resources/setting_system_background.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hS6jevvIR6qM4C+mHgznCqym8ZRarXyL8eoxS+4NLFs=
+			</data>
+		</dict>
+		<key>Resources/vb_blur.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ezd4pmW3IYPYLuo5D588EPTJOeXsqr9XcwhXPUxCWGc=
 			</data>
 		</dict>
 	</dict>

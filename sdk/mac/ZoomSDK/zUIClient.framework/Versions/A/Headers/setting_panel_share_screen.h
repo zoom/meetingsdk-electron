@@ -13,6 +13,7 @@
 #endif
 #include "zUI/zui_base.h"
 #include "zui_client_data_define.h"
+#include "common_def.h"
 
 class ICmmShareConfig;
 
@@ -118,6 +119,11 @@ public:
     limitShareFPS_2,
     limitShareFPS_1
   };
+
+#if defined(BUILD_FOR_DOGFOOD) || defined(ZOOM_DEBUG)
+  SwitchControl _automaticallyAdjustSharingQuality;
+#endif
+
   SwitchControl    _shareFPSLimit;
   DropDownProperty _limitShareFPSValue;
 

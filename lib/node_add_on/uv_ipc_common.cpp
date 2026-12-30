@@ -1,5 +1,6 @@
 #include "uv_ipc_common.h"
 #include <map>
+#include <string.h>
 #include "raw_data_format.h"
 void UVIPCLocker::Lock(bool write/* = true*/)
 {
@@ -339,56 +340,68 @@ void UVIPC::uv_cb_pipe_data_read(uv_stream_t* client, ssize_t nread,const uv_buf
 	}
 	else if(nread > 0 && uv_data.external_sink)
 	{
-		if (NULL == buffered_ipc_msg)
+		const char* input = buf->base;
+		size_t input_left = static_cast<size_t>(nread);
+		while (input_left > 0 || buffered_ipc_msg_offset > 0)
 		{
-			buffered_ipc_msg = (char*)malloc(BUFFERED_MSG_MAX_LEN);
-			buffered_ipc_msg_offset = 0;
-		}
-		const char* p(NULL), *end(NULL);
-		if (buffered_ipc_msg_offset == 0)
-		{
-			p = buf->base;
-			end = p + nread;
-		}
-		else
-		{
-            ssize_t buffer_remain = BUFFERED_MSG_MAX_LEN - buffered_ipc_msg_offset;
-			if (buffer_remain > nread)
+			const char* frame = buffered_ipc_msg_offset ? buffered_ipc_msg : input;
+			size_t available = buffered_ipc_msg_offset ? static_cast<size_t>(buffered_ipc_msg_offset) : input_left;
+			int msgLen = 0;
+			size_t needed = UVIPC_MSG_HEADER_LEN;
+			if (available >= UVIPC_MSG_HEADER_LEN)
 			{
-				memcpy(buffered_ipc_msg + buffered_ipc_msg_offset, buf->base, nread);     //checked safe
-				buffered_ipc_msg_offset += nread;
-				p = buffered_ipc_msg;
-				end = p + buffered_ipc_msg_offset;
+				memcpy(&msgLen, frame + sizeof(unsigned long long), sizeof(msgLen)); //checked safe
+				if (msgLen < 0 || static_cast<size_t>(msgLen) > BUFFERED_MSG_MAX_LEN - UVIPC_MSG_HEADER_LEN)
+				{
+					buffered_ipc_msg_offset = 0;
+					break;
+				}
+				needed += static_cast<size_t>(msgLen);
+				if (available >= needed)
+				{
+					UVIPCMessage* msg = new UVIPCMessage(frame + UVIPC_MSG_HEADER_LEN, msgLen);
+					if (msg)
+					{
+						uv_data.external_sink->onMessageRecvNotification(msg);
+						msg->Release();
+					}
+					if (buffered_ipc_msg_offset)
+						buffered_ipc_msg_offset = 0;
+					else
+					{
+						input += needed;
+						input_left -= needed;
+					}
+					continue;
+				}
+			}
+
+			if (input_left == 0)
+				break;
+			if (!buffered_ipc_msg)
+				buffered_ipc_msg = (char*)malloc(BUFFERED_MSG_MAX_LEN);
+			if (!buffered_ipc_msg)
+			{
+				buffered_ipc_msg_offset = 0;
+				break;
+			}
+			if (!buffered_ipc_msg_offset)
+			{
+				memcpy(buffered_ipc_msg, input, available); //checked safe
+				buffered_ipc_msg_offset = static_cast<int>(available);
+				input += available;
+				input_left -= available;
 			}
 			else
 			{
-				//fix me.
+				const size_t copied = input_left < needed - available ? input_left : needed - available;
+				memcpy(buffered_ipc_msg + available, input, copied); //checked safe
+				buffered_ipc_msg_offset += static_cast<int>(copied);
+				input += copied;
+				input_left -= copied;
 			}
 		}
-		
-		while (p < end) {
-            if (p + UVIPC_MSG_HEADER_LEN >= end)
-                break;
-			int msgLen = *(int*)(p+sizeof(unsigned long long));
-			int dataLen = msgLen + UVIPC_MSG_HEADER_LEN;
-			if (p + dataLen <= end)
-			{
-				char* real_buf = (char*)(p + UVIPC_MSG_HEADER_LEN);
-				UVIPCMessage* msg = new UVIPCMessage(real_buf, msgLen);
-				if (msg)
-				{
-					uv_data.external_sink->onMessageRecvNotification(msg);
-					msg->Release();
-				}
-				p = p + dataLen;
-			}
-			else {
-				// Last message is partial.
-				break;
-			}
-		}
-		memmove(buffered_ipc_msg, p, end - p);   //checked safe
-		buffered_ipc_msg_offset = end - p;
+
 	}
 
 	if (buf && buf->base)

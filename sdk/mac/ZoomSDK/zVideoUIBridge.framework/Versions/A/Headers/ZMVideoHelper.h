@@ -98,8 +98,4 @@ USERLIST_SORT_TYPE cmmVideoSortType(ZMMTVideoSortType type);
 
 @end
 
-@interface ZMVideoHelper(MultiSpeakerView)
-- (NS_ZM_CONF_UNIVERSAL_UI::DLAResult)getDLAResult:(NS_ZM_CONF_UNIVERSAL_UI::DLAParameters)param;
-@end
-
 NS_ASSUME_NONNULL_END

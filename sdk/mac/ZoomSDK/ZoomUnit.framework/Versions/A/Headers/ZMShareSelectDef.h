@@ -43,7 +43,12 @@ typedef NS_ENUM(NSInteger, ZMShareSelectItemType) {
     ZMShareSelectItemIcebreakers, //ZOOM-1264296 whiteboard-based Icebreakers entry
     /// UI-only logical type; never maps to a CMM share session.
     ZMShareSelectItemFileList,
+    /// UI-only logical type for the "View X more" overflow control; never maps to a CMM share session.
+    ZMShareSelectItemViewMore, //ZOOM-1417790
 };
+
+/// Number of application windows shown before the rest collapse behind "View X more".
+static NSInteger const kShareSelectWindowsCollapseThreshold = 9;
 
 typedef NS_ENUM(NSInteger, ZMShareSelectSegmentType) {
     ZMShareSelectSegmentNormal,
@@ -85,6 +90,9 @@ typedef NS_ENUM(NSInteger, ZMShareSelectItemBrowserTabType){
            videoShare4K:(BOOL)videoShare4K;
 + (ZMShareSelectVideoQuality)videoQualityForLowFps:(ZMShareSelectVideoQuality)videoQuality;
 + (ZMShareSelectVideoQuality)videoQualityForLowResolution:(ZMShareSelectVideoQuality)videoQuality;
+/// Returns ZMShareSelectVideoQuality_Count when no quality in availableQualities can be reached.
++ (ZMShareSelectVideoQuality)downgradeVideoQuality:(ZMShareSelectVideoQuality)videoQuality
+                                availableQualities:(NSArray<NSNumber *> *)availableQualities;
 + (ZMShareSelectVideoQuality)videoQualityWithHighFps:(BOOL)highFps
                                               fullHD:(BOOL)fullHD
                                         videoShare4K:(BOOL)videoShare4K;

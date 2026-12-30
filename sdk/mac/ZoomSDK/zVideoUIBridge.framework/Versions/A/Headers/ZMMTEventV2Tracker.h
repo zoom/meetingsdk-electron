@@ -37,6 +37,8 @@ typedef NS_ENUM(NSInteger, ZMMTFeatureName) {
     ZMMTFeatureNameBreakoutRooms,
     // MARK: - AWDL in-meeting toast (ZOOM-1242332)
     ZMMTFeatureNameNotice,
+    // MARK: - Give Feedback (ZOOM-1413085)
+    ZMMTFeatureNameMeetingFeedback,
 };
 
 typedef NS_ENUM(NSInteger, ZMMTEventType) {
@@ -89,6 +91,9 @@ typedef NS_ENUM(NSInteger, ZMMTEventSource) {
     ZMMTEventSourceBreakoutRoomsPanel,
     // MARK: - AWDL in-meeting toast (ZOOM-1242332)
     ZMMTEventSourceTopRightToast,
+    ZMMTEventSourceVideoPort,
+    // MARK: - Give Feedback (ZOOM-1413085)
+    ZMMTEventSourceLeaveMeetingWindow,
 };
 
 typedef NS_ENUM(NSInteger, ZMMTEventLocation) {
@@ -123,6 +128,8 @@ typedef NS_ENUM(NSInteger, ZMMTEventLocation) {
     ZMMTEventLocationTakeOverFirstConfirmButton,
     ZMMTEventLocationTakeOverSecondConfirmButton,
     ZMMTEventLocationViewButton,
+    ZMMTEventLocationVideoMenuButton,
+    ZMMTEventLocationSelfViewControlButton,
     ZMMTEventLocationAppsDropdown,
     ZMMTEventLocationAccountInfo,
     ZMMTEventLocationAccountInfoJoinButton,
@@ -160,6 +167,18 @@ typedef NS_ENUM(NSInteger, ZMMTEventLocation) {
     ZMMTEventLocationShareSelectSearchBox,
     // MARK: - AWDL in-meeting toast (ZOOM-1242332)
     ZMMTEventLocationLinkButton,
+    // MARK: - Share Picker Windows overflow (ZOOM-1417790)
+    ZMMTEventLocationViewMoreButton,
+    // MARK: - Give Feedback (ZOOM-1413085)
+    ZMMTEventLocationGiveFeedbackCheckbox,
+    // MARK: - Share Picker File Type Filters (ZOOM-1429915)
+    ZMMTEventLocationFileFilterButton,
+    ZMMTEventLocationFileFilterMenu,
+    // MARK: - Share Picker Import (ZOOM-1417799)
+    ZMMTEventLocationImportButton,
+    ZMMTEventLocationImportPanel,
+    ZMMTEventLocationImportProcessPanel,
+    ZMMTEventLocationSharePanel,
 };
 
 typedef NS_ENUM(NSInteger, ZMMTEventName) {
@@ -178,6 +197,7 @@ typedef NS_ENUM(NSInteger, ZMMTEventName) {
     ZMMTEventNameStopShare,
     ZMMTEventNameThemeConfig,
     ZMMTEventNameVideoLayoutPreference,
+    ZMMTEventNameChangeSelfViewOption,
     ZMMTEventNameChangeShowZoomWindows,
     ZMMTEventNameChangeShowSpecificWindows,
     ZMMTEventNameChangePreventRepeatingWindow,
@@ -246,6 +266,20 @@ typedef NS_ENUM(NSInteger, ZMMTEventName) {
     // MARK: - AWDL in-meeting toast (ZOOM-1242332)
     ZMMTEventNameShowToast,
     ZMMTEventNameLinkButtonClick,
+    // MARK: - Share Picker Windows overflow (ZOOM-1417790)
+    ZMMTEventNameViewMoreWindows,
+    // MARK: - Give Feedback (ZOOM-1413085)
+    ZMMTEventNameGiveFeedbackClicked,
+    // MARK: - Share Picker File Type Filters (ZOOM-1429915)
+    ZMMTEventNameOpenFileFilter,
+    ZMMTEventNameFilterFiles,
+    // MARK: - Share Picker Import (ZOOM-1417799)
+    ZMMTEventNameOpenImportPanel,
+    ZMMTEventNameStartImport,
+    ZMMTEventNameOpenFilePicker,
+    ZMMTEventNameImportFileSucceeded,
+    ZMMTEventNameCancel,
+    ZMMTEventNameRetry,
 };
 
 typedef NS_ENUM(NSInteger, ZMMTEventStatus) {
@@ -297,6 +331,9 @@ typedef NS_ENUM(NSInteger, ZMMTShareContentType) {
     ZMMTShareContentTypeIcebreakers,
     ZMMTShareContentTypeZoomExistingWhiteboard,
     ZMMTShareContentTypeZoomNewWhiteboard,
+    // MARK: - Share Picker File Type Filters (ZOOM-1429915)
+    ZMMTShareContentTypeZoomExistingDataTable,
+    ZMMTShareContentTypeZoomNewDataTable,
 };
 
 typedef NS_ENUM(NSInteger, ZMMTShareResult) {
@@ -313,6 +350,7 @@ typedef NS_ENUM(NSInteger, ZMMTShareResult) {
 @property(nonatomic, assign) BOOL shareOptions;
 @property(nonatomic, assign) BOOL shareResult;
 @property(nonatomic, assign) BOOL meetingToolbar;
+@property(nonatomic, assign) BOOL presentToolbar;
 @property(nonatomic, assign) BOOL userStatus;
 @property(nonatomic, assign) BOOL themeConfig;
 @property(nonatomic, assign) BOOL videoLayoutPreference;
@@ -325,6 +363,7 @@ typedef NS_ENUM(NSInteger, ZMMTShareResult) {
 #endif
 
 + (instancetype)mainToolbar;
++ (instancetype)presentToolbar;
 @end
 
 @interface ZMMTV2Telemetry : NSObject
@@ -375,6 +414,7 @@ typedef NS_ENUM(NSInteger, ZMMTShareResult) {
 + (e_Interaction_event_name)convertEventName:(ZMMTEventName)name;
 + (e_meetings_v2_Interaction_event_status)convertEventStatus:(ZMMTEventStatus)status;
 + (e_meetings_v2_ShareOptionsEntity_share_content_type)convertShareContentType:(ZMMTShareContentType)type;
++ (BOOL)convertImportFileExtensionFromFileName:(NSString *)fileName outExtension:(e_meetings_v2_ShareOptionsEntity_import_file_extension *)outExtension;
 + (e_meetings_v2_ShareResultEntity_result)convertShareResult:(ZMMTShareResult)result;
 #endif
 

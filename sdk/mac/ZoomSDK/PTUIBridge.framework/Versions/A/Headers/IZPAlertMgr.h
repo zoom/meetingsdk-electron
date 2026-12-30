@@ -43,6 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)showRegisteredAlertWithInfo:(ZPAlertInfo *)info;
 - (void)handleBubbleButtonActionWithInfo:(ZPAlertInfo *)info button:(ZMAlertButtonInfo *)button;
 - (void)handleBubbleDidDisplayForInfo:(ZPAlertInfo *)info;
+- (void)reportECMSCoachmarkIgnoreWithIdentifier:(NSString *)identifier;
 - (void)handleBubbleCloseForInfo:(ZPAlertInfo *)info;
 - (void)markBubbleShowing:(ZPAlertInfo *)info;
 - (void)markBubbleShown:(ZPAlertInfo *)info;

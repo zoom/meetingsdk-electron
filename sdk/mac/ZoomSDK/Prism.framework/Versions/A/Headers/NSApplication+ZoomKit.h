@@ -57,10 +57,6 @@ APPKIT_EXTERN struct ZMVoiceOverInfo globalZMVoiceOverInfo;
 + (BOOL)isScreenRecordingOn;
 
 - (BOOL)inTyping;
-/**
- mac os 13 & stage Manager mode
- */
-+ (BOOL)isStageManagerMode;
 
 - (BOOL)isRunAsZoomApp;
 

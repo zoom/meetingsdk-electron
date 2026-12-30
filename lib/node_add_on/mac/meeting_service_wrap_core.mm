@@ -37,6 +37,7 @@ void ZMeetingServiceWrap::Init()
 
 void ZMeetingServiceWrap::Uninit()
 {
+    GetMeetingReminderCtrl().ClearHandlers();
       
 }
 
@@ -313,6 +314,15 @@ ZNSDKError ZMeetingServiceWrap::HandleZoomWebUriProtocolAction(ZoomSTRING protoc
 //callback
 void ZMeetingServiceWrap::onMeetingStatusChanged(ZNMeetingStatus meetingStatus, int iResult)
 {
+    // Native handlers belong to the current conference instance.
+    if (meetingStatus == ZNMEETING_STATUS_IDLE || meetingStatus == ZNMEETING_STATUS_ENDED ||
+        meetingStatus == ZNMEETING_STATUS_FAILED || meetingStatus == ZNMEETING_STATUS_DISCONNECTING ||
+        meetingStatus == ZNMEETING_STATUS_JOIN_BREAKOUT_ROOM || meetingStatus == ZNMEETING_STATUS_LEAVE_BREAKOUT_ROOM ||
+        meetingStatus == ZNMEETING_STATUS_IN_WAITING_ROOM)
+    {
+        GetMeetingReminderCtrl().ClearHandlers();
+    }
+
     if (meetingStatus == ZNMEETING_STATUS_INMEETING)
     {
         [[[[ZoomSDK sharedSDK] getMeetingService] getASController] setDelegate:[meetingASControllerDelegate share]];

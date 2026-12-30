@@ -1,0 +1,23 @@
+#import <Foundation/Foundation.h>
+
+// Keys and values returned by -getEmergencyAddressInfo.
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyAddressSource;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyDeviceStatus;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyDeviceResult;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyAddressType;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyAddress;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyAddressID;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyIsMatched;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyHasDeviceSuggestion;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyHasDeviceGPS;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoKeyDeviceGPSDescription;
+
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoSourceDevice;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoSourceClient;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoStatusUnknown;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoStatusLoading;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoStatusFailed;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoStatusReady;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoResultUnknown;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoResultMatched;
+FOUNDATION_EXPORT NSString *const kZMSipEmergencyAddressInfoResultStatic;

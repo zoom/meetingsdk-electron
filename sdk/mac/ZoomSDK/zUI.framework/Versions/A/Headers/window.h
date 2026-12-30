@@ -76,6 +76,9 @@ namespace zui {
     {
       zui::WindowStyle style = WindowStyle::kDefaultPopup;
       Layout::Size size = Layout::Size(NAN, NAN);
+      // Zero means no minimum. A positive size is the smallest content size;
+      // the window can still grow.
+      Layout::Size minSize = Layout::Size(0.f, 0.f);
       bool runModal = false;
       void* parent = nullptr;
       bool draggable = true;
@@ -101,6 +104,10 @@ namespace zui {
       std::string popoverAttachId;
       int anchorPaddingX = 0;
       int anchorPaddingY = 0;
+      // macOS only: opt in to the host application's window focus management.
+      bool focusManaged = false;
+      // macOS only: ignore tracking-area enter/exit events immediately following direct touch.
+      bool trackingAreaIgnoresTouchEvent = false;
     };
 
     virtual ~ZUIWindow() = default;
@@ -168,6 +175,8 @@ namespace zui {
      * Receives LogicalKey; platform layers map native VK / NSEvent.keyCode / Qt keys.
      */
     virtual void SetOnKeyDown(std::function<bool(LogicalKey key)> callback) { (void)callback; }
+
+    virtual void Show(WindowShowMode mode) {};
 
   protected:
     ZUIWindow() = default;  // Only allow derived class construction

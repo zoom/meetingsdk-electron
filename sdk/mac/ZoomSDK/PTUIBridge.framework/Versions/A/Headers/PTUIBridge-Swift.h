@@ -317,6 +317,8 @@ typedef SWIFT_ENUM(NSInteger, ZMChildAppEnum, closed) {
   ZMChildAppEnumClips = 0,
   ZMChildAppEnumHybridConf = 1,
   ZMChildAppEnumMeeting = 2,
+  ZMChildAppEnumPhone = 3,
+  ZMChildAppEnumScreenshot = 4,
 };
 
 #endif

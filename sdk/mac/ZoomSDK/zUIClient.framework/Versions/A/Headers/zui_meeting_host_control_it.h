@@ -53,6 +53,8 @@ public:
 	virtual void SetSink(IZUIMeetingHostControlSink* sink) = 0;
 
 	virtual HostControlSettingType GetCurrentPageType() = 0;
+
+	virtual void SetAllScreensModeAvailable(bool available) = 0;
 };
 
 #endif

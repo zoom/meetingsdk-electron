@@ -15,8 +15,5 @@
 
 // Screenshot host hooks used by the shared screenshot coordinator.
 - (NSView *)captureScreenSender;
-- (BOOL)isMeetingSession;
-- (void)meetingChatStartScreenshot:(BOOL)needHideWindow;
-- (void)meetingChatScreenshotCompleted:(BOOL)successed;
 
 @end

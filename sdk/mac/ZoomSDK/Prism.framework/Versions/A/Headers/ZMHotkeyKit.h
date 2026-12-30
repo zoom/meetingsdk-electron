@@ -13,9 +13,10 @@
 #import <Prism/ZMHotkeyCenter.h>
 #import <Prism/ZMHotkey.h>
 #import <Prism/ZMHotkeyCombo.h>
-#import <Prism/ZMHotkeyRecorder.h>
 #import <Prism/ZMHotkeyTransformer.h>
 #import <Prism/ZMHotkeyMenuCenter.h>
 #import <Prism/ZMHotkeyValidator.h>
+
+extern const NSEventModifierFlags effectiveModifierFlags;
 
 #endif /* ZMHotkeyKit_h */

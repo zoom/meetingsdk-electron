@@ -43,6 +43,8 @@ public:
 	virtual void OnSettingPageEnter(MeetingSettingType to_type) {};
 
 	virtual void OnClose() {};
+
+	virtual void OnPopInOut() {};
 };
 
 class ZUIClient_API IZUIMeetingSettingMgr
@@ -66,6 +68,11 @@ public:
 	virtual MeetingSettingType GetCurrentPageType() = 0;
 
 	virtual void RefreshAudioOnlyMeetingState() {}
+
+#ifdef __MACOS__
+	virtual void SetStatisticsEntryVisible(bool visible) = 0;
+	virtual void SetAccessibilityEntryVisible(bool visible) = 0;
+#endif
 };
 
 #endif

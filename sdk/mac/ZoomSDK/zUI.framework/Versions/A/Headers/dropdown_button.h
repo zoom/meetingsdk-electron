@@ -30,12 +30,11 @@ namespace zui
 	class ZUI_API DropdownButton : public InteractiveContainer
 	{
 	public:
-    template<typename... Views>
-		DropdownButton(Views&&... views)
+    DropdownButton(std::initializer_list<View> views = {})
       : InteractiveContainer(
           View::Type::DropdownButton,
           [this]() { return BuildDropdownButton(); },
-          std::forward<Views>(views)...)
+          views)
     {
     }
 

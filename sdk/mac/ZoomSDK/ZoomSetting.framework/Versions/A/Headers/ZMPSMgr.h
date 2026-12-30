@@ -12,6 +12,11 @@ NS_ASSUME_NONNULL_BEGIN
 @class ZMPSAppMgr, ZMPSSceneContext;
 @interface ZMPSMgr : NSObject
 
+@property (class, nonatomic, readonly) ZMPSAppMgr *defaultScene;
+@property (class, nonatomic, readonly) ZMPSAppMgr *asyncRecordingScene;
+@property (class, nonatomic, readonly) ZMPSAppMgr *ndiScene;
+@property (class, nonatomic, readonly) ZMPSAppMgr *pslScene;
+
 + (instancetype)shared;
 + (void)uninstall;
 

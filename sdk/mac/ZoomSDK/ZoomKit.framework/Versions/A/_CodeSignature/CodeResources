@@ -6,149 +6,79 @@
 	<dict>
 		<key>Resources/Info.plist</key>
 		<data>
-		tralxRPsvQg8LY6TZRTpV2OHOog=
+		qD3hlIFBB+tXPUyTNx/GJjIf7/Q=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
-		<key>Headers/CmmOsDef.h</key>
+		<key>Headers/CABackdropLayer.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			poXfjOwnvJZ+evTPhOZIqjap53/boFhQcv+uy6qR3xk=
+			VdSlK9IK8SYlaFrNFVi+L0ymuhOgFs4RmX9HxPl+c7s=
 			</data>
 		</dict>
-		<key>Headers/NSBundle+ZoomKit.h</key>
+		<key>Headers/ZoomKit-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yajGJnC8LtNqkJN1tu0kcjIBfH9fWO8I28fmk1/OrgE=
-			</data>
-		</dict>
-		<key>Headers/NSView+ZMKFlexbox.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5Yyzh4Wc2sP8vIPapPXA14hcUqoqPuIayLqPipYyOeY=
-			</data>
-		</dict>
-		<key>Headers/NSView+ZoomKit.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			fz1o+OegXPWDpBeOeh1NNk80HmHkQUn/Uc+lf4mpJsk=
-			</data>
-		</dict>
-		<key>Headers/ZMAppProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			MjWCf7W5vqoVIxt4DuIRB4kO+cj8cEv9jCG7sDqvGwg=
-			</data>
-		</dict>
-		<key>Headers/ZMKFlexboxNode.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ZkANp7JgVHCCqc85VegGO1OXGbdS4mlH5h/fnY6T/Z0=
-			</data>
-		</dict>
-		<key>Headers/ZMMessagePort.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			J0dkvaXk8QY/KocdW7PMw6hY17HVGvMro2XN8JY1jC0=
-			</data>
-		</dict>
-		<key>Headers/ZMPkgAuthHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ob9A38vqSwBNTSG2espLWb/Pwp4kdYNWkrHPMgCjYGU=
-			</data>
-		</dict>
-		<key>Headers/ZMProductBuildMgr.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			1bGkYRiBpxmOb9l5l8t+pH68XyUrurXxUU+vAAUeXyw=
-			</data>
-		</dict>
-		<key>Headers/ZMToolSuitePTUDefine.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			fJLmBFClZiZg5s8zUtqThVzZnywDB+Eb1PZsJl0W0/M=
-			</data>
-		</dict>
-		<key>Headers/ZPBundleHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			O6uVKGXlu8oHSHYtHTQL67bIs7QMD6h6+BTojA/nSl0=
-			</data>
-		</dict>
-		<key>Headers/ZPLogHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			6nYw68IDR/G4JzISXwHvuO1c8iq+JeRngU3pmWappdU=
+			arEOMUTDC04YAuoyUtdokBvtA/coRhxxQJhAOVpvzEs=
 			</data>
 		</dict>
 		<key>Headers/ZoomKit.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uIVgK0P3OmHjlXS/CEYskRIGXxPBiCSg7DGvJVBhb34=
+			mZhVoLrH1xudAWLB6dcR9iIQgVhdjQrAWBSn0B3FaqM=
 			</data>
 		</dict>
-		<key>Headers/buildtime_client_config.h</key>
+		<key>Modules/ZoomKit.swiftmodule/x86_64-apple-macos.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			g/HljKWhDxXmcay14loZye/MOmZGTwBnvSBERvrELbs=
+			OrOaFuoy272McHtTKO3dguWYJ83K4lpjzMKED5P6W+8=
 			</data>
 		</dict>
-		<key>Headers/common_def.h</key>
+		<key>Modules/ZoomKit.swiftmodule/x86_64-apple-macos.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SFQDZDdDsevRoRf724IIEgULyV3Z8Sa8kj89wZolnfA=
+			ZF1cZmO2UPakkL6T0RUbdDqwLqaiH1U3tUS/tdFoQg4=
 			</data>
 		</dict>
-		<key>Headers/log_control.h</key>
+		<key>Modules/ZoomKit.swiftmodule/x86_64-apple-macos.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VbdBDHd585t75OHmQXXnVa7A9GSZFQBSutJ4FhZm6k0=
+			Z8K2vs8pG9iQ3x/0WN0JnFbd5zfBhYGJ2dfuCSHq2rE=
 			</data>
 		</dict>
-		<key>Headers/zoom_client_conf.h</key>
+		<key>Modules/ZoomKit.swiftmodule/x86_64-apple-macos.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			oa7MNsH1RPmmv1gDpEgWLbpWR+6rMibZOPD4yjqe8AI=
+			ZF1cZmO2UPakkL6T0RUbdDqwLqaiH1U3tUS/tdFoQg4=
+			</data>
+		</dict>
+		<key>Modules/ZoomKit.swiftmodule/x86_64-apple-macos.swiftmodule</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tuoDnbKbJlBR8xTzFq2XckeHSOrnvqpEqNKUq4jk/E4=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4b44TCJ2QZmByeUDGwMtK0CNzcFQ5BayhK5ge5vl9G4=
-			</data>
-		</dict>
-		<key>PrivateHeaders/ZMKFlexboxNode+Private.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			FBYYHNosJCk+qP0SEhkPZldmDQG7zXl8B9qguwPi7Q8=
+			7c+9p42Jj0/Jf7uKXVB6MmmJZbm9ytKJZzGy6fOPmDM=
 			</data>
 		</dict>
 		<key>Resources/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XjXRUQS32iD8HfLsH1zSGwNY3+/CrBdY96hN3VqHxcM=
+			2nLSACAdumHv0qy5IdRFXjyehmUmsMB6+RxO1xbClzE=
 			</data>
 		</dict>
 	</dict>

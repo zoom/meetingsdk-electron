@@ -20,6 +20,10 @@
 		<data>
 		NM5PwhQ6fm8iWHaZniFag8mbW8E=
 		</data>
+		<key>Resources/Assets.car</key>
+		<data>
+		NGLSl3ez5huzAPxjd5rnvtq1ASM=
+		</data>
 		<key>Resources/Chat_Arrow_Down.svg</key>
 		<data>
 		DPqtVCP5OWeqx16rMZmFXovRzmk=
@@ -63,6 +67,10 @@
 		<key>Resources/CustomEmojiEmptyList.png</key>
 		<data>
 		9v2/qg9iPLSsWhroqLwNKq3aJME=
+		</data>
+		<key>Resources/Group_avatar.svg</key>
+		<data>
+		5trdDZVYrKC8ou3vcJLyoj1X0H0=
 		</data>
 		<key>Resources/Hover_11_emoji@2x.png</key>
 		<data>
@@ -115,6 +123,10 @@
 		<key>Resources/IM_AddCustomEmoji.svg</key>
 		<data>
 		Fsep6pJSEpWzFfnYy/sMoJdanAo=
+		</data>
+		<key>Resources/IM_Chat_AI_Companion.svg</key>
+		<data>
+		j1YFTYb/eroo4qyBb3R6UZaol0c=
 		</data>
 		<key>Resources/IM_Chat_AI_Stopped.svg</key>
 		<data>
@@ -180,6 +192,10 @@
 		<data>
 		FGg9wYUt619SyEQCTvdC0DpXi04=
 		</data>
+		<key>Resources/IM_Chat_Sidebar_Channel.svg</key>
+		<data>
+		kzF8bdfRJWbm6I012qcZ4/xzgaU=
+		</data>
 		<key>Resources/IM_Chat_Sidebar_MeetingChat.svg</key>
 		<data>
 		S/Nthaa2X19/eU6M4WGYj6D1Jas=
@@ -208,9 +224,21 @@
 		<data>
 		bS5rTj8T31Osz24mrj1m1Sj2NXw=
 		</data>
+		<key>Resources/IM_Chats_Archived_Icon.svg</key>
+		<data>
+		MOlhG4w22rXQMDTk5fFbupwMee4=
+		</data>
+		<key>Resources/IM_Chats_Muted_Icon.svg</key>
+		<data>
+		q8FlDc0ee0VEuuxUknN1GD5LCL8=
+		</data>
 		<key>Resources/IM_Check_White.svg</key>
 		<data>
 		jPO8bpeCqqy/ciiBMVG80D/GIdU=
+		</data>
+		<key>Resources/IM_Close.svg</key>
+		<data>
+		26cAa0TGaDbbmxJSzl7IgmhPa1g=
 		</data>
 		<key>Resources/IM_CustomEmojiSetting.svg</key>
 		<data>
@@ -312,6 +340,10 @@
 		<data>
 		OpwHyaa51d9O27vLYT6uFCNtvOA=
 		</data>
+		<key>Resources/IM_New_Message_Plus.svg</key>
+		<data>
+		AQpTB2cq3fZcIU8lkNvv+b9XKVg=
+		</data>
 		<key>Resources/IM_New_Message_Warning.svg</key>
 		<data>
 		xkTozCnmX10nLtdIXxXsxN6ncFI=
@@ -348,6 +380,10 @@
 		<data>
 		HTxHj8kRb8CKV/AFY3N/dLICMzg=
 		</data>
+		<key>Resources/IM_Warning_Info_Character_I.svg</key>
+		<data>
+		pQmh25/+cLwaX+T3Gsnv+NGUbp8=
+		</data>
 		<key>Resources/Icon_iso_triangle_down.svg</key>
 		<data>
 		deDb9bBXq30zobSYqC4b8wNopTI=
@@ -358,7 +394,7 @@
 		</data>
 		<key>Resources/Info.plist</key>
 		<data>
-		zuqCgG/Mr5cCv9+N698CLn1Cz7U=
+		oWEQ7Oc1IV8UP7reYCE9323qp8w=
 		</data>
 		<key>Resources/NewIM_AddMembers.svg</key>
 		<data>
@@ -495,6 +531,14 @@
 		<key>Resources/NewUI_Chat_Error.png</key>
 		<data>
 		84hI3VR47rrnfhm8B/9Srpwt2qc=
+		</data>
+		<key>Resources/NewUI_Chats_Add_Contact_Light@2x.png</key>
+		<data>
+		jd70WX1KGvkZchKcMYO84D6SS3k=
+		</data>
+		<key>Resources/NewUI_Chats_Add_Contact_Light_dark@2x.png</key>
+		<data>
+		ReE8FCiyIMMZYiTGUeuF6SwHBrs=
 		</data>
 		<key>Resources/NewUI_Chats_Add_Contact_highlight@2x.png</key>
 		<data>
@@ -643,6 +687,10 @@
 		<key>Resources/NewUI_Chats_Icon_MUC_dark@2x.png</key>
 		<data>
 		HhofYXXQnSdruxg7q6jn7Pv8kNk=
+		</data>
+		<key>Resources/NewUI_Chats_Icon_VisibleToYou@2x.png</key>
+		<data>
+		hXk6YPrSVDlyOjlGtT1vpVkwJaY=
 		</data>
 		<key>Resources/NewUI_Chats_Icon_Welcome@2x.png</key>
 		<data>
@@ -848,6 +896,10 @@
 		<data>
 		G6iO1BNEGV513MW5lvvDrTuwxhw=
 		</data>
+		<key>Resources/NewUI_Device_PZR@2x.png</key>
+		<data>
+		3kquYhmMIHTpbz85eqMaOpxDXlw=
+		</data>
 		<key>Resources/NewUI_Drop_Arrow16x16@2x.png</key>
 		<data>
 		WAN4MP63nPUB2Fp7jbXu4QbHxyo=
@@ -976,6 +1028,10 @@
 		<data>
 		bbxHdygpUA/YM21K3uJkhGvaWYY=
 		</data>
+		<key>Resources/NewUI_IM_Cancel.svg</key>
+		<data>
+		FHOR9+ipFGJgWUCrd15fUVF9TDo=
+		</data>
 		<key>Resources/NewUI_IM_Image_delete@2x.png</key>
 		<data>
 		oWi3A4nOjHXrhHlXKZ7DFARzgpU=
@@ -983,6 +1039,10 @@
 		<key>Resources/NewUI_IM_Image_delete_hover@2x.png</key>
 		<data>
 		8a+JYcMT2Jb77CXttJyd+z2M6SA=
+		</data>
+		<key>Resources/NewUI_IM_More.svg</key>
+		<data>
+		KJrhY4QZchhED+pntDBADSFSLWM=
 		</data>
 		<key>Resources/NewUI_IM_Play.svg</key>
 		<data>
@@ -1008,9 +1068,17 @@
 		<data>
 		MRx9Y367BzHUBYcU4eD1cjAWpVg=
 		</data>
+		<key>Resources/NewUI_IM_Retake.svg</key>
+		<data>
+		fZsjRoxqF7s1Vpe2i6610YkMvvA=
+		</data>
 		<key>Resources/NewUI_IM_Screenshare_Call.svg</key>
 		<data>
 		1IKrqmtV8HsUvHVBQXcjR8r0nLI=
+		</data>
+		<key>Resources/NewUI_IM_Send.svg</key>
+		<data>
+		O7N/u/Q7NNE2JbMnSTdvz5Wv++c=
 		</data>
 		<key>Resources/NewUI_IM_Smart_Schedule.svg</key>
 		<data>
@@ -1064,9 +1132,21 @@
 		<data>
 		PU0YcNAVVJLJLKsXty0x2nZ02vE=
 		</data>
+		<key>Resources/NewUI_Pause@2x.png</key>
+		<data>
+		tFQHyrxVN5B/dEWQbhKd7tLjo/Q=
+		</data>
+		<key>Resources/NewUI_Pause_dark@2x.png</key>
+		<data>
+		5CuJsZq8WgD3TrXs5XYutU2FbWs=
+		</data>
 		<key>Resources/NewUI_Pin_ScheduleMeeting.svg</key>
 		<data>
 		zaQN4qgbL2oP6yenh6KcGSJTnTA=
+		</data>
+		<key>Resources/NewUI_Plus.svg</key>
+		<data>
+		zK63xnff3Bjt2GLOiDGlhdGtPrg=
 		</data>
 		<key>Resources/NewUI_Reminder_Message_Welcome@2x.png</key>
 		<data>
@@ -1095,6 +1175,10 @@
 		<key>Resources/NewUI_SplitView_selected.svg</key>
 		<data>
 		kx09Tml+npesH3CyIYkGg2LfsbY=
+		</data>
+		<key>Resources/NewUI_Upward_Arrow.svg</key>
+		<data>
+		FkbFs11MrQ6sqreC82BzX7zxaEU=
 		</data>
 		<key>Resources/NewUI_VideoPlayer_Large_FullScreen_expand@2x.png</key>
 		<data>
@@ -1532,9 +1616,37 @@
 		<data>
 		DvMDFZVK0bN6qShU1lj0SBUc1E8=
 		</data>
+		<key>Resources/NewUI_downArrow@2x.png</key>
+		<data>
+		DfUnZLE4TWUyLdjuvy7Kz3cgRqQ=
+		</data>
 		<key>Resources/NewUI_e2e@2x.png</key>
 		<data>
 		rGJmd3NO6Z+bCmJYWG+run1a3HE=
+		</data>
+		<key>Resources/NewUI_failed@2x.png</key>
+		<data>
+		vORdD8Wc8Jy7KFjrc+jTjZNq6fA=
+		</data>
+		<key>Resources/NewUI_failed_dark@2x.png</key>
+		<data>
+		eB6pyB84Idg1F1uReoqYknVMp6o=
+		</data>
+		<key>Resources/NewUI_normal_done_bg@2x.png</key>
+		<data>
+		X+S5CCm84QDpoRmx1+kqV7BdMVQ=
+		</data>
+		<key>Resources/NewUI_normal_done_bg_dark@2x.png</key>
+		<data>
+		y0AeWNX3XDs+5b0Guw1Zd9kBs9U=
+		</data>
+		<key>Resources/NewUI_normal_spinner@2x.png</key>
+		<data>
+		IrSelMbpCI7IaftrHJrCRxJSHCQ=
+		</data>
+		<key>Resources/NewUI_right@2x.png</key>
+		<data>
+		BQJWa9Qk3x5QTwQLbGrhi/MGqtI=
 		</data>
 		<key>Resources/Normal_11_emoji@2x.png</key>
 		<data>
@@ -1575,6 +1687,10 @@
 		<key>Resources/Normal_9_emoji@2x.png</key>
 		<data>
 		0ebP/ccvWxs5DJY1uqG4pyIH/VA=
+		</data>
+		<key>Resources/Normal_avatar.svg</key>
+		<data>
+		GheUJWfBnYTOUIPILEgPOHYau5Q=
 		</data>
 		<key>Resources/Preview_Arrow_Left_hover@2x.png</key>
 		<data>
@@ -1648,6 +1764,14 @@
 		<data>
 		bW+ynCD1H6TrS6kC73JJlQLxVXY=
 		</data>
+		<key>Resources/ReceiveCalls_Collapse.svg</key>
+		<data>
+		c52FTvrlyD9Y3uu4LMt92d6T5Jk=
+		</data>
+		<key>Resources/ReceiveCalls_Expand.svg</key>
+		<data>
+		btUC887yvpKLXxB5CLUe/n6QHqg=
+		</data>
 		<key>Resources/Slider_Plus@2x.png</key>
 		<data>
 		vP3fAnBu4EVp6Iye7OepLajpnik=
@@ -1655,6 +1779,14 @@
 		<key>Resources/Slider_Subtract@2x.png</key>
 		<data>
 		66HU4oXkr1VfCw5nqC05UvSWe/w=
+		</data>
+		<key>Resources/VoiceMessageBg.png</key>
+		<data>
+		qE6tKpwi2Gu0ZHgErWgKtiM08RU=
+		</data>
+		<key>Resources/Waring_AlertTriangle.svg</key>
+		<data>
+		YsDNYeyIdF9luGIMWwp1mt9MjLY=
 		</data>
 		<key>Resources/ZM_Disabled_File_Icon.svg</key>
 		<data>
@@ -1675,6 +1807,14 @@
 		<key>Resources/ZumoRecordingBg.png</key>
 		<data>
 		4SiHIaVVIvYtYYRJlRlasESqd0k=
+		</data>
+		<key>Resources/arrow-down@2x.png</key>
+		<data>
+		ad02MYv83+TU4g04wwAHOh2n+ZM=
+		</data>
+		<key>Resources/arrow-up@2x.png</key>
+		<data>
+		WhZGj9GDzdSeZ/D9iZ8WrCepiEw=
 		</data>
 		<key>Resources/audio_send16@2x.png</key>
 		<data>
@@ -1712,11 +1852,36 @@
 		<data>
 		+QFP1woQtuZZabDgl5Ykgm1SrhI=
 		</data>
+		<key>Resources/chat_prism_alert@2x.png</key>
+		<data>
+		CiPbAxAB75Ihmb/iQjt9kl9dhmg=
+		</data>
+		<key>Resources/chat_prism_profile@2x.png</key>
+		<data>
+		gyXzPM3FymPaoI0/RUyrUcS6bGI=
+		</data>
+		<key>Resources/chat_prism_schedule@2x.png</key>
+		<data>
+		mihV2/ZuEtGDi40taB+iYQ3qVkw=
+		</data>
+		<key>Resources/chat_prism_team@2x.png</key>
+		<data>
+		KR8ppe7bJwUYWVef7Rc64zvMhDU=
+		</data>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			6G0v/9B6GS/aeNensvaUDWfGwcg=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/de.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			35G4CcBTcLA0AR3Ud7MzQDrw+a0=
+			YNqyhJWB2FZDFRGkn75rZpmBoU8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1749,11 +1914,55 @@
 		<data>
 		2fYuhfgWixlc0OVyl8thxRSU2Is=
 		</data>
+		<key>Resources/emoji_v2_section_activity.svg</key>
+		<data>
+		+TPtj51fOSa65up9Aqt72OEg6lc=
+		</data>
+		<key>Resources/emoji_v2_section_animals.svg</key>
+		<data>
+		jAdt5pdjsk9eEB8ELHlIj5hBHGE=
+		</data>
+		<key>Resources/emoji_v2_section_custom.svg</key>
+		<data>
+		YdUtL0o+rrKPdVOuBpnq4MQyRKI=
+		</data>
+		<key>Resources/emoji_v2_section_flags.svg</key>
+		<data>
+		LTEaDXYLZMOkJg174e7fc2PQl3w=
+		</data>
+		<key>Resources/emoji_v2_section_food.svg</key>
+		<data>
+		pnOIlczOGuBousq8O5cq7vfQ7q4=
+		</data>
+		<key>Resources/emoji_v2_section_objects.svg</key>
+		<data>
+		OdWD5TIi+RRtRTt7qwVF24IuGAw=
+		</data>
+		<key>Resources/emoji_v2_section_smileys.svg</key>
+		<data>
+		3Az5PcZxV/otslYdecnC9wq5ZCg=
+		</data>
+		<key>Resources/emoji_v2_section_symbols.svg</key>
+		<data>
+		2S63YGY0TfAEkWMjxPpVowD7UKM=
+		</data>
+		<key>Resources/emoji_v2_section_travel.svg</key>
+		<data>
+		mcQishU9KijGvI5UcgdCaKD5o+Y=
+		</data>
+		<key>Resources/emoji_v2_tab_emoji.svg</key>
+		<data>
+		xtvK1TenDMGiEBxd09PI1Cd7Uds=
+		</data>
+		<key>Resources/emoji_v2_tab_frequent.svg</key>
+		<data>
+		bw+Z84Zr3LjqtYXritinrdD1p4w=
+		</data>
 		<key>Resources/en.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			a0Zarao9U/szBWbuY5G4K5JtsBQ=
+			/DCKP3llyp6hOZzq6HPfCW+qJEs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1762,7 +1971,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			wqbpwqc2YiJcHIFiar7JGSMkTY0=
+			R6/ppJx6E0ZmTQtbKCmdt9QBjlY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1799,7 +2008,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			tN2PGv+RP7COLQle+wL+BPy20CI=
+			/szKPgcZtWw484JT5tVa32ij1K8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1820,28 +2029,52 @@
 		<data>
 		Q9jTkIaZ1uKQRONYa2D04dhM2ak=
 		</data>
-		<key>Resources/giphy_dark@2x.png</key>
+		<key>Resources/gift_hourglass.svg</key>
 		<data>
-		QWCn+c5hYBl4lU9ZoiT5nxvYLnk=
+		ffiq9f+nzxEQv9iV0jyFZNH2XUk=
 		</data>
-		<key>Resources/giphy_light@2x.png</key>
+		<key>Resources/gift_hourglass_dark.svg</key>
 		<data>
-		Moj82e64dN87tUvR+hWHGmBcDHc=
+		i4vM8QcHoi7O5Ug7Ra7vC/3StrA=
+		</data>
+		<key>Resources/giphy_dark.tiff</key>
+		<data>
+		3lCcEU5TJTFcedLPNaB6UbeY8EQ=
+		</data>
+		<key>Resources/giphy_light.tiff</key>
+		<data>
+		N1XqRd5z+4ntFFJrSBJXbxjssBY=
+		</data>
+		<key>Resources/github_logo@2x.png</key>
+		<data>
+		+dVZJy10DUjfEmdkRFNRaWBQj0A=
+		</data>
+		<key>Resources/gitlab@2x.png</key>
+		<data>
+		7SzQTi5YSblHe0m0uBzKgP7SGfI=
 		</data>
 		<key>Resources/id.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			LDhZN5FSiF6Vko6RnM6sOYUvvfg=
+			mWryA3OHNMOVCyO3g0c/9hEGedk=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/invitation_arrow_down.svg</key>
+		<data>
+		YocDZZ6ICEwcAU2dTskAqMtwzAk=
+		</data>
+		<key>Resources/invitation_arrow_up.svg</key>
+		<data>
+		OuGh7eOXdlmfGNS79vBBJXXCU7k=
+		</data>
 		<key>Resources/it.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			wcFhoEm5BBKjxrrZ7yPJWkBT66A=
+			/TULlTmo6dMlOrEaYdmen4q0JZ8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1850,16 +2083,20 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			3bALTMknw93oQz4ijX45Mny77g0=
+			GtGCPBakL7xGOLRnE51gCZdyXps=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/jira_logo@2x.png</key>
+		<data>
+		ruTm97YxpISO8DIit/ZTsr2nQgU=
+		</data>
 		<key>Resources/ko-KR.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			1g5TBIEUhXwDPPuj3iRqZXziOOw=
+			lgYywm87DedvU5/1A6qQaFTNPec=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1876,11 +2113,15 @@
 		<data>
 		0mQpN5GqQ/zG4DqgmK9TF7ONhDc=
 		</data>
+		<key>Resources/more_hover_ondark@2x.png</key>
+		<data>
+		II9AQL4lo2IlMT6g5/Cd5Fc8tac=
+		</data>
 		<key>Resources/nl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			A7WVWnQMUoFnOc2sKlYzselQo84=
+			phc2oyJnVCpbPplSpE7DqnopCHY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1897,16 +2138,40 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			1McoMpDwqLdZU6yp5uknxR2Kwlw=
+			pK1lD+HlW8B1nmTQtLynKhDXb3E=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/playaudio_1@2x.png</key>
+		<data>
+		KnXZIh5lKgQA+E4XFvRj02enTDg=
+		</data>
+		<key>Resources/playaudio_1_dark@2x.png</key>
+		<data>
+		t0NoewZDEgrATW6izzrYMygmwZQ=
+		</data>
+		<key>Resources/playaudio_2@2x.png</key>
+		<data>
+		5qXQz4ahhL7T/LSKLbfH6JJwatQ=
+		</data>
+		<key>Resources/playaudio_2_dark@2x.png</key>
+		<data>
+		7Cj/39xPV1DJFm2Sp6i8LjGioA0=
+		</data>
+		<key>Resources/playaudio_3@2x.png</key>
+		<data>
+		1FB4kgDuQX8m35eBPvfTKPmXqxE=
+		</data>
+		<key>Resources/playaudio_3_dark@2x.png</key>
+		<data>
+		3We3icplbrAmHdsGbtepEA4sZmA=
+		</data>
 		<key>Resources/pt-PT.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			vOnl8VcXQFPWyP8GPMYztvXaMC8=
+			+cxpDJk9fjkOMiLqnPCwd1QGmO0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1939,11 +2204,15 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			HlP+U3uaD76lXJiW/+2+oJKcnHQ=
+			Uqu3xiJGFF9GS4OtpZXk+56GmIQ=
 			</data>
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>Resources/sms_virus_block_icon.svg</key>
+		<data>
+		zsPgoS1RZuznLS/kHj5NI4lp2eA=
+		</data>
 		<key>Resources/sp_close_new.svg</key>
 		<data>
 		aY9cN9yrghd9/sPuJQXA6aR800s=
@@ -1952,7 +2221,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			RIqT2jp4QLTWrC3Pivy+VZX+vjw=
+			CMPRTOAkgyO/4eVNi8Gg3927EJA=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1965,7 +2234,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Y62nne7wmX7fLfD8PZowk/ZwS2A=
+			4eLZXTB7klQcKKs7X6qu0MwTBHk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1974,7 +2243,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			6l2LBwRQucmsvCEcOzG3+albb8E=
+			xEZ9Ro3XPHgKmlfzn1/6HTJj5GM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1982,6 +2251,10 @@
 		<key>Resources/video@2x.png</key>
 		<data>
 		P09Sw/o1/UmbDI/5mn1NoCn0ync=
+		</data>
+		<key>Resources/website_load_error.svg</key>
+		<data>
+		1Pm3jiaKpcOF83vRiu3ueKfa3AM=
 		</data>
 		<key>Resources/whiteboard_default.svg</key>
 		<data>
@@ -1991,7 +2264,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			YjBWznaqq1uyxSjXKRvSXZh4G70=
+			Dz8nHvNt2RXb5QreH9xKcj6qXEg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2000,7 +2273,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WNSLGjP1gPBh8IUoWJOvWdvZDlk=
+			YKVuhpx8ct10AefCCAHfqMY3c7w=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2120,7 +2393,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4aysCy29keCNS5563g8ZelJn90X9M75QEvpGf5bKaVU=
+			E7zWec3QXDrdrSgheGrNhAk0fn9nP+o88pYuRg9TAYE=
 			</data>
 		</dict>
 		<key>Headers/NSView+Toast.h</key>
@@ -2130,11 +2403,18 @@
 			RlLr+wgnB5n8WDXKU0rmj4w26ovhxmBl3Z2WPl3xMjw=
 			</data>
 		</dict>
+		<key>Headers/NSView+ZMKFlexbox.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kOHeXTEh/wIZCkN3jHN3BBOTabZnndAwYhUFkT5o9Tg=
+			</data>
+		</dict>
 		<key>Headers/ZMAXSplitView.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XRUqlhvOmjSGaaHMNMzSqRjASDF0Y6vnBigh+z5Ulu8=
+			ryMiqNEVbFAHuFiUsXqWxcTcyrazlG4zbTjQFMOTC0Q=
 			</data>
 		</dict>
 		<key>Headers/ZMAccessibilityTextField.h</key>
@@ -2170,6 +2450,20 @@
 			<key>hash2</key>
 			<data>
 			fojFfKlTTHYn0DIMf8GaKm4aDzPWyX0tW/E1ySMh16o=
+			</data>
+		</dict>
+		<key>Headers/ZMAssignedGroupParam.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			o1PKLVgNBfF/peh7bAjqWHkkRWbE4TMLZ0gKzB+52Nw=
+			</data>
+		</dict>
+		<key>Headers/ZMAssignedGroupResult.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bMAmxe6y7MYAdYtYPWXq9LQccl642UIOcGRaUfXZPnw=
 			</data>
 		</dict>
 		<key>Headers/ZMAudioMgrProtocol.h</key>
@@ -2211,14 +2505,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			pR/QOx/VkHujQkoLt8/5xy41WBg07Wb1gTxk4n1xaGI=
+			/5b4CxgPmFSnIdeB04kINq3lPXMnUN13D3geHSeKhyc=
 			</data>
 		</dict>
 		<key>Headers/ZMBuddyAdapter.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SFfb/TgstXe/0YMMjixw9M1ymVu4suIO7FXF/ICjPLM=
+			V76QBE7BiWVzJD867YtG1JdDioG83shYPiygi7TpFWI=
 			</data>
 		</dict>
 		<key>Headers/ZMBuddyCellView.h</key>
@@ -2463,7 +2757,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oDr3Y1rLHwDJXgJ3PmbgAR1yQB2FcRoFLfa8W6vET8s=
+			+rdeBemynV86VsX+lAVWQRQQ0+I1xltFh9DBdt9HKmo=
 			</data>
 		</dict>
 		<key>Headers/ZMChannelSelectedCellView.h</key>
@@ -2526,14 +2820,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dkVDyolH1lrkTnEBxJAP8QmPGZbZ09Dt3FuaSLkPkzE=
+			x5F75o8UBxKs8MeTbTRWKS8O1DvBhUrNtkgzIUQMQS4=
 			</data>
 		</dict>
 		<key>Headers/ZMChatAppWebViewController.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UH6huvwaRCz8ASkAb43AgG+ozfOucvJH0uFYSqr/kPQ=
+			TY5lit72n5jr5kT0yVqCummha8W+pyh1q+X/tO6P2lg=
 			</data>
 		</dict>
 		<key>Headers/ZMChatAppsEntity.h</key>
@@ -2550,6 +2844,13 @@
 			6JHgh4PdEr2t5QqEwTsjLm6pOMBM7nJb0wDEh3Dir0g=
 			</data>
 		</dict>
+		<key>Headers/ZMChatButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fUCObeHrQRWhtimlTrITrlGQDS4ykPiU39QFvtqry6E=
+			</data>
+		</dict>
 		<key>Headers/ZMChatClassificationInfo.h</key>
 		<dict>
 			<key>hash2</key>
@@ -2562,6 +2863,13 @@
 			<key>hash2</key>
 			<data>
 			uSoqXMoYvy0BKl5Ziu1IuopNVqWPNLv5ntODyFx4apg=
+			</data>
+		</dict>
+		<key>Headers/ZMChatComponentZoomKitExtensions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ixuEmMrwrLzSnU76z+qM4/OYzXpIa/rTrtI5UdokgRU=
 			</data>
 		</dict>
 		<key>Headers/ZMChatContactsCellView.h</key>
@@ -2590,6 +2898,27 @@
 			<key>hash2</key>
 			<data>
 			8aNNl5w4aP9hREAiPQzd2MM6/F7bx7yG3RIiG66/D9E=
+			</data>
+		</dict>
+		<key>Headers/ZMChatFileAnnotationDelegate.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PQ+fAZj0AIBlMhw2Z0qVmVaNuTabwspnk3DKJqvd5/U=
+			</data>
+		</dict>
+		<key>Headers/ZMChatFileAnnotationFactory.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TbuOFMSlX492dQ1tiji1BRIyhHJWgS4vA/oQ5gvk3po=
+			</data>
+		</dict>
+		<key>Headers/ZMChatFileAnnotationProtocol.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n1GPQGiGpTNQwdoIKKe1yhdmkrNy3aYiPPvd37Pa584=
 			</data>
 		</dict>
 		<key>Headers/ZMChatFileItem.h</key>
@@ -2669,6 +2998,13 @@
 			6m1L415M0ww1e1ixPNvugJV5NyLr10G2BYdpPbpmeB0=
 			</data>
 		</dict>
+		<key>Headers/ZMChatResizeView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WI+MneeTeX0iXtOMvwOz02qhQTbh0aZu4su3xdKSCFM=
+			</data>
+		</dict>
 		<key>Headers/ZMChatSearchMessageInfo.h</key>
 		<dict>
 			<key>hash2</key>
@@ -2718,18 +3054,25 @@
 			bp65NHyHlp86uKP0pJOzhitMW10ZS2rGEfUug8VHW8A=
 			</data>
 		</dict>
+		<key>Headers/ZMChatWebNotifications.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			F5esgzwA8bk2i/7Lij7K7EacczFYgfxM2XEjMWO1koc=
+			</data>
+		</dict>
 		<key>Headers/ZMChatsAtListEntity.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DNFyQ4Oqm13IANYmiXVtjk84180CjtLvuQtQy/9arBk=
+			wGgPRrp80FjLYgTUegha+0R3yawYogiy/ytro56KzyQ=
 			</data>
 		</dict>
 		<key>Headers/ZMChatsAtListWindowCtrl.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			w2dV9Q9ZdKAci8Y9f11NuwN19v1g0xFlPoLSGCjGAnk=
+			gbx1tz2VooO2/KVWyW0Nvy3FmkiZyvzC5vUqD7a9d08=
 			</data>
 		</dict>
 		<key>Headers/ZMChatsCommandData.h</key>
@@ -2975,6 +3318,27 @@
 			<key>hash2</key>
 			<data>
 			LSkwua1t+EHferJ729unTjPRUaxIaZdwALH46uvzICw=
+			</data>
+		</dict>
+		<key>Headers/ZMDropDownItem.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oliBXH2BDy5D3T1p3dOYUkzVkLBVdkzamkd02A65oa8=
+			</data>
+		</dict>
+		<key>Headers/ZMDropDownListView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n7IzI+A6GZ6a53TVQ10rHLnA20df5abBmGg8ZrugJX0=
+			</data>
+		</dict>
+		<key>Headers/ZMDropDownTextField.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3Igyk/Jmdc2uB9NXRHSJmeUDSSZgSW+4ZhwcJHRAQmI=
 			</data>
 		</dict>
 		<key>Headers/ZME2EModuleProtocol.h</key>
@@ -3236,6 +3600,13 @@
 			g2py75s9/7qWTQh9Gn0ul1Ia2z0UZUL31SUVJIaBmV0=
 			</data>
 		</dict>
+		<key>Headers/ZMGiftPanel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gSFKrIsUrN8Z+UOd4cyrP8gbkHTbMqAOWU0hS+6ChdI=
+			</data>
+		</dict>
 		<key>Headers/ZMGiphyMessageCellView.h</key>
 		<dict>
 			<key>hash2</key>
@@ -3255,6 +3626,20 @@
 			<key>hash2</key>
 			<data>
 			yRojgKv2sZ4QJ0R/ThRskxqlpg/aEl0detvauivYanE=
+			</data>
+		</dict>
+		<key>Headers/ZMGradientLabelView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bG4hVi+ZGUMiQkkUItpxap4oiCQwxZmgYJNVxsYd+o4=
+			</data>
+		</dict>
+		<key>Headers/ZMGridAccessibilityView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UFavYP0zJEVJ+AO3cxbob/hiPZ2wUFfAR1UvC8HqzFo=
 			</data>
 		</dict>
 		<key>Headers/ZMGridView.h</key>
@@ -3320,6 +3705,20 @@
 			NkuwkVfgQ6yrQB7g56V6Bv7PqayrUVVGWnQys9l9v5U=
 			</data>
 		</dict>
+		<key>Headers/ZMGroupedAccessibilityView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HMmaIExBsPN8vLoIyseDwIxF7tNy+y5d6IbXgEA0qf4=
+			</data>
+		</dict>
+		<key>Headers/ZMGroupedElementOnlyImageButton.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pw3w8fiAGc9RPw9yDnfTW5IvrxQkh0tL57ox5qwDdvA=
+			</data>
+		</dict>
 		<key>Headers/ZMHybridImageView.h</key>
 		<dict>
 			<key>hash2</key>
@@ -3345,7 +3744,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			xCdMaQdBlEZGnB2Yp4DWzwtx6zwcxAYKp242H4BQAck=
+			xfI2SuSieUxdmAON4gcsXVZfehC8ichU3wDROHCm7mw=
 			</data>
 		</dict>
 		<key>Headers/ZMIMInputCustomButtonCellView.h</key>
@@ -3408,7 +3807,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			CcObzSAZvh8NnHTlo7tSJIdbNsHsNcpirKRsMB+k+go=
+			vkMusEGYetD7RJrY2t2+szAcGbY8IqlOfjLu7rxCcjY=
 			</data>
 		</dict>
 		<key>Headers/ZMIMRecordVideoMgr.h</key>
@@ -3429,7 +3828,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Oim1fUctT2xtKgWyYZ0uwFUSUrk8svop48EaP86DJC4=
+			Awhmyiles2nGaPmKs4hIdejju5AU/cW44HGhlc5gDIY=
 			</data>
 		</dict>
 		<key>Headers/ZMIMSendPlayableVideoUtil.h</key>
@@ -3465,6 +3864,13 @@
 			<key>hash2</key>
 			<data>
 			hbmdN+JDQCPeUePnx8ttPkpBPY/aNkCMxEzmUwMi+oo=
+			</data>
+		</dict>
+		<key>Headers/ZMImageNode.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			K01Y0WnqtvfAznPZ3iFR6wDiJAj6srNW7/xPUsVdZ3M=
 			</data>
 		</dict>
 		<key>Headers/ZMImageOperateModule.h</key>
@@ -3549,6 +3955,20 @@
 			<key>hash2</key>
 			<data>
 			URRL6QCdJGdeus+KIzS6KpOrPGVaDR9KzUm7F8OGQ6Y=
+			</data>
+		</dict>
+		<key>Headers/ZMKFlexboxNode.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DgARVRENCZ8HrLYl7DMnlZBUFENS9rt8HSBDia7cLSs=
+			</data>
+		</dict>
+		<key>Headers/ZMLabelIconTextView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hdnn604utCuvhk9fIUzZM3Q81sQXtbPcv/5Ybmamx7w=
 			</data>
 		</dict>
 		<key>Headers/ZMLinkPreviewMgr.h</key>
@@ -3695,7 +4115,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4vj/axNzHIS0OeeVDtysUJildLRJFL6c+solUAv5kHI=
+			w7oAGtQwmJ/735Wp+4TpzGc4ED6upemtv+I+n8+UBs8=
 			</data>
 		</dict>
 		<key>Headers/ZMMessageAdapter.h</key>
@@ -3779,7 +4199,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dks+ISFGVZ9QrwGMXbduoyCPBeUGi9zCrBQQ50HBNiA=
+			tkntJsIpt5nJmjIHZnpaJP9t+gWqYAafruKqBAyH3zo=
 			</data>
 		</dict>
 		<key>Headers/ZMMessageManagerHelper.h</key>
@@ -3856,7 +4276,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AemjH5Vg6Z53CldVH8/+o9uaF9lQ0d1U/AmOKOdCQWw=
+			T2MPuPi6fSk1eNwxoSl1TQ1P1sLqh4MrZumHmiKkFhU=
 			</data>
 		</dict>
 		<key>Headers/ZMMessageReactionTooltipMgr.h</key>
@@ -3908,6 +4328,13 @@
 			bAd36juPSDKSgzvZeL4IH/LzaoSpt30SSzw9oig164I=
 			</data>
 		</dict>
+		<key>Headers/ZMMultiLineTextField.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ctocpB2zk6IQBVrRwVoM7X44PqW5oaBb8onVoheV/4I=
+			</data>
+		</dict>
 		<key>Headers/ZMNCalendarDate.h</key>
 		<dict>
 			<key>hash2</key>
@@ -3920,6 +4347,13 @@
 			<key>hash2</key>
 			<data>
 			BsquD4YadOm2uRoy9Bs3iumx6OJ5iIdRTOAeKaCurc0=
+			</data>
+		</dict>
+		<key>Headers/ZMNWKWebView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YfIQJR+C5ZrYsQUhi9rHPwExeU6c9bU6pZLjoEe3AvY=
 			</data>
 		</dict>
 		<key>Headers/ZMNewChatMessagePreview.h</key>
@@ -3971,6 +4405,13 @@
 			LbTR4/GfxAvtlwSwMMSHTH+LJ0iizbUjdbyWHlR5WWc=
 			</data>
 		</dict>
+		<key>Headers/ZMParseHTMLSnippetImpl+ChatComponent.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xFny0RpJjXw5axaM6jq0pgcozcdJnB9PbpFn/WBeR8U=
+			</data>
+		</dict>
 		<key>Headers/ZMPersonNoteActiveTimeBanner.h</key>
 		<dict>
 			<key>hash2</key>
@@ -3996,7 +4437,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JUWkROlBpvvtxlkwdtyQBmRgBhgn4RM93FGFk+gaLYM=
+			BIppNFOj+Ig6JK6JpLE6SO16basljlzuzx/PrigHMHA=
 			</data>
 		</dict>
 		<key>Headers/ZMPinMessageCallback.h</key>
@@ -4055,6 +4496,13 @@
 			8nw502LyIKXe4Ml0IOOLzD+fERPUK9DJjc4P7ei5GfI=
 			</data>
 		</dict>
+		<key>Headers/ZMProgressView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FI+wGM3a/Sh5GNZX0Q77ztj3D5YjOu9oTx4VRAkb1y4=
+			</data>
+		</dict>
 		<key>Headers/ZMPromptMessageCellView.h</key>
 		<dict>
 			<key>hash2</key>
@@ -4102,6 +4550,13 @@
 			<key>hash2</key>
 			<data>
 			9iA5n5W3USvaclOIvvteEpImX4MYCC6EytDfmSJaxdw=
+			</data>
+		</dict>
+		<key>Headers/ZMReactionContainarView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ChywP47BzoPQTY778ROq9V4Dd/NKEKASB+aFnvOhs0U=
 			</data>
 		</dict>
 		<key>Headers/ZMReactionDetailViewController.h</key>
@@ -4171,7 +4626,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			w7fc3dIvPReifjoy3r1CGK6+FMn9IXvKLxCQmINje4w=
+			uWtdYKKMyANo6bWjcFX/JdO0YJXI1Kev2DXGFrw/NDk=
 			</data>
 		</dict>
 		<key>Headers/ZMReportMgrProtocol.h</key>
@@ -4545,6 +5000,20 @@
 			GWD4jiNi9V/uNCvPsbVsZGkCVx/wLT9TFEstWVjpFpM=
 			</data>
 		</dict>
+		<key>Headers/ZMTableViewMenu.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9+CTbxuiM1vKXxH/FSslwivZth4iR884C95INyWMEtw=
+			</data>
+		</dict>
+		<key>Headers/ZMTableViewUtilCellView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ykI8nfWysSLa6+aXkq1iSjzZVdeeqih71jr9Eupnc/Y=
+			</data>
+		</dict>
 		<key>Headers/ZMTextColorPickerView.h</key>
 		<dict>
 			<key>hash2</key>
@@ -4563,7 +5032,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			pWx4hjr7+S7oIEaHgrUSUOjFYz8EowX8G4fVvdFokF4=
+			+v8xUtjdxVIH2z3yNPhuo72KfQ4pL/uBs9wWl4dh08Y=
 			</data>
 		</dict>
 		<key>Headers/ZMTextFormatEntity.h</key>
@@ -4706,6 +5175,13 @@
 			5OctER3T4TY2L8VAfXdPqh6dJy4tZG/z7fG0Vo5ouTY=
 			</data>
 		</dict>
+		<key>Headers/ZMUtil+ChatComponent.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SN1Z1hUGomer3ray3dGHzR+aYR7LVY4UR2x/C0r4U20=
+			</data>
+		</dict>
 		<key>Headers/ZMVideoPlayerControlView.h</key>
 		<dict>
 			<key>hash2</key>
@@ -4783,11 +5259,25 @@
 			z2xC45AjhEOx4Xcv3/xgaHcMHyeiu9eG5J6eXnvHdJI=
 			</data>
 		</dict>
+		<key>Headers/ZMWebErrorView.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			APyNv9u0GRw7uMpKdUIN1Fr0pxz/L+ytFzZTpnVKcas=
+			</data>
+		</dict>
+		<key>Headers/ZMWebJsDispatchManager.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			j5voRvZ1VtyE3kC7Rj9WUK3sYZRNxQXhIJXfQFxMhko=
+			</data>
+		</dict>
 		<key>Headers/ZMWebUserProfileViewController.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			m2L6Oz+CWjU6c/HjCnIGtC0fjW7wwuxZENtL5gqxMys=
+			Sl9npD+NEJYi/Ps1rrlUGGrwyCG2EZUgTSzj+W5p1C8=
 			</data>
 		</dict>
 		<key>Headers/ZMWebViewBaseView.h</key>
@@ -4801,7 +5291,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fHRVyXW9lldkkvbpbx6OpgKksa/cTw9+PJ6GyAh6TZU=
+			Vabpzspb/wu1uIQPgcbKtQ2ZUQm9jqQsfzOO2lNNOQQ=
 			</data>
 		</dict>
 		<key>Headers/ZMWebViewDispatchMgr.h</key>
@@ -4832,6 +5322,13 @@
 			Ga5mXSohq+WCxrdn5qIwJUpunaYnKIAz4AjuKvW5Afk=
 			</data>
 		</dict>
+		<key>Headers/ZMZBuddyGroup.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xRgxw9byR1c0UODGLhMYykePXqWVTdFngWubav2NWRg=
+			</data>
+		</dict>
 		<key>Headers/ZMZappMsgAttachCell.h</key>
 		<dict>
 			<key>hash2</key>
@@ -4850,14 +5347,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			9YUgXIG5ht4555KfoUYJBLISkhQlkFccIzng3cdyfBU=
+			9p5/WDXy644tkqTUzUkuwSapZIVKsPwROilKUQtfQzE=
 			</data>
 		</dict>
 		<key>Headers/zChatComponent.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SpJttw4zASJjgIKZzjhE3vQfTC823Pmpvm9i2Fh0B1w=
+			1Sz6aDpkvOGM6pTUiOw8aTuiSAA4u35UnD3MUb7XFTA=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -4878,14 +5375,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZpxQJ9FEwz0HuO0RO4j8skGbBUoRxi5kY2GYoMU8TEY=
+			NyzKPvbzeBjf/jK1LG56BUmymEMbwV81O9um5GSxwKw=
 			</data>
 		</dict>
 		<key>Modules/zChatComponent.swiftmodule/x86_64-apple-macos.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			n4SGmlhmUPZ32FDRmONVyZM45gec8ypjmVuuvR0/c18=
+			2G6asBdgai5Tj2ZPyjXArN1p8jb7itiJLfWTLtBzzvk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/ZMChatsInputContainerViewCtrl+Private.h</key>
@@ -4895,11 +5392,32 @@
 			3dF8FiTHobEIxklvYTRDsjs3RjSsbHxqF5gwiJJKb94=
 			</data>
 		</dict>
+		<key>PrivateHeaders/ZMColorSearchField.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ljn0DEyYGMFLxdz/6llAeWm9TmCafMqsfn8RmWy4S6k=
+			</data>
+		</dict>
 		<key>PrivateHeaders/ZMEmojiModel+Init.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Co8c5ZRmVh8zxvwihR9SBPabYKHZffpbt8zLIOU1zfU=
+			</data>
+		</dict>
+		<key>PrivateHeaders/ZMKFlexboxNode+Private.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2R2u5Jk7hbAHzLjORHq4YYD11qSv1ToAc5vuQAVAs9Y=
+			</data>
+		</dict>
+		<key>PrivateHeaders/ZMMoreInfoTextField.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cS4Frm4Gb6ZilWetHRakKxh+X7+AtaVhpXOgMpP10tg=
 			</data>
 		</dict>
 		<key>Resources/App_AIC_Bar_Icon@2x.png</key>
@@ -4928,6 +5446,13 @@
 			<key>hash2</key>
 			<data>
 			AGuPKQXrzb+9AdRN3F08wG2JELnB6L5XZSAn9py2Csw=
+			</data>
+		</dict>
+		<key>Resources/Assets.car</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9KsziQf/h7oibq75LlbEik3GHUrnQxxgBXdjh3tyScc=
 			</data>
 		</dict>
 		<key>Resources/Chat_Arrow_Down.svg</key>
@@ -5005,6 +5530,13 @@
 			<key>hash2</key>
 			<data>
 			UY1NMr9nZhM6FJa9TtXLMc9oocwzJVzCgt7NgVSNdEM=
+			</data>
+		</dict>
+		<key>Resources/Group_avatar.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZYuokoHx1PyLQnu8q+P1KUVFAAaistS5GoPViHqBUrM=
 			</data>
 		</dict>
 		<key>Resources/Hover_11_emoji@2x.png</key>
@@ -5096,6 +5628,13 @@
 			<key>hash2</key>
 			<data>
 			prOluo1XwsFY3O8k3Hh6rhaQK7UEc9TMgrOiTod1Om8=
+			</data>
+		</dict>
+		<key>Resources/IM_Chat_AI_Companion.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nKI5zBhpIFsbfqEUqLWnFxWif3BCoAkdu/UGCdxUtFM=
 			</data>
 		</dict>
 		<key>Resources/IM_Chat_AI_Stopped.svg</key>
@@ -5210,6 +5749,13 @@
 			l6Ithg84OcFeEzGhK4Qp3ZM4fE2fsk27B5s2B7UlXKU=
 			</data>
 		</dict>
+		<key>Resources/IM_Chat_Sidebar_Channel.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yPXabvNCtiw0uxZSfTpzhpA5XKvQwwkIbmuJJvX2nEs=
+			</data>
+		</dict>
 		<key>Resources/IM_Chat_Sidebar_MeetingChat.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -5259,11 +5805,32 @@
 			HxSNbk/6vVkzL/CHvtwo9gIUIlJBlIp7BVs5MAVlni0=
 			</data>
 		</dict>
+		<key>Resources/IM_Chats_Archived_Icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YswK5a3e72UIMJiexWZvRXxvRkxXGcHlPDaBElLblEY=
+			</data>
+		</dict>
+		<key>Resources/IM_Chats_Muted_Icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WyCh35sGWYpJVZDOfSXcxBRz/WM2RyiTfSabaL7eD14=
+			</data>
+		</dict>
 		<key>Resources/IM_Check_White.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			TA5k/3TMErypmnOGcFq7QCmoXFKgtBmzTbGyJuBjT4Q=
+			</data>
+		</dict>
+		<key>Resources/IM_Close.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			G1Szgei5jVSXHh3EyHWm/nHl2KMmsYaDodwcZgCByEs=
 			</data>
 		</dict>
 		<key>Resources/IM_CustomEmojiSetting.svg</key>
@@ -5441,6 +6008,13 @@
 			JYr36e4R420zfT9Pl2mQONNSO4x2Jcr08xXr0ByEz6o=
 			</data>
 		</dict>
+		<key>Resources/IM_New_Message_Plus.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WHFQn0KySHuAabKh0lV6zJ+UAocaDl5RW2LoDdvgm/A=
+			</data>
+		</dict>
 		<key>Resources/IM_New_Message_Warning.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -5504,6 +6078,13 @@
 			3a89gkH0t72tTdzXiwkENlQaIONifI6JKmFlQrHz0rM=
 			</data>
 		</dict>
+		<key>Resources/IM_Warning_Info_Character_I.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GpyJdw1xUvJJg7M7LH4Y/27x1WuLiimMqySm3TZBVCg=
+			</data>
+		</dict>
 		<key>Resources/Icon_iso_triangle_down.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -5522,7 +6103,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			15z/XwZsa9DA698EqLtQOvjHLxc0WuH5rGGG9M9Q6L8=
+			2WDZcTqDELDMdaZ2BByJv9ro4wU+3s09onQjcRWzptQ=
 			</data>
 		</dict>
 		<key>Resources/NewIM_AddMembers.svg</key>
@@ -5761,6 +6342,20 @@
 			<key>hash2</key>
 			<data>
 			UbvEkEbwRbCps2XsH/SWZJZV6/V+7itf9YGplxVTd+k=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Add_Contact_Light@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			aYSJgeVa7v2d30yJAQLlo/2NQvAG945M8RSn3kJJ90I=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Add_Contact_Light_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cn2Vvur4ZcttYx0qzThqkwK93bpi38E6Bf/H0dbuUZ0=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Add_Contact_highlight@2x.png</key>
@@ -6020,6 +6615,13 @@
 			<key>hash2</key>
 			<data>
 			qgWvFJ35q0t/ZELvunTWFK0ZfTp1m98nozQ7rX87cXQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Chats_Icon_VisibleToYou@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BxSH6fMO0qFr0Tl4O+n5DuJ4kwuFayg4QkQ91r7DV3U=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Chats_Icon_Welcome@2x.png</key>
@@ -6379,6 +6981,13 @@
 			IHJKcLS5xCNvEuBZRy7uBxGWlFCTCTcKDtfNHwV2ct0=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Device_PZR@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QRQEc49xW8Jqt3irGRuMemrMGygtJhuEw0ov/eTUARc=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Drop_Arrow16x16@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -6603,6 +7212,13 @@
 			U7GOlBRNUFmXQRBXtIklUkhyS6gReTtOzUOqZTcxdw4=
 			</data>
 		</dict>
+		<key>Resources/NewUI_IM_Cancel.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			LcQjoew9WBr4gK8+zd4ZHgdjpJXf9zwQv6pL7e6VwZE=
+			</data>
+		</dict>
 		<key>Resources/NewUI_IM_Image_delete@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -6615,6 +7231,13 @@
 			<key>hash2</key>
 			<data>
 			zc1HK0pbl4ibNf4NcwgCS+Rn1K1Kw95bDp26LJsOw9M=
+			</data>
+		</dict>
+		<key>Resources/NewUI_IM_More.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3GIFkW/2H3xMKbUG+O00b5+jo/wVnyLqBju7dK8qh40=
 			</data>
 		</dict>
 		<key>Resources/NewUI_IM_Play.svg</key>
@@ -6659,11 +7282,25 @@
 			nW/8aefzlF4r9kWAIJYRGF4PdkeGrmBGNbmYmnHHsvQ=
 			</data>
 		</dict>
+		<key>Resources/NewUI_IM_Retake.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4Bl2hrVdoZv4pI91DNXoRSPNtnIsTLdTnIGPVvW2Vxw=
+			</data>
+		</dict>
 		<key>Resources/NewUI_IM_Screenshare_Call.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			oBnBEGQ57HjuAuSJshBQ/6KuYqsMgyjdh7dzHH2AnD4=
+			</data>
+		</dict>
+		<key>Resources/NewUI_IM_Send.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wAVazE1kLs4jWTMutgMkoXnSW8Skcko2Q/PeLif9ulg=
 			</data>
 		</dict>
 		<key>Resources/NewUI_IM_Smart_Schedule.svg</key>
@@ -6757,11 +7394,32 @@
 			qHfowGsKptQ5CjBEtwMAIIzKzCUe4yqFjVHYfd0hm50=
 			</data>
 		</dict>
+		<key>Resources/NewUI_Pause@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OWfTHKbkQcKyr6X3Ulr+yVzHFlQz3vXDeVktDA56CME=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Pause_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nNRz25i5zjF2wlPcvK99rA/vrthYr5j1WyQduN5wPYA=
+			</data>
+		</dict>
 		<key>Resources/NewUI_Pin_ScheduleMeeting.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			21C1xVbFrv2OyYNFQJQ7qYsBPzBke7SFGXgD06LAq2w=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Plus.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			I1coq6qbMgoCADQeeNuFFuPYkuJVYOu2Oj59ZgsGXM4=
 			</data>
 		</dict>
 		<key>Resources/NewUI_Reminder_Message_Welcome@2x.png</key>
@@ -6811,6 +7469,13 @@
 			<key>hash2</key>
 			<data>
 			OI5FdaQDQg7RtcSdd+eheKapqgAXXfyljBW08ad7FeQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_Upward_Arrow.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t/WGYw9/Woj8Qrk3TfZmLTIPpHxIlphNfNKnnIifhy4=
 			</data>
 		</dict>
 		<key>Resources/NewUI_VideoPlayer_Large_FullScreen_expand@2x.png</key>
@@ -7576,11 +8241,60 @@
 			oW8ikjTa7IIKevelLZCSscomBc60BsJD1NZsJyyYDWo=
 			</data>
 		</dict>
+		<key>Resources/NewUI_downArrow@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MMlWwRkhlXqDwzRn46ejv5eMT8MHxC7vSfQ5cPNs99Q=
+			</data>
+		</dict>
 		<key>Resources/NewUI_e2e@2x.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			80c9AKMhA/3JHmP+GgC7coPz6Cdfq+r7Zgaee/V+3zc=
+			</data>
+		</dict>
+		<key>Resources/NewUI_failed@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+2cw0YuZOHMvr5HEMjGl/ValOoTAWBuiEwEZZXyVdDQ=
+			</data>
+		</dict>
+		<key>Resources/NewUI_failed_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ilkxlAwYXxG/rV6FPSnlNtCXyj32inhipceHpwQaMRU=
+			</data>
+		</dict>
+		<key>Resources/NewUI_normal_done_bg@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qXlgquEzv9yrvWRBn6hcBdzhZIovQnw/6hZSGUoTTD4=
+			</data>
+		</dict>
+		<key>Resources/NewUI_normal_done_bg_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			leDkXirwGXFIu76XTgKHfkDTuey7Fzeq9WvCHg8nl/c=
+			</data>
+		</dict>
+		<key>Resources/NewUI_normal_spinner@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QIKro+5qoYJMjMW2jFaRgkXuJZlx1N0um9f8g5tcg20=
+			</data>
+		</dict>
+		<key>Resources/NewUI_right@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fnHlwBONmL/e+DE96riaIJmVcu37iAgzx7DC2T9WESA=
 			</data>
 		</dict>
 		<key>Resources/Normal_11_emoji@2x.png</key>
@@ -7651,6 +8365,13 @@
 			<key>hash2</key>
 			<data>
 			KEh4aKTIfjZNZ6mmoVAmLjj59mULBmPzBXXizWSWU5s=
+			</data>
+		</dict>
+		<key>Resources/Normal_avatar.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TUlZTep/Fm0pSQo2mHhTZJsDDG2/v9DhcMBwuiiRZ3o=
 			</data>
 		</dict>
 		<key>Resources/Preview_Arrow_Left_hover@2x.png</key>
@@ -7779,6 +8500,20 @@
 			XyddYqLYYS+Ds7bLvBkpZ09ssI18RzU+zViTURVbz9k=
 			</data>
 		</dict>
+		<key>Resources/ReceiveCalls_Collapse.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			KZZDL4YpSq21n+EeyqnUywCQHXDLKKv4DwVf5HyFpjM=
+			</data>
+		</dict>
+		<key>Resources/ReceiveCalls_Expand.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oqckH2f2fvDk6Ct7JJxeEeWNxDi6r+riG0EmNPoAnAE=
+			</data>
+		</dict>
 		<key>Resources/Slider_Plus@2x.png</key>
 		<dict>
 			<key>hash2</key>
@@ -7791,6 +8526,20 @@
 			<key>hash2</key>
 			<data>
 			6t5+ac0906vTngMzJ7IlpA+GcEFBmAdVKRZrdOcF/xo=
+			</data>
+		</dict>
+		<key>Resources/VoiceMessageBg.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3uasqYFGkg1sps4IohpaoYc80+45Bdjh7lCuZN+9oLw=
+			</data>
+		</dict>
+		<key>Resources/Waring_AlertTriangle.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ks3L+LE0IzIiHiJ6BxxUJ45HX5xH3xRc8bY9xJAsy28=
 			</data>
 		</dict>
 		<key>Resources/ZM_Disabled_File_Icon.svg</key>
@@ -7826,6 +8575,20 @@
 			<key>hash2</key>
 			<data>
 			9mt/sZfjuERUvLg4m12nwtgjeCLVE5QCkVICtos8KBQ=
+			</data>
+		</dict>
+		<key>Resources/arrow-down@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4LD+NVDvqxWqOKmR8KkHUnvw6/61K5F/aKSL2vP1WO4=
+			</data>
+		</dict>
+		<key>Resources/arrow-up@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yfazHEImTrJmhFTZcY6fUlZDLQ35nNn5dOqoMR8uGGg=
 			</data>
 		</dict>
 		<key>Resources/audio_send16@2x.png</key>
@@ -7891,11 +8654,48 @@
 			3TLxxL2pRxRBlMpb7ipixx8OySjFq5KCWmDGJy1RmJM=
 			</data>
 		</dict>
+		<key>Resources/chat_prism_alert@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JVMVN2au8mBOqOsngNDs/VMtQ/3DIYDGnAn4hRyXE+k=
+			</data>
+		</dict>
+		<key>Resources/chat_prism_profile@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n9wO79qIBO5gfkyBZbfPguEsRyGNCiOgANfDOL6WU1Q=
+			</data>
+		</dict>
+		<key>Resources/chat_prism_schedule@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			B/bn2aboALbAdoWM+iYhDtQJN9tGRZaooXHNHWa5vYo=
+			</data>
+		</dict>
+		<key>Resources/chat_prism_team@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rpuGrg78LWt+novuuRJLir9QJNtrT1iA65pOLnbEa5s=
+			</data>
+		</dict>
+		<key>Resources/da.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zWWNCZhgiSLq+HCk05rBZSh6Kz5q0xEyw+YJmPTN/2Y=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/de.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hY3oXAzfaebg401gWalmYMal5I7WjiH2I5V55puzr6A=
+			DCFuFceldTU0dZt/+Z1qss7V0DjLEuKHBSo68SB7oPs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -7949,11 +8749,88 @@
 			cWWF7yjMvE7uOfLtY7jmk0YvESkaJzd0E6P9MavVqAQ=
 			</data>
 		</dict>
+		<key>Resources/emoji_v2_section_activity.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ceo9b2exWoBr76mnomHtDrk8FSxKMCDXrOGx5lStVJY=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_animals.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3DOEv1sc43gw9Ef1CBoPb8Plj8wmqQlJZMzIJmixZrk=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_custom.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hF2vtjtVMrAj/Aql9ju4rWd03F6rZxYiBo+I4ZeANqs=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_flags.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			SHwfUGieutvHze5+WtacDJ8mIQzMok7M6Y2mjmpM4Ks=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_food.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OpIzlUeJustOfqOT9XWbnKhXyByhxU4N+uQ/XupQZkI=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_objects.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			go7vm2fuJG8ywbIeNglTERByZmDG8qtsJXw/yr+tZ88=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_smileys.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			00inX7CGvrOwvwZo2JL7/T1uYmZDSVjOyMf54wZvFXE=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_symbols.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gSNhYzQNWLYUzmspX1hIsiT9ebGwx4hJddne+kQaFJk=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_section_travel.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7tfPjM/g0D0LAN6NKlXXWCAF8Iz6SxeEhxk4xZRKlaU=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_tab_emoji.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4KzXZqrpFLA+pwqjQ6O3fCq9YB5eIGK8K94dluPgNf0=
+			</data>
+		</dict>
+		<key>Resources/emoji_v2_tab_frequent.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XTq6hEpJxzw5QacXjVZpFyqUcTp+DCbQqnjttKLwOjc=
+			</data>
+		</dict>
 		<key>Resources/en.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sG/eKxTgspmhH2lT9j+yOrsFkpzLR8EJuKoRUAtdzfE=
+			lJXumCCMBlwquVQDBLdbQvkfxSiy7DFm9ogu1q2HTXU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -7962,7 +8839,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RNFVQgXmqWYotB6uKfLSJKOvtfoFp7F3xlZmrrslzv8=
+			JF8cO3tr0NO65sOV3rGIzkk5nHd/V9Bc7s4ipfktb1A=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8020,7 +8897,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kZjryoXY7B0PGD+hfR8IfJBGBqeQXqxxBpxVQ86At0M=
+			S/35ulSvvSSzVVwNpPAmUocgKH5Ibf/U0ZfEk31K/tU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8053,34 +8930,76 @@
 			TCs5eHexbFM/kpIdXMr2/7qnuPEF2WKrjNjvyW2DOaQ=
 			</data>
 		</dict>
-		<key>Resources/giphy_dark@2x.png</key>
+		<key>Resources/gift_hourglass.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RxO763LRAJ/de3hz0021m3N+40TJeGwg75lmCw0KbWI=
+			9MaFOnKyvg3E19Yys8yvGww3/4fHmp6bOnOBa2ZH1QM=
 			</data>
 		</dict>
-		<key>Resources/giphy_light@2x.png</key>
+		<key>Resources/gift_hourglass_dark.svg</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			b7zaWeQ0eZuQ7Jqm1XfeHLJ7lvp0iTz0H0lvsnLso18=
+			qDuwoozTiuJt18HapCr/Dhi7ACKIKcTqGdGfPeVDrGg=
+			</data>
+		</dict>
+		<key>Resources/giphy_dark.tiff</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ls43zWw1WiO5HDA9tSMK/osonVJfWhD4hqfYpaJr2UU=
+			</data>
+		</dict>
+		<key>Resources/giphy_light.tiff</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			qbVfmq0Ama5AOX1GM6exQfTgVVfrLcF4X/EcSY2XgOU=
+			</data>
+		</dict>
+		<key>Resources/github_logo@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CoNy0KQciLHxO5DRTCkGvJA70OKLuo0DYn/35uIvIgU=
+			</data>
+		</dict>
+		<key>Resources/gitlab@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gVIDt4nm1WzRcfl1B9PkSPQYFqA+sV4pIMxZrIVvMB0=
 			</data>
 		</dict>
 		<key>Resources/id.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			y2M5bcmieVsKTfTV8q4chIETn6Sgt60p/8gsGbfXDFs=
+			Z1R7niyV4kN/Vy3BcTxw7rgVbnATlYoutpXRQCPyNRM=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/invitation_arrow_down.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UNftOmpBC96xd82Me+570rLk6NwUnrYiO3zWfnUt1OU=
+			</data>
+		</dict>
+		<key>Resources/invitation_arrow_up.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GR+rR1HnY5EJg9gfnk4QZjmwJBCgEu1qByQxjRTfMDg=
+			</data>
 		</dict>
 		<key>Resources/it.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4SmR1gVydBOM9M5rDW1H7CxXb3WBhL/1U7CX8ufEITU=
+			CPGWv5uWt7le3XUh0UV94gbhiycYUrQ8foPFARNal7s=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8089,16 +9008,23 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			2usNufRvm6fK3JzJzVj9wLfnk12+R+5IzgGlw0AZKr8=
+			YnVFYYEBfxsN75KKDEYgJeL+zKJmSTEBPZTExBniVmU=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/jira_logo@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pjz9/F70rJFVIg/KkHlcF7zVheM+kTUfBOziUCJQiRc=
+			</data>
 		</dict>
 		<key>Resources/ko-KR.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2QFUdQ8I970QqRiJyrv77LflHFoqWbG2Uzr1rf/aQ0Y=
+			jtE9q5bLkU0vOMfbEsZkIpKocsQAeR2L2IdxIACltrE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8124,11 +9050,18 @@
 			k7bDDhn4yKMIJOvJlj3ByObXfNvsHJs+HKlG7kW0vPA=
 			</data>
 		</dict>
+		<key>Resources/more_hover_ondark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			r+DT4pAOj1wdRX8o7CTYQxhyqE4+x0qLrBlx+9Aei/c=
+			</data>
+		</dict>
 		<key>Resources/nl.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ttdpCmESdpPhqz8C45f1O5V2eDTPrMrkRxnkAaM2Ikw=
+			11YM4nltMVODjJ446HP3Fmx5YENol0UrXtsMo74RMxg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8151,16 +9084,58 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0ndCDc9Zy0wW/b6A5JFwrdoOIL7eWlcRtJonhhi1Gyo=
+			qOiGT6CQjFCDzJ3lzAw8QT0kqrcw45XIOjIQ0+CNL0o=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/playaudio_1@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			khf3OiNftGdNMm4X9xKf7lorovJmzEkD4YIwzVWAhaI=
+			</data>
+		</dict>
+		<key>Resources/playaudio_1_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vercD5vH3dz5mZcCagbVbo3yPDPJI9T7sRJ32z+Odko=
+			</data>
+		</dict>
+		<key>Resources/playaudio_2@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OQuweC/vmxHSgHTBUO/G6ff43Lw5gqUO8uj9LmIDBy8=
+			</data>
+		</dict>
+		<key>Resources/playaudio_2_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XpCluJjLkD2zhBWV6qaBo5XTbrWlw5L9dHrknzxy+bg=
+			</data>
+		</dict>
+		<key>Resources/playaudio_3@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yCLKXhRsQEpCf2p5vw+3vCLLSBrRt4L8YW7YPvJkZ9k=
+			</data>
+		</dict>
+		<key>Resources/playaudio_3_dark@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DPytY6heom6Gws7yIx8ktYBcUZuzrfYqZ6rWZZi19Jk=
+			</data>
 		</dict>
 		<key>Resources/pt-PT.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			FTuncXtn8mNTZi2nRQPga+TH+DXgbTvT6SC6Y1bcnDM=
+			I8gAR5w9i7PeIIx6G2ExEHvLW/ZqIXwiq046FHRjU1Y=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8211,10 +9186,17 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Iro/BynUdRJvK//a2ysKVvwAhJ5Fm8+Zv7sluTKJdeQ=
+			cfP1wOfe071i0yYiaP3MgeCiX9gwVhFnL17MtliWHbA=
 			</data>
 			<key>optional</key>
 			<true/>
+		</dict>
+		<key>Resources/sms_virus_block_icon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3j5Ciuz26Fjsa32OxnRNbm4L2W21JYL1Ly7SQHFtKxE=
+			</data>
 		</dict>
 		<key>Resources/sp_close_new.svg</key>
 		<dict>
@@ -8227,7 +9209,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7WMDI0sIth+g4RIPLXsICNLDqCD9zX0mWonIeOx/uus=
+			KebEN6qkdxJ2jINesbWF1DP//g1VQaLp6rj88jX7l6w=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8243,7 +9225,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YFWO58JpvkVjSyhYH4nkeKacjTLdsiGlqpIhhZzQs6g=
+			KdfzGVTFbJajnlxjEPUqIsDZ3bx03UvVF2ihF7sJR+8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8252,7 +9234,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			gBypPk/8g9RR+7v/dzOW0nUXmpz0jc96FdB7Qw3avKc=
+			M2bpsQNfadwpCYFmUBMfCdcmSb4g6BY01Z0oaCBxwgM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8262,6 +9244,13 @@
 			<key>hash2</key>
 			<data>
 			B1cksCegfIMJfQnR2KZBmVBMeEZWljXARrcTStO1tWw=
+			</data>
+		</dict>
+		<key>Resources/website_load_error.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zwzNWlUvCql8h4ybDL+5JTB21M4i4TPuW5nfJsaT/3g=
 			</data>
 		</dict>
 		<key>Resources/whiteboard_default.svg</key>
@@ -8275,7 +9264,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rWbEnTloXNUN4Bmyag9T4+Pakfbv5MdAalObJU0R2t4=
+			3V2lkr1e+SXooA/YF47eFagHuY1QBCLFq29O9U+cgxU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -8284,7 +9273,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			XFHoBIh5jkEyN6JUeBghoJTuNRx5jegUqBwm9IVA7Vs=
+			IwzU1jLvEiufia6MGysL99LQmHHaE8FpeY9IBb8uMC8=
 			</data>
 			<key>optional</key>
 			<true/>

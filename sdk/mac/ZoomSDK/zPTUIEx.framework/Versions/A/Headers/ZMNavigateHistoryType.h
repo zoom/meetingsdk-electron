@@ -17,7 +17,8 @@ typedef NS_ENUM(NSInteger, ZMNavigateHistoryType) {
     ZMNavigateHistoryTypeWhiteboard,
     ZMNavigateHistoryTypeMail,
     ZMNavigateHistoryTypeDynamicTab,
-    ZMNavigateHistoryTypeHub
+    ZMNavigateHistoryTypeHub,
+    ZMNavigateHistoryTypeChatPage
 };
 
 #endif /* ZMNavigateHistoryType_h */

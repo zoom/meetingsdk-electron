@@ -42,6 +42,7 @@ typedef enum
 {
     BOOL                        _needCustomizedUI;
     BOOL                        _enableLog;
+    BOOL                        _enableFips;
     int                         _logFileSize;
     ZoomSDKLocale               _appLocale;
     NSString*                   _preferedLanguage;
@@ -57,6 +58,9 @@ typedef enum
  * @brief Whether to enable SDK internal logging (default max 5MB).
  */
 @property (assign, nonatomic) BOOL enableLog;
+/** Enable FIPS during initialization. Default is NO; required for Gov domains.
+ * Changing this selection after cleanup requires restarting the process. */
+@property (assign, nonatomic) BOOL enableFips;
 /**
  * @brief Maximum size of log files in MB. Range: 1~50 MB.
  */
@@ -198,7 +202,8 @@ typedef enum
  * @brief Switch to a new domain.
  * @param newDomain The new domain.
  * @param force Whether to force switch.
- * @return If the function succeeds, it returns ZoomSDKError_Success. Otherwise, this function returns an error.
+ * @return ZoomSDKError_FipsRestartRequired if the target is Gov and enableFips was NO at initialization.
+ * Otherwise, ZoomSDKError_Success on success or another error on failure.
  */
 - (ZoomSDKError)switchDomain:(NSString*)newDomain force:(BOOL)force;
 @end

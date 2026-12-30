@@ -8,6 +8,7 @@
 #import <Foundation/Foundation.h>
 
 @protocol ZMChatUISessionAdapterProtocol;
+@class ZMHelpButton;
 
 #ifdef __cplusplus
 #import <zPTApp/PTService/IPTAccountService.h>
@@ -23,6 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 // YES : meeting process or single process;
 // NO  : Multiple processes have been enabled and are in the PT process
 @property (nonatomic, assign, readonly, class) BOOL isConfProcess;
+@property (nonatomic, assign, readonly, class) BOOL isMeetingSettingUsingPSApp;
 
 #ifdef __cplusplus
 @property (nonatomic, assign, readonly, class, getter = accountService) CPTServicePtr<IPTAccountService> accountService;
@@ -35,6 +37,16 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)setSettingsItemBoolValueForKey:(NSString*)key value:(BOOL)isYes;
 + (int)getSettingsItemIntValueForKey:(NSString*)key;
 
++ (BOOL)isOnlyUsePSAppForVideoEffectsEnabledForDebug;
++ (void)setOnlyUsePSAppForVideoEffectsEnabledForDebug:(BOOL)enabled;
++ (NSString *)smartRecognitionZakCookie;
+
+@end
+
+@interface ZMSettingHelper (HelpButton)
+// Help button tip trigger: VoiceOver on -> click / Enter / Space only; VoiceOver off -> hover.
+// Applies the behavior using the current VoiceOver state and help content.
++ (void)configureVoiceOverBehaviorForHelpButton:(ZMHelpButton *)button;
 @end
 
 @interface ZMSTPhoneHelper : ZMSettingHelper
@@ -116,7 +128,6 @@ class IPTAppWebServiceSink;
 @property (nonatomic, assign, readonly, class, getter = isDLPAppSMSEnabled) BOOL isDLPAppSMSEnabled;
 @property (nonatomic, assign, readonly, class, getter = isDLPAppEnabled) BOOL isDLPAppEnabled;
 
-@property (nonatomic, copy, readonly, class, nullable, getter = ZoomDomain) NSString* ZoomDomain;
 
 + (NSString *)formatDLPEnabledModuleString;
 + (BOOL)upgrade2PaidUser;
@@ -158,11 +169,7 @@ class IPTAppWebServiceSink;
 @property (nonatomic, assign, readonly, class, getter = indexOfSeparateChatsAndChannels) int indexOfSeparateChatsAndChannels;
 @property (nonatomic, assign, readonly, class, getter = isEnableSeparateChatsAndChannels) bool isEnableSeparateChatsAndChannels;
 
-+ (void)onOneSectionOpened:(int)index;
 @property (nonatomic, assign, readonly, class, getter = indexOfOneSectionOpened) int indexOfOneSectionOpened;
-
-
-+ (void)onResetDefault;
 
 + (void)onWhenViewingUnread:(int)index;
 @property (nonatomic, assign, readonly, class, getter = indexOfWhenViewingUnread) int indexOfWhenViewingUnread;
@@ -185,8 +192,6 @@ class IPTAppWebServiceSink;
 @property (nonatomic, assign, readonly, class, getter = isLinkPreviewOn) bool isLinkPreviewOn;
 
 + (void)onTranslationTargetLanguage:(int)index;
-@property (nonatomic, assign, readonly, class, getter = indexOfTranslationTargetLanguage) int indexOfTranslationTargetLanguage;
-+ (NSArray <NSString *>*)supportedLanguages;
 
 + (void)onUnreadBadgeForPrivate:(bool)isShow;
 @property (nonatomic, assign, readonly, class, getter = isUnreadBadgeForPrivateShow) bool isUnreadBadgeForPrivateShow;
@@ -206,10 +211,6 @@ class IPTAppWebServiceSink;
 
 + (void)onMuteNoti:(bool)isOn;
 
-@end
-
-@interface ZMSTChatHelper (ChatStorage)
-+ (void)showChatStorageCleanupToastWithFreedBytes:(size_t)freedBytes;
 @end
 
 #define ZMSettingTrack [ZMRouterCenter.shared classForProtocol:@protocol(ZMCEventTrackerProtocol)]

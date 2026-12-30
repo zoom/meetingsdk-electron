@@ -165,6 +165,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @param channel Specify the audio channel type either mono or stereo.
  * @return If the function succeeds, it returns ZoomSDKError_Success. Otherwise, this function returns an error.
  *         If the return value is ZoomSDKError_TooFrequentCall, please slow down the sending frequency.
+ *         If the local user has not joined audio, the return value is ZoomSDKError_NotJoinAudio.
+ *         If the local user is muted, the return value is ZoomSDKError_YouAreOnMute.
  * @note The audio data format should be PCM, 16-bit, mono or stereo. Sample rate 32kHz or 48kHz is recommended.
  *  1. The size of a single input must not exceed the number of audio bytes for 80 ms of audio.
  *  2. Variable-length input is supported. However, each input is recommended to contain at least 5 ms of audio data to avoid overly frequent system calls.
@@ -193,4 +195,3 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 NS_ASSUME_NONNULL_END
-

@@ -8,8 +8,9 @@
 
 #import <Foundation/Foundation.h>
 #import <zChatComponent/ZMEmojiModel.h>
+#import <zChatComponent/ZMReactionContainarView.h>
 
-@class ZMReactionContainarView, ZMIMOnlyImageButton, ZMReactionEmojiInfo;
+@class ZMIMOnlyImageButton, ZMReactionEmojiInfo;
 
 @interface ZMMessageReactionMgr : NSObject
 

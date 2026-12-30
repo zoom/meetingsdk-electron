@@ -17,7 +17,6 @@ NS_ASSUME_NONNULL_BEGIN
  * @router ZMMTShared
  */
 @protocol IZMMTInterpretationMgr <ZMRoutableObject, ZMMTForceUpdateProtocol>
-@property (nonatomic, assign, readonly) BOOL isReady;
 @property (nonatomic, readonly) ZMConfSession *confSession;
 
 - (void)showInterpretationMgrWindow;
@@ -33,6 +32,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onCoHostChangedWithUser:(ZMUser *)user;
 
 @property (nonatomic, copy, nullable) ZMSignInterpretLanguage *currentSignLanguage;
+
+- (BOOL)isAvailableInterpretLanguageTipShowing;
+- (BOOL)isInterpretationMicStateTipShowing;
 @end
 
 NS_ASSUME_NONNULL_END

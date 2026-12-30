@@ -8,7 +8,6 @@
 #ifndef ZoomSettingSwiftInterface_h
 #define ZoomSettingSwiftInterface_h
 
-#import <zUnifyWebViewApp/zUnifyWebViewApp.h>
 #import <ZoomSetting/ZoomSetting-Swift.h>
 
 #endif /* ZoomSettingSwiftInterface_h */

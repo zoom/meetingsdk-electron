@@ -77,9 +77,18 @@ typedef NS_ENUM(NSInteger, ZMSelfViewDisplayMode) {
 - (void)onVideoSizeChanged:(ZMUser *)zmUser;
 
 - (BOOL)isMyVideoTurnOn;
+- (BOOL)isCameraConnected;
+- (BOOL)isCameraAuthorized;
+- (BOOL)muteMyVideo;
+- (BOOL)unmuteMyVideoFromUI;
+- (void)leaveVideoCompanionMode;
+- (void)disableAskToUnmuteWhenSpotlighted:(BOOL)disable;
+
+- (int)getCameraCount;
 - (BOOL)isSupportSmartVirtualBackground;
 
 - (BOOL)onMyVideo;
+- (void)setProjectMode:(BOOL)isProjectMode autoHideFloatingVideo:(BOOL)autoHideFloatingVideo;
 
 // Immersive
 - (BOOL)isVideoCutout;
@@ -125,6 +134,10 @@ typedef NS_ENUM(NSInteger, ZMSelfViewDisplayMode) {
 // unlike the toggles, which restore whatever was showing before.
 - (ZMSelfViewDisplayMode)selfViewDisplayMode;
 - (void)setSelfViewDisplayMode:(ZMSelfViewDisplayMode)mode;
+
+@optional
+- (void)updateCameraStateToSDK;
+
 @end
 
 NS_ASSUME_NONNULL_END

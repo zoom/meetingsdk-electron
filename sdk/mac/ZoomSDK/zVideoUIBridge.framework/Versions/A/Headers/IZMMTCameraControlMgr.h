@@ -26,6 +26,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onCameraControlGroupRemoved:(ZMUser *)user success:(BOOL)success;
 - (void)onRequestSwitchCamera:(ZMUserID)userID;
 - (void)onActionApproveControl:(ZMUserID)userID;
+- (void)onActionApproveControl:(ZMUserID)userID alwaysAllow:(BOOL)alwaysAllow session:(ZMConfSession *)session;
+- (BOOL)canAlwaysAllowCameraControlForUser:(nullable ZMUser *)user;
 - (void)onActionDeclineControl:(ZMUserID)userID;
 - (void)onCameraControllerDidChanged:(ZMUser *)zmUser;
 - (void)onUserStartedCameraControl:(ZMUserID)userID;

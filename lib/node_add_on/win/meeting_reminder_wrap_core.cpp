@@ -24,8 +24,13 @@ void ZMeetingReminderWrap::Init()
 }
 void ZMeetingReminderWrap::Uninit()
 {
+	ClearHandlers();
 	ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingReminderController().SetEvent(NULL);
 	ZOOM_SDK_NAMESPACE::CSDKWrap::GetInst().GetMeetingServiceWrap().T_GetMeetingReminderController().Uninit_Wrap();
+}
+void ZMeetingReminderWrap::ClearHandlers()
+{
+	ZMeetingReminderHandler::GetInst().Clear();
 }
 void ZMeetingReminderWrap::SetSink(ZNativeSDKMeetingReminderWrapSink* pSink)
 {
@@ -45,17 +50,17 @@ void ZMeetingReminderWrap::onEnableReminderNotify(ZNMeetingReminderContent conte
 		m_pSink->onEnableReminderNotify(content);
 	}
 }
-ZNSDKError ZMeetingReminderWrap::Ignore()
+ZNSDKError ZMeetingReminderWrap::Ignore(unsigned int handlerId)
 {
-	return ZMeetingReminderHandler::GetInst().Ignore();
+	return ZMeetingReminderHandler::GetInst().Ignore(handlerId);
 }
-ZNSDKError ZMeetingReminderWrap::Accept()
+ZNSDKError ZMeetingReminderWrap::Accept(unsigned int handlerId)
 {
-	return ZMeetingReminderHandler::GetInst().Accept();
+	return ZMeetingReminderHandler::GetInst().Accept(handlerId);
 }
-ZNSDKError ZMeetingReminderWrap::Decline()
+ZNSDKError ZMeetingReminderWrap::Decline(unsigned int handlerId)
 {
-	return ZMeetingReminderHandler::GetInst().Decline();
+	return ZMeetingReminderHandler::GetInst().Decline(handlerId);
 }
 
 ZNSDKError ZMeetingReminderWrap::SetEnableOption(ZNFeatureEnableOption option)
@@ -74,9 +79,9 @@ ZNSDKError ZMeetingReminderWrap::IgnoreEnable()
 {
 	return ZMeetingEnableReminderHandler::GetInst().Ignore();
 }
-ZNSDKError ZMeetingReminderWrap::SetHideFeatureDisclaimers()
+ZNSDKError ZMeetingReminderWrap::SetHideFeatureDisclaimers(unsigned int handlerId)
 {
-	return ZMeetingReminderHandler::GetInst().SetHideFeatureDisclaimers();
+	return ZMeetingReminderHandler::GetInst().SetHideFeatureDisclaimers(handlerId);
 }
 ZNSDKError ZMeetingReminderWrap::SetMultiReminderDisclaimerUIConfig(int left, int top, ZoomSTRING parentWindowHandle, unsigned long backgroundColor)
 {

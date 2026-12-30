@@ -4,6 +4,10 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/VideoUI-Info.plist</key>
+		<data>
+		VGseVlNbM2NdZ1gVKBxLSs4SWjI=
+		</data>
 		<key>Resources/ZMMeetingMenuBar.nib</key>
 		<data>
 		bCfaoG2JN/fzfcemr+MhCZlKSPU=
@@ -11,6 +15,13 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Resources/VideoUI-Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			m5es/GEbuUOF7UBRYhKn+Hq0D0zwV4Gnn1K2utukEdI=
+			</data>
+		</dict>
 		<key>Resources/ZMMeetingMenuBar.nib</key>
 		<dict>
 			<key>hash2</key>

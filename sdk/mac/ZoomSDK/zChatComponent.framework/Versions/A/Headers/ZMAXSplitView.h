@@ -19,8 +19,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic,retain) NSColor* dividerDrawColor;
 
-@property (nonatomic,assign) BOOL isMouseDown;
-
 @property (weak) id <ZMAXOrderDelegate> AXOrderDelegate;
 
 @end

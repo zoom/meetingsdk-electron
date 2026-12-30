@@ -18,6 +18,8 @@
 - (void)acceptCallFromDevice;//ZOOM-4319
 - (void)denyCallFromDevice;//ZOOM-4319
 - (BOOL)existsCMDWindow;//ZOOM-10528
+- (void)syncZZHostDeviceState;
+- (BOOL)isRingingCMDWindow;
 - (BOOL)incomingVideoCall:(ZPCMDWindowModel*)model;
 - (id<ZPCMDWindowProtocol>)getWindowControllerWithMeetingInfo:(id<ZPInvitationItemProtocol>)meetingInfo;
 - (id<ZPCMDWindowProtocol>)getWindowControllerWithMeetingNumber:(NSNumber *)meetingNumber boRoomID:(NSString *)boRoomID;

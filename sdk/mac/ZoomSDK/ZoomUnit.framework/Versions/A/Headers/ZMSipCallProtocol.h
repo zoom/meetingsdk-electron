@@ -10,6 +10,7 @@
 
 #import <ZoomUnit/ZMSipContactItemProtocol.h>
 #import <ZoomUnit/ZMSipLanguageListProtocol.h>
+#import <ZoomUnit/ZMSipRingtoneCallerIDProtocols.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -17,13 +18,19 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class ZMBuddyAdapter;
 @class ZMSipCloudPBX;
-@class ZMSipRingtoneCallerIDSettings;
 @class ZMSipCallOutInfo;
 @class ZMSipCallOutInputParam;
 @class ZMSipVerificationCodeParam;
 @class ZMPIntegrationInfo;
 @class ZMEscrowVoicemailItem;
 @class NSWindow;
+
+typedef NS_ENUM(NSInteger, ZMSipPersonalAssistantPageType) {
+    ZMSipPersonalAssistantPageTypePriorityContacts = 0,
+    ZMSipPersonalAssistantPageTypeCallRouting = 1,
+    ZMSipPersonalAssistantPageTypeKnowledgeBase = 2,
+    ZMSipPersonalAssistantPageTypeScheduling = 3,
+};
 
 @protocol ZMSipCallWarningProtocol <ZMRoutableObject>
 
@@ -74,6 +81,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)isSIPFeatureEnabled;
 - (BOOL)isCloudPBXCallEnable;
+- (BOOL)isEnableCallToMeeting;
 - (BOOL)isSipPhoneAvailable;
 
 - (BOOL)checkPhoneTabIsVisible;
@@ -97,6 +105,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (ZMSipCloudPBX*)getMyPBXConfig;
 
 - (BOOL)try2callPeer:(NSString*)number peerName:(NSString*)peerName numberType:(int)numberType;
+- (BOOL)try2callPeer:(NSString*)number peerName:(NSString*)peerName numberType:(int)numberType keepInTab:(BOOL)keepInTab;
 
 - (void)navigate2SipTab;
 
@@ -217,7 +226,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)isEnableIncomingCallNotificationFocusControl;
 
-- (nullable ZMSipRingtoneCallerIDSettings*)getCallerIDListForRingtone;
+- (nullable id<ZMSipRingtoneCallerIDSettingsProtocol>)getCallerIDListForRingtone;
 
 - (NSInteger)getIncomingCallNotificationBlockType:(bool *)locked;
 
@@ -352,7 +361,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)notifyShowPhoneWebView:(BOOL)show;
 - (void)showRestoreClassicViewDialogInWindow:(NSWindow *)window
                                    onRestore:(void (^)(void))onRestore;
-- (void)notifyPhoneWebExperienceRestoredFromSettings;
 - (void)notifyPhoneWaitRestoreToastDismissed;
 - (BOOL)isPhoneWebViewShowing;
 - (nullable NSString *)phoneWebFeatureVersion;
@@ -401,6 +409,11 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)requestDeletePhoneSettingsSMSAutoReplyForAction:(NSInteger)actionType;
 - (void)openPhoneSettingsSMSAutoReplyEditorForAction:(NSInteger)actionType
                                             inWindow:(nullable NSWindow *)window;
+
+/// Opens a validated Personal Assistant page in the active Phone stack.
+- (void)openPhoneSettingsPersonalAssistantPage:
+                                      (ZMSipPersonalAssistantPageType)pageType
+                                      inWindow:(nullable NSWindow *)window;
 
 // Voicemail prioritization
 - (BOOL)isPhoneSettingsVoicemailTopicsAvailable;

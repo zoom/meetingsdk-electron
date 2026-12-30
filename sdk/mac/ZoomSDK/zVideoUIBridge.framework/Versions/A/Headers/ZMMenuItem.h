@@ -6,8 +6,8 @@
 //  Copyright (c) 2013 Zipow. All rights reserved.
 //
 
-#import "ZMMTSwitchItemView.h"
-#import "ZMMTCheckboxItemView.h"
+#import <zVideoUIBridge/ZMMTSwitchItemView.h>
+#import <zVideoUIBridge/ZMMTCheckboxItemView.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -30,6 +30,7 @@ typedef NS_ENUM(NSInteger, ZMMenuItemInfoButtonPosition) {
 @property (nonatomic, strong, readonly) ZMHelpButton *infoButton;
 
 @property (nonatomic, assign) BOOL matchImageColorWithTitle; // Default is YES
+@property (nonatomic, assign) CGFloat subtitleMaxWidth; // 0 keeps subtitle bound to title width
 
 - (instancetype)initWithTitle:(NSString *)inTitle indentationDistance:(CGFloat)indentationDistance;
 + (instancetype)separatorItem;

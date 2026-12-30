@@ -34,9 +34,10 @@ enum class PopupDialogBtnStyle
  */
 enum class PopupDialogThemeMode
 {
-  kFollowSystem,  // Follow app/system theme dynamically
-  kForceLight,    // Force light theme
-  kForceDark      // Force dark theme
+  kFollowPTSystem,  // Follow the app-level (PT) theme dynamically
+  kFollowMTSystem,  // Follow the meeting-level (MT) theme dynamically
+  kForceLight,      // Force light theme
+  kForceDark        // Force dark theme
 };
 
 /**
@@ -92,8 +93,10 @@ struct PopupDialogConfig
   int posY = 0;  // Used when positionMode == kCustom
   
   // Theme
-  PopupDialogThemeMode themeMode = PopupDialogThemeMode::kFollowSystem;
+  // Keep the historical popup behavior as the default: follow meeting theme.
+  PopupDialogThemeMode themeMode = PopupDialogThemeMode::kFollowMTSystem;
   bool disableEscape = false;
+  bool focusManaged = true; // macOS only
 };
 
 /**
@@ -110,7 +113,8 @@ struct RawPopupDialogConfig
   // Window style
   int borderRadius = 8;
   int borderSize = 0;           // Border width in pixels (0 = no border, uses borderSubtleNeutral color)
-  PopupDialogThemeMode themeMode = PopupDialogThemeMode::kFollowSystem;
+  // Keep the historical popup behavior as the default: follow meeting theme.
+  PopupDialogThemeMode themeMode = PopupDialogThemeMode::kFollowMTSystem;
   bool disableEscape = false;
   bool draggable = true;
   bool transparentBackground = false; // Let the custom root view own rounded corners/background.
@@ -126,6 +130,7 @@ struct RawPopupDialogConfig
   PopupDialogPosition positionMode = PopupDialogPosition::kCenter;
   int posX = 0;  // Used when positionMode == kCustom
   int posY = 0;  // Used when positionMode == kCustom
+  bool focusManaged = true; // macOS only
 };
 
 /**
@@ -140,7 +145,7 @@ struct RawPopupDialogConfig
  * 
  * RawPopupDialogConfig config;
  * config.width = 500;
- * config.darkMode = true;
+ * config.themeMode = PopupDialogThemeMode::kFollowMTSystem;
  * rawDialog->SetConfig(config);
  * 
  * // Business fully controls the View
@@ -170,11 +175,18 @@ public:
   
   // Position and Size
   virtual void SetPosition(int x, int y) = 0;
+  // Optional physical-pixel positioning. The default keeps older platform
+  // implementations source-compatible; implementations that support physical
+  // coordinates should override this method.
+  virtual void SetPhysicalPosition(int, int) {}
   virtual void SetSize(int width, int height) = 0;
   virtual void CenterOnScreen() = 0;
   virtual void CenterOnParent() = 0;
   virtual bool GetSize(int& width, int& height) = 0;
   virtual bool GetPosition(int& x, int& y) = 0;
+  // Returns false when physical geometry is unsupported; output arguments are
+  // only valid when this method returns true.
+  virtual bool GetPhysicalGeometry(int&, int&, int&, int&) { return false; }
   
   // Callbacks
   virtual void SetOnDialogShown(const std::function<void()>& callback) = 0;

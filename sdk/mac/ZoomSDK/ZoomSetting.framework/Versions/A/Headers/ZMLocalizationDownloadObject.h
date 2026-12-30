@@ -36,6 +36,7 @@ typedef NS_ENUM(NSInteger, ZMLocalizationLanguage) {
     ZMLocalizationLanguageChineseSimplified,  // zh-Hans -> i18n_zh-Hans
     ZMLocalizationLanguageChineseTraditional, // zh-Hant -> i18n_zh-Hant
     ZMLocalizationLanguageFull,         // Full package -> i18n_full
+    ZMLocalizationLanguageDanish,       // da -> i18n_da
 };
 
 #pragma mark - Download State

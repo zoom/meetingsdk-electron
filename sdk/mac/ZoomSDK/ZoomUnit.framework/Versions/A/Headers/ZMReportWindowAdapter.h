@@ -10,12 +10,33 @@
 #import <ZoomUnit/ZMScreenshotCallback.h>
 
 @class PZMToastCoordinator;
+@class NSView;
+
+FOUNDATION_EXPORT NSString * const ZMReportProblemRouteFeaturePath;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionShowWindow;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionCloseWindow;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionShowPhone;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionShowMeeting;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionShowJMF;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionReportWhiteboard;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionReportNotes;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionReportDocs;
+FOUNDATION_EXPORT NSString * const ZMReportProblemActionShowConfigured;
 
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol ZMReportWindowHandleDelegate <NSObject>
 
 @optional
+
+- (nullable NSView *)createMyReportsViewWithBackHandler:(void (^)(void))backHandler
+                                    attachmentPicker:(void (^)(void (^)(NSArray<NSString *> *)))attachmentPicker
+    NS_SWIFT_NAME(createMyReportsView(backHandler:attachmentPicker:));
+- (void)closeMyReports;
+
+/// Gate for the My Reports entry, backed by the `enable_report_list` feature toggle.
+/// Optional: when not implemented, My Reports stays hidden.
+- (BOOL)isMyReportsEnabled NS_SWIFT_NAME(isMyReportsEnabled());
 
 - (BOOL)submitJMFReport;
 
@@ -46,69 +67,28 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)sharedInstance;
 
-+ (NSString *)featureIDToLocalizedString:(NSString *)num;
-
-+ (NSString *)issueTypeToLocalizedString:(NSString *)num isPhone:(BOOL)phone;
+/// Dispatches a Report Problem UI request to the process that owns the UI.
+/// The payload must contain only bounded string and number values.
++ (void)invokeReportWindowAction:(NSString *)action
+                          payload:(nullable NSDictionary<NSString *, id> *)payload;
 
 + (NSDictionary <NSString *, NSArray <NSString *> *> *)queryFeedbackIssues;
-
-+ (BOOL)submitReport:(NSString *)description
-            ticketId:(NSString *)ticketId
-          includeLog:(BOOL)includeLog
-    userExperinceBug:(BOOL)userExperinceBug
-           moduleInt:(NSInteger)moduleInt
-           issueType:(NSInteger)issueType
-         audioLogDir:(NSString *)audioLogDir
-                date:(NSDate *)date
-    attachmentsPaths:(NSArray <NSString *>*)attachmentsPaths;
 
 + (BOOL)submitJMFReport;
 
 + (BOOL)reportWithMemlogEnabled;
 
-+ (BOOL)isPhoneFeatureType:(long)selectTag;
-
 + (NSInteger)featureMeetingTag;
-
-+ (NSInteger)featurePhoneTag;
-
-+ (NSInteger)featureJoinMeetingFailureTag;
-
-+ (NSInteger)featureDocTag;
-
-+ (NSInteger)feedbackDocsOutMeeting;
-
-+ (NSInteger)feedbackDocsInMeeting;
-
-+ (NSInteger)featureNotesTag;
-
-+ (NSInteger)featureWhiteTag;
-
-+ (NSInteger)isWBOutOrInMeeting:(BOOL)isFromOutMeeting;
-
-+ (NSInteger)isNotesOutOrInMeeting:(BOOL)isFromOutMeeting;
-
-// Clips
-+ (NSInteger)featureClipsTag;
-+ (NSInteger)feedbackClipsRecorder;
-+ (NSInteger)feedbackClipsZoomClient;
-+ (NSInteger)feedbackClipsWebBrowser;
 
 + (NSInteger)currentFeatureTab;
 
 + (BOOL)disableReportProblemGPO;
 
-+ (BOOL)isShowReportProblemUXCheckbox;
-
 + (BOOL)inCall;
 
 + (NSString *)zmIntToString:(NSInteger)num;
 
-+ (BOOL)isInMeeting;
-
 + (void)captureScreenshotButtonClick:(id <ZMScreenshotCallback>)callback;
-
-+ (BOOL)isDisableAttachmentForReportProblem;
 
 + (nullable PZMToastCoordinator *)mainToastCoordinator;
 

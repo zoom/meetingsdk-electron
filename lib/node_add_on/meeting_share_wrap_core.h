@@ -14,10 +14,13 @@ public:
 	void onSharingStatus(ZNZoomSDKSharingSourceInfo shareInfo);
 	void onFailedToStartShare();
 	void onOptimizingShareForVideoClipStatusChanged(ZNZoomSDKSharingSourceInfo shareInfo);
+	void onAudioSharingStatusChanged(ZNZoomSDKSharingSourceInfo shareInfo);
+	void onFailedToShareAudio(ZNZoomSDKSharingSourceInfo shareInfo);
 	void onVideoSharingQualityChanged(ZNSDKVideoSharingQuality quality);
 
 	ZNSDKError StartAppShare(ZoomSTRING hShareApp);
 	ZNSDKError StartMonitorShare(ZoomSTRING monitorID);
+	ZNSDKError StartSharePureComputerAudio();
 	ZNSDKError StopShare();
 	bool IsWhiteboardLegalNoticeAvailable();
 	ZoomSTRING GetWhiteboardLegalNoticesPrompt();

@@ -93,6 +93,20 @@ class IPSMiscConfig;
 - (CPTServicePtr<IPTPhoneService>)PTPhoneService;
 
 - (CPTServicePtr<IDeeplinkDispatcher>)DeeplinkDispatcher;
+
+@property (copy, nonatomic, readonly, nullable) NSString* ZoomDomain;
+@property (copy, nonatomic, readonly, nonnull) NSString * zak;
+
+@property (assign, nonatomic, readonly) BOOL isWhiteBoardFeatureEnabled;
+@property (strong, nonatomic, readonly, nullable) NSString* whiteBoardHomeUrl;
+@property (strong, nonatomic, readonly, nullable) NSString* whiteboardDashboardUrl;
+
+// Zoom IQ WebView integration shared by PTUIEx and the PT application layer.
+@property (copy, nonatomic, readonly, nullable) NSString *zoomIQHomePageURL;
+- (void)bindZoomIQWebViewWithInstanceID:(NSString *)instanceID;
+- (void)refreshZoomIQToken;
+
+
 @end
 
 #define ZMPTHelper ZMSharedFor(IZMPTHelper)

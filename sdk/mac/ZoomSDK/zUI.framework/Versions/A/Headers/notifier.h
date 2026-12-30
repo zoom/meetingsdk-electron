@@ -57,56 +57,5 @@ namespace zui
         Notifier &count(const Bind<unsigned int>& count);
     };
 
-namespace p
-{
-
-  // Notifier-specific pipe modifiers
-  class ZUI_API notifierType : public PipeModifier
-  {
-  public:
-    explicit notifierType(const Bind<Notifier::Type>& type);
-    ~notifierType();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API notifierSize : public PipeModifier
-  {
-  public:
-    explicit notifierSize(const Bind<Notifier::Size>& size);
-    ~notifierSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API notifierCount : public PipeModifier
-  {
-  public:
-    explicit notifierCount(const Bind<unsigned int>& count);
-    ~notifierCount();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace notifier {
-        using zui::p::notifierType;
-        using zui::p::notifierSize;
-        using zui::p::notifierCount;
-      }
-    }
-  }
-
-} // namespace p
 
 }

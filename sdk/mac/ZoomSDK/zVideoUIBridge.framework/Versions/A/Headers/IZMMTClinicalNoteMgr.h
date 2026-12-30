@@ -16,10 +16,10 @@
 @optional
 - (void)onReceiveSwitchClinicalNoteRequestMsg:(NSString *)reqId senderId:(ZMUserID)senderId switchAction:(NSInteger)switchAction;
 - (void)onReceiveSwitchClinicalNoteResponseMsg:(BOOL)timeout isDecline:(BOOL)decline switchAction:(NSInteger)switchAction;
-- (void)onClinicalNoteStatusChanged;
-- (void)onTurnOnButtonClicked;
+- (void)onTurnOnButtonClickedWithLangCodes:(NSString *)langCodes;
 - (void)onTurnOffButtonClicked;
 - (void)onTurnOffNotifierButtonClicked;
+- (void)onCancelButtonClicked;
 - (void)showAttendeeRequestTurnOffPanelIfNeed;
 - (void)onPauseButtonClicked;
 - (void)onResumeButtonClicked;
@@ -53,6 +53,7 @@
 @optional
 - (void)onReceiveSwitchClinicalNoteRequestMsg:(NSString *)reqId senderId:(ZMUserID)senderId switchAction:(NSInteger)switchAction;
 - (void)onReceiveSwitchClinicalNoteResponseMsg:(BOOL)timeout isDecline:(BOOL)decline switchAction:(NSInteger)switchAction;
+- (void)onClinicalNoteStatusChanged;
 - (void)onCreateClinicalNoteSessionFailed:(NSInteger)errCode;
 - (void)onAICompanionTokenReceived:(BOOL)isSuccess reqId:(NSString*)reqId token:(NSString *)token;
 

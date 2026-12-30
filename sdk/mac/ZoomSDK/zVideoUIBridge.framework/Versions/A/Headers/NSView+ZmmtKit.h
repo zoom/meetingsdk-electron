@@ -29,6 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nullable, nonatomic, copy) NSString *zmmt_prism_tooltip;
 @property (nonatomic, assign) NSEdgeInsets zmmt_prism_tooltipEdgeInsets;
 @property (nonatomic, assign) NSWindowLevel zmmt_prism_tooltipWindowLevel;
+@property (nonatomic, assign) BOOL zmmt_prism_tooltipInteractionSuspended;
 @end
 
 @interface NSView (ZMMTSafeVideoArea)

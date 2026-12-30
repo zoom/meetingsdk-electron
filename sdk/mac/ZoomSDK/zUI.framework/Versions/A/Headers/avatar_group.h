@@ -35,9 +35,10 @@ namespace zui
     {
       std::string image;
       std::string name;
+      unsigned int bgColor = 0xff2DBEFF; ///< Background color in ARGB (0xAARRGGBB) format.
 
       bool operator==(const AvatarData& other) const {
-        return image == other.image && name == other.name;
+        return image == other.image && name == other.name && bgColor == other.bgColor;
       }
     };
 
@@ -59,14 +60,13 @@ namespace zui
      * @tparam Views Template parameter pack for View objects
      * @param views Variable number of avatar objects to include in the AvatarGroup content
      */
-    template<typename... Views>
-    AvatarGroup(Views&&... views)
+    AvatarGroup(std::initializer_list<View> views = {})
       : View(View::Type::AvatarGroup, [this]() {
           return (this)->BuildAvatarGroup();
       })
     {
-      int dummy[] = { 0, (AddAvatarView(views.GetViewNode()), 0)... };
-      static_cast<void>(dummy); // Prevent unused variable warning
+      for (const auto& view : views)
+        AddAvatarView(view.GetViewNode());
     }
 
 		/// @brief Virtual destructor
@@ -97,68 +97,5 @@ namespace zui
     void AddAvatarView(std::shared_ptr<ViewNode> viewNode);
 	};
 
-namespace p
-{
-
-  class ZUI_API avatarGroupSize : public PipeModifier
-  {
-  public:
-    explicit avatarGroupSize(const Bind<AvatarGroup::Size>& size);
-    ~avatarGroupSize();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API avatarGroupMaxShown : public PipeModifier
-  {
-  public:
-    explicit avatarGroupMaxShown(const Bind<int>& max);
-    ~avatarGroupMaxShown();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API avatarGroupData : public PipeModifier
-  {
-  public:
-    explicit avatarGroupData(const Bind<std::vector<AvatarGroup::AvatarData>>& data);
-    ~avatarGroupData();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  class ZUI_API avatarGroupCount : public PipeModifier
-  {
-  public:
-    explicit avatarGroupCount(const Bind<int>& number);
-    ~avatarGroupCount();
-  protected:
-    void apply(View& v) const override;
-  private:
-    class Impl;
-    Impl* _pImpl;
-  };
-
-  namespace discover {
-    namespace by_view {
-      namespace avatar_group {
-        using zui::p::avatarGroupSize;
-        using zui::p::avatarGroupMaxShown;
-        using zui::p::avatarGroupData;
-        using zui::p::avatarGroupCount;
-      }
-    }
-  }
-
-} // namespace p
 
 }

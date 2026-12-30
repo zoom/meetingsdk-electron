@@ -7,25 +7,28 @@
 //
 
 #import <ZoomUnit/ZoomUnit.h>
+#import <zVideoUIBridge/IZMSidePanelWebBridge.h>
+
+@class ZKButton;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class ZMStackView;
 @interface ZMMTSidePanelHeadView : ZMSidePanelBaseHeadView
-@property (nonatomic, retain) ZMStackView* btnStackView;
+@property (nonatomic, retain) NSStackView* btnStackView;
 - (void)initSubviews;
 - (void)initTitle;
 - (void)updateTitle:(NSString*)title;
 - (void)updateTitle:(NSString*)title toolTip:(nullable NSString*)toolTip;
 - (void)updateTitleLineBreakMode:(NSLineBreakMode)mode;
-// update the trailing and leading of the title, the default value is 40
-- (void)updateTitleSideInset:(CGFloat)inset;
-- (void)onActionButtonClicked:(ZMButton*)sender;
+- (void)onActionButtonClicked:(id)sender;
 - (void)reloadViewContent;
+- (void)addActionButton:(ZMButton*)button;
+- (void)removeActionButton:(ZMButton*)button;
 @end
 
 @protocol IZMMTSidePanelMgr;
-@interface ZMMTSidePanelItem : ZMSidePanelItem
+@protocol IZMSidePanelWebTarget;
+@interface ZMMTSidePanelItem : ZMSidePanelItem <IZMSidePanelWebTarget>
 @property(copy) void (^onCloseAction)(void);
 @property(copy) void (^onMiniaturizedAction)(void);
 @property(copy) void (^onDeminiaturizedAction)(void);
@@ -37,8 +40,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property(copy) void (^onRestoreAction)(ZMSidePanelWindowAction action);
 
 @property(weak) id<IZMMTSidePanelMgr> sidePanel;
-@property(nonatomic, strong, readonly) ZMButton *popinButton;
+@property(nonatomic, strong, readonly) ZKButton *popinButton;
 @property(nonatomic, assign) BOOL forceHidePopinButton;
+@property(nonatomic, assign) ZMSidePanelKind sidePanelKind;
 
 - (NSView*)generateHeadView;//for override
 

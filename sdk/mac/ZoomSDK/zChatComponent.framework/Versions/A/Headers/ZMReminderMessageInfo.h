@@ -27,6 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSInteger timeout;
 @property (nonatomic, assign) long expiry;
 @property (nonatomic, copy) NSString *note;
+@property (nonatomic, assign) NSInteger noteStatus;
 @property (nonatomic, copy) NSString *content;
 @property (nonatomic, assign) long long displayTime;
 

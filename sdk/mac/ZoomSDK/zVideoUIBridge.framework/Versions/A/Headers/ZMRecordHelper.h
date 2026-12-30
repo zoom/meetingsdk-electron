@@ -180,6 +180,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)canNotStartRecordingFeatureUntilHostJoined;
 
+- (BOOL)isNewBOCloudRecordingSupported;
 - (BOOL)canShowRecordingIndicatorForSharing;
 - (BOOL)isStudioRecordingEnabled;
 @end

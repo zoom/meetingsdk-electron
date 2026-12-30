@@ -148,6 +148,8 @@ enum MeetingFailCode
 	MEETING_FAIL_ON_BEHALF_TOKEN_INVALID = 505,
 	/** On-behalf token meeting number not match. */
 	MEETING_FAIL_ON_BEHALF_TOKEN_NOT_MATCH_MEETING = 506,
+	/** The SDK app is prohibited from joining the meeting with a ZAK. */
+	MEETING_FAIL_APP_ZAK_JOIN_DISABLED = 507,
 	/** Jmak user email not match. */
 	MEETING_FAIL_JMAK_USER_EMAIL_NOT_MATCH = 1143, 
 	MEETING_FAIL_UNKNOWN = 0xffff,

@@ -15,9 +15,11 @@
 @protocol IZMMainUIMgr <ZMRoutableObject>
 @property (nonatomic, readonly, assign) BOOL isWindowShowingCaptions;
 
-- (__kindof NSWindow *)confWindow;
+- (NSWindow *)confWindow;
 - (NSRect)getWindowRect;
 - (NSScreen *)getWindowScreen;
+- (BOOL)isWindowVisible;
+- (void)windowDidDeminiaturize;
 - (NSRect)getMainViewRectInScreen;
 - (void)relayoutUI;
 - (void)updateTouchBar;
@@ -36,6 +38,7 @@
 // ToolSuite
 - (BOOL)isAble2EnterFullscreen;
 - (BOOL)isAble2EnterMinimalVideo;
+- (BOOL)toggleFullScreen;
 - (void)enterFullScreen;
 - (void)exitFullScreen;
 - (void)bringWindowToFront;
@@ -43,17 +46,45 @@
 - (BOOL)isSpeakerViewMode;
 - (BOOL)isWallViewMode;
 - (BOOL)isDynamicViewMode;
-
-- (void)onScrollWallView2NextPage;
-- (void)onScrollWallView2PrevPage;
+- (BOOL)isFullScreen;
+- (BOOL)isPSLViewMode;
+- (BOOL)isInSwapShareMode;
 
 - (BOOL)isWindowShowing;
+- (BOOL)isWindowShowingVideoView;
+
+- (BOOL)isWindowShowingSharing;
+- (BOOL)isWindowShowingSharingOnly;
+- (BOOL)isWindowShowingSideBySide;
+- (BOOL)isWindowShowingThumbnail;
+- (BOOL)isWindowShowingCustomMode;
+- (BOOL)isWindowShowingDynamicView;
+- (BOOL)isWindowShowingActiveVideo;
+- (BOOL)isWindowShowingActiveOrGroupMode;
+- (BOOL)isWindowShowingVideo;
+- (BOOL)isWindowShowingWhiteboard;
+- (BOOL)isWindowShowingDoc;
+- (BOOL)isWindowShowingComputeAudioSharing;
+- (BOOL)isWindowShowingZappImmersive;
+
+- (BOOL)isReceivingSharing2MainWnd;
+
+- (void)toggleShowVideoWhenSharing;
+- (NSView *)sharingViewContainer;
+- (void)setNeedsSendAttendeeLayout:(BOOL)delay;
+- (BOOL)shouldAttendeeFollowSharingViewSwitchLayout;
 
 - (BOOL)canMergePopoutWindowToMainWindow;
 
 - (NSString *)accessibilityHelpForTab:(NSView*)view;
 
 - (ZMUserID)getDisplayingRealUserID;
+
+- (void)beginUpdateVideoContentMode;
+- (void)endUpdateVideoContentMode;
+- (void)onSwitch2ViewMode:(ZMMTVideoLayoutMode)mode;
+- (void)toggleFullScreenWithAXFeedback;
+
 @end
 
 #endif /* IZMMainUIMgr_h */

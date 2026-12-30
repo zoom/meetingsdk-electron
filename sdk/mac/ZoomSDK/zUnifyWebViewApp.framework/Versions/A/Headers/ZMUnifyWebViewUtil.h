@@ -16,7 +16,7 @@
 
 + (NSString *)disableServiceWorkerJSCode;
 + (NSString *)checkSoundJSCode;
-+ (NSString *)getFilterAllowDomains:(NSArray *)allowedDomains ifDomain:(NSString *)ifDomain customSchemes:(NSArray<NSString *>*)customSchemes;
++ (NSString *)getFilterAllowDomains:(NSArray *)allowedDomains customSchemes:(NSArray<NSString *>*)customSchemes;
 + (NSString *)getLocalHostFilterDomain:(NSArray *)localAllowedDomains customSchemes:(NSArray<NSString *>*)customSchemes;
 + (NSString *)getBlockListFilter:(NSArray *)disallowedDomains;
 
@@ -57,6 +57,7 @@
 + (NSScreen *)currentScreenForMouse;
 + (BOOL)isRectValidOnScreen:(NSRect)rect;
 + (NSRect)constrainRectToVisibleScreen:(NSRect)rect;
++ (void)positionPanel:(NSPanel *)panel toMatchSheetOnWindow:(NSWindow *)parentWindow;
 
 + (BOOL)getIntegerValue:(NSInteger*)value with:(id)paramValue;
 + (BOOL)getBoolValue:(BOOL*)value with:(id)paramValue;
@@ -89,6 +90,10 @@
 + (BOOL)openRemoteURLInSystemBrowser:(NSString *)url;
 
 + (BOOL)isConnectingOrInMeeting;
+
+// AppKit modifier flags as CefInputModifier bits (ICefBrowser.h), for input sent to CEF. Returns 0 when the bits
+// are not available (BUILD_FOR_MIMO).
++ (uint32_t)cefInputModifiersFromEventFlags:(NSEventModifierFlags)flags;
 @end
 
 @interface ZMUnifySavePanelWriteAccessDelegate : NSObject <NSOpenSavePanelDelegate>

@@ -56,34 +56,4 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-extern const NSNotificationName ZMMoreButtonDidClick;
-@interface ZMMoreInfoTextFieldCell : ZMTextFieldCell
-@end
-
-@interface ZMMoreInfoTextField : ZMTextField{
-    BOOL _isPopUp;
-}
-@end
-
-@interface ZMFlashNotificationTextField : NSTextField {
-    NSTimer*                _elapsedTimer;
-    float                   _elapsedSeconds;
-    float                   _maxHeight;
-}
-
-@property (nonatomic, readwrite, assign) IBInspectable float  maxHeight;
-@property (nonatomic, readwrite, assign) float elapsedSeconds;
-
-- (void)flash;
-@end
-
-
-@interface ZMColorSearchField : NSSearchField
-
-@property(nullable, nonatomic, retain) NSColor *tintColor;
-@property(nullable, retain)IBInspectable NSColor* borderColor;
-@property(nullable, retain)IBInspectable NSColor* activeBorderColor;
-
-@end
-
 NS_ASSUME_NONNULL_END

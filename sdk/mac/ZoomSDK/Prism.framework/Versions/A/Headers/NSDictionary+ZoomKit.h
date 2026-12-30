@@ -18,7 +18,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable NSDictionary *)dictionaryForKey:(NSString *)key;
 
-- (nullable NSArray *)arrayForKey:(NSString *)key;
 
 - (nullable NSString *)stringForKey:(NSString *)key;
 

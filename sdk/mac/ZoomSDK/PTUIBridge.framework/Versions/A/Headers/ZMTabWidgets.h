@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import "ZMMainTabsContentView.h"
+#import <PTUIBridge/ZMMainTabsContentView.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -26,6 +26,7 @@ typedef NS_OPTIONS(NSUInteger, ZMTabUpdateBits) {
     ZMTabUpdateMenu = 1 << 4,
     ZMTabUpdateLayoutDisplayItems = 1 << 5,
     ZMTabUpdateShowTip = 1 << 6,
+    ZMTabUpdateDisplayItemsChanged = 1 << 7,
 };
 
 typedef NS_OPTIONS(NSUInteger, ZMTabWidgetLayoutStyle) {
@@ -33,12 +34,16 @@ typedef NS_OPTIONS(NSUInteger, ZMTabWidgetLayoutStyle) {
     ZMTabWidgetLayoutVertical = 1
 };
 
-typedef NS_ENUM(NSUInteger, ZMTabItemDisplayMode) {
-    ZMTabItemDisplayModeIconAndText = 0,
-    ZMTabItemDisplayModeIconOnly = 1
-};
+@class ZMHTabView, ZMTabItem, ZMTabWidgets, ZMBubbleObject;
 
-@class ZMHTabView, ZMTabItem;
+@protocol ZMTabWidgetsTipController <NSObject>
+- (void)showMustOneTabTips;
+- (void)dismissTip;
+- (void)invalidate;
+- (ZMBubbleObject *)bubbleObject;
+@end
+
+typedef id<ZMTabWidgetsTipController> _Nonnull (^ZMTabWidgetsTipControllerFactory)(ZMTabWidgets *widget);
 
 @protocol ZMTabWidgetsDelegate <NSObject>
 
@@ -78,10 +83,9 @@ typedef NS_ENUM(NSUInteger, ZMTabItemDisplayMode) {
 
 @interface ZMTabWidgets : NSView
 
-@property (weak) id <ZMTabWidgetsDelegate,ZMMainTabsContentViewDelegate> delegate;
++ (void)registerTipControllerFactory:(ZMTabWidgetsTipControllerFactory)factory;
 
-@property (nonatomic, assign) BOOL needShowSearch;
-@property (nonatomic, assign) BOOL needShowSetting;
+@property (nonatomic, weak) id <ZMTabWidgetsDelegate,ZMMainTabsContentViewDelegate> delegate;
 @property (nonatomic, assign) BOOL needPopout;
 
 @property (nonatomic, retain) NSMutableArray <ZMTabItem *> *itemsDisplay;
@@ -95,11 +99,10 @@ typedef NS_ENUM(NSUInteger, ZMTabItemDisplayMode) {
 @property (nonatomic, assign) BOOL needShowMustOneTips;
 @property (nonatomic, assign) BOOL dragFromWidget;
 @property (nonatomic, assign) ZMTabWidgetLayoutStyle layoutStyle;
-@property (nonatomic, assign) ZMTabItemDisplayMode tabItemDisplayMode;
 @property (nonatomic, strong) ZMMainTabsContentView *contentView;
 @property (nonatomic, assign) BOOL draggingEnabled;  // Default: YES (dragging enabled)
 @property (nonatomic, assign) BOOL showResetControl;  // Default: YES (show reset control)
-@property (nonatomic, strong) ZMTabItem *temporaryTabItem;
+@property (nonatomic, strong, nullable) ZMTabItem *temporaryTabItem;
 
 // Live preview of a More-panel item being dragged onto the bar: relayoutItems VIRTUALLY inserts it at previewInsertVisibleIndex (active tab protected, a non-active neighbor previewed into overflow) without mutating tabItems/currentNavList. Model changes only on commit; cancel clears these and relayouts to restore prior state, no snapshot needed.
 @property (nonatomic, strong, nullable) ZMTabItem *previewIncomingItem;
@@ -114,6 +117,7 @@ typedef NS_ENUM(NSUInteger, ZMTabItemDisplayMode) {
 @property (nonatomic, assign) BOOL incomingPanelDropCommitted;
 // Mouse offset within the dragged item at drag start (item's own coords); lets popout hit-testing reconstruct the dragged item rect from the mouse point.
 @property (nonatomic, assign) NSPoint popoutDragGrabOffset;
+@property (nonatomic, assign) BOOL iconOnlyMode;
 
 - (void)updateUI;
 - (void)updateUI:(ZMTabUpdateBits)updateBits;

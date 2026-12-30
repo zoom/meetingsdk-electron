@@ -23,11 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onHandleJSBridgeStartShareExistedWB:(NSString *)jsString jsCallId:(NSString *)jsCallId;
 - (void)onHandleJSBridgeGetMeetingDetailShareAssetsStatus:(NSString *)jsCallId;
 - (void)onHandleJSBridgeGetMeetingDetailUserSettings:(NSString *)jsCallId;
-- (void)onHandleJSBridgeStartOrEndLiveNote:(NSString *)jsString jsCallId:(NSString *)jsCallId;
 - (void)onHandleJSBridgeOpenLinkInDefaultBrowser:(NSString *)jsString jsCallId:(NSString *)jsCallId;
-- (void)onHandleJSBridgeStartLiveSummary:(NSString *)jsString jsCallId:(NSString *)jsCallId;
-- (void)onHandleJSBridgeJumpToAICSetting:(NSString *)jsString jsCallId:(NSString *)jsCallId;
-- (void)onHandleJSBridgeRequestLiveSummary:(NSString *)jsString jsCallId:(NSString *)jsCallId;
 - (void)onHandleJSBridgeCreateDocInMeeting:(NSString *)jsString;
 - (void)onMeetingDetailGetMeetingDocsToken:(NSString *)jsCallId;
 - (void)onGetMeetingDocsTokenBack:(NSString *)token;
@@ -44,7 +40,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)onMeetingDetailStartExistedWB:(NSDictionary *)dic;
 - (void)onMeetingDetailStartShareDoc:(NSDictionary *)dic;
 - (void)onMeetingDetailsSettingChanged;
-- (void)onMeetingDetailsSettingChangedWithCancelLiveSummary:(BOOL)isCancelStartLiveSummary;
 
 - (void)onMeetingDetailWBStatusStarted:(NSString *)docID;
 - (void)onMeetingDetailWBStatusEnded:(NSString *)docID;
@@ -53,13 +48,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 - (void)onSmartAgendaDocIdReceived:(NSString *)docId;
-- (void)onLiveSummaryDocUpdated:(NSString *)docId;
-- (void)onSummaryShareLevelChanged:(long long)newLevel;
-- (void)onLiveSummarySettingChanged:(BOOL)isLiveSummaryEnabled;
-- (void)onLiveSummaryStatusChanged;
 - (void)onEnhancedMediaFeatureStatusChanged:(BOOL)enable;
-- (void)onReceiveSwitchAICompanionWithLiveSummaryRequestMsg:(NSString *)reqId senderId:(ZMUserID)senderId aicOption:(long long)aicOption switchAction:(NSInteger)switchAction;
-- (void)onReceiveSwitchAICompanionWithLiveSummaryResponseMsg:(long long)aicOption timeout:(BOOL)timeout agree:(BOOL)agree switchAction:(NSInteger)switchAction;
 
 @end
 NS_ASSUME_NONNULL_END

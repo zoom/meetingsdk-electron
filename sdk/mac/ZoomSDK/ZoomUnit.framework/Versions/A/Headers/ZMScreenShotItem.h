@@ -1,11 +1,13 @@
 //
 //  ZMScreenShotItem.h
-//  ZoomUnit
+//  zChatComponent
 //
 //  Created by Cooper.Chen on 2025/11/24.
 //
 
 #import <Foundation/Foundation.h>
+
+#import <AppKit/NSImage.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

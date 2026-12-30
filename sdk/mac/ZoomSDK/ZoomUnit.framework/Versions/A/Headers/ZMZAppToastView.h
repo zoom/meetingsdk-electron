@@ -83,23 +83,4 @@ typedef NS_ENUM(NSUInteger, ZMZAppToastViewType) {
 - (void)addPolicyTitleHeight:(CGFloat)height;
 @end
 
-@interface ZMZAppImageTextView : ZMBaseView
-
-@property(nonatomic, assign)CGFloat topMargin;
-@property(nonatomic, assign)CGFloat leftMargin;
-@property(nonatomic, assign)CGFloat bottomMargin;
-@property(nonatomic, assign)CGFloat rightMargin;
-@property(nonatomic, assign)CGFloat imgTextMargin;
-@property(nonatomic, assign)CGFloat minWidth;
-
-@property(nonatomic, copy, nullable)NSString *appId;
-@property(nonatomic, strong, nullable)NSImage *appImage;
-@property(nonatomic, copy, nullable)NSString *title;
-@property(nonatomic, strong, nullable) NSFont *titleFont;
-@property(nonatomic, strong, nullable) NSColor *textColor;
-
-- (void)updateUI;
-
-@end
-
 NS_ASSUME_NONNULL_END

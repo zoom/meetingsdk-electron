@@ -4,6 +4,7 @@
 
 #include "uv_ipc_common.h"
 #include "raw_data_format.h"
+#include <cstring>
 #include <iostream>
 #include <string>
 #include "zoom_sdk_napi_util_exporter.h"
@@ -131,6 +132,14 @@ void RunVideoFormatDataCB(char* msg_buf, int type, UVIPCMessage* msg)
 	{
 		return;
 	}
+	const int msg_len = msg->GetLen();
+	if (msg_len < 0 || static_cast<size_t>(msg_len) < sizeof(VideoRawDataHeader))
+		return;
+	VideoRawDataHeader header;
+	std::memcpy(&header, msg_buf, sizeof(header)); //checked safe
+	if (header.dataBufferLen > static_cast<size_t>(msg_len) - sizeof(header))
+		return;
+
 	if (TYPE_VIDEO == type && g_cb_onRenderVideoRawDataReceived.IsEmpty())
 	{
 		return;
@@ -151,7 +160,6 @@ void RunVideoFormatDataCB(char* msg_buf, int type, UVIPCMessage* msg)
 	auto context = isolate->GetCurrentContext();
 	auto global = context->Global();
 
-	VideoRawDataHeader& header = *(VideoRawDataHeader*)msg_buf;
 	char format_[200] = { 0 };
 	//type islimit width height rotation yoffset uoffset voffset
 	sprintf(format_, "%s;%d;%d;%d;%d;%llu;%llu;%llu", "yuvi420", header.isLimitedI420,    //checked safe
@@ -188,6 +196,14 @@ void RunAudioFormatDataCB(char* msg_buf, UVIPCMessage* msg)
 	{
 		return;
 	}
+	const int msg_len = msg->GetLen();
+	if (msg_len < 0 || static_cast<size_t>(msg_len) < sizeof(AudioRawDataHeader))
+		return;
+	AudioRawDataHeader header;
+	std::memcpy(&header, msg_buf, sizeof(header)); //checked safe
+	if (header.dataBufferLen > static_cast<size_t>(msg_len) - sizeof(header))
+		return;
+
 	fnCallbackMixedAudioFormatDataToJS pCallbackMixedAudioFormatDataToJS = NULL;
 	fnCallbackOnewayAudioFormatDataToJS pCallbackOnewayAudioFormatDataToJS = NULL;
 	pCallbackMixedAudioFormatDataToJS = ZoomNodeAPIUtilHelper::GetInst().m_fnCallbackMixedAudioFormatDataToJS;
@@ -204,7 +220,6 @@ void RunAudioFormatDataCB(char* msg_buf, UVIPCMessage* msg)
 	v8::HandleScope scope(isolate);
 	auto context = isolate->GetCurrentContext();
 	auto global = context->Global();
-	AudioRawDataHeader& header = *(AudioRawDataHeader*)msg_buf;
 	if (0 == header.user_id && g_cb_onMixedAudioRawDataReceived.IsEmpty())
 		return;
 	if (0 != header.user_id && g_cb_onOneWayAudioRawDataReceived.IsEmpty())
@@ -241,12 +256,15 @@ public:
 	}
 	virtual void onMessageRecvNotification(UVIPCMessage* msg)
 	{
+		if (NULL == msg || msg->GetLen() < 0 ||
+			static_cast<size_t>(msg->GetLen()) < sizeof(RawDataCommonHeader))
+			return;
 		char* msg_buf = msg->GetBuf();
 		if (NULL == msg_buf)
 			return;
 
 		RawDataCommonHeader common_header;
-		memcpy(&common_header, msg_buf, sizeof(RawDataCommonHeader));   //checked safe
+		std::memcpy(&common_header, msg_buf, sizeof(common_header)); //checked safe
 		switch (common_header.type)
 		{
 		case TYPE_VIDEO:

@@ -3,6 +3,8 @@
     <el-button type="primary" round plain @click="setOnSharingStatusCB">SetOnSharingStatusCB</el-button>
     <el-button type="primary" round plain @click="setOnFailedToStartShareCB">SetOnFailedToStartShareCB</el-button>
     <el-button type="primary" round plain @click="setOnOptimizingShareForVideoClipStatusChangedCB">SetOnOptimizingShareForVideoClipStatusChangedCB</el-button>
+    <el-button type="primary" round plain @click="setOnAudioSharingStatusChangedCB">SetOnAudioSharingStatusChangedCB</el-button>
+    <el-button type="primary" round plain @click="setOnFailedToShareAudioCB">SetOnFailedToShareAudioCB</el-button>
     <el-button type="primary" round plain @click="setOnVideoSharingQualityChangedCB">SetOnVideoSharingQualityChangedCB</el-button>
     <div class="in-line">
       <el-select v-model="monitorID" placeholder="Select">
@@ -17,6 +19,7 @@
       <el-button type="primary" round plain @click="startAppShare">StartAppShare</el-button>
     </div>
     <el-button type="primary" round plain @click="stopShare">StopShare</el-button>
+    <el-button type="primary" round plain @click="startSharePureComputerAudio">StartSharePureComputerAudio</el-button>
     <el-button type="primary" round plain @click="isWhiteboardLegalNoticeAvailable">IsWhiteboardLegalNoticeAvailable</el-button>
     <el-button type="primary" round plain @click="getWhiteboardLegalNoticesPrompt">GetWhiteboardLegalNoticesPrompt</el-button>
     <el-button type="primary" round plain @click="getWhiteboardLegalNoticesExplained">GetWhiteboardLegalNoticesExplained</el-button>
@@ -47,6 +50,18 @@
       </div>
     </div>
     <div class="result-item">
+      <span class="title">onAudioSharingStatusChanged <el-button size="small" @click="onAudioSharingStatusChanged_options=[]">Clear</el-button></span>
+      <div class="callback-list">
+        <span v-for="(item, index) in onAudioSharingStatusChanged_options" :key="index">{{index}} : {{item}}</span>
+      </div>
+    </div>
+    <div class="result-item">
+      <span class="title">onFailedToShareAudio <el-button size="small" @click="onFailedToShareAudio_options=[]">Clear</el-button></span>
+      <div class="callback-list">
+        <span v-for="(item, index) in onFailedToShareAudio_options" :key="index">{{index}} : {{item}}</span>
+      </div>
+    </div>
+    <div class="result-item">
       <span class="title">onVideoSharingQualityChanged <el-button size="small" @click="onVideoSharingQualityChanged_options=[]">Clear</el-button></span>
       <div class="callback-list">
         <span v-for="(item, index) in onVideoSharingQualityChanged_options" :key="index">{{index}} : {{item}}</span>
@@ -66,6 +81,8 @@ const result = ref()
 const onSharingStatus_options = ref<any[]>([])
 const onFailedToStartShare_value = ref(0)
 const onOptimizingShareForVideoClipStatusChanged_options = ref<any[]>([])
+const onAudioSharingStatusChanged_options = ref<any[]>([])
+const onFailedToShareAudio_options = ref<any[]>([])
 const onVideoSharingQualityChanged_options = ref<any[]>([])
 
 const onSharingStatus = (shareInfo: any) => {
@@ -87,13 +104,27 @@ const onOptimizingShareForVideoClipStatusChanged = (shareInfo: any) => {
   onOptimizingShareForVideoClipStatusChanged_options.value.push(statusContent)
 }
 
+const onAudioSharingStatusChanged = (shareInfo: any) => {
+  console.log('onAudioSharingStatusChanged', shareInfo)
+  shareInfo.windowID = Number(shareInfo.windowID)
+  let statusContent = `${JSON.stringify(shareInfo)} - ${Object.keys(ShareStatus).find(k => ShareStatus[k] == shareInfo.status)}`
+  onAudioSharingStatusChanged_options.value.push(statusContent)
+}
+
+const onFailedToShareAudio = (shareInfo: any) => {
+  console.log('onFailedToShareAudio', shareInfo)
+  shareInfo.windowID = Number(shareInfo.windowID)
+  let statusContent = `${JSON.stringify(shareInfo)} - ${Object.keys(ShareStatus).find(k => ShareStatus[k] == shareInfo.status)}`
+  onFailedToShareAudio_options.value.push(statusContent)
+}
+
 const onVideoSharingQualityChanged = (quality: number) => {
   console.log('onVideoSharingQualityChanged', quality)
   let qualityName = Object.keys(VideoSharingQuality).find(k => VideoSharingQuality[k] == quality) || quality
   onVideoSharingQualityChanged_options.value.push(`quality: ${qualityName}(${quality})`)
 }
 
-const zoomMeetingShare = remote.app.zoomSdkModule.Meeting.GetMeetingShare({ onSharingStatus, onFailedToStartShare, onOptimizingShareForVideoClipStatusChanged, onVideoSharingQualityChanged })
+const zoomMeetingShare = remote.app.zoomSdkModule.Meeting.GetMeetingShare({ onSharingStatus, onFailedToStartShare, onOptimizingShareForVideoClipStatusChanged, onAudioSharingStatusChanged, onFailedToShareAudio, onVideoSharingQualityChanged })
 const monitorsList = ref<any[]>([])
 const appsList = ref<any[]>([])
 const monitorID = ref()
@@ -113,6 +144,16 @@ const setOnFailedToStartShareCB = () => {
 const setOnOptimizingShareForVideoClipStatusChangedCB = () => {
   let ret = zoomMeetingShare.MeetingShare_SetOnOptimizingShareForVideoClipStatusChangedCB(onOptimizingShareForVideoClipStatusChanged)
   result.value = getSDKResult('MeetingShare_SetOnOptimizingShareForVideoClipStatusChangedCB', ret)
+}
+
+const setOnAudioSharingStatusChangedCB = () => {
+  let ret = zoomMeetingShare.MeetingShare_SetOnAudioSharingStatusChangedCB(onAudioSharingStatusChanged)
+  result.value = getSDKResult('MeetingShare_SetOnAudioSharingStatusChangedCB', ret)
+}
+
+const setOnFailedToShareAudioCB = () => {
+  let ret = zoomMeetingShare.MeetingShare_SetOnFailedToShareAudioCB(onFailedToShareAudio)
+  result.value = getSDKResult('MeetingShare_SetOnFailedToShareAudioCB', ret)
 }
 
 const setOnVideoSharingQualityChangedCB = () => {
@@ -139,6 +180,11 @@ const startAppShare = () => {
 const stopShare = () => {
   let ret = zoomMeetingShare.MeetingShare_StopShare()
   result.value = getSDKResult('MeetingShare_StopShare', ret)
+}
+
+const startSharePureComputerAudio = () => {
+  let ret = zoomMeetingShare.MeetingShare_StartSharePureComputerAudio()
+  result.value = getSDKResult('MeetingShare_StartSharePureComputerAudio', ret)
 }
 
 const isWhiteboardLegalNoticeAvailable = () => {

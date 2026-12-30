@@ -29,6 +29,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nullable, retain) ZMMTFeatureMgrSinkAdapter* featureAdapter;
 @property(nullable, assign) ZMMTFeatureMgrSink* featureSink;
+
+- (void)attachDeviceUISinkIfNeeded;
+
+// Detach native raw-pointer sinks while the underlying conf inst can still be resolved.
+- (void)detachDeviceUISinkIfNeeded;
 @end
 
 NS_ASSUME_NONNULL_END

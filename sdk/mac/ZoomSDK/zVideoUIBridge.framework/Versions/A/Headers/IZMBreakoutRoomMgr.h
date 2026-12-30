@@ -28,6 +28,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// YES exactly once per missed delivery; subsequent calls return NO. No-op
 /// (returns NO) when the event was already forwarded directly.
 - (BOOL)consumePendingFeatureReady;
+
+- (void)startBroadcastSpeakingByShortcut;
+- (void)stopBroadcastSpeakingByShortcut;
+- (BOOL)haveBroadcastVoiceCapacity;
+- (BOOL)isMyBroadcastSpeaking;
 @end
 
 NS_ASSUME_NONNULL_END

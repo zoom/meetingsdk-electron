@@ -44,7 +44,7 @@ private:
     int GetFontIndex(const std::string& font);
     void InitCaptionColor(const int index);
 public:
-    zui::State<int> _chatDisplaySizeIndex = 1;//0 - 5
+    zui::State<int> _chatDisplaySizeIndex = 2;//0 - 12
     zui::State<bool> _enableShareContentFlashDetection = false;
     zui::State<float> _closedCaptioningFontSize = 18.0f;//14.0f - 64.0f
     zui::State<bool> _alwaysShowCaptions = false;

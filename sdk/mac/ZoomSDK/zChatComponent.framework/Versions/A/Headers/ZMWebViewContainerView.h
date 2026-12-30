@@ -156,9 +156,6 @@ typedef ZMUnifyWebViewConfiguration * _Nonnull (^ZMWebViewConfigurationBlock)(ZM
 /// @return YES if hybrid app opened successfully, NO otherwise
 - (BOOL)openHybridApp;
 
-/// Reload the current page
-- (void)reloadWebView;
-
 /// Release webview resources
 - (void)releaseWebView;
 

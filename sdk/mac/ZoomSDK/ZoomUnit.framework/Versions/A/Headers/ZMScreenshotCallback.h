@@ -8,7 +8,8 @@
 #ifndef ZMScreenshotCallback_h
 #define ZMScreenshotCallback_h
 
-@class ZMScreenShotItem;
+#import <ZoomUnit/ZMScreenShotItem.h>
+#import <AppKit/NSView.h>
 
 @protocol ZMScreenshotCallback <NSObject>
 
@@ -21,6 +22,8 @@
 - (BOOL)isMeetingSession;
 - (void)meetingChatStartScreenshot:(BOOL)needHideWindow;
 - (void)meetingChatScreenshotCompleted:(BOOL)successed;
+- (void)ptChatStartScreenshot:(BOOL)needHideWindow;
+- (void)ptChatScreenshotCompleted:(BOOL)successed;
 - (void)captureFailed;
 - (void)captureFailedTaskIsRunning;
 - (void)captureFailedWithNoPermission;

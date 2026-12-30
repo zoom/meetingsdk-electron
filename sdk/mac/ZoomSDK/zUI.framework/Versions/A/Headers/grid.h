@@ -15,13 +15,16 @@
 
 namespace zui
 {
-  namespace detail {
-    template<typename T>
-    struct is_grid_child : std::integral_constant<bool,
-        std::is_convertible<typename std::decay<T>::type, GridRow>::value ||
-        std::is_convertible<typename std::decay<T>::type, Divider>::value>
-    {};
-  }
+  class GridChild
+  {
+  public:
+    GridChild(const GridRow& row) : node_(row.GetViewNode()) {}
+    GridChild(const Divider& divider) : node_(divider.GetViewNode()) {}
+
+  private:
+    friend class Grid;
+    std::shared_ptr<ViewNode> node_;
+  };
 
   /**
   * @class Grid
@@ -31,18 +34,15 @@ namespace zui
   class ZUI_API Grid : public Container
   {
   public:
-    //Grid accepts GridRow and Divider objects in its parameter pack
-    template <typename... Views,
-        typename = typename std::enable_if<
-            all_true<
-                detail::is_grid_child<Views>::value...
-            >::value
-        >::type>
-    Grid(Views&&... views)
+    // Grid only accepts GridRow and Divider children, represented by GridChild
+    // to preserve that constraint without a template pack.
+    Grid(std::initializer_list<GridChild> children = {})
         : Container(View::Type::Grid, [this]() {
             return (this)->BuildGrid();
-          }, std::forward<Views>(views)...)
+          })
     {
+      for (const auto& child : children)
+        AddChildView(child.node_);
     }
     
   public:
@@ -55,40 +55,4 @@ namespace zui
     std::shared_ptr<ViewNode> BuildGrid();
 
 	};
-
-  namespace p
-  {
-    class ZUI_API gridHorizontalSpacing : public PipeModifier
-    {
-    public:
-      explicit gridHorizontalSpacing(float spacing);
-      ~gridHorizontalSpacing();
-    protected:
-      void apply(View& v) const override;
-    private:
-      class Impl;
-      Impl* _pImpl;
-    };
-
-    class ZUI_API gridVerticalSpacing : public PipeModifier
-    {
-    public:
-      explicit gridVerticalSpacing(float spacing);
-      ~gridVerticalSpacing();
-    protected:
-      void apply(View& v) const override;
-    private:
-      class Impl;
-      Impl* _pImpl;
-    };
-  
-    namespace discover {
-      namespace by_view {
-        namespace grid {
-          using zui::p::gridHorizontalSpacing;
-          using zui::p::gridVerticalSpacing;
-        }
-      }
-    }
-  }
-}
+}

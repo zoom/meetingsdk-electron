@@ -61,7 +61,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (ZoomSDKError)ignore;
 /**
- * @brief Sets not show the disclaimer in subsequent meetings.
+ * @brief Sets not show the disclaimer in subsequent meetings. For a standalone custom disclaimer, checks its do-not-show-again checkbox. Call before accept.
  * @return If the function succeeds, it returns ZoomSDKError_success. Otherwise, this function returns an error.
  */
 - (ZoomSDKError)setHideFeatureDisclaimers;

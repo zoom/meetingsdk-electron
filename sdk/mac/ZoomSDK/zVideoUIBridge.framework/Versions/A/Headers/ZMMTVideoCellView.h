@@ -7,10 +7,10 @@
 //
 
 #import <zVideoUIBridge/ZMMTBaseVideoCellView.h>
+#import <zVideoUIBridge/IZMMTVideoCellView.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@protocol ZMMTVideoCellViewDelegate;
 @class ZMMenu;
 @class ZMMTVideoRenderView;
 @class ZMMTRaiseHandIndexView;

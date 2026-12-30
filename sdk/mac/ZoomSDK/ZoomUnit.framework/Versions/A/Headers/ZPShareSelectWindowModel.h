@@ -28,7 +28,8 @@ NS_ASSUME_NONNULL_BEGIN
 @optional
 - (NSArray<NSNumber *> *)filterOutWinIDsForDS;
 - (NSArray<NSNumber *> *)filterOutPIDsForDS;
-- (void)onDesktopThumbnailDidChange:(ZPShareSelectWindowModel *)model;
+// Fired after a tile's thumbnail is (re)captured so consumers can refresh from model.image.
+- (void)onThumbnailDidChange:(ZPShareSelectWindowModel *)model;
 
 @end
 
@@ -38,6 +39,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ZMMTShareSelectWindowFilterConfig : NSObject
 @property (nonatomic, strong, nullable) NSArray<NSNumber *> *excludeProcessIds; // Process IDs to exclude (local sharing)
 @property (nonatomic, assign) BOOL includeZoomWindow;                            // Include Zoom windows
+@property (nonatomic, assign) BOOL ignoreZoomWindowSharePickerOptIn;             // When including Zoom windows, ignore their per-window opt-in (default NO)
 @property (nonatomic, assign) BOOL filterChromeIndicator;                        // Filter Chrome sharing indicator (only when actively sharing)
 @property (nonatomic, assign) BOOL filterChromeZoomTitledWindow;                 // When sharing Chrome: filter Chrome windows titled exactly "zoom" (case-sensitive)
 @property (nonatomic, assign) BOOL filterEdgeZoomTitledWindow;                   // When sharing Edge: filter Edge windows titled exactly "Zoom" (case-sensitive)
@@ -77,6 +79,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isValid;
 - (BOOL)isDesktopModel;
 - (BOOL)isAsOrPsModel:(BOOL)containZapp;
+- (BOOL)isZappShareModel;
+- (BOOL)isZappSharePreviewModelForAppId:(NSString *)appId;
 - (BOOL)isAsModel;
 - (BOOL)isZoomAppsCollaborationModel; //add for collaborateMode
 - (BOOL)isPsModel;

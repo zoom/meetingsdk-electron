@@ -61,8 +61,8 @@ typedef NS_ENUM(int, ZMStartMeetingEntrance) {
 - (void)closeMeetingAlertView;
 
 // Meeting status and control
-- (BOOL)canJoinByIDNow;
 - (BOOL)joinFromIconTray:(int)reason;
+- (void)joinMeetingWithEntrance:(NSUInteger)entrance;
 - (void)setJoinMeetingScenarioLocation;
 - (void)setStartMeetingScenarioLocation;
 - (BOOL)isInMeeting;
@@ -76,7 +76,7 @@ typedef NS_ENUM(int, ZMStartMeetingEntrance) {
 - (BOOL)isLoginGoogle;
 - (BOOL)logout:(int)option;
 - (BOOL)isNoMeetingLicenseUser;
-- (BOOL)isEnableHideMeetingScheduleEditActions;
+- (BOOL)isEnableHideMeetingScheduleActions;
 - (nullable NSString *)getLocalizedTermServiceURL;
 - (nullable NSString *)getLocalizedPolicyURL;
 - (BOOL)isPlaySoundForIMMessage;

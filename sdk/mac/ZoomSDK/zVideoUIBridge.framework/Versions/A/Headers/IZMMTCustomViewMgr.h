@@ -25,7 +25,6 @@ NS_ASSUME_NONNULL_BEGIN
  * @router ZMMTShared
  */
 @protocol IZMMTCustomViewMgr <ZMRoutableObject>
-@property (nonatomic, readonly) BOOL isReady;
 
 - (ZMMTVideoViewController<IZMMTCustomViewController> *)newViewControllerWithType:(ZMMTType)type;
 - (ZMMTCustomFloatData*)newFloatData;

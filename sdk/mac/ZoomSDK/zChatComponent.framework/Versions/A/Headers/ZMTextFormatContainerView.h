@@ -8,6 +8,7 @@
 
 #import <zChatComponent/ZMTextFormatEntity.h>
 #import <zChatComponent/ZMRichFormatTextView.h>
+#import <zChatComponent/ZMGroupedAccessibilityView.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

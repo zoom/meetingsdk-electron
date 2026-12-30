@@ -61,6 +61,8 @@ typedef NS_OPTIONS(NSUInteger, ZMMTWindowBehavior){
 
 @interface ZMMTWindow : ZMWindow
 
+- (void)enableMeetingWindowTouchEvents;
+
 @property (nullable, nonatomic, strong) ZMPigment* framePigment;
 
 @property (strong, readonly) NSButton *closeButton;//_NSThemeWidget

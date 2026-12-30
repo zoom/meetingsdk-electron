@@ -31,14 +31,11 @@ FOUNDATION_EXPORT NSString * const ZMVirtualBackgroundDownloadResultKey;
 @optional
 
 - (ZMVirtualEffectsViewController *)newViewControllerWithScene:(ZMVEScene)scene;
-- (void)showVirtualEffectsWindow;
+- (nullable ZMVirtualEffectsViewController *)viewControllerWithScene:(ZMVEScene)scene;
 - (void)closeVirtualEffectsWindow;
-- (void)showVB;
-- (void)showFilters;
-- (void)showAvatar;
-- (void)showVirtualEffects;
 
 - (void)reloadDataIfNeed;
+- (void)reloadDataIfNeedLater;
 
 - (NSMutableArray<ZMVECollectionItemVBModel *> *)vbItems;
 
@@ -52,11 +49,6 @@ FOUNDATION_EXPORT NSString * const ZMVirtualBackgroundDownloadResultKey;
 - (void)onNeedPromptBiometricDisclaimer;
 
 - (void)greenScreenStateChanged;
-
-- (BOOL)enableGreenVB:(BOOL)enable forView:(NSView *)view;
-- (BOOL)enableSmartVB:(BOOL)enable forView:(NSView *)view;
-
-- (void)invalidateAllMakeup:(NSView *)view;
 
 - (void)closeAvatarLegalAlertIfNeed;
 
@@ -73,8 +65,6 @@ FOUNDATION_EXPORT NSString * const ZMVirtualBackgroundDownloadResultKey;
 @property (nonatomic, assign) BOOL isPickingVBColor;
 
 - (void)myselfMergedStatusChangedWhenSharingDoc;
-
-- (void)tmpCancelVB;
 
 - (void)reflectAllVirtualEffects;
 
@@ -145,6 +135,10 @@ FOUNDATION_EXPORT NSString * const ZMVirtualBackgroundDownloadResultKey;
 
 - (BOOL)isCustom3DAvatarEnabled;
 
+- (BOOL)canShowCreateAvatarWindow;
+- (BOOL)canCreateAIAvatar;
+- (BOOL)canCreateAIVirtualBackground;
+
 - (BOOL)canSupport3DAvatarEffect;
 
 - (BOOL)isFaceMakeupEnabled;
@@ -199,9 +193,9 @@ FOUNDATION_EXPORT NSString * const ZMVirtualBackgroundDownloadResultKey;
 
 - (BOOL)isCartoonAvatarReachedLimit;
 
-- (BOOL)isPhotoGenerationAvatarEnabled;
-
 - (BOOL)avatarSettingIsUsePhotorealisticAvatar;
+
+- (BOOL)isOverviewEffectsEnabled;
 
 #pragma mark - Deepfake
 // Invoked by the conf-side sink (ICmmConfUIAPI::OnVideoEffectsDisabledForDeepfakeChanged).
